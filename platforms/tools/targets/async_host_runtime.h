@@ -111,6 +111,9 @@ void hmje_async_handle_forget(void *handle);
  * operations.  They are runtime SPI, never a source-level task handle API. */
 int32_t hmje_async_handle_poll_once(void *handle);
 void hmje_async_handle_destroy(void *handle);
+uint64_t hmje_async_frame_start(uint64_t entry, uint64_t argument);
+uint64_t hmje_async_wake_generation_snapshot(void);
+void hmje_async_start_callback2(uint64_t entry, uint64_t a, uint64_t b, uint64_t token);
 void *hmje_async_group_create(void);
 void hmje_async_group_add(void *group, void *handle);
 int32_t hmje_async_group_poll(void *group, void *parent_handle);

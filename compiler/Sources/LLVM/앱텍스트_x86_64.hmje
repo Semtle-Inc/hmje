@@ -133,6 +133,7 @@
     줄들에 "@hmje_async_lock = internal global i32 0, align 4"를 추가한다.
     줄들에 "@hmje_async_next_token = internal global i64 1, align 8"를 추가한다.
     줄들에 "@hmje_async_wake_flag = internal global i64 0, align 8"를 추가한다.
+    줄들에 "@hmje_async_wake_generation = internal global i64 0, align 8"를 추가한다.
     줄들에 "@hmje_async_blocking_wait_count = internal global i64 0, align 8"를 추가한다.
     줄들에 "@hmje_async_event_state = internal global [128 x i32] zeroinitializer, align 16"를 추가한다.
     줄들에 "@hmje_async_event_token = internal global [128 x i64] zeroinitializer, align 16"를 추가한다.
@@ -426,7 +427,7 @@
     줄들에 "  store i64 %value, i64* %value_ptr, align 8"를 추가한다.
     줄들에 "  store i32 %status, i32* %status_ptr, align 4"를 추가한다.
     줄들에 "  store i32 2, i32* %state_ptr, align 4"를 추가한다.
-    줄들에 "  store atomic i64 1, i64* @hmje_async_wake_flag release, align 8"를 추가한다.
+    줄들에 "  call void @hmje_async_signal_wake()"를 추가한다.
     줄들에 "  call void @hmje_async_lock_release()"를 추가한다.
     줄들에 "  %woken = call i64 @hmje_arch_syscall0(i64 97)"를 추가한다.
     줄들에 "  ret void"를 추가한다.
@@ -707,7 +708,7 @@
     줄들에 "  store i32 1, i32* %cancelled_ptr, align 4"를 추가한다.
     줄들에 "  br label %wake"를 추가한다.
     줄들에 "wake:"를 추가한다.
-    줄들에 "  store atomic i64 1, i64* @hmje_async_wake_flag release, align 8"를 추가한다.
+    줄들에 "  call void @hmje_async_signal_wake()"를 추가한다.
     줄들에 "  call void @hmje_async_lock_release()"를 추가한다.
     줄들에 "  %woken = call i64 @hmje_arch_syscall0(i64 97)"를 추가한다.
     줄들에 "  ret void"를 추가한다.
@@ -843,7 +844,7 @@
     줄들에 "  br i1 %unset, label %store, label %unlock"를 추가한다.
     줄들에 "store:"를 추가한다.
     줄들에 "  store i64 %normalized, i64* %failure_ptr, align 8"를 추가한다.
-    줄들에 "  store atomic i64 1, i64* @hmje_async_wake_flag release, align 8"를 추가한다.
+    줄들에 "  call void @hmje_async_signal_wake()"를 추가한다.
     줄들에 "  br label %unlock_and_wake"를 추가한다.
     줄들에 "unlock_and_wake:"를 추가한다.
     줄들에 "  call void @hmje_async_lock_release()"를 추가한다.
@@ -941,6 +942,34 @@
     줄들에 "  br i1 %last, label %done, label %scan"를 추가한다.
     줄들에 "done:"를 추가한다.
     줄들에 "  call void @hmje_async_lock_release()"를 추가한다.
+    줄들에 "  ret void"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 ""를 추가한다.
+    줄들에 "define void @hmje_async_signal_wake() {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  %previous = atomicrmw add i64* @hmje_async_wake_generation, i64 1 release"를 추가한다.
+    줄들에 "  store atomic i64 1, i64* @hmje_async_wake_flag release, align 8"를 추가한다.
+    줄들에 "  ret void"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 ""를 추가한다.
+    줄들에 "define i64 @hmje_async_wake_generation_snapshot() {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  %generation = load atomic i64, i64* @hmje_async_wake_generation acquire, align 8"를 추가한다.
+    줄들에 "  ret i64 %generation"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 ""를 추가한다.
+    줄들에 "define i64 @hmje_async_frame_start(i64 %entry_addr, i64 %argument) {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  %factory = inttoptr i64 %entry_addr to i8* (i64)*"를 추가한다.
+    줄들에 "  %frame = call i8* %factory(i64 %argument)"를 추가한다.
+    줄들에 "  %result = ptrtoint i8* %frame to i64"를 추가한다.
+    줄들에 "  ret i64 %result"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 ""를 추가한다.
+    줄들에 "define void @hmje_async_start_callback2(i64 %entry_addr, i64 %a, i64 %b, i64 %token) {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  %start = inttoptr i64 %entry_addr to void (i64, i64, i64)*"를 추가한다.
+    줄들에 "  call void %start(i64 %a, i64 %b, i64 %token)"를 추가한다.
     줄들에 "  ret void"를 추가한다.
     줄들에 "}"를 추가한다.
     줄들에 ""를 추가한다.
@@ -1771,7 +1800,7 @@
     줄들에 "  store i64 %new_permit, i64* %event_value_ptr, align 8"를 추가한다.
     줄들에 "  store i32 0, i32* %event_status_ptr, align 4"를 추가한다.
     줄들에 "  store i32 2, i32* %event_state_ptr, align 4"를 추가한다.
-    줄들에 "  store atomic i64 1, i64* @hmje_async_wake_flag release, align 8"를 추가한다.
+    줄들에 "  call void @hmje_async_signal_wake()"를 추가한다.
     줄들에 "  call void @hmje_async_lock_release()"를 추가한다.
     줄들에 "  %woken = call i64 @hmje_arch_syscall0(i64 97)"를 추가한다.
     줄들에 "  ret void"를 추가한다.
@@ -1922,6 +1951,12 @@
 # strip_semtleos_async_runtime_declarations가 지우는 선언 줄
 함수 앱비동기런타임선언인가은 (줄: 문자열)를 받아
     상수 다듬은줄은 문자열다듬기(줄)이고, 문자열이다.
+    만약 다듬은줄이 "declare i64 @hmje_async_frame_start(i64, i64)"이면
+        참을 참거짓으로 반환한다.
+    만약 다듬은줄이 "declare i64 @hmje_async_wake_generation_snapshot()"이면
+        참을 참거짓으로 반환한다.
+    만약 다듬은줄이 "declare void @hmje_async_start_callback2(i64, i64, i64, i64)"이면
+        참을 참거짓으로 반환한다.
     만약 다듬은줄이 "declare i32 @hmje_async_event_abandon(i64)"이면
         참을 참거짓으로 반환한다.
     만약 다듬은줄이 "declare i32 @hmje_async_event_is_abandoned(i64)"이면

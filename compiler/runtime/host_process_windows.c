@@ -1,3 +1,4 @@
+#include "../../platforms/tools/targets/host_policy_symbols.h"
 #include "host_process.h"
 
 #if defined(_WIN32)
@@ -270,36 +271,13 @@ static wchar_t *hmje_argument_wide(uint64_t address, uint64_t length) {
 /* Inverse of the Microsoft CRT / CommandLineToArgvW backslash-quote rule.
  * Every argument is quoted, including argv[0] and empty arguments. */
 static wchar_t *hmje_command_line(wchar_t **argv, uint64_t argc) {
-    size_t bound = 1;
-    for (uint64_t i = 0; i < argc; ++i) {
-        size_t length = wcslen(argv[i]);
-        if (bound > 32762 || length > (32766 - bound - 4) / 2) return NULL;
-        bound += length * 2 + 4;
-    }
-    wchar_t *line = malloc(bound * sizeof(wchar_t));
+    int64_t units = hmje_policy_windows_line((uintptr_t)argv, argc, 0, 0, 0);
+    if (units < 0) return NULL;
+    wchar_t *line = malloc((size_t)units * sizeof(wchar_t));
     if (!line) return NULL;
-    size_t at = 0;
-    for (uint64_t i = 0; i < argc; ++i) {
-        if (i) line[at++] = L' ';
-        line[at++] = L'"';
-        const wchar_t *arg = argv[i];
-        size_t slashes = 0;
-        for (; *arg; ++arg) {
-            if (*arg == L'\\') { ++slashes; continue; }
-            if (*arg == L'"') {
-                for (size_t j = 0; j < slashes * 2 + 1; ++j) line[at++] = L'\\';
-                slashes = 0;
-                line[at++] = L'"';
-                continue;
-            }
-            for (size_t j = 0; j < slashes; ++j) line[at++] = L'\\';
-            slashes = 0;
-            line[at++] = *arg;
-        }
-        for (size_t j = 0; j < slashes * 2; ++j) line[at++] = L'\\';
-        line[at++] = L'"';
+    if (hmje_policy_windows_line((uintptr_t)argv, argc, 0, 0, (uintptr_t)line) < 0) {
+        free(line); return NULL;
     }
-    line[at] = 0;
     return line;
 }
 
@@ -330,44 +308,13 @@ static int hmje_is_batch(const wchar_t *path) {
 
 static wchar_t *hmje_batch_command_line(const wchar_t *script, wchar_t **argv,
                                         uint64_t argc, wchar_t **application_out) {
-    static const wchar_t prefix[] = L"cmd.exe /d /e:ON /v:OFF /s /c \"";
-    static const wchar_t percent[] = L"%%cd:~,%";
-    size_t bound = wcslen(prefix) + 4;
-    for (uint64_t i = 0; i < argc; ++i) {
-        const wchar_t *arg = i ? argv[i] : script;
-        if (wcspbrk(arg, L"\r\n")) return NULL;
-        size_t length = wcslen(arg);
-        if (length > 32766) return NULL;
-        bound += length * 8 + 4;
-        if (bound > 32766) return NULL;
-    }
-    wchar_t *line = malloc(bound * sizeof(wchar_t));
+    int64_t units = hmje_policy_windows_line((uintptr_t)argv, argc, (uintptr_t)script, 1, 0);
+    if (units < 0) return NULL;
+    wchar_t *line = malloc((size_t)units * sizeof(wchar_t));
     if (!line) return NULL;
-    size_t at = 0;
-    for (const wchar_t *c = prefix; *c; ++c) line[at++] = *c;
-    for (uint64_t i = 0; i < argc; ++i) {
-        const wchar_t *arg = i ? argv[i] : script;
-        if (i) line[at++] = L' ';
-        line[at++] = L'"';
-        size_t slashes = 0;
-        for (; *arg; ++arg) {
-            if (*arg == L'\\') { ++slashes; line[at++] = L'\\'; continue; }
-            if (*arg == L'"') {
-                for (size_t j = 0; j < slashes; ++j) line[at++] = L'\\';
-                line[at++] = L'"';
-                line[at++] = L'"';
-            } else if (*arg == L'%') {
-                for (const wchar_t *c = percent; *c; ++c) line[at++] = *c;
-            } else {
-                line[at++] = (i == 0 && *arg == L'/') ? L'\\' : *arg;
-            }
-            slashes = 0;
-        }
-        for (size_t j = 0; j < slashes; ++j) line[at++] = L'\\';
-        line[at++] = L'"';
+    if (hmje_policy_windows_line((uintptr_t)argv, argc, (uintptr_t)script, 1, (uintptr_t)line) < 0) {
+        free(line); return NULL;
     }
-    line[at++] = L'"';
-    line[at] = 0;
     wchar_t system[MAX_PATH];
     UINT length = GetSystemDirectoryW(system, MAX_PATH);
     if (!length || length > MAX_PATH - 10) { free(line); return NULL; }
@@ -430,9 +377,7 @@ static int64_t hmje_register_child(HANDLE process, HANDLE job) {
 }
 
 static size_t hmje_environment_name_length(const wchar_t *entry) {
-    const wchar_t *start = entry[0] == L'=' ? entry + 1 : entry;
-    const wchar_t *equal = wcschr(start, L'=');
-    return equal ? (size_t)(equal - entry) : 0;
+    return (size_t)hmje_policy_environment_name_length((uintptr_t)entry);
 }
 
 static int hmje_environment_same_name(const wchar_t *a, const wchar_t *b) {
@@ -485,21 +430,11 @@ static wchar_t *hmje_environment_block(uint64_t pairs_address, uint64_t count,
         entries[used++] = override;
     }
     qsort(entries, used, sizeof(*entries), hmje_environment_compare);
-    size_t units = 1;
-    for (size_t i = 0; i < used; ++i) {
-        size_t n = wcslen(entries[i]);
-        if (units > 32766 || n > 32766 - units) { *status = -E2BIG; goto cleanup; }
-        units += n + 1;
-    }
-    block = calloc(units + (used == 0), sizeof(wchar_t));
+    int64_t units = hmje_policy_environment_pack((uintptr_t)entries, used, 0);
+    if (units < 0) { *status = -E2BIG; goto cleanup; }
+    block = malloc((size_t)units * sizeof(wchar_t));
     if (!block) { *status = -ENOMEM; goto cleanup; }
-    wchar_t *at = block;
-    for (size_t i = 0; i < used; ++i) {
-        size_t n = wcslen(entries[i]);
-        memcpy(at, entries[i], (n + 1) * sizeof(wchar_t));
-        at += n + 1;
-    }
-    *at = 0;
+    hmje_policy_environment_pack((uintptr_t)entries, used, (uintptr_t)block);
 cleanup:
     for (size_t i = 0; i < used; ++i) free(entries[i]);
     free(entries);

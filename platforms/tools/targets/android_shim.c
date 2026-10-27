@@ -22,7 +22,6 @@
  * ── 구현된 syscall ──────────────────────────────────────────────────────────────────
  *   0  SYS_EXIT                   → exit(code)
  *   1  SYS_WRITE                  → write(fd, addr, len)
- *   2  SYS_TIME_MS / 60 TIME_US   → 단조 시계
  *   3  SYS_SLEEP_MS / 61 SLEEP_US → nanosleep
  *   4  SYS_ALLOC / 6 SYS_FREE     → low-address arena free-list
  *   5  SYS_READ                   → hmje_android_asset_read 훅(기본은 POSIX read 폴백)
@@ -45,12 +44,7 @@
  * 두 플랫폼과 같은 범위.
  */
 
-
-
-
-
-
-
+#include "hmje_platform_error.h"
 
 #include <fcntl.h>
 #include <errno.h>
@@ -70,59 +64,7 @@
 #include <time.h>
 #include <unistd.h>
 
-#define SYS_EXIT 0
-#define SYS_WRITE 1
-#define SYS_TIME_MS 2
-#define SYS_SLEEP_MS 3
-#define SYS_ALLOC 4
-#define SYS_READ 5
-#define SYS_FREE 6
-#define SYS_PROCESS_ID 13
-#define SYS_YIELD 15
-#define SYS_VM_RESERVE 18
-#define SYS_VM_RELEASE 19
-#define SYS_OBJECT_OPEN_GRAPH_WALK 20
-#define SYS_CLOSE 21
-#define SYS_OBJECT_STAT 22
-#define SYS_OBJECT_READ_AT 37
-#define SYS_FRAMEBUFFER_INFO 54
-#define SYS_FRAMEBUFFER_BLIT 55
-#define SYS_INPUT_POLL 56
-#define SYS_TIME_US 60
-#define SYS_SLEEP_US 61
-#define SYS_FRAMEBUFFER_PRESENT 62
-#define SYS_SOCKET_CONNECT 85
-#define SYS_SOCKET_SEND 86
-#define SYS_SOCKET_RECV 87
-#define SYS_GPU_COMMAND 90
-#define SYS_WALL_TIME_S 95
-#define SYS_WALL_TIME_MS 114
-#define SYS_SECURE_RANDOM_FILL 115
-#define SYS_LOCAL_DATETIME 116
-#define SYS_INPUT_POLL2 98
-#define SYS_ENV_READ 101
-#define SYS_UI_SYSTEM_THEME 110
-#define SYS_TEXT_INPUT_CONTROL 104
-#define SYS_TEXT_INPUT_CONTROL2 111
-#define SYS_UI_WINDOW_CONFIG 112
-#define SYS_UI_WINDOW 117
-#define SYS_UI_CLIPBOARD 113
-#define SYS_UI_ACCESSIBILITY 109
-#define SYS_AUDIO_CAPTURE_OPEN 105
-#define SYS_AUDIO_CAPTURE_READ 106
-#define SYS_AUDIO_CAPTURE_CONTROL 107
-#define SYS_AUDIO_CAPTURE_PERMISSION 108
-
 #define HMJE_ANDROID_ENOSYS (-38LL)
-
-#define ERR_SOCKET_NOT_CONNECTED 107
-#define ERR_SOCKET_TIMEOUT 110
-#define ERR_SOCKET_CONN_REFUSED 111
-#define ERR_SOCKET_HOST_NOT_FOUND 113
-#define ERR_SOCKET_WOULD_BLOCK 11
-#define ERR_ENV_NOT_FOUND 2
-#define SOCKET_RECV_NONBLOCK 1
-#define SOCKET_DEFAULT_TIMEOUT_MS 10000
 
 typedef long long i64;
 typedef unsigned long long u64;
@@ -133,6 +75,9 @@ u64 hmje_platform_performance_cpu_count(void) {
     return count > 0 ? (u64)count : 1;
 }
 
+
+/* APK has no caller argv: ActivityThread rewrites the inherited Zygote block. */
+__attribute__((weak)) int32_t hmje_android_process_is_app(void) { return 0; }
 
 /* ---- 플랫폼 훅(weak 기본값, android_jni.c가 android-apk 빌드에서 강한 정의로 덮어씀) ---- */
 
@@ -191,6 +136,21 @@ __attribute__((weak)) i64 hmje_android_audio_capture_control(i64 handle, i64 com
 }
 __attribute__((weak)) i64 hmje_android_audio_capture_permission(i64 action) {
     (void)action;
+    return HMJE_ANDROID_ENOSYS;
+}
+
+__attribute__((weak)) i64 hmje_android_ui_clipboard(i64 operation, i64 address, i64 length) {
+    (void)operation; (void)address; (void)length;
+    return HMJE_ANDROID_ENOSYS;
+}
+
+__attribute__((weak)) i64 hmje_android_ui_drag_drop(i64 operation, i64 address, i64 capacity) {
+    (void)operation; (void)address; (void)capacity;
+    return HMJE_ANDROID_ENOSYS;
+}
+
+__attribute__((weak)) i64 hmje_android_app_open_url(i64 operation, i64 address, i64 capacity) {
+    (void)operation; (void)address; (void)capacity;
     return HMJE_ANDROID_ENOSYS;
 }
 
@@ -314,77 +274,6 @@ __attribute__((weak)) i64 hmje_android_asset_close(i64 handle) {
 
 /* ---- 단조 시계 ---------------------------------------------------------- */
 
-static i64 monotonic_ns(void) {
-    struct timespec ts;
-    if (clock_gettime(CLOCK_MONOTONIC, &ts) != 0) {
-        return 0;
-    }
-    return (i64)ts.tv_sec * 1000000000LL + (i64)ts.tv_nsec;
-}
-
-static i64 wall_time_s(void) {
-    struct timespec ts;
-    if (clock_gettime(CLOCK_REALTIME, &ts) != 0) {
-        return HMJE_ANDROID_ENOSYS;
-    }
-    return (i64)ts.tv_sec;
-}
-
-static i64 wall_time_ms(void) {
-    struct timespec ts;
-    if (clock_gettime(CLOCK_REALTIME, &ts) != 0) return -(i64)errno;
-    if (ts.tv_sec < 0 || (u64)ts.tv_sec > (INT64_MAX / 1000ULL)) return -75;
-    return (i64)ts.tv_sec * 1000LL + (i64)ts.tv_nsec / 1000000LL;
-}
-
-/* time_t and struct tm layouts belong to this OS boundary. */
-static i64 local_datetime_at_seconds(i64 seconds) {
-    time_t instant = (time_t)seconds;
-    if ((i64)instant != seconds) return -75;
-    struct tm value;
-    if (localtime_r(&instant, &value) == NULL) return -5;
-    i64 year = (i64)value.tm_year + 1900;
-    if (year < 1 || year > 9999) return -75;
-    return (((((year * 100 + value.tm_mon + 1) * 100 + value.tm_mday) * 100
-              + value.tm_hour) * 100 + value.tm_min) * 100 + value.tm_sec);
-}
-
-static i64 local_datetime_packed(void) {
-    time_t now = time(NULL);
-    if (now == (time_t)-1) return -5;
-    return local_datetime_at_seconds((i64)now);
-}
-
-static i64 secure_random_fill(i64 address, i64 length) {
-    if (address == 0 || length != 8) return -22;
-    unsigned char *out = (unsigned char *)(uintptr_t)(u64)address;
-    size_t done = 0;
-#if __ANDROID_API__ < 28
-    int random_fd = open("/dev/urandom", O_RDONLY | O_CLOEXEC);
-    if (random_fd < 0) return -(i64)errno;
-#endif
-    while (done < 8) {
-#if __ANDROID_API__ >= 28
-        ssize_t count = getrandom(out + done, 8 - done, 0);
-#else
-        ssize_t count = read(random_fd, out + done, 8 - done);
-#endif
-        if (count < 0 && errno == EINTR) continue;
-        if (count <= 0) {
-            i64 error = count < 0 ? -(i64)errno : -5;
-#if __ANDROID_API__ < 28
-            close(random_fd);
-#endif
-            return error;
-        }
-        done += (size_t)count;
-    }
-#if __ANDROID_API__ < 28
-    close(random_fd);
-#endif
-    return 8;
-}
-
 int32_t hmje_async_sleep_until_wake_ms(uint64_t timeout_ms);
 
 static i64 sleep_ns(i64 ns) {
@@ -400,12 +289,6 @@ static i64 sleep_ns(i64 ns) {
  * Android/Bionic의 힙·mmap 주소에는 63번 비트가 설정될 수 있으므로
  * 이 shim은 mmap 힌트로 부호 비트가 없는 낮은 주소를 할당한다.
  * 성공한 주소가 음수로 해석되어 주소(0)으로 바뀌지 않게 하는 경계다. */
-
-
-
-
-
-
 
 static void *mmap_low_address(size_t size) {
     static const u64 hints[] = {
@@ -602,6 +485,12 @@ static i64 object_open_graph_walk(i64 path_addr, i64 path_len) {
 
 /* ---- SYS_SOCKET_CONNECT/SEND/RECV: Bionic TCP client ------------------------------ */
 
+/* Fixed ABI only: Darwin arm64 variadic arguments use the stack. */
+int32_t hmje_plat_socket_fcntl(int32_t fd, int32_t command, int32_t value) {
+    return fcntl(fd, command, value);
+}
+
+#if HMJE_PLATFORM_TEST_BUILD
 enum android_socket_connect_failure {
     ANDROID_SOCKET_CONNECT_OTHER = 0,
     ANDROID_SOCKET_CONNECT_REFUSED,
@@ -695,6 +584,8 @@ static i64 android_socket_connect(i64 host_addr, i64 host_len, i64 port, i64 tim
     return HMJE_ANDROID_ENOSYS;
 }
 
+#endif
+
 static i64 android_socket_send(i64 handle, i64 in_addr, i64 length) {
     if (handle <= 0 || length < 0 || (length != 0 && in_addr == 0)) {
         return HMJE_ANDROID_ENOSYS;
@@ -757,25 +648,11 @@ __attribute__((weak)) i64 hmje_android_gpu_command(i64 kind, i64 request_address
     return HMJE_ANDROID_ENOSYS;
 }
 
-static i64 android_env_read(i64 name_addr, i64 name_len, i64 out_addr, i64 capacity) {
-    if (name_addr == 0 || name_len <= 0 || name_len > 4096) {
-        return HMJE_ANDROID_ENOSYS;
-    }
-    char name[4097];
-    memcpy(name, (const void *)(uintptr_t)(u64)name_addr, (size_t)name_len);
-    name[name_len] = '\0';
-    const char *value = getenv(name);
-    if (value == NULL) {
-        return -(i64)ERR_ENV_NOT_FOUND;
-    }
-    size_t len = strlen(value);
-    if (out_addr != 0 && capacity >= 0 && (u64)capacity >= len) {
-        memcpy((void *)(uintptr_t)(u64)out_addr, value, len);
-    }
-    return (i64)len;
-}
-
 /* ---- 공통 디스패치 ------------------------------------------------------- */
+
+#if HMJE_PLATFORM_TEST_BUILD
+#include "../../tests/platform_contract/android_legacy_primitives.inc"
+#endif
 
 static i64 hmje_posix_dispatch(i64 number, i64 a1, i64 a2, i64 a3, i64 a4, i64 a5, i64 a6) {
     switch (number) {
@@ -787,20 +664,6 @@ static i64 hmje_posix_dispatch(i64 number, i64 a1, i64 a2, i64 a3, i64 a4, i64 a
     }
     case SYS_READ:
         return hmje_android_asset_read(a1, a2, a3);
-    case SYS_TIME_MS:
-        return monotonic_ns() / 1000000LL;
-    case SYS_TIME_US:
-        return monotonic_ns() / 1000LL;
-    case SYS_WALL_TIME_S:
-        return wall_time_s();
-    case SYS_WALL_TIME_MS:
-        return wall_time_ms();
-    case SYS_SECURE_RANDOM_FILL:
-        return secure_random_fill(a1, a2);
-    case SYS_LOCAL_DATETIME:
-        if (a2 == 1) return local_datetime_at_seconds(a1);
-        if (a2 != 0) return -22;
-        return local_datetime_packed();
     case SYS_SLEEP_MS:
         /* 앱 루프가 프레임 사이에 자는 동안 native async 완료가 오면 즉시 깨운다.
          * 완료가 없으면 요청한 시간을 그대로 잔다(비동기 작업이 없는 프로그램은 변화 없음). */
@@ -860,8 +723,12 @@ static i64 hmje_posix_dispatch(i64 number, i64 a1, i64 a2, i64 a3, i64 a4, i64 a
         return 0; /* Android activity has no desktop title bar; semantic title stays in app metadata. */
     case SYS_UI_WINDOW:
         return a1 == 14 ? hmje_android_app_state() : HMJE_ANDROID_ENOSYS;
+    case SYS_UI_DRAG_DROP:
+        return hmje_android_ui_drag_drop(a1, a2, a3);
+    case SYS_APP_OPEN_URL:
+        return hmje_android_app_open_url(a1, a2, a3);
     case SYS_UI_CLIPBOARD:
-        return HMJE_ANDROID_ENOSYS; /* Android clipboard bridge is a separate follow-up. */
+        return hmje_android_ui_clipboard(a1, a2, a3);
     case SYS_AUDIO_CAPTURE_OPEN:
         return hmje_android_audio_capture_open(a1, a2);
     case SYS_AUDIO_CAPTURE_READ:
@@ -871,7 +738,11 @@ static i64 hmje_posix_dispatch(i64 number, i64 a1, i64 a2, i64 a3, i64 a4, i64 a
     case SYS_AUDIO_CAPTURE_PERMISSION:
         return hmje_android_audio_capture_permission(a1);
     case SYS_SOCKET_CONNECT:
+#if HMJE_PLATFORM_TEST_BUILD
         return android_socket_connect(a1, a2, a3, a4);
+#else
+        return -ERR_NOT_SUPPORTED;
+#endif
     case SYS_SOCKET_SEND:
         return a4 == 0 ? android_socket_send(a1, a2, a3) : hmje_socket_send_flags(a1, a2, a3, a4);
     case SYS_SOCKET_LISTEN:
@@ -882,8 +753,6 @@ static i64 hmje_posix_dispatch(i64 number, i64 a1, i64 a2, i64 a3, i64 a4, i64 a
         return android_socket_recv(a1, a2, a3, a4);
     case SYS_GPU_COMMAND:
         return hmje_android_gpu_command(a1, a2, a3);
-    case SYS_ENV_READ:
-        return android_env_read(a1, a2, a3, a4);
     default:
         return HMJE_ANDROID_ENOSYS;
     }
@@ -916,3 +785,27 @@ int64_t hmje_string_nfc_utf8(const uint8_t *input, uint64_t length,
     if (output && capacity >= length) memcpy(output, input, (size_t)length);
     return (int64_t)length;
 }
+
+/* Gesture record v1: this backend does not yet publish neutral gestures. */
+int64_t hmje_plat_gesture_supported(void) { return 0; }
+int64_t hmje_plat_gesture_poll(void *out, uint64_t length) {
+    (void)out; (void)length;
+    return -38;
+}
+
+/* Query through the linked L1 provider without making discovery select a GUI. */
+uint64_t hmje_plat_clipboard_supported(void) {
+    i64 bits = hmje_android_ui_clipboard(2, 0, 0);
+    return bits > 0 ? (uint64_t)bits : 0;
+}
+
+uint64_t hmje_plat_app_url_supported(void) {
+    i64 bits = hmje_android_app_open_url(2, 0, 0);
+    return bits > 0 ? (uint64_t)bits : 0;
+}
+
+/* 알림 영역 11. 공급자(HmjeUI의 알림 외부 구현)가 같은 이름의 강한 정의를 링크하면 그 값이,
+ * 없으면 0이다. 조회가 GUI 선택이나 알림 서버 연결을 일으키지 않는다. */
+__attribute__((weak)) uint64_t hmje_plat_notification_supported(void) { return 0; }
+
+#include "socket_resolver.inc"

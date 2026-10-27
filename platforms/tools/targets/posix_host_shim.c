@@ -14,10 +14,10 @@
  * posix_host_headless.c(화면/GPU만 ENOSYS)를 링크한다. 이 파일은 순수 C로 남겨
  * 어떤 타깃/링크 상황에서도 최소 의존성을 유지한다.
  *
+ * 시간·난수·인자·환경은 표준호스트의 직접 FFI 계약이 소유한다.
  * 구현된 syscall (docs/syscall.md 의미 준수):
  *   0  SYS_EXIT                  → exit(code)
  *   1  SYS_WRITE                 → write(fd, addr, len)
- *   2  SYS_TIME_MS               → 단조 시계 밀리초 (부팅 이후가 아니라 프로세스 진행시간 기준)
  *   3  SYS_SLEEP_MS              → nanosleep
  *   4  SYS_ALLOC                 → malloc (실패 시 0)
  *   5  SYS_READ                  → read(fd, addr, len) — 객체 핸들도 real fd라 그대로 동작
@@ -46,11 +46,12 @@
  *   54 SYS_FRAMEBUFFER_INFO      → macOS Cocoa 창 / Linux headless ENOSYS
  *   55 SYS_FRAMEBUFFER_BLIT      → macOS Cocoa 창 / Linux headless ENOSYS
  *   56 SYS_INPUT_POLL            → macOS Cocoa 창 / Linux headless no-event
- *   60 SYS_TIME_US               → 단조 시계 마이크로초
  *   61 SYS_SLEEP_US              → nanosleep
  *   62 SYS_FRAMEBUFFER_PRESENT   → posix_host_window.m
  *  117 SYS_UI_WINDOW             → macOS posix_host_window.m(여러 창·창 흐름) /
  *                                   창 없는 hosted POSIX는 ENOSYS
+ *   아래 SYS_FILE_* 항목은 HMJE_PLATFORM_LEGACY_FILE_TEST 시험 오라클 전용이다.
+ *   제품의 파일 API는 표준호스트의 직접 FFI 구현을 사용한다.
  *   75 SYS_FILE_OPEN             → 범용 파일 API(runtime/user/file.hmje)의 파일열기. 경로를
  *                                   앱 전용 데이터 디렉터리(HMJE_POSIX_FILE_DATA_DIR, 기본
  *                                   "host_app_data/" — CWD 하위) 기준 상대경로로 취급해
@@ -76,7 +77,6 @@
  *  118 SYS_SOCKET_LISTEN         → 루프백 전용(명시 opt-in 없으면) bind+listen — 소켓듣기.
  *  119 SYS_SOCKET_ACCEPT         → accept(비차단 선택) — 소켓수락/소켓수락시도.
  *                                   posix_socket_server.inc(Android와 공유)가 구현한다.
- *   99 SYS_ARG_SIZES             → real argc/argv 크기({개수, 총바이트} 16B 기록)
  *  100 SYS_ARG_READ              → argv를 NUL 종료 연접 블록으로 일괄 복사
  *  101 SYS_ENV_READ              → getenv(이름) 값 복사(없으면 -ERR_ENV_NOT_FOUND)
  *
@@ -95,13 +95,14 @@
  * SYS_CLOSE로 같은 핸들을 닫는다.
  */
 
-
-
 #if defined(__linux__) && !defined(_GNU_SOURCE)
 /* Linux libc의 POSIX/GNU socket·file API 선언보다 반드시 먼저 와야 한다.
  * 이 translation unit 안에만 한정해 다른 native adapter의 헤더 노출은 바꾸지 않는다. */
 #define _GNU_SOURCE 1
 #endif
+
+#include "hmje_platform_error.h"
+#include "hmje_platform_test.h"
 
 #include <dirent.h>
 #include <errno.h>
@@ -224,14 +225,14 @@ int64_t hmje_string_nfc_utf8(const uint8_t *input, uint64_t length,
  */
 int64_t hmje_posix_process_start(uint64_t argument_pairs, uint64_t argc) {
 #if defined(__APPLE__) && TARGET_OS_IPHONE
-    return -ENOSYS;
+    return -hmje_platform_errno(ENOSYS);
 #else
-    if (argument_pairs == 0 || argc == 0 || argc > 4096) return -EINVAL;
-    if (argc > (SIZE_MAX / sizeof(char *)) - 1) return -EOVERFLOW;
+    if (argument_pairs == 0 || argc == 0 || argc > 4096) return -hmje_platform_errno(EINVAL);
+    if (argc > (SIZE_MAX / sizeof(char *)) - 1) return -hmje_platform_errno(EOVERFLOW);
 
     const uint64_t *pairs = (const uint64_t *)(uintptr_t)argument_pairs;
     char **argv = (char **)calloc((size_t)argc + 1, sizeof(char *));
-    if (argv == NULL) return -ENOMEM;
+    if (argv == NULL) return -hmje_platform_errno(ENOMEM);
 
     int error = 0;
     for (uint64_t index = 0; index < argc; ++index) {
@@ -268,22 +269,22 @@ int64_t hmje_posix_process_start(uint64_t argument_pairs, uint64_t argc) {
 
     for (uint64_t index = 0; index < argc; ++index) free(argv[index]);
     free(argv);
-    if (error != 0) return -(int64_t)error;
+    if (error != 0) return -(int64_t)hmje_platform_errno(error);
     return (int64_t)child;
 #endif
 }
 
 int64_t hmje_posix_process_wait(int64_t child) {
-    if (child <= 0 || child > INT32_MAX) return -EINVAL;
+    if (child <= 0 || child > INT32_MAX) return -hmje_platform_errno(EINVAL);
     int status = 0;
     while (waitpid((pid_t)child, &status, 0) < 0) {
         if (errno == EINTR) continue;
-        return -(int64_t)errno;
+        return -(int64_t)hmje_platform_errno(errno);
     }
     hmje_child_group_untrack((pid_t)child);
     if (WIFEXITED(status)) return (int64_t)WEXITSTATUS(status);
     if (WIFSIGNALED(status)) return (int64_t)(128 + WTERMSIG(status));
-    return -ECHILD;
+    return -hmje_platform_errno(ECHILD);
 }
 
 /*
@@ -301,6 +302,27 @@ static int hmje_process_environment_name_matches(const char *entry, const char *
     return entry_length == override_length && memcmp(entry, override, entry_length) == 0;
 }
 
+#if !defined(__APPLE__) || !TARGET_OS_IPHONE
+/* A later child must not keep another process's stdin writer alive. */
+static int hmje_process_cloexec_pipe(int descriptors[2]) {
+#if defined(__linux__)
+    return pipe2(descriptors, O_CLOEXEC);
+#else
+    if (pipe(descriptors) != 0) return -1;
+    if (fcntl(descriptors[0], F_SETFD, FD_CLOEXEC) != 0 ||
+        fcntl(descriptors[1], F_SETFD, FD_CLOEXEC) != 0) {
+        int saved_error = errno;
+        close(descriptors[0]);
+        close(descriptors[1]);
+        descriptors[0] = descriptors[1] = -1;
+        errno = saved_error;
+        return -1;
+    }
+    return 0;
+#endif
+}
+#endif
+
 int64_t hmje_posix_process_pipe_start_config(
     uint64_t argument_pairs,
     uint64_t argc,
@@ -311,19 +333,19 @@ int64_t hmje_posix_process_pipe_start_config(
     uint64_t result_address
 ) {
 #if defined(__APPLE__) && TARGET_OS_IPHONE
-    return -ENOSYS;
+    return -hmje_platform_errno(ENOSYS);
 #else
     if (argument_pairs == 0 || argc == 0 || argc > 4096 || result_address == 0 ||
         working_directory_length > SIZE_MAX - 1 || environment_count > 4096 ||
         (working_directory_length > 0 && working_directory_address == 0) ||
         (environment_count > 0 && environment_pairs == 0)) {
-        return -EINVAL;
+        return -hmje_platform_errno(EINVAL);
     }
-    if (argc > (SIZE_MAX / sizeof(char *)) - 1) return -EOVERFLOW;
+    if (argc > (SIZE_MAX / sizeof(char *)) - 1) return -hmje_platform_errno(EOVERFLOW);
 
     const uint64_t *pairs = (const uint64_t *)(uintptr_t)argument_pairs;
     char **argv = (char **)calloc((size_t)argc + 1, sizeof(char *));
-    if (argv == NULL) return -ENOMEM;
+    if (argv == NULL) return -hmje_platform_errno(ENOMEM);
     int error = 0;
     for (uint64_t index = 0; index < argc; ++index) {
         uint64_t address = pairs[index * 2];
@@ -411,9 +433,9 @@ int64_t hmje_posix_process_pipe_start_config(
     posix_spawnattr_t attributes;
     int attributes_ready = 0;
     pid_t child = 0;
-    if (error == 0 && pipe(input_pipe) != 0) error = errno;
-    if (error == 0 && pipe(output_pipe) != 0) error = errno;
-    if (error == 0 && pipe(error_pipe) != 0) error = errno;
+    if (error == 0 && hmje_process_cloexec_pipe(input_pipe) != 0) error = errno;
+    if (error == 0 && hmje_process_cloexec_pipe(output_pipe) != 0) error = errno;
+    if (error == 0 && hmje_process_cloexec_pipe(error_pipe) != 0) error = errno;
     if (error == 0) {
         error = posix_spawn_file_actions_init(&actions);
         if (error == 0) actions_ready = 1;
@@ -422,7 +444,12 @@ int64_t hmje_posix_process_pipe_start_config(
         error = posix_spawnattr_init(&attributes);
         if (error == 0) attributes_ready = 1;
     }
-    if (error == 0) error = posix_spawnattr_setflags(&attributes, POSIX_SPAWN_SETPGROUP);
+    short spawn_flags = POSIX_SPAWN_SETPGROUP;
+#ifdef POSIX_SPAWN_CLOEXEC_DEFAULT
+    /* Also cover concurrent pipe creation before its fcntl on Darwin. */
+    spawn_flags |= POSIX_SPAWN_CLOEXEC_DEFAULT;
+#endif
+    if (error == 0) error = posix_spawnattr_setflags(&attributes, spawn_flags);
     if (error == 0) error = posix_spawnattr_setpgroup(&attributes, 0);
 #define HMJE_SPAWN_ACTION(call) do { if (error == 0) error = (call); } while (0)
     if (error == 0) {
@@ -480,7 +507,7 @@ int64_t hmje_posix_process_pipe_start_config(
         if (input_pipe[1] >= 0) close(input_pipe[1]);
         if (output_pipe[0] >= 0) close(output_pipe[0]);
         if (error_pipe[0] >= 0) close(error_pipe[0]);
-        return -(int64_t)error;
+        return -(int64_t)hmje_platform_errno(error);
     }
 
     int flags = fcntl(input_pipe[1], F_GETFL, 0);
@@ -509,33 +536,33 @@ int64_t hmje_posix_process_pipe_start(
 }
 
 int64_t hmje_posix_process_pipe_read(int64_t descriptor, uint64_t address, uint64_t capacity) {
-    if (descriptor < 0 || address == 0 || capacity == 0 || capacity > (uint64_t)SSIZE_MAX) return -EINVAL;
+    if (descriptor < 0 || address == 0 || capacity == 0 || capacity > (uint64_t)SSIZE_MAX) return -hmje_platform_errno(EINVAL);
     ssize_t count;
     do {
         count = read((int)descriptor, (void *)(uintptr_t)address, (size_t)capacity);
     } while (count < 0 && errno == EINTR);
     if (count < 0 && (errno == EAGAIN || errno == EWOULDBLOCK)) return -11;
-    return count < 0 ? -(int64_t)errno : (int64_t)count;
+    return count < 0 ? -(int64_t)hmje_platform_errno(errno) : (int64_t)count;
 }
 
 int64_t hmje_posix_process_pipe_write(int64_t descriptor, uint64_t address, uint64_t length) {
-    if (descriptor < 0 || (address == 0 && length != 0) || length > (uint64_t)SSIZE_MAX) return -EINVAL;
+    if (descriptor < 0 || (address == 0 && length != 0) || length > (uint64_t)SSIZE_MAX) return -hmje_platform_errno(EINVAL);
     ssize_t count;
     do {
         count = write((int)descriptor, (const void *)(uintptr_t)address, (size_t)length);
     } while (count < 0 && errno == EINTR);
     if (count < 0 && (errno == EAGAIN || errno == EWOULDBLOCK)) return -11;
-    return count < 0 ? -(int64_t)errno : (int64_t)count;
+    return count < 0 ? -(int64_t)hmje_platform_errno(errno) : (int64_t)count;
 }
 
 int64_t hmje_posix_process_pipe_close(int64_t descriptor) {
-    if (descriptor < 0 || descriptor > INT32_MAX) return -EINVAL;
-    return close((int)descriptor) == 0 ? 0 : -(int64_t)errno;
+    if (descriptor < 0 || descriptor > INT32_MAX) return -hmje_platform_errno(EINVAL);
+    return close((int)descriptor) == 0 ? 0 : -(int64_t)hmje_platform_errno(errno);
 }
 
 int64_t hmje_posix_process_terminate(int64_t child) {
-    if (child <= 0 || child > INT32_MAX) return -EINVAL;
-    return kill((pid_t)child, SIGTERM) == 0 ? 0 : -(int64_t)errno;
+    if (child <= 0 || child > INT32_MAX) return -hmje_platform_errno(EINVAL);
+    return kill((pid_t)child, SIGTERM) == 0 ? 0 : -(int64_t)hmje_platform_errno(errno);
 }
 
 int64_t hmje_host_process_pipe_start_config(
@@ -574,13 +601,13 @@ int64_t hmje_host_process_terminate(int64_t child) {
 
 /* status[0]: 0 running, 1 exited, 2 signal; status[1]: code or signal. */
 int64_t hmje_host_process_status(int64_t child, uint64_t result_address) {
-    if (child <= 0 || child > INT32_MAX || result_address == 0) return -EINVAL;
+    if (child <= 0 || child > INT32_MAX || result_address == 0) return -hmje_platform_errno(EINVAL);
     siginfo_t info;
     memset(&info, 0, sizeof(info));
     int waited;
     do { waited = waitid(P_PID, (id_t)child, &info, WEXITED | WNOHANG | WNOWAIT); }
     while (waited < 0 && errno == EINTR);
-    if (waited < 0) return -(int64_t)errno;
+    if (waited < 0) return -(int64_t)hmje_platform_errno(errno);
     int64_t *result = (int64_t *)(uintptr_t)result_address;
     result[0] = info.si_pid == 0 ? 0 : info.si_code == CLD_EXITED ? 1 :
         (info.si_code == CLD_KILLED || info.si_code == CLD_DUMPED) ? 2 : 3;
@@ -590,34 +617,34 @@ int64_t hmje_host_process_status(int64_t child, uint64_t result_address) {
 
 int64_t hmje_host_process_group_signal(int64_t child, int64_t signal_number) {
 #if defined(__APPLE__) && TARGET_OS_IPHONE
-    return -ENOSYS;
+    return -hmje_platform_errno(ENOSYS);
 #else
     if (child <= 0 || child > INT32_MAX || signal_number <= 0 || signal_number >= NSIG)
-        return -EINVAL;
+        return -hmje_platform_errno(EINVAL);
     /* Never address the caller's or an unrelated process group. */
     pthread_mutex_lock(&hmje_child_groups_lock);
     int found = 0;
     for (size_t i = 0; i < 4096; ++i)
         if (hmje_child_groups[i] == (pid_t)child) { found = 1; break; }
     pthread_mutex_unlock(&hmje_child_groups_lock);
-    if (!found) return -ESRCH;
-    return kill(-(pid_t)child, (int)signal_number) == 0 ? 0 : -(int64_t)errno;
+    if (!found) return -hmje_platform_errno(ESRCH);
+    return kill(-(pid_t)child, (int)signal_number) == 0 ? 0 : -(int64_t)hmje_platform_errno(errno);
 #endif
 }
 
 int64_t hmje_host_process_signal(int64_t child, int64_t signal_number) {
 #if defined(__APPLE__) && TARGET_OS_IPHONE
-    return -ENOSYS;
+    return -hmje_platform_errno(ENOSYS);
 #else
     if (child <= 0 || child > INT32_MAX || signal_number <= 0 || signal_number >= NSIG)
-        return -EINVAL;
+        return -hmje_platform_errno(EINVAL);
     pthread_mutex_lock(&hmje_child_groups_lock);
     int found = 0;
     for (size_t i = 0; i < 4096; ++i)
         if (hmje_child_groups[i] == (pid_t)child) { found = 1; break; }
     pthread_mutex_unlock(&hmje_child_groups_lock);
-    if (!found) return -ESRCH;
-    return kill((pid_t)child, (int)signal_number) == 0 ? 0 : -(int64_t)errno;
+    if (!found) return -hmje_platform_errno(ESRCH);
+    return kill((pid_t)child, (int)signal_number) == 0 ? 0 : -(int64_t)hmje_platform_errno(errno);
 #endif
 }
 
@@ -703,11 +730,11 @@ int64_t hmje_host_process_run(uint64_t argument_pairs, uint64_t argc) {
 }
 
 int64_t hmje_posix_directory_create_all(uint64_t path_address, uint64_t path_length) {
-    if (path_address == 0 || path_length == 0 || path_length >= 65536) return -EINVAL;
+    if (path_address == 0 || path_length == 0 || path_length >= 65536) return -hmje_platform_errno(EINVAL);
     const void *source = (const void *)(uintptr_t)path_address;
-    if (memchr(source, '\0', (size_t)path_length) != NULL) return -EINVAL;
+    if (memchr(source, '\0', (size_t)path_length) != NULL) return -hmje_platform_errno(EINVAL);
     char *path = (char *)malloc((size_t)path_length + 1);
-    if (path == NULL) return -ENOMEM;
+    if (path == NULL) return -hmje_platform_errno(ENOMEM);
     memcpy(path, source, (size_t)path_length);
     path[path_length] = '\0';
 
@@ -718,7 +745,7 @@ int64_t hmje_posix_directory_create_all(uint64_t path_address, uint64_t path_len
         if (path[0] != '\0' && mkdir(path, 0777) != 0 && errno != EEXIST) {
             int error = errno;
             free(path);
-            return -(int64_t)error;
+            return -(int64_t)hmje_platform_errno(error);
         }
         path[index] = saved;
     }
@@ -777,6 +804,47 @@ static int hmje_fail_alloc_enabled = 0;
 static uint64_t hmje_fail_alloc_after = 0;
 static uint64_t hmje_allocation_attempts = 0;
 
+/* 10진 부호 없는 정수 해석. glibc 2.38 이상의 헤더는 _GNU_SOURCE 아래에서 strtoull을
+ * __isoc23_strtoull로 바꿔 부르는데, 그 심볼(GLIBC_2.38)이 있으면 Ubuntu 22.04(glibc 2.35)
+ * 에서는 앱이 아예 뜨지 않는다. 환경변수 몇 개 읽자고 배포 대상 glibc를 올릴 수 없으므로
+ * 직접 해석한다. 앞 공백과 '+'를 받고 '-'와 넘침은 거절한다(errno=ERANGE/EINVAL). */
+static unsigned long long hmje_parse_decimal_u64(const char *value, char **end) {
+    const char *at = value;
+    unsigned long long result = 0;
+    int digits = 0;
+    while (*at == ' ' || (*at >= '\t' && *at <= '\r')) {
+        at++;
+    }
+    if (*at == '+') {
+        at++;
+    }
+    while (*at >= '0' && *at <= '9') {
+        unsigned digit = (unsigned)(*at - '0');
+        if (result > (ULLONG_MAX - digit) / 10) {
+            errno = ERANGE;
+            result = ULLONG_MAX;
+            while (*at >= '0' && *at <= '9') {
+                at++;
+            }
+            if (end != NULL) {
+                *end = (char *)at;
+            }
+            return result;
+        }
+        result = result * 10 + digit;
+        digits++;
+        at++;
+    }
+    if (!digits) {
+        errno = EINVAL;
+        at = value;
+    }
+    if (end != NULL) {
+        *end = (char *)at;
+    }
+    return result;
+}
+
 /* SYS_ALLOC can now arrive from several HMJE threads at once: the standard
  * library skips its global allocator lock while its size-class cache is off.
  * Environment-derived settings are therefore read exactly once, and the
@@ -784,11 +852,11 @@ static uint64_t hmje_allocation_attempts = 0;
 static pthread_once_t hmje_fail_alloc_once = PTHREAD_ONCE_INIT;
 
 static void hmje_fail_alloc_read_environment(void) {
-    const char *value = getenv("HMJE_FAIL_ALLOC_AFTER");
+    const char *value = hmje_test_getenv("HMJE_FAIL_ALLOC_AFTER");
     if (value != NULL && value[0] != '\0') {
         char *end = NULL;
         errno = 0;
-        unsigned long long parsed = strtoull(value, &end, 10);
+        unsigned long long parsed = hmje_parse_decimal_u64(value, &end);
         if (errno == 0 && end != value && *end == '\0') {
             hmje_fail_alloc_after = (uint64_t)parsed;
             __atomic_store_n(&hmje_fail_alloc_enabled, 1, __ATOMIC_RELEASE);
@@ -799,6 +867,7 @@ static void hmje_fail_alloc_read_environment(void) {
 /* Test-only controls: arm relative to the next SYS_ALLOC without depending on
  * allocations performed during process/bootstrap setup. They are deliberately
  * not part of the HMJE syscall ABI, and are called before worker threads. */
+#if defined(HMJE_PLATFORM_TEST_BUILD) && HMJE_PLATFORM_TEST_BUILD
 void hmje_test_fail_alloc_after_from_now(uint64_t successful_allocations) {
     pthread_once(&hmje_fail_alloc_once, hmje_fail_alloc_read_environment);
     hmje_fail_alloc_after = successful_allocations;
@@ -813,12 +882,12 @@ void hmje_test_fail_alloc_disable(void) {
     __atomic_store_n(&hmje_allocation_attempts, 0, __ATOMIC_RELAXED);
 }
 
-static _Thread_local int hmje_worker_allocator_active;
+#endif
 
-static int hmje_should_fail_allocation(void) {
+static int hmje_should_fail_allocation(int worker) {
     /* Callback workers initialize both policies once on entry. Keep the
      * atomic test control live, but avoid pthread_once on every tiny block. */
-    if (!hmje_worker_allocator_active)
+    if (!worker)
         pthread_once(&hmje_fail_alloc_once, hmje_fail_alloc_read_environment);
     if (!__atomic_load_n(&hmje_fail_alloc_enabled, __ATOMIC_ACQUIRE)) {
         return 0;
@@ -840,7 +909,7 @@ static int hmje_trace_allocation_size(size_t size) {
     }
     char *end = NULL;
     errno = 0;
-    unsigned long long parsed = strtoull(value, &end, 10);
+    unsigned long long parsed = hmje_parse_decimal_u64(value, &end);
     return errno == 0 && end != value && *end == '\0' &&
            parsed == (unsigned long long)size;
 }
@@ -854,7 +923,7 @@ static void hmje_track_allocations_read_environment(void) {
     if (tracking && limit != NULL && limit[0] != '\0') {
         char *end = NULL;
         errno = 0;
-        unsigned long long parsed = strtoull(limit, &end, 10);
+        unsigned long long parsed = hmje_parse_decimal_u64(limit, &end);
         if (errno == 0 && end != limit && *end == '\0') {
             hmje_quarantine_limit = (uint64_t)parsed;
         }
@@ -862,8 +931,8 @@ static void hmje_track_allocations_read_environment(void) {
     hmje_track_allocations = tracking;
 }
 
-static int hmje_allocation_tracking_enabled(void) {
-    if (!hmje_worker_allocator_active)
+static int hmje_allocation_tracking_enabled_for(int worker) {
+    if (!worker)
         pthread_once(&hmje_track_allocations_once, hmje_track_allocations_read_environment);
     return hmje_track_allocations;
 }
@@ -885,15 +954,22 @@ static void hmje_quarantine_trim(void) {
  * Keep freed malloc blocks on the callback's own thread only. The cache is
  * drained before that worker exits; a value passed to the joining thread is
  * still an ordinary malloc allocation and can be freed there. Allocation
- * tracking and fault injection retain their original paths. */
+ * tracking and fault injection retain their original paths.
+ * Bin b holds blocks whose usable size is in (16 << b, 32 << b]; a cached
+ * block remembers that size in its second word, so a hit needs no
+ * malloc_size call and pops a list head in O(1): the head of bin(size) when
+ * it is large enough, otherwise the head of the next bin, which always is.
+ * The thread-local state is fetched once per call (each _Thread_local access
+ * is a TLV call on Darwin). */
 #define HMJE_WORKER_CACHE_BINS 10
 #define HMJE_WORKER_CACHE_LIMIT 512
-static _Thread_local struct {
+typedef struct {
     void *heads[HMJE_WORKER_CACHE_BINS];
     size_t bytes;
     unsigned count;
     int active;
-} hmje_worker_alloc_cache;
+} hmje_worker_cache_state;
+static _Thread_local hmje_worker_cache_state hmje_worker_alloc_cache;
 
 static size_t hmje_worker_usable_size(void *pointer) {
 #if defined(__APPLE__)
@@ -913,49 +989,51 @@ static unsigned hmje_worker_cache_bin(size_t size) {
     return HMJE_WORKER_CACHE_BINS;
 }
 
+static void *hmje_worker_cache_pop(hmje_worker_cache_state *cache, unsigned bin) {
+    void **block = cache->heads[bin];
+    cache->heads[bin] = block[0];
+    cache->bytes -= (size_t)block[1];
+    --cache->count;
+    return block;
+}
+
 void hmje_posix_allocator_worker_enter(void) {
     pthread_once(&hmje_fail_alloc_once, hmje_fail_alloc_read_environment);
     pthread_once(&hmje_track_allocations_once, hmje_track_allocations_read_environment);
     hmje_worker_alloc_cache.active = 1;
-    hmje_worker_allocator_active = 1;
 }
 
 void hmje_posix_allocator_worker_leave(void) {
-    hmje_worker_alloc_cache.active = 0;
-    hmje_worker_allocator_active = 0;
+    hmje_worker_cache_state *cache = &hmje_worker_alloc_cache;
+    cache->active = 0;
     for (unsigned bin = 0; bin < HMJE_WORKER_CACHE_BINS; ++bin) {
-        void *block = hmje_worker_alloc_cache.heads[bin];
-        hmje_worker_alloc_cache.heads[bin] = NULL;
+        void *block = cache->heads[bin];
+        cache->heads[bin] = NULL;
         while (block) {
             void *next = *(void **)block;
             free(block);
             block = next;
         }
     }
-    hmje_worker_alloc_cache.bytes = 0;
-    hmje_worker_alloc_cache.count = 0;
+    cache->bytes = 0;
+    cache->count = 0;
 }
 
 static void *hmje_host_allocate(size_t size) {
-    if (hmje_should_fail_allocation()) {
+    hmje_worker_cache_state *cache = &hmje_worker_alloc_cache;
+    int worker = cache->active;
+    if (hmje_should_fail_allocation(worker)) {
         return NULL;
     }
-    if (!hmje_allocation_tracking_enabled()) {
-        if (hmje_worker_alloc_cache.active) {
-            for (unsigned bin = hmje_worker_cache_bin(size);
-                 bin < HMJE_WORKER_CACHE_BINS; ++bin) {
-                void **slot = &hmje_worker_alloc_cache.heads[bin];
-                while (*slot) {
-                    void *block = *slot;
-                    size_t capacity = hmje_worker_usable_size(block);
-                    if (capacity >= size) {
-                        *slot = *(void **)block;
-                        hmje_worker_alloc_cache.bytes -= capacity;
-                        --hmje_worker_alloc_cache.count;
-                        return block;
-                    }
-                    slot = (void **)block;
-                }
+    if (!hmje_allocation_tracking_enabled_for(worker)) {
+        if (worker) {
+            unsigned bin = hmje_worker_cache_bin(size);
+            if (bin < HMJE_WORKER_CACHE_BINS) {
+                void **head = cache->heads[bin];
+                if (head && (size_t)head[1] >= size)
+                    return hmje_worker_cache_pop(cache, bin);
+                if (bin + 1 < HMJE_WORKER_CACHE_BINS && cache->heads[bin + 1])
+                    return hmje_worker_cache_pop(cache, bin + 1);
             }
         }
         return malloc(size);
@@ -997,17 +1075,21 @@ static void *hmje_host_allocate(size_t size) {
 }
 
 static void hmje_host_release(void *pointer) {
-    if (!hmje_allocation_tracking_enabled()) {
-        if (pointer && hmje_worker_alloc_cache.active) {
+    hmje_worker_cache_state *cache = &hmje_worker_alloc_cache;
+    int worker = cache->active;
+    if (!hmje_allocation_tracking_enabled_for(worker)) {
+        if (pointer && worker) {
             size_t capacity = hmje_worker_usable_size(pointer);
             unsigned bin = hmje_worker_cache_bin(capacity);
-            if (capacity >= sizeof(void *) && bin < HMJE_WORKER_CACHE_BINS &&
-                hmje_worker_alloc_cache.count < HMJE_WORKER_CACHE_LIMIT &&
-                capacity <= ((size_t)8 << 20) - hmje_worker_alloc_cache.bytes) {
-                *(void **)pointer = hmje_worker_alloc_cache.heads[bin];
-                hmje_worker_alloc_cache.heads[bin] = pointer;
-                hmje_worker_alloc_cache.bytes += capacity;
-                ++hmje_worker_alloc_cache.count;
+            if (capacity >= 2 * sizeof(void *) && bin < HMJE_WORKER_CACHE_BINS &&
+                cache->count < HMJE_WORKER_CACHE_LIMIT &&
+                capacity <= ((size_t)8 << 20) - cache->bytes) {
+                void **block = pointer;
+                block[0] = cache->heads[bin];
+                block[1] = (void *)capacity;
+                cache->heads[bin] = block;
+                cache->bytes += capacity;
+                ++cache->count;
                 return;
             }
         }
@@ -1076,6 +1158,8 @@ static void hmje_host_release(void *pointer) {
     pthread_mutex_unlock(&hmje_track_lock);
 }
 
+/* Environment-opted allocation diagnostics also serve ordinary executable
+ * leak gates; they must not depend on the selftest build configuration. */
 __attribute__((destructor))
 static void hmje_report_allocation_balance(void) {
     const char *value = getenv("HMJE_REPORT_ALLOC_BALANCE");
@@ -1153,105 +1237,7 @@ static void hmje_report_allocation_balance(void) {
     }
 }
 
-/* kernel/api/syscall.hmje 의 번호와 반드시 일치해야 한다. */
-#define SYS_EXIT 0
-#define SYS_WRITE 1
-#define SYS_TIME_MS 2
-#define SYS_SLEEP_MS 3
-#define SYS_ALLOC 4
-#define SYS_READ 5
-#define SYS_FREE 6
-#define SYS_PROCESS_ID 13
-#define SYS_YIELD 15
-#define SYS_VM_RESERVE 18
-#define SYS_VM_RELEASE 19
-#define SYS_OBJECT_OPEN_GRAPH_WALK 20
-#define SYS_CLOSE 21
-#define SYS_OBJECT_STAT 22
-#define SYS_OBJECT_READ_AT 37
-#define SYS_OBJECT_WRITE_AT 38
-#define SYS_OBJECT_SYNC 42
-#define SYS_FRAMEBUFFER_INFO 54
-#define SYS_FRAMEBUFFER_BLIT 55
-#define SYS_INPUT_POLL 56
-#define SYS_TIME_US 60
-#define SYS_SLEEP_US 61
-#define SYS_FRAMEBUFFER_PRESENT 62
-#define SYS_FILE_OPEN 75
-#define SYS_FILE_LIST 76
-#define SYS_SOCKET_CONNECT 85
-#define SYS_SOCKET_SEND 86
-#define SYS_SOCKET_RECV 87
-#define SYS_GPU_COMMAND 90
-#define SYS_FILE_LOCK 91
-#define SYS_FILE_UNLINK 92
-#define SYS_FILE_IDENTITY 94
-#define SYS_WALL_TIME_S 95
-#define SYS_INPUT_POLL2 98
-#define SYS_UI_SYSTEM_THEME 110
-#define SYS_TEXT_INPUT_CONTROL 104
-#define SYS_TEXT_INPUT_CONTROL2 111
-#define SYS_UI_WINDOW_CONFIG 112
-#define SYS_UI_CLIPBOARD 113
-#define SYS_UI_WINDOW 117
-#define SYS_APP_OPEN_URL 120
-#define SYS_UI_DRAG_DROP 140
-#define SYS_WALL_TIME_MS 114
-#define SYS_SECURE_RANDOM_FILL 115
-#define SYS_LOCAL_DATETIME 116
-#define SYS_UI_ACCESSIBILITY 109
-#define SYS_AUDIO_CAPTURE_OPEN 105
-#define SYS_AUDIO_CAPTURE_READ 106
-#define SYS_AUDIO_CAPTURE_CONTROL 107
-#define SYS_AUDIO_CAPTURE_PERMISSION 108
-#define SYS_ARG_SIZES 99
-#define SYS_ARG_READ 100
-#define SYS_ENV_READ 101
-
-/* kernel/api/syscall.hmje의 ERR_ENV_NOT_FOUND와 값이 반드시 일치해야 한다. */
-#define ERR_ENV_NOT_FOUND 2
-
-/* 범용 소켓 API 오류 코드(kernel/api/syscall.hmje의 ERR_SOCKET_*와 값이 반드시 일치해야
- * 한다). 다른 실패는 전부 기존 관례대로 HMJE_POSIX_ENOSYS로 뭉뚱그린다. */
-#define ERR_SOCKET_TIMEOUT 110
-#define ERR_SOCKET_CONN_REFUSED 111
-#define ERR_SOCKET_NOT_CONNECTED 107
-/* 비차단 읽기의 "아직 없음". 0(EOF)과 반드시 구분돼야 한다 —
- * library/kernel/api/syscall.hmje의 ERR_SOCKET_WOULD_BLOCK과 같은 값. */
-#define ERR_SOCKET_WOULD_BLOCK 11
-/* SYS_SOCKET_RECV의 네 번째 인자 플래그. */
-#define SOCKET_RECV_NONBLOCK 1
-#define ERR_SOCKET_HOST_NOT_FOUND 113
-
-/* 타임아웃밀리초=0일 때 쓰는 기본값(runtime/user/socket.hmje의 소켓_기본타임아웃밀리초와 일치). */
-#define SOCKET_DEFAULT_TIMEOUT_MS 10000
-
-/* 범용 파일 API 모드 비트(kernel/api/syscall.hmje의 FILE_MODE_*와 일치). */
-#define FILE_MODE_READ 1
-#define FILE_MODE_WRITE 2
-#define FILE_MODE_CREATE 4
-#define FILE_MODE_EXCLUSIVE_CREATE 8
-
-#define FILE_LOCK_SHARED 1
-#define FILE_LOCK_EXCLUSIVE 2
-#define FILE_LOCK_UNLOCK 3
-#define FILE_LOCK_TRY 4
-#define ERR_BUSY 16
-#define ERR_ALREADY_EXISTS 17
-#define ERR_INVALID_ARGUMENT 22
-
-/* SYS_FILE_LIST 출력 레코드(64B, kernel/api/syscall.hmje의 FILE_LIST_*와 일치). */
-#define FILE_LIST_ENTRY_SIZE 64
-#define FILE_LIST_NAME_LEN_OFFSET 0
-#define FILE_LIST_IS_DIR_OFFSET 8
-#define FILE_LIST_SIZE_OFFSET 16
-#define FILE_LIST_RESERVED_OFFSET 24
-#define FILE_LIST_NAME_OFFSET 32
-#define FILE_LIST_NAME_INLINE_MAX 32
-
-/* SYS_OBJECT_STAT 레코드의 "features" 필드(오프셋 8) 비트 — OBJECT_FEATURE_HAS_LINKED_EDGES와
- * 값이 같다(그래프에서는 "자식 엣지가 있다" = 파일 API에서는 "디렉터리류"로 재사용). */
-#define FILE_STAT_FEATURE_IS_DIR 2
+/* 번호·오류·레코드 상수는 생성 헤더를 따른다. */
 
 /* 구현 안 된 syscall이 반환하는 명백히-실패 값(리눅스 ENOSYS와 같은 -38). */
 #define HMJE_POSIX_ENOSYS (-38LL)
@@ -1362,73 +1348,12 @@ extern i64 hmje_posix_gpu_command(i64 kind, i64 request_address, i64 request_len
 
 /* ---- 단조 시계 ---------------------------------------------------------- */
 
-static i64 monotonic_ns(void) {
-    struct timespec ts;
-    if (clock_gettime(CLOCK_MONOTONIC, &ts) != 0) {
-        return 0;
-    }
-    return (i64)ts.tv_sec * 1000000000LL + (i64)ts.tv_nsec;
-}
-
-static i64 wall_time_s(void) {
-    struct timespec ts;
-    if (clock_gettime(CLOCK_REALTIME, &ts) != 0) {
-        return -(i64)errno;
-    }
-    return (i64)ts.tv_sec;
-}
-
-static i64 wall_time_ms(void) {
-    struct timespec ts;
-    if (clock_gettime(CLOCK_REALTIME, &ts) != 0) return -(i64)errno;
-    if (ts.tv_sec < 0 || (u64)ts.tv_sec > (INT64_MAX / 1000ULL)) return -75;
-    return (i64)ts.tv_sec * 1000LL + (i64)ts.tv_nsec / 1000000LL;
-}
-
-/* time_t and struct tm layouts belong to this OS boundary. */
-static i64 local_datetime_at_seconds(i64 seconds) {
-    time_t instant = (time_t)seconds;
-    if ((i64)instant != seconds) return -75;
-    struct tm value;
-    if (localtime_r(&instant, &value) == NULL) return -5;
-    i64 year = (i64)value.tm_year + 1900;
-    if (year < 1 || year > 9999) return -75;
-    return (((((year * 100 + value.tm_mon + 1) * 100 + value.tm_mday) * 100
-              + value.tm_hour) * 100 + value.tm_min) * 100 + value.tm_sec);
-}
-
-static i64 local_datetime_packed(void) {
-    time_t now = time(NULL);
-    if (now == (time_t)-1) return -5;
-    return local_datetime_at_seconds((i64)now);
-}
-
-static i64 secure_random_fill(i64 address, i64 length) {
-    if (address == 0 || length != 8) return -22;
-#if defined(__APPLE__)
-    arc4random_buf((void *)(uintptr_t)(u64)address, 8);
-    return 8;
-#elif defined(__linux__)
-    unsigned char *out = (unsigned char *)(uintptr_t)(u64)address;
-    size_t done = 0;
-    while (done < 8) {
-        ssize_t count = getrandom(out + done, 8 - done, 0);
-        if (count < 0 && errno == EINTR) continue;
-        if (count <= 0) return count < 0 ? -(i64)errno : -5;
-        done += (size_t)count;
-    }
-    return 8;
-#else
-    return -38;
-#endif
-}
-
 int32_t hmje_async_sleep_until_wake_ms(uint64_t timeout_ms);
 
 static int hmje_posix_plain_sleep_state = -1;
 static int hmje_posix_plain_sleep_enabled(void) {
     if (hmje_posix_plain_sleep_state < 0) {
-        hmje_posix_plain_sleep_state = getenv("HMJE_POSIX_DEBUG_PLAIN_SLEEP") != NULL;
+        hmje_posix_plain_sleep_state = hmje_test_getenv("HMJE_POSIX_DEBUG_PLAIN_SLEEP") != NULL;
     }
     return hmje_posix_plain_sleep_state;
 }
@@ -1539,51 +1464,51 @@ __attribute__((weak)) i64 hmje_posix_open_resource_file(const char *name, size_t
 #if defined(__APPLE__)
     uint32_t executable_size = (uint32_t)sizeof(executable);
     if (_NSGetExecutablePath(executable, &executable_size) != 0) {
-        return -ENOENT;
+        return -hmje_platform_errno(ENOENT);
     }
 #elif defined(__linux__)
     ssize_t executable_size = readlink("/proc/self/exe", executable, sizeof(executable) - 1);
     if (executable_size <= 0 || (size_t)executable_size >= sizeof(executable)) {
-        return -ENOENT;
+        return -hmje_platform_errno(ENOENT);
     }
     executable[executable_size] = '\0';
 #else
-    return -ENOENT;
+    return -hmje_platform_errno(ENOENT);
 #endif
 #if defined(HMJE_POSIX_MACOS_APP_BUNDLE)
 #if defined(__APPLE__)
     char *last_separator = strrchr(executable, '/');
     if (last_separator == NULL) {
-        return -ENOENT;
+        return -hmje_platform_errno(ENOENT);
     }
     *last_separator = '\0';
     int written = snprintf(full, sizeof(full), "%s/../Resources/assets/%s", executable, name);
 #else
-    return -ENOENT;
+    return -hmje_platform_errno(ENOENT);
 #endif
 #else
     int written = snprintf(full, sizeof(full), "%s.assets/%s", executable, name);
 #endif
 #endif
     if (written <= 0 || (size_t)written >= sizeof(full)) {
-        return -ENOENT;
+        return -hmje_platform_errno(ENOENT);
     }
     int fd = open(full, O_RDONLY | O_CLOEXEC);
     if (fd < 0) {
-        return -ENOENT;
+        return -hmje_platform_errno(ENOENT);
     }
     struct stat st;
     if (fstat(fd, &st) != 0 || !S_ISREG(st.st_mode)) {
         close(fd);
-        return -ENOENT;
+        return -hmje_platform_errno(ENOENT);
     }
     return (i64)fd;
 }
 
-/* 표준 자원 API의 hosted 원천. 반환: fd 핸들(>0), -EINVAL(잘못된 이름), -ENOENT(없음). */
+/* 표준 자원 API의 hosted 원천. 반환: fd 핸들(>0), -hmje_platform_errno(EINVAL)(잘못된 이름), -hmje_platform_errno(ENOENT)(없음). */
 i64 hmje_resource_open(const char *name, u64 name_len) {
     if (!hmje_resource_name_valid(name, (size_t)name_len)) {
-        return -EINVAL;
+        return -hmje_platform_errno(EINVAL);
     }
     char copy[1025];
     memcpy(copy, name, (size_t)name_len);
@@ -1701,21 +1626,6 @@ static i64 object_stat(i64 fd_handle, i64 out_addr, i64 out_len) {
 
 /* SYS_FILE_IDENTITY(94): object-stat의 SemtleOS metadata 레코드를 재해석하지 않고,
  * hosted filesystem에서만 열린 개체의 stable device/inode 쌍을 별도 ABI로 낸다. */
-static i64 file_identity(i64 handle, i64 out_addr, i64 out_length) {
-    struct stat st;
-    u64 identity[2];
-    if (handle <= 0) return -(i64)EBADF;
-    if (out_addr == 0 || out_length < (i64)sizeof(identity)) {
-        return -(i64)EINVAL;
-    }
-    if (fstat((int)handle, &st) != 0) {
-        return -(i64)(errno ? errno : EIO);
-    }
-    identity[0] = (u64)st.st_dev;
-    identity[1] = (u64)st.st_ino;
-    memcpy((void *)(uintptr_t)(u64)out_addr, identity, sizeof(identity));
-    return 0;
-}
 
 /* SYS_OBJECT_READ_AT(37): 지정 오프셋에서 읽되 handle의 streaming offset(파일 포인터)은
  * 바꾸지 않는다(docs/syscall.md READ_AT 계약). POSIX의 pread가 정확히 이 의미라 그대로 쓴다
@@ -1723,20 +1633,20 @@ static i64 file_identity(i64 handle, i64 out_addr, i64 out_length) {
  * 보장해준다. flags/reserved는 0만 허용. */
 static i64 object_read_at(i64 handle, i64 offset, i64 out_addr, i64 length, i64 flags, i64 reserved) {
     if (handle <= 0 || offset < 0 || length < 0 || flags != 0 || reserved != 0) {
-        return -(i64)EINVAL;
+        return -hmje_platform_errno(EINVAL);
     }
     ssize_t n = pread((int)handle, (void *)(uintptr_t)(u64)out_addr, (size_t)length, (off_t)offset);
-    return n < 0 ? -(i64)errno : (i64)n;
+    return n < 0 ? -(i64)hmje_platform_errno(errno) : (i64)n;
 }
 
 /* SYS_OBJECT_WRITE_AT(38): object_read_at과 대칭인 pwrite. 범용 파일 API의 파일쓰기가
  * 이 번호를 그대로 쓴다(runtime/user/file.hmje). handle의 streaming offset은 안 바꾼다. */
 static i64 object_write_at(i64 handle, i64 offset, i64 in_addr, i64 length, i64 flags, i64 reserved) {
     if (handle <= 0 || offset < 0 || length < 0 || flags != 0 || reserved != 0) {
-        return -(i64)EINVAL;
+        return -hmje_platform_errno(EINVAL);
     }
     ssize_t n = pwrite((int)handle, (const void *)(uintptr_t)(u64)in_addr, (size_t)length, (off_t)offset);
-    return n < 0 ? -(i64)errno : (i64)n;
+    return n < 0 ? -(i64)hmje_platform_errno(errno) : (i64)n;
 }
 
 /* regular file과 parent directory가 같은 물리 저장 경계를 쓰도록 공통화한다.
@@ -1751,397 +1661,28 @@ static i64 durable_sync_fd(int fd) {
         return 0;
     }
     if (errno != EINVAL && errno != ENOTSUP) {
-        return -(i64)errno;
+        return -(i64)hmje_platform_errno(errno);
     }
 #endif
     int result;
     do {
         result = fsync(fd);
     } while (result != 0 && errno == EINTR);
-    return result == 0 ? 0 : -(i64)errno;
+    return result == 0 ? 0 : -(i64)hmje_platform_errno(errno);
 }
 
 /* SYS_OBJECT_SYNC(42): semtleOS에서는 object/STFS commit, hosted에서는 같은 핸들의
  * POSIX durability barrier다. */
 static i64 object_sync(i64 handle) {
     if (handle <= 0) {
-        return -(i64)EBADF;
+        return -hmje_platform_errno(EBADF);
     }
     return durable_sync_fd((int)handle);
 }
 
-/* ---- SYS_FILE_OPEN/SYS_FILE_LIST/SYS_FILE_UNLINK: 범용 파일 API 뒷단 ------------------- */
-/* object_open_graph_walk의 "/host/" 다리(HMJE_POSIX_ENABLE_HOST_FILES, 읽기전용, 개발용
- * fixture)와는 완전히 별개다 — 이쪽은 항상 켜져 있고 읽기+쓰기+생성+목록을 전부 지원하며,
- * 경로는 앱 전용 데이터 디렉터리(HMJE_POSIX_FILE_DATA_DIR) 기준이다. */
-
-/* full[out_cap] 에 "HMJE_POSIX_FILE_DATA_DIR/<경로에서 맨 앞 '/'을 뺀 나머지>"를 채운다.
- * ".." 성분이나 빈 성분(연속 슬래시)이 있으면 거부한다. */
-static i64 file_resolve_path(i64 path_addr, i64 path_len, char *full, size_t full_cap) {
-    if (path_len <= 0 || (size_t)path_len >= 4096) {
-        return HMJE_POSIX_ENOSYS;
-    }
-    const char *bytes = (const char *)(uintptr_t)(u64)path_addr;
-    if (bytes[0] != '/') {
-        return HMJE_POSIX_ENOSYS;
-    }
-    if (memchr(bytes, '\0', (size_t)path_len) != NULL) {
-        return HMJE_POSIX_ENOSYS;
-    }
-
-    /* 데이터 루트 자체 또는 그 아래의 절대 경로는 그대로 쓴다. */
-    {
-        size_t root_len = strlen(hmje_posix_file_data_root);
-        if (hmje_posix_file_data_root[0] == '/' && (size_t)path_len >= root_len &&
-            memcmp(bytes, hmje_posix_file_data_root, root_len) == 0 &&
-            ((size_t)path_len == root_len || bytes[root_len] == '/')) {
-            if ((size_t)path_len >= full_cap) return HMJE_POSIX_ENOSYS;
-            for (i64 i = 0; i < path_len; ++i) {
-                if (bytes[i] == '/' && i + 2 < path_len && bytes[i + 1] == '.' && bytes[i + 2] == '.' &&
-                    (i + 3 == path_len || bytes[i + 3] == '/')) return HMJE_POSIX_ENOSYS;
-            }
-            memcpy(full, bytes, (size_t)path_len);
-            full[path_len] = '\0';
-            return 0;
-        }
-    }
-    const char *rel_bytes = bytes + 1;
-    size_t rel_len = (size_t)path_len - 1;
-
-    /* CWD/데이터루트 탈출만 막는다(기존 /host/ 다리와 같은 규칙): 성분이 정확히 '..'이거나
-     * 비어있으면(연속 슬래시) 거절한다. */
-    size_t component_start = 0;
-    for (size_t i = 0; i <= rel_len; ++i) {
-        if (i != rel_len && rel_bytes[i] != '/') {
-            continue;
-        }
-        size_t component_len = i - component_start;
-        if (component_len == 0 ||
-            (component_len == 2 && rel_bytes[component_start] == '.' && rel_bytes[component_start + 1] == '.')) {
-            return HMJE_POSIX_ENOSYS;
-        }
-        component_start = i + 1;
-    }
-
-    int written = snprintf(full, full_cap, "%s/%.*s", hmje_posix_file_data_root, (int)rel_len, rel_bytes);
-    if (written <= 0 || (size_t)written >= full_cap) {
-        return HMJE_POSIX_ENOSYS;
-    }
-    return 0;
-}
-
-static i64 file_sync_directory_path(const char *path) {
-    int directory_fd = open(path, O_RDONLY);
-    if (directory_fd < 0) {
-        return -(i64)errno;
-    }
-    i64 sync_result = durable_sync_fd(directory_fd);
-    int close_result = close(directory_fd);
-    int close_errno = errno;
-    if (sync_result != 0) {
-        return sync_result;
-    }
-    return close_result == 0 ? 0 : -(i64)close_errno;
-}
-
-/* path 자체가 새 directory일 때 그 이름을 담는 parent를 동기화한다. */
-static i64 file_sync_parent_of_path(char *path) {
-    char *last_slash = strrchr(path, '/');
-    if (last_slash == NULL) {
-        return file_sync_directory_path(".");
-    }
-    if (last_slash == path) {
-        return file_sync_directory_path("/");
-    }
-
-    *last_slash = '\0';
-    i64 result = file_sync_directory_path(path);
-    *last_slash = '/';
-    return result;
-}
-
-/* full의 마지막 '/' 앞까지 mkdir -p 한다. 새 data-root/중간 directory의 이름도
- * parent에 순서대로 영속화해 마지막 파일 entry만 살아남고 조상이 빠지는 틈을 막는다. */
-static i64 file_ensure_parent_dirs(char *full) {
-    char *last_slash = strrchr(full, '/');
-    if (last_slash == NULL) {
-        return -(i64)EINVAL;
-    }
-    size_t data_root_len = strlen(hmje_posix_file_data_root);
-    /* 절대 데이터 루트는 호스트가 생성한다.
-     * iOS sandbox 밖의 상위 성분(/private/var/...)에는 mkdir을 시도하지 않는다. */
-
-    char *scan_start = full + 1;
-    if (hmje_posix_file_data_root[0] == '/' && strncmp(full, hmje_posix_file_data_root, data_root_len) == 0 &&
-        full[data_root_len] == '/') {
-        scan_start = full + data_root_len + 1;
-    }
-    for (char *p = scan_start; p < last_slash; ++p) {
-        if (*p == '/') {
-            *p = '\0';
-            int mkdir_result = mkdir(full, 0700);
-            int mkdir_errno = errno;
-            size_t prefix_len = (size_t)(p - full);
-            if (mkdir_result != 0 && mkdir_errno != EEXIST) {
-                *p = '/';
-                return -(i64)mkdir_errno;
-            }
-            if (mkdir_result == 0 || prefix_len >= data_root_len) {
-                i64 parent_sync_result = file_sync_parent_of_path(full);
-                if (parent_sync_result != 0) {
-                    *p = '/';
-                    return parent_sync_result;
-                }
-            }
-            *p = '/';
-        }
-    }
-    *last_slash = '\0';
-    int mkdir_result = mkdir(full, 0700);
-    int mkdir_errno = errno;
-    size_t prefix_len = (size_t)(last_slash - full);
-    if (mkdir_result != 0 && mkdir_errno != EEXIST) {
-        *last_slash = '/';
-        return -(i64)mkdir_errno;
-    }
-    if (mkdir_result == 0 || prefix_len >= data_root_len) {
-        i64 parent_sync_result = file_sync_parent_of_path(full);
-        if (parent_sync_result != 0) {
-            *last_slash = '/';
-            return parent_sync_result;
-        }
-    }
-    *last_slash = '/';
-    return 0;
-}
-
-/* O_EXCL로 만든 새 DB 이름도 파일 내용과 별도로 directory entry를 영속화해야 한다.
- * 호출 중에만 parent dirfd를 열어 barrier를 수행하므로 fd/path 추적 테이블은 필요 없다. */
-static i64 file_sync_parent_directory(char *full) {
-    char *last_slash = strrchr(full, '/');
-    if (last_slash == NULL) {
-        return -(i64)EINVAL;
-    }
-
-    *last_slash = '\0';
-    i64 result = file_sync_directory_path(full);
-    *last_slash = '/';
-    return result;
-}
-
-/* 이미 resolve된 일반 파일 pathname을 제거하고 namespace 변경을 동기화한다. open의
- * 실패 정리에서는 반환값을 버리고 최초 durability 오류를 보존하며, 공개 unlink
- * syscall에서는 이 결과 자체가 호출 결과다. */
-static i64 file_unlink_resolved(char *full) {
-    int result;
-    do {
-        result = unlink(full);
-    } while (result != 0 && errno == EINTR);
-    if (result != 0) {
-        return -(i64)errno;
-    }
-    return file_sync_parent_directory(full);
-}
-
-static i64 file_open(i64 path_addr, i64 path_len, i64 mode) {
-    if ((mode & ~(FILE_MODE_READ | FILE_MODE_WRITE | FILE_MODE_CREATE | FILE_MODE_EXCLUSIVE_CREATE)) != 0 ||
-        (mode & (FILE_MODE_READ | FILE_MODE_WRITE)) == 0 ||
-        ((mode & FILE_MODE_EXCLUSIVE_CREATE) != 0 && (mode & FILE_MODE_CREATE) == 0)) {
-        return -(i64)ERR_INVALID_ARGUMENT;
-    }
-    char full[4160];
-    i64 resolve_result = file_resolve_path(path_addr, path_len, full, sizeof(full));
-    if (resolve_result != 0) {
-        return resolve_result;
-    }
-
-    int flags = ((mode & FILE_MODE_WRITE) != 0) ? O_RDWR : O_RDONLY;
-
-    if ((mode & FILE_MODE_CREATE) != 0) {
-        i64 parent_dirs_result = file_ensure_parent_dirs(full);
-        if (parent_dirs_result != 0) {
-            return parent_dirs_result;
-        }
-        flags |= O_CREAT;
-        if ((mode & FILE_MODE_EXCLUSIVE_CREATE) != 0) {
-            flags |= O_EXCL;
-        }
-    }
-
-    int fd = open(full, flags, 0600);
-    if (fd < 0) {
-        if (errno == EEXIST) {
-            return -(i64)ERR_ALREADY_EXISTS;
-        }
-        return -(i64)errno;
-    }
-    /* HMJE의 기존 파일 핸들 계약은 0을 실패로 예약한다. 부모가 표준 fd를 닫고 실행한
-     * 특수 환경에서도 open() 결과가 0이 되지 않도록 실제 fd를 3 이상으로 승격한다. */
-    if (fd < 3) {
-        int promoted = fcntl(fd, F_DUPFD, 3);
-        int promote_errno = errno;
-        close(fd);
-        if (promoted < 0) {
-            return -(i64)promote_errno;
-        }
-        fd = promoted;
-    }
-
-    /* DB/compact가 쓰는 배타 생성은 성공 반환 전에 새 pathname까지 crash-durable하게
-     * 만든다. 이후 SYS_OBJECT_SYNC가 파일 내용/metadata 자체의 barrier를 담당한다. */
-    if ((mode & FILE_MODE_EXCLUSIVE_CREATE) != 0) {
-        i64 parent_sync_result = file_sync_parent_directory(full);
-        if (parent_sync_result != 0) {
-            /* O_EXCL 성공으로 이 호출이 만든 이름만 정리한다. 기존 경로를 연 경우에는
-             * 이 분기에 올 수 없다. close/unlink 실패보다 최초 durability 오류가 우선이다. */
-            (void)close(fd);
-            (void)file_unlink_resolved(full);
-            return parent_sync_result;
-        }
-    }
-    return (i64)fd;
-}
-
-/* SYS_FILE_UNLINK(92): SYS_FILE_OPEN과 동일한 root/path validator를 거쳐 pathname만
- * 제거한다. unlink(2)는 디렉터리를 지우지 않으므로 directory lifecycle API와 섞이지
- * 않는다. 성공한 namespace 변경은 반환 전에 parent directory에도 durability barrier를
- * 건다. barrier 실패 시 이름은 이미 제거됐을 수 있으므로 호출자는 오류 뒤 재조회해야 한다. */
-static i64 file_unlink(i64 path_addr, i64 path_len, i64 reserved) {
-    if (reserved != 0) {
-        return -(i64)ERR_INVALID_ARGUMENT;
-    }
-
-    char full[4160];
-    i64 resolve_result = file_resolve_path(path_addr, path_len, full, sizeof(full));
-    if (resolve_result != 0) {
-        return resolve_result;
-    }
-
-    return file_unlink_resolved(full);
-}
-
-/* SYS_FILE_LOCK(91): open file description 수명에 결합되는 BSD flock을 쓴다. 프로세스
- * 단위인 fcntl record lock은 같은 프로세스의 독립 open끼리 충돌하지 않고, 같은 inode의
- * 다른 fd 하나만 닫아도 잠금이 풀릴 수 있어 핸들 수명 잠금 계약에 맞지 않는다. */
-static i64 file_lock(i64 handle, i64 mode, i64 reserved) {
-    if (handle <= 0) {
-        return -(i64)EBADF;
-    }
-    if (reserved != 0 || (mode & ~(i64)7) != 0) {
-        return -(i64)EINVAL;
-    }
-
-    i64 operation = mode & 3;
-    int lock_operation;
-    if (operation == FILE_LOCK_SHARED) {
-        lock_operation = LOCK_SH;
-    } else if (operation == FILE_LOCK_EXCLUSIVE) {
-        lock_operation = LOCK_EX;
-    } else if (operation == FILE_LOCK_UNLOCK) {
-        lock_operation = LOCK_UN;
-    } else {
-        return -(i64)EINVAL;
-    }
-
-    if ((mode & FILE_LOCK_TRY) != 0) {
-        lock_operation |= LOCK_NB;
-    }
-    int result;
-    do {
-        result = flock((int)handle, lock_operation);
-    } while (result != 0 && errno == EINTR && (mode & FILE_LOCK_TRY) == 0);
-    if (result == 0) {
-        return 0;
-    }
-    if (errno == EACCES || errno == EAGAIN || errno == EWOULDBLOCK) {
-        return -(i64)ERR_BUSY; /* 플랫폼별 EAGAIN 번호를 ABI에서 정규화한다. */
-    }
-    return -(i64)errno;
-}
-
-/* dirfd를 dup해 fdopendir에 넘긴다 — closedir이 넘겨받은 fd를 닫아버리므로, 호출자가
- * 자기 핸들로 나중에 파일닫기(SYS_CLOSE)를 또 부를 수 있도록 원본 fd는 보존한다. */
-static i64 file_list(i64 handle, i64 out_addr, i64 max_count) {
-    if (handle <= 0) {
-        return -(i64)EBADF;
-    }
-    if (max_count < 0 || (u64)max_count > (u64)(SIZE_MAX / FILE_LIST_ENTRY_SIZE)) {
-        return -(i64)EINVAL;
-    }
-    if (max_count == 0) {
-        return 0;
-    }
-    if (out_addr == 0) {
-        return -(i64)EFAULT;
-    }
-
-    int dup_fd;
-    do {
-        dup_fd = dup((int)handle);
-    } while (dup_fd < 0 && errno == EINTR);
-    if (dup_fd < 0) {
-        return -(i64)errno;
-    }
-    DIR *dir = fdopendir(dup_fd);
-    if (dir == NULL) {
-        int open_errno = errno;
-        close(dup_fd);
-        return -(i64)open_errno;
-    }
-
-    unsigned char *out = (unsigned char *)(uintptr_t)(u64)out_addr;
-    i64 count = 0;
-    i64 list_error = 0;
-
-    /* API에 cursor가 없으므로 SemtleOS와 같이 매 호출 snapshot의 첫 항목부터 읽는다. */
-    rewinddir(dir);
-    while (count < max_count) {
-        errno = 0;
-        struct dirent *entry = readdir(dir);
-        if (entry == NULL) {
-            if (errno != 0) {
-                list_error = -(i64)errno;
-            }
-            break;
-        }
-        if (strcmp(entry->d_name, ".") == 0 || strcmp(entry->d_name, "..") == 0) {
-            continue;
-        }
-
-        size_t name_len = strlen(entry->d_name);
-        size_t copy_len = name_len > FILE_LIST_NAME_INLINE_MAX ? (size_t)FILE_LIST_NAME_INLINE_MAX : name_len;
-
-        int is_dir = 0;
-        struct stat st;
-        if (fstatat(dirfd(dir), entry->d_name, &st, 0) == 0 && S_ISDIR(st.st_mode)) {
-            is_dir = 1;
-        }
-
-        unsigned char *record = out + (size_t)count * FILE_LIST_ENTRY_SIZE;
-        u64 name_len_value = (u64)name_len;
-        u64 is_dir_value = (u64)is_dir;
-        u64 zero = 0;
-        memcpy(record + FILE_LIST_NAME_LEN_OFFSET, &name_len_value, sizeof(name_len_value));
-        memcpy(record + FILE_LIST_IS_DIR_OFFSET, &is_dir_value, sizeof(is_dir_value));
-        /* +16은 모든 port에서 예약 필드다. 실제 크기는 SYS_OBJECT_STAT으로 읽는다. */
-        memcpy(record + FILE_LIST_SIZE_OFFSET, &zero, sizeof(zero));
-        memcpy(record + FILE_LIST_RESERVED_OFFSET, &zero, sizeof(zero));
-        memset(record + FILE_LIST_NAME_OFFSET, 0, FILE_LIST_NAME_INLINE_MAX);
-        memcpy(record + FILE_LIST_NAME_OFFSET, entry->d_name, copy_len);
-
-        count++;
-    }
-
-    int close_result = closedir(dir); /* dup_fd도 여기서 같이 닫힌다 */
-    int close_errno = errno;
-    if (list_error != 0) {
-        return list_error;
-    }
-    if (close_result != 0) {
-        return -(i64)close_errno;
-    }
-    return count;
-}
+#if defined(HMJE_PLATFORM_LEGACY_FILE_TEST) && HMJE_PLATFORM_LEGACY_FILE_TEST
+#include "../../tests/platform_contract/posix_host_legacy_file.inc"
+#endif
 
 /* SYS_SOCKET_CONNECT/SEND/RECV: 범용 소켓 API(runtime/user/socket.hmje)의 POSIX 백엔드.
  * hosted(macOS/iOS/Android) 프로세스에서 TCP 클라이언트 소켓으로 동작한다.
@@ -2151,6 +1692,12 @@ static i64 file_list(i64 handle, i64 out_addr, i64 max_count) {
 /* 실패 사유를 성공 경로와 분리해 추적한다 — 여러 addrinfo 후보를 순회하다 보면 마지막
  * 실패 사유가 가장 유의미하므로(예: IPv6는 네트워크 자체가 없어 즉시 실패, IPv4가 진짜
  * 원인) 매 시도마다 갱신한다. */
+/* Fixed ABI only: Darwin arm64 variadic arguments use the stack. */
+int32_t hmje_plat_socket_fcntl(int32_t fd, int32_t command, int32_t value) {
+    return fcntl(fd, command, value);
+}
+
+#if HMJE_PLATFORM_TEST_BUILD
 enum socket_connect_failure {
     SOCKET_CONNECT_FAIL_OTHER = 0,
     SOCKET_CONNECT_FAIL_REFUSED,
@@ -2180,7 +1727,7 @@ static i64 socket_connect(i64 host_addr, i64 host_len, i64 port, i64 timeout_ms)
 
     struct addrinfo *res = NULL;
     if (getaddrinfo(host, port_str, &hints, &res) != 0 || res == NULL) {
-        return -(i64)ERR_SOCKET_HOST_NOT_FOUND;
+        return -ERR_SOCKET_HOST_NOT_FOUND;
     }
 
     int effective_timeout_ms = (int)(timeout_ms > 0 ? timeout_ms : SOCKET_DEFAULT_TIMEOUT_MS);
@@ -2244,9 +1791,9 @@ static i64 socket_connect(i64 host_addr, i64 host_len, i64 port, i64 timeout_ms)
     freeaddrinfo(res);
     switch (last_failure) {
     case SOCKET_CONNECT_FAIL_REFUSED:
-        return -(i64)ERR_SOCKET_CONN_REFUSED;
+        return -ERR_SOCKET_CONN_REFUSED;
     case SOCKET_CONNECT_FAIL_TIMEOUT:
-        return -(i64)ERR_SOCKET_TIMEOUT;
+        return -ERR_SOCKET_TIMEOUT;
     default:
         return HMJE_POSIX_ENOSYS;
     }
@@ -2255,6 +1802,8 @@ static i64 socket_connect(i64 host_addr, i64 host_len, i64 port, i64 timeout_ms)
 /* SYS_SOCKET_SEND(86): send()의 얇은 래퍼. MSG_NOSIGNAL(있는 플랫폼)로 피어가 이미 닫은
  * 연결에 쓸 때 프로세스가 SIGPIPE로 죽는 것을 막는다(macOS는 connect 시점의 SO_NOSIGPIPE가
  * 이미 같은 역할을 한다). */
+#endif
+
 static i64 socket_send(i64 handle, i64 in_addr, i64 length) {
     if (handle <= 0 || length < 0) {
         return HMJE_POSIX_ENOSYS;
@@ -2269,7 +1818,7 @@ static i64 socket_send(i64 handle, i64 in_addr, i64 length) {
 #endif
     if (n < 0) {
         if (errno == ENOTCONN || errno == EPIPE) {
-            return -(i64)ERR_SOCKET_NOT_CONNECTED;
+            return -ERR_SOCKET_NOT_CONNECTED;
         }
         return HMJE_POSIX_ENOSYS;
     }
@@ -2297,10 +1846,10 @@ static i64 socket_recv(i64 handle, i64 out_addr, i64 length, i64 flags) {
     ssize_t n = recv((int)handle, (void *)(uintptr_t)(u64)out_addr, (size_t)length, recv_flags);
     if (n < 0) {
         if (errno == EAGAIN || errno == EWOULDBLOCK) {
-            return -(i64)ERR_SOCKET_WOULD_BLOCK;
+            return -ERR_SOCKET_WOULD_BLOCK;
         }
         if (errno == ENOTCONN) {
-            return -(i64)ERR_SOCKET_NOT_CONNECTED;
+            return -ERR_SOCKET_NOT_CONNECTED;
         }
         return HMJE_POSIX_ENOSYS;
     }
@@ -2316,10 +1865,7 @@ static i64 socket_recv(i64 handle, i64 out_addr, i64 length, i64 flags) {
 /* 생성된 IR의 main()은 인자를 받지 않으므로 real argv는 여기서 잡는다.
  * macOS는 crt_externs, Linux(glibc/musl)는 constructor가 argc/argv를 받는
  * 로더 계약을 쓴다. */
-#if defined(__APPLE__)
-static int hmje_host_argc(void) { return *_NSGetArgc(); }
-static char **hmje_host_argv(void) { return *_NSGetArgv(); }
-#else
+#if !defined(__APPLE__)
 static int hmje_saved_argc = 0;
 static char **hmje_saved_argv = NULL;
 __attribute__((constructor)) static void hmje_capture_args(int argc, char **argv, char **envp) {
@@ -2327,65 +1873,15 @@ __attribute__((constructor)) static void hmje_capture_args(int argc, char **argv
     hmje_saved_argc = argc;
     hmje_saved_argv = argv;
 }
-static int hmje_host_argc(void) { return hmje_saved_argc; }
-static char **hmje_host_argv(void) { return hmje_saved_argv; }
+int32_t hmje_host_argc(void) { return hmje_saved_argc; }
+char **hmje_host_argv(void) { return hmje_saved_argv; }
 #endif
 
-static u64 hmje_arg_total_bytes(void) {
-    int argc = hmje_host_argc();
-    char **argv = hmje_host_argv();
-    u64 total = 0;
-    for (int i = 0; i < argc && argv != NULL; i++) {
-        total += (u64)strlen(argv[i]) + 1;
-    }
-    return total;
-}
-
-static i64 arg_sizes(i64 out_addr) {
-    if (out_addr == 0) {
-        return HMJE_POSIX_ENOSYS;
-    }
-    u64 *out = (u64 *)(uintptr_t)(u64)out_addr;
-    out[0] = (u64)hmje_host_argc();
-    out[1] = hmje_arg_total_bytes();
-    return 0;
-}
-
-static i64 arg_read(i64 out_addr, i64 capacity) {
-    u64 total = hmje_arg_total_bytes();
-    if (out_addr == 0 || capacity < 0 || (u64)capacity < total) {
-        return HMJE_POSIX_ENOSYS;
-    }
-    char *dst = (char *)(uintptr_t)(u64)out_addr;
-    int argc = hmje_host_argc();
-    char **argv = hmje_host_argv();
-    for (int i = 0; i < argc && argv != NULL; i++) {
-        size_t len = strlen(argv[i]) + 1;
-        memcpy(dst, argv[i], len);
-        dst += len;
-    }
-    return (i64)total;
-}
-
-static i64 env_read(i64 name_addr, i64 name_len, i64 out_addr, i64 capacity) {
-    if (name_addr == 0 || name_len <= 0 || name_len > 4096) {
-        return HMJE_POSIX_ENOSYS;
-    }
-    char name[4097];
-    memcpy(name, (const void *)(uintptr_t)(u64)name_addr, (size_t)name_len);
-    name[name_len] = '\0';
-    const char *value = getenv(name);
-    if (value == NULL) {
-        return -(i64)ERR_ENV_NOT_FOUND;
-    }
-    size_t len = strlen(value);
-    if (out_addr != 0 && capacity >= 0 && (u64)capacity >= len) {
-        memcpy((void *)(uintptr_t)(u64)out_addr, value, len);
-    }
-    return (i64)len;
-}
-
 /* ---- 공통 디스패치 ------------------------------------------------------- */
+
+#if HMJE_PLATFORM_TEST_BUILD
+#include "../../tests/platform_contract/posix_legacy_primitives.inc"
+#endif
 
 static i64 hmje_posix_dispatch(i64 number, i64 a1, i64 a2, i64 a3, i64 a4, i64 a5, i64 a6) {
     switch (number) {
@@ -2395,20 +1891,6 @@ static i64 hmje_posix_dispatch(i64 number, i64 a1, i64 a2, i64 a3, i64 a4, i64 a
         return (i64)write((int)a1, (const void *)(uintptr_t)(u64)a2, (size_t)a3);
     case SYS_READ:
         return (i64)read((int)a1, (void *)(uintptr_t)(u64)a2, (size_t)a3);
-    case SYS_TIME_MS:
-        return monotonic_ns() / 1000000LL;
-    case SYS_TIME_US:
-        return monotonic_ns() / 1000LL;
-    case SYS_WALL_TIME_S:
-        return wall_time_s();
-    case SYS_WALL_TIME_MS:
-        return wall_time_ms();
-    case SYS_SECURE_RANDOM_FILL:
-        return secure_random_fill(a1, a2);
-    case SYS_LOCAL_DATETIME:
-        if (a2 == 1) return local_datetime_at_seconds(a1);
-        if (a2 != 0) return -22;
-        return local_datetime_packed();
     case SYS_SLEEP_MS:
         /* 앱 루프가 프레임 사이에 자는 동안 native async 완료가 오면 즉시 깨운다.
          * 완료가 없으면 요청한 시간을 그대로 잔다(비동기 작업이 없는 프로그램은 변화 없음).
@@ -2438,7 +1920,7 @@ static i64 hmje_posix_dispatch(i64 number, i64 a1, i64 a2, i64 a3, i64 a4, i64 a
     case SYS_OBJECT_OPEN_GRAPH_WALK:
         return object_open_graph_walk(a1, a2);
     case SYS_CLOSE:
-        return close((int)a1) == 0 ? 0 : -(i64)errno;
+        return close((int)a1) == 0 ? 0 : -(i64)hmje_platform_errno(errno);
     case SYS_OBJECT_STAT:
         return object_stat(a1, a2, a3);
     case SYS_OBJECT_READ_AT:
@@ -2447,18 +1929,32 @@ static i64 hmje_posix_dispatch(i64 number, i64 a1, i64 a2, i64 a3, i64 a4, i64 a
         return object_write_at(a1, a2, a3, a4, a5, a6);
     case SYS_OBJECT_SYNC:
         return object_sync(a1);
+#if defined(HMJE_PLATFORM_LEGACY_FILE_TEST) && HMJE_PLATFORM_LEGACY_FILE_TEST
     case SYS_FILE_OPEN:
         return file_open(a1, a2, a3);
+#endif
+#if defined(HMJE_PLATFORM_LEGACY_FILE_TEST) && HMJE_PLATFORM_LEGACY_FILE_TEST
     case SYS_FILE_LIST:
         return file_list(a1, a2, a3);
+#endif
+#if defined(HMJE_PLATFORM_LEGACY_FILE_TEST) && HMJE_PLATFORM_LEGACY_FILE_TEST
     case SYS_FILE_LOCK:
         return file_lock(a1, a2, a3);
+#endif
+#if defined(HMJE_PLATFORM_LEGACY_FILE_TEST) && HMJE_PLATFORM_LEGACY_FILE_TEST
     case SYS_FILE_UNLINK:
         return file_unlink(a1, a2, a3);
+#endif
+#if defined(HMJE_PLATFORM_LEGACY_FILE_TEST) && HMJE_PLATFORM_LEGACY_FILE_TEST
     case SYS_FILE_IDENTITY:
         return file_identity(a1, a2, a3);
+#endif
     case SYS_SOCKET_CONNECT:
+#if HMJE_PLATFORM_TEST_BUILD
         return socket_connect(a1, a2, a3, a4);
+#else
+        return -ERR_NOT_SUPPORTED;
+#endif
     case SYS_SOCKET_SEND:
         return a4 == 0 ? socket_send(a1, a2, a3) : hmje_socket_send_flags(a1, a2, a3, a4);
     case SYS_SOCKET_LISTEN:
@@ -2509,12 +2005,6 @@ static i64 hmje_posix_dispatch(i64 number, i64 a1, i64 a2, i64 a3, i64 a4, i64 a
         return hmje_posix_audio_capture_control(a1, a2);
     case SYS_AUDIO_CAPTURE_PERMISSION:
         return hmje_posix_audio_capture_permission(a1);
-    case SYS_ARG_SIZES:
-        return arg_sizes(a1);
-    case SYS_ARG_READ:
-        return arg_read(a1, a2);
-    case SYS_ENV_READ:
-        return env_read(a1, a2, a3, a4);
     default:
         return HMJE_POSIX_ENOSYS;
     }
@@ -2537,3 +2027,25 @@ i64 hmje_arch_syscall3(i64 number, i64 arg1, i64 arg2, i64 arg3) {
 i64 hmje_arch_syscall6(i64 number, i64 arg1, i64 arg2, i64 arg3, i64 arg4, i64 arg5, i64 arg6) {
     return hmje_posix_dispatch(number, arg1, arg2, arg3, arg4, arg5, arg6);
 }
+
+#if !defined(__APPLE__)
+
+/* Gesture record v1: this backend does not yet publish neutral gestures. */
+int64_t hmje_plat_gesture_supported(void) { return 0; }
+int64_t hmje_plat_gesture_poll(void *out, uint64_t length) {
+    (void)out; (void)length;
+    return -38;
+}
+#endif
+
+/* Query through the linked L1 provider without making discovery select a GUI. */
+uint64_t hmje_plat_clipboard_supported(void) {
+    i64 bits = hmje_posix_ui_clipboard(2, 0, 0);
+    return bits > 0 ? (uint64_t)bits : 0;
+}
+
+/* 알림 영역 11. 공급자(HmjeUI의 알림 외부 구현)가 같은 이름의 강한 정의를 링크하면 그 값이,
+ * 없으면 0이다. 조회가 GUI 선택이나 알림 서버 연결을 일으키지 않는다. */
+__attribute__((weak)) uint64_t hmje_plat_notification_supported(void) { return 0; }
+
+#include "socket_resolver.inc"

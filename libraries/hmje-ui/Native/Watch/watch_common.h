@@ -21,8 +21,10 @@ typedef struct WatchBase {
     WatchEvent *first, *last;
     size_t count;
     uint64_t delay_ms, last_ms;
-    int stopped, waiter_active;
+    int stopped, waiter_active, waiter_count, error;
     char *root, *excludes;
+    /* Optional caller spelling when the backend resolves its internal root. */
+    char *event_root;
 } WatchBase;
 
 static uint64_t watch_now_ms(void) {
@@ -41,6 +43,7 @@ static char *watch_span(const uint8_t *bytes, uint64_t length) {
 static void watch_base_init(WatchBase *watch, char *root, char *excludes, uint64_t delay_ms) {
     pthread_mutex_init(&watch->lock, NULL);
     pthread_cond_init(&watch->changed, NULL);
+    watch->event_root = NULL;
     watch->root = root;
     watch->excludes = excludes;
     watch->delay_ms = delay_ms;
@@ -81,7 +84,16 @@ static void watch_push(WatchBase *watch, const char *path, uint64_t kind) {
     if (!path || watch_excluded(watch, path)) return;
     WatchEvent *event = calloc(1, sizeof(*event));
     if (!event) return;
-    event->path = strdup(path);
+    if (watch->event_root) {
+        size_t root_length = strcmp(watch->root, "/") ? strlen(watch->root) : 0;
+        size_t prefix_length = strlen(watch->event_root);
+        size_t suffix_length = strlen(path + root_length);
+        event->path = malloc(prefix_length + suffix_length + 1);
+        if (event->path) {
+            memcpy(event->path, watch->event_root, prefix_length);
+            memcpy(event->path + prefix_length, path + root_length, suffix_length + 1);
+        }
+    } else event->path = strdup(path);
     if (!event->path) { free(event); return; }
     event->kind = kind;
     pthread_mutex_lock(&watch->lock);
@@ -97,13 +109,20 @@ static void watch_push(WatchBase *watch, const char *path, uint64_t kind) {
     pthread_cond_broadcast(&watch->changed);
     pthread_mutex_unlock(&watch->lock);
 }
+/* Backend failures must wake an async waiter rather than silently hang. */
+static inline void watch_fail(WatchBase *watch, int error) {
+    pthread_mutex_lock(&watch->lock);
+    watch->error = error;
+    pthread_cond_broadcast(&watch->changed);
+    pthread_mutex_unlock(&watch->lock);
+}
 static void *watch_wait_worker(void *pointer) {
     struct { WatchBase *watch; uint64_t token; } *request = pointer;
     WatchBase *watch = request->watch;
     uint64_t token = request->token;
     free(request);
     pthread_mutex_lock(&watch->lock);
-    while (!watch->stopped) {
+    while (!watch->stopped && !watch->error) {
         uint64_t now = watch_now_ms();
         if (watch->first && now >= watch->last_ms + watch->delay_ms) break;
         if (!watch->first) pthread_cond_wait(&watch->changed, &watch->lock);
@@ -117,11 +136,14 @@ static void *watch_wait_worker(void *pointer) {
             pthread_cond_timedwait(&watch->changed, &watch->lock, &deadline);
         }
     }
-    int stopped = watch->stopped;
-    pthread_mutex_unlock(&watch->lock);
-    hmje_async_complete_u64(token, 0, stopped ? 0 : 1);
-    pthread_mutex_lock(&watch->lock);
+    int stopped = watch->stopped, error = watch->error;
+    /* Completion can resume a consumer immediately; it may await again. Keep
+     * the worker counted until completion returns so stop still waits for it. */
     watch->waiter_active = 0;
+    pthread_mutex_unlock(&watch->lock);
+    hmje_async_complete_u64(token, error, stopped ? 0 : 1);
+    pthread_mutex_lock(&watch->lock);
+    watch->waiter_count--;
     pthread_cond_broadcast(&watch->changed);
     pthread_mutex_unlock(&watch->lock);
     return NULL;
@@ -134,10 +156,14 @@ static void watch_wait_async(WatchBase *watch, uint64_t token) {
         return;
     }
     watch->waiter_active = 1;
+    watch->waiter_count++;
     pthread_mutex_unlock(&watch->lock);
     struct { WatchBase *watch; uint64_t token; } *request = malloc(sizeof(*request));
     if (!request) {
-        pthread_mutex_lock(&watch->lock); watch->waiter_active = 0; pthread_mutex_unlock(&watch->lock);
+        pthread_mutex_lock(&watch->lock);
+        watch->waiter_active = 0; watch->waiter_count--;
+        pthread_cond_broadcast(&watch->changed);
+        pthread_mutex_unlock(&watch->lock);
         hmje_async_complete_u64(token, ENOMEM, 0); return;
     }
     request->watch = watch; request->token = token;
@@ -145,7 +171,10 @@ static void watch_wait_async(WatchBase *watch, uint64_t token) {
     int error = pthread_create(&thread, NULL, watch_wait_worker, request);
     if (error) {
         free(request);
-        pthread_mutex_lock(&watch->lock); watch->waiter_active = 0; pthread_mutex_unlock(&watch->lock);
+        pthread_mutex_lock(&watch->lock);
+        watch->waiter_active = 0; watch->waiter_count--;
+        pthread_cond_broadcast(&watch->changed);
+        pthread_mutex_unlock(&watch->lock);
         hmje_async_complete_u64(token, error, 0);
     } else pthread_detach(thread);
 }
@@ -154,6 +183,7 @@ static int64_t watch_next(WatchBase *watch, uint8_t *output, uint64_t capacity, 
     if (!watch || !output || !written || capacity < 8) return -EINVAL;
     pthread_mutex_lock(&watch->lock);
     if (watch->stopped) { pthread_mutex_unlock(&watch->lock); return -ECANCELED; }
+    if (watch->error) { int error = watch->error; pthread_mutex_unlock(&watch->lock); return -error; }
     if (!watch->first || watch_now_ms() < watch->last_ms + watch->delay_ms) {
         pthread_mutex_unlock(&watch->lock); return 0;
     }
@@ -186,12 +216,12 @@ static void watch_base_destroy(WatchBase *watch) {
     pthread_mutex_lock(&watch->lock);
     watch->stopped = 1;
     pthread_cond_broadcast(&watch->changed);
-    while (watch->waiter_active) pthread_cond_wait(&watch->changed, &watch->lock);
+    while (watch->waiter_count) pthread_cond_wait(&watch->changed, &watch->lock);
     WatchEvent *event = watch->first;
     while (event) { WatchEvent *next = event->next; free(event->path); free(event); event = next; }
     pthread_mutex_unlock(&watch->lock);
     pthread_cond_destroy(&watch->changed);
     pthread_mutex_destroy(&watch->lock);
-    free(watch->root); free(watch->excludes);
+    free(watch->root); free(watch->excludes); free(watch->event_root);
 }
 #endif

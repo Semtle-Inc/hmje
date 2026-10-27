@@ -1,3 +1,5 @@
-/build/
+/build
 *.dSYM/
+.hmje/
 .DS_Store
+__pycache__/

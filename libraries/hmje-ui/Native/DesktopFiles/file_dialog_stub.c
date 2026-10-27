@@ -17,3 +17,7 @@ int64_t hmje_ui_choose_folder(const uint8_t *initial, uint64_t initial_length,
         (prompt_length && !prompt)) return -1;
     return -2;
 }
+
+#ifndef __ANDROID__
+#include "file_dialog_async_stub.c"
+#endif

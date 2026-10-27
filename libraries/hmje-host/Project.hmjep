@@ -12,14 +12,41 @@
 모듈 HmjeFiles의
     원본 경로는 "Sources/HmjeFiles"이다.
     macOS 설정의
-        원본 경로는 "Sources/HmjeFilesPosix"이다.
+        원본 경로는
+            "Sources/HmjeFilesPosix"와,
+            "Sources/HmjeDesktopMac"이다.
     Linux 설정의
-        원본 경로는 "Sources/HmjeFilesPosix"이다.
+        원본 경로는
+            "Sources/HmjeFilesPosix"와,
+            "Sources/HmjeDesktopLinux"이다.
     Windows 설정의
-        원본 경로는 "Sources/HmjeFilesWindows"이다.
+        원본 경로는
+            "Sources/HmjeFilesWindows"와,
+            "Sources/HmjeDesktopWindows"이다.
+
+모듈 HmjePty의
+    원본 경로는 "Sources/HmjePty"이고,
+    외부 구현은 HmjePtyNative이다.
+    macOS 설정의
+        원본 경로는 "Sources/HmjePtyPosix"이다.
+    Linux 설정의
+        원본 경로는 "Sources/HmjePtyPosix"이다.
+    Windows 설정의
+        원본 경로는 "Sources/HmjePtyWindows"이다.
+
+외부 구현 HmjePtyNative의
+    원본 경로는 "Native/Pty"이다.
+    macOS 설정의
+        원본 파일은 "posix.c"이다.
+    Linux 설정의
+        원본 파일은 "posix.c"이다.
+    Windows 설정의
+        원본 파일은 "windows.c"이고,
+        시스템 라이브러리는 kernel32이다.
 
 모듈 HmjeProcess의
-    원본 경로는 "Sources/HmjeProcess"이다.
+    원본 경로는 "Sources/HmjeProcess"이고,
+    의존 모듈은 HmjePty이다.
 
 라이브러리 HmjeFiles의
     내보내는 모듈은 HmjeFiles이다.
@@ -35,6 +62,19 @@
 
 실행 파일 HostSmoke의
     시작 모듈은 HostSmoke이고,
+    지원 플랫폼은
+        macOS 14 이상과,
+        Windows 11 이상과,
+        Linux이다.
+
+모듈 PtySmoke의
+    원본 경로는 "Tests/PtySmoke"이고,
+    의존 모듈은
+        HmjeFiles와,
+        HmjeProcess이다.
+
+실행 파일 PtySmoke의
+    시작 모듈은 PtySmoke이고,
     지원 플랫폼은
         macOS 14 이상과,
         Windows 11 이상과,

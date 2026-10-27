@@ -37,6 +37,9 @@
 #define HMJE_POINTER_CAP_AZIMUTH (1ull << 10)
 #define HMJE_POINTER_CAP_BUTTONS (1ull << 11)
 #define HMJE_POINTER_CAP_SCROLL (1ull << 12)
+/* flags bits 16..23 preserve event-time keyboard modifiers. POLL1 wheel
+ * amount uses bits 0..23, so its modifiers occupy bits 40..47. */
+#define HMJE_POINTER_SCROLL_MOD_SHIFT 24
 
 typedef struct hmje_pointer_record {
     uint64_t version;

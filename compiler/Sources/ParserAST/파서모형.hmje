@@ -119,6 +119,7 @@ AST파서종류의 프로젝트 내부 종류는
     TransferOwnership과,
     TryBlock과,
     TryExpr과,
+    TypeSizeExpr과,
     UnaryExpr과,
     UnsafeBlock과,
     UnstructuredTaskStart과,
@@ -150,7 +151,7 @@ AST파서묶음종류0의 프로젝트 내부 종류는
     BinaryExpr(키순서: 문자열의 배열, 값_left: AST파서노드, 값_op: 문자열, 값_right: AST파서노드, 값_sentence_warnings: AST파서문장경고의 배열?, 값_표현식위치: AST파서표현식위치?)과,
     BlockInheritedDecl(키순서: 문자열의 배열, 값_name: 문자열, 값_type_name: 문자열, 값_sentence_warnings: AST파서문장경고의 배열?)과,
     BlockModifierDef(키순서: 문자열의 배열, 값_phrase: 문자열, 값_params: AST파서노드의 배열, 값_body: AST파서문장줄의 배열, 값_sentence_warnings: AST파서문장경고의 배열?)과,
-    BlockModifierParam(키순서: 문자열의 배열, 값_name: 문자열, 값_type_name: 문자열, 값_default: AST파서노드?, 값_sentence_warnings: AST파서문장경고의 배열?)과,
+    BlockModifierParam(키순서: 문자열의 배열, 값_name: 문자열, 값_type_name: 문자열, 값_default: AST파서노드?, 값_renamed_from: 문자열?, 값_event_value_parameter: 문자열?, 값_event_connector: 문자열?, 값_sentence_warnings: AST파서문장경고의 배열?)과,
     BoolExprCondition(키순서: 문자열의 배열, 값_expr: AST파서노드, 값_sentence_warnings: AST파서문장경고의 배열?)과,
     BoolLiteral(키순서: 문자열의 배열, 값_value: 참거짓, 값_sentence_warnings: AST파서문장경고의 배열?)이다.
 
@@ -212,8 +213,8 @@ AST파서묶음종류4의 프로젝트 내부 종류는
     ForEach(키순서: 문자열의 배열, 값_array: AST파서노드, 값_item_name: 문자열, 값_position_name: 문자열?, 값_body: AST파서문장줄의 배열, 값_sentence_warnings: AST파서문장경고의 배열?)과,
     Forget(키순서: 문자열의 배열, 값_name: 문자열, 값_sentence_warnings: AST파서문장경고의 배열?)과,
     FunctionAddressExpr(키순서: 문자열의 배열, 값_name: 문자열, 값_entry_param_types: 문자열의 배열, 값_sentence_warnings: AST파서문장경고의 배열?)과,
-    FunctionDef(키순서: 문자열의 배열, 값_name: 문자열, 값_params: AST파서노드의 배열, 값_body: AST파서문장줄의 배열, 값_return_type: 문자열?, 값_external_name: 문자열?, 값_unsafe: 참거짓, 값_can_fail: 참거짓, 값_type_params: 문자열의 배열, 값_type_constraints: AST파서타입제약의 배열, 값_visibility: AST파서열거원문, 값_compiler_generated: 참거짓, 값_is_async: 참거짓, 값_opaque_trait_name: 문자열?, 값_error_type: 문자열?, 값_source_path: 문자열?, 값_nominal_owner: 문자열?, 값_nominal_key: 문자열?, 값_sentence_warnings: AST파서문장경고의 배열?)과,
-    FunctionModifierDef(키순서: 문자열의 배열, 값_phrase: 문자열, 값_params: AST파서노드의 배열, 값_setup: AST파서문장줄의 배열, 값_finish: AST파서문장줄의 배열, 값_type_params: 문자열의 배열, 값_type_constraints: AST파서타입제약의 배열, 값_sentence_warnings: AST파서문장경고의 배열?)과,
+    FunctionDef(키순서: 문자열의 배열, 값_name: 문자열, 값_params: AST파서노드의 배열, 값_body: AST파서문장줄의 배열, 값_return_type: 문자열?, 값_external_name: 문자열?, 값_unsafe: 참거짓, 값_can_fail: 참거짓, 값_type_params: 문자열의 배열, 값_type_constraints: AST파서타입제약의 배열, 값_visibility: AST파서열거원문, 값_compiler_generated: 참거짓, 값_is_async: 참거짓, 값_opaque_trait_name: 문자열?, 값_error_type: 문자열?, 값_source_path: 문자열?, 값_nominal_owner: 문자열?, 값_nominal_key: 문자열?, 값_exported_name: 문자열?, 값_exported_thread: 문자열?, 값_function_modifiers: 문자열?, 값_sentence_warnings: AST파서문장경고의 배열?)과,
+    FunctionModifierDef(키순서: 문자열의 배열, 값_phrase: 문자열, 값_params: AST파서노드의 배열, 값_setup: AST파서문장줄의 배열, 값_finish: AST파서문장줄의 배열, 값_type_params: 문자열의 배열, 값_type_constraints: AST파서타입제약의 배열, 값_conjugation: 문자열?, 값_fail: AST파서문장줄의 배열?, 값_sentence_warnings: AST파서문장경고의 배열?)과,
     FunctionValueDefine(키순서: 문자열의 배열, 값_mutable: 참거짓, 값_name: 문자열, 값_function_name: 문자열, 값_params: AST파서노드의 배열, 값_return_type: 문자열?, 값_body: AST파서문장줄의 배열, 값_compiler_generated: 참거짓, 값_is_async: 참거짓, 값_sentence_warnings: AST파서문장경고의 배열?)과,
     GlobalDefine(키순서: 문자열의 배열, 값_mutable: 참거짓, 값_name: 문자열, 값_type_name: 문자열, 값_expr: AST파서노드, 값_section: 문자열?, 값_alignment: AST파서정수원문?, 값_visibility: AST파서열거원문, 값_sentence_warnings: AST파서문장경고의 배열?)과,
     IdentityCompareExpr(키순서: 문자열의 배열, 값_left: AST파서노드, 값_right: AST파서노드, 값_negate: 참거짓, 값_sentence_warnings: AST파서문장경고의 배열?)과,
@@ -264,11 +265,11 @@ AST파서묶음종류7의 프로젝트 내부 종류는
     Return(키순서: 문자열의 배열, 값_expr: AST파서노드?, 값_type_name: 문자열?, 값_compiler_generated: 참거짓, 값_opaque_trait_name: 문자열?, 값_sentence_warnings: AST파서문장경고의 배열?)과,
     SortDefine(키순서: 문자열의 배열, 값_mutable: 참거짓, 값_name: 문자열, 값_array: AST파서노드, 값_left_name: 문자열?, 값_right_name: 문자열?, 값_condition: AST파서노드?, 값_item_name: 문자열?, 값_key_expr: AST파서노드?, 값_descending: 참거짓, 값_sentence_warnings: AST파서문장경고의 배열?)과,
     SourceLine(키순서: 문자열의 배열, 값_line_no: AST파서정수원문, 값_indent: AST파서정수원문, 값_text: 문자열, 값_sentence_warnings: AST파서문장경고의 배열?)과,
-    StorageModifierDef(키순서: 문자열의 배열, 값_phrase: 문자열, 값_params: AST파서노드의 배열, 값_setup: AST파서문장줄의 배열, 값_read: AST파서문장줄의 배열, 값_write: AST파서문장줄의 배열, 값_write_params: AST파서노드의 배열, 값_finish: AST파서문장줄의 배열, 값_type_params: 문자열의 배열, 값_type_constraints: AST파서타입제약의 배열, 값_sentence_warnings: AST파서문장경고의 배열?)과,
+    StorageModifierDef(키순서: 문자열의 배열, 값_phrase: 문자열, 값_params: AST파서노드의 배열, 값_setup: AST파서문장줄의 배열, 값_read: AST파서문장줄의 배열, 값_write: AST파서문장줄의 배열, 값_write_params: AST파서노드의 배열, 값_finish: AST파서문장줄의 배열, 값_type_params: 문자열의 배열, 값_type_constraints: AST파서타입제약의 배열, 값_animate: AST파서문장줄의 배열?, 값_animate_params: AST파서노드의 배열?, 값_sentence_warnings: AST파서문장경고의 배열?)과,
     StoredBody(키순서: 문자열의 배열, 값_table: AST파서노드?, 값_line: AST파서정수원문, 값_unique_sets: AST파서고유조합의 배열, 값_sentence_warnings: AST파서문장경고의 배열?)과,
     StoredField(키순서: 문자열의 배열, 값_column: 문자열?, 값_primary_key: 참거짓, 값_unique: 참거짓, 값_auto: 참거짓, 값_db_default: AST파서노드?, 값_default_case: 문자열, 값_sentence_warnings: AST파서문장경고의 배열?)과,
     StringLiteral(키순서: 문자열의 배열, 값_value: 문자열, 값_sentence_warnings: AST파서문장경고의 배열?)과,
-    StructDef(키순서: 문자열의 배열, 값_name: 문자열, 값_fields: AST파서문자지도, 값_packed: 참거짓, 값_endian: 문자열?, 값_type_params: 문자열의 배열, 값_type_constraints: AST파서타입제약의 배열, 값_visibility: AST파서열거원문, 값_field_metadata: AST파서노드의 배열, 값_initializers: AST파서노드의 배열, 값_member_functions: AST파서문장줄의 배열, 값_compiler_generated: 참거짓, 값_compiler_generated_fields: 문자열의 배열, 값_sentence_warnings: AST파서문장경고의 배열?)과,
+    StructDef(키순서: 문자열의 배열, 값_name: 문자열, 값_fields: AST파서문자지도, 값_packed: 참거짓, 값_endian: 문자열?, 값_type_params: 문자열의 배열, 값_type_constraints: AST파서타입제약의 배열, 값_visibility: AST파서열거원문, 값_field_metadata: AST파서노드의 배열, 값_initializers: AST파서노드의 배열, 값_member_functions: AST파서문장줄의 배열, 값_compiler_generated: 참거짓, 값_compiler_generated_fields: 문자열의 배열, 값_sentence_warnings: AST파서문장경고의 배열?, 값_modifier_words: 문자열의 배열?)과,
     StructFieldMetadata(키순서: 문자열의 배열, 값_name: 문자열, 값_type_name: 문자열, 값_visibility: AST파서열거원문, 값_mutability: 문자열, 값_line: AST파서정수원문, 값_modifier_words: 문자열의 배열?, 값_sentence_warnings: AST파서문장경고의 배열?)과,
     StructInitExpr(키순서: 문자열의 배열, 값_name: 문자열, 값_fields: AST파서노드지도, 값_unsafe: 참거짓, 값_base: AST파서노드?, 값_compiler_generated: 참거짓, 값_module_qualifier: 문자열?, 값_sentence_warnings: AST파서문장경고의 배열?)과,
     StructInitializerAssignment(키순서: 문자열의 배열, 값_field_name: 문자열, 값_expr: AST파서노드, 값_sentence_warnings: AST파서문장경고의 배열?)이다.
@@ -300,6 +301,7 @@ AST파서묶음종류9의 프로젝트 내부 종류는
     TransferOwnership(키순서: 문자열의 배열, 값_name: 문자열, 값_target: 문자열, 값_sentence_warnings: AST파서문장경고의 배열?)과,
     TryBlock(키순서: 문자열의 배열, 값_body: AST파서문장줄의 배열, 값_failure_body: AST파서문장줄의 배열?, 값_finally_body: AST파서문장줄의 배열?, 값_sentence_warnings: AST파서문장경고의 배열?)과,
     TryExpr(키순서: 문자열의 배열, 값_expr: AST파서노드, 값_sentence_warnings: AST파서문장경고의 배열?)과,
+    TypeSizeExpr(키순서: 문자열의 배열, 값_type_name: 문자열, 값_sentence_warnings: AST파서문장경고의 배열?)과,
     UnaryExpr(키순서: 문자열의 배열, 값_op: 문자열, 값_operand: AST파서노드, 값_sentence_warnings: AST파서문장경고의 배열?, 값_표현식위치: AST파서표현식위치?)과,
     UnsafeBlock(키순서: 문자열의 배열, 값_body: AST파서문장줄의 배열, 값_sentence_warnings: AST파서문장경고의 배열?)과,
     UnstructuredTaskStart(키순서: 문자열의 배열, 값_call: AST파서노드, 값_compiler_generated: 참거짓, 값_sentence_warnings: AST파서문장경고의 배열?)과,
@@ -323,7 +325,7 @@ AST파서식인자의 프로젝트 내부 종류는
     프로젝트 내부 값_value는 문자열이다.
 
 프로젝트 내부 구조체 AST파서문장줄의
-    프로젝트 내부 값_line는 AST파서정수원문이고,
+    프로젝트 내부 값_line은 AST파서정수원문이고,
     프로젝트 내부 값_node는 AST파서노드이다.
 
 프로젝트 내부 구조체 AST파서분기의
@@ -331,7 +333,7 @@ AST파서식인자의 프로젝트 내부 종류는
     프로젝트 내부 값_body는 AST파서문장줄의 배열이다.
 
 프로젝트 내부 구조체 AST파서타입제약의
-    프로젝트 내부 값_name는 문자열이고,
+    프로젝트 내부 값_name은 문자열이고,
     프로젝트 내부 값_traits는 문자열의 배열이다.
 
 프로젝트 내부 구조체 AST파서호출인자의
@@ -339,24 +341,24 @@ AST파서식인자의 프로젝트 내부 종류는
     프로젝트 내부 값_value는 AST파서노드이다.
 
 프로젝트 내부 구조체 AST파서열거사례의
-    프로젝트 내부 값_name는 문자열이고,
+    프로젝트 내부 값_name은 문자열이고,
     프로젝트 내부 값_value는 AST파서노드?이고,
     프로젝트 내부 값_params는 AST파서노드의 배열이다.
 
 프로젝트 내부 구조체 AST파서훅의
-    프로젝트 내부 값_name는 문자열이고,
+    프로젝트 내부 값_name은 문자열이고,
     프로젝트 내부 값_body는 AST파서문장줄의 배열이다.
 
 프로젝트 내부 구조체 AST파서문장경고의
-    프로젝트 내부 값_line는 AST파서정수원문이고,
+    프로젝트 내부 값_line은 AST파서정수원문이고,
     프로젝트 내부 값_message는 문자열이다.
 
 프로젝트 내부 구조체 AST파서문자경고의
-    프로젝트 내부 값_line는 문자열이고,
+    프로젝트 내부 값_line은 문자열이고,
     프로젝트 내부 값_message는 문자열이다.
 
 프로젝트 내부 구조체 AST파서고유조합의
-    프로젝트 내부 값_line는 AST파서정수원문이고,
+    프로젝트 내부 값_line은 AST파서정수원문이고,
     프로젝트 내부 값_names는 문자열의 배열이다.
 
 프로젝트 내부 구조체 AST파서문자지도의
@@ -374,3 +376,177 @@ AST파서식인자의 프로젝트 내부 종류는
     프로젝트 내부 상수 값_source_expr_end_line는 문자열?이다.
     프로젝트 내부 상수 값_source_expr_end_column는 문자열?이다.
     프로젝트 내부 상수 값_source_expr_tokens는 문자열?이다.
+
+# 준비 후 AST도 같은 노드 모형의 직렬화 경계다. 값_으로 시작하는 필드는
+# 원래 JSON 이름, 한글 묶음 이름은 해당 모형의 필드를 펼치는 기여다.
+# 파서 payload를 복제하지 않고 준비 단계의 추가/선택 필드만 정의한다.
+프로젝트 내부 구조체 AST직렬준비공통의
+    프로젝트 내부 값_compiler_generated는 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context는 참거짓?이다.
+
+# 본문 제거 뒤에도 원래 준비 요청과 등록 위치를 재생하는 선언별 기여다.
+프로젝트 내부 구조체 AST직렬선언재생의
+    프로젝트 내부 값_generic는 문자열의 배열이고,
+    프로젝트 내부 값_closures는 문자열의 배열이고,
+    프로젝트 내부 값_display_arrays는 문자열의 배열이다.
+
+프로젝트 내부 구조체 AST직렬모듈귀속의
+    프로젝트 내부 값_compiler_replay는 AST직렬선언재생?이고,
+    프로젝트 내부 값_access_imports는 문자열?이고,
+    프로젝트 내부 값_access_owner는 문자열?이고,
+    프로젝트 내부 값_declaration_id는 문자열?이고,
+    프로젝트 내부 값_compiler_internal_dependency는 참거짓?이고,
+    프로젝트 내부 값_compiler_generation_phase는 문자열?이고,
+    프로젝트 내부 값_prepare_owner는 문자열?이고,
+    프로젝트 내부 값_prepare_shared는 참거짓?이고,
+    프로젝트 내부 값_prepare_source_path는 문자열?이고,
+    프로젝트 내부 값_source_hash는 문자열?이고,
+    프로젝트 내부 값_source_line_base는 문자열?이고,
+    프로젝트 내부 값_source_path는 문자열?이다.
+
+# 출처 문자열의 역할도 노드 모형과 함께 둔다. 생성한 모형의 실제 필드에만
+# 적용하며 사용자 리터럴·사전의 같은 이름 키를 경로로 추측하지 않는다.
+프로젝트 내부 전역 상수 AST직렬출처역할모형은 "source_path=file\nprepare_source_path=file\ndiagnostic_source_path=file\naccess_owner=owner\nprepare_owner=owner\naccess_imports=imports\nfile=file\nFunctionDef.body_warnings=diagnostics\nFileDataExpr.path=resource\nSurfaceInheritDef.declaring_module=owner\nSurfaceDisplayFunctionDef.declaring_module=owner"이고, 문자열이다.
+
+프로젝트 내부 구조체 AST직렬호출대상의
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_identity는 문자열이고,
+    프로젝트 내부 값_declaration_id는 문자열?이다.
+
+프로젝트 내부 구조체 AST직렬기원기여의
+    프로젝트 내부 값_queries는 AST직렬준비기원이고,
+    프로젝트 내부 값_generated는 AST직렬준비기원이다.
+
+프로젝트 내부 구조체 AST직렬본문사실의
+    프로젝트 내부 값_identity는 문자열이고,
+    프로젝트 내부 값_has_definition는 참거짓이고,
+    프로젝트 내부 값_first_call는 참거짓이고,
+    프로젝트 내부 값_arguments_safe는 참거짓이고,
+    프로젝트 내부 값_target은 AST직렬호출대상?이다.
+
+# HMIR의 기존 정리 증명 명령도 같은 생성 스키마로 검사한다.
+프로젝트 내부 구조체 AST직렬HMIR호출증명의
+    프로젝트 내부 값_kind는 문자열이고,
+    프로젝트 내부 값_file은 문자열이고,
+    프로젝트 내부 값_line은 문자열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_labels는 문자열의 배열이고,
+    프로젝트 내부 값_source_hash는 문자열이고,
+    프로젝트 내부 값_deprecated는 참거짓이다.
+
+프로젝트 내부 구조체 AST직렬HMIR변환증명의
+    프로젝트 내부 값_kind는 문자열이고,
+    프로젝트 내부 값_file은 문자열이고,
+    프로젝트 내부 값_line은 문자열이고,
+    프로젝트 내부 값_column은 문자열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_source_hash는 문자열이다.
+
+프로젝트 내부 구조체 AST직렬HMIR숫자증명의
+    프로젝트 내부 값_kind는 문자열이고,
+    프로젝트 내부 값_file은 문자열이고,
+    프로젝트 내부 값_line은 문자열이고,
+    프로젝트 내부 값_column은 문자열이고,
+    프로젝트 내부 값_end_line은 문자열이고,
+    프로젝트 내부 값_end_column은 문자열이고,
+    프로젝트 내부 값_actual은 문자열이고,
+    프로젝트 내부 값_target은 문자열이고,
+    프로젝트 내부 값_tokens는 문자열이고,
+    프로젝트 내부 값_source_hash는 문자열이다.
+
+프로젝트 내부 구조체 AST직렬추가_FunctionDef의
+    프로젝트 내부 값_emit_name은 문자열?이고,
+    프로젝트 내부 값_귀속은 AST직렬모듈귀속?이고,
+    프로젝트 내부 값_class_owner는 문자열?이고,
+    프로젝트 내부 값_diagnostic_source_path는 문자열?이고,
+    프로젝트 내부 값_method_of는 문자열?이고,
+    프로젝트 내부 값_body는 AST파서문장줄의 배열?이고,
+    프로젝트 내부 값_body_inspection은 AST직렬본문사실?이고,
+    프로젝트 내부 값_body_warnings는 문자열의 배열?이고,
+    프로젝트 내부 값_optimization_body는 AST파서문장줄의 배열?이고,
+    프로젝트 내부 값_compiler_closure_hoisted는 참거짓?이고,
+    프로젝트 내부 값_compiler_generic_specialization은 참거짓?이고,
+    프로젝트 내부 값_specialization_parameters는 문자열의 배열?이고,
+    프로젝트 내부 값_specialization_arguments는 문자열의 배열?이고,
+    프로젝트 내부 값_specialization_constraints는 AST파서타입제약의 배열?이다.
+
+프로젝트 내부 구조체 AST직렬추가_GlobalDefine의
+    프로젝트 내부 값_global_emit_name은 문자열?이고,
+    프로젝트 내부 값_귀속은 AST직렬모듈귀속?이다.
+
+프로젝트 내부 구조체 AST직렬추가_CallExpr의
+    프로젝트 내부 값_class_construct는 참거짓?이다.
+
+프로젝트 내부 구조체 AST직렬추가_StructDef의
+    프로젝트 내부 값_generic_base는 문자열?이고,
+    프로젝트 내부 값_generic_arguments는 문자열의 배열?이고,
+    프로젝트 내부 값_specialization_parameters는 문자열의 배열?이고,
+    프로젝트 내부 값_specialization_arguments는 문자열의 배열?이고,
+    프로젝트 내부 값_specialization_constraints는 AST파서타입제약의 배열?이고,
+    프로젝트 내부 값_diagnostic_source_path는 문자열?이고,
+    프로젝트 내부 값_compiler_ui_requires_body_replay는 참거짓?이고,
+    프로젝트 내부 값_귀속은 AST직렬모듈귀속?이고,
+    프로젝트 내부 값_payload_enum은 AST파서노드?이고,
+    프로젝트 내부 값_class_owner는 문자열?이고,
+    프로젝트 내부 값_class_handle은 참거짓?이고,
+    프로젝트 내부 값_class_shareable는 참거짓?이고,
+    프로젝트 내부 값_class_field_names는 문자열의 배열?이고,
+    프로젝트 내부 값_class_field_defaults는 AST파서노드?의 배열?이고,
+    프로젝트 내부 값_class_field_weak는 참거짓의 배열?이다.
+
+프로젝트 내부 구조체 AST직렬추가_ModifierDef의
+    프로젝트 내부 값_귀속은 AST직렬모듈귀속?이다.
+
+프로젝트 내부 구조체 AST직렬추가_SurfaceScreenDef의
+    프로젝트 내부 값_compiler_ui_requires_body_replay는 참거짓?이고,
+    프로젝트 내부 값_귀속은 AST직렬모듈귀속?이다.
+
+프로젝트 내부 구조체 AST직렬추가_SurfaceInheritDef의
+    프로젝트 내부 값_귀속은 AST직렬모듈귀속?이고,
+    프로젝트 내부 값_declaring_module는 문자열?이다.
+
+프로젝트 내부 구조체 AST직렬추가_SurfaceDisplayFunctionDef의
+    프로젝트 내부 값_귀속은 AST직렬모듈귀속?이고,
+    프로젝트 내부 값_declaring_module는 문자열?이다.
+
+프로젝트 내부 구조체 AST직렬추가_SurfaceWindowFunctionDef의
+    프로젝트 내부 값_귀속은 AST직렬모듈귀속?이다.
+
+프로젝트 내부 구조체 AST직렬추가_BlockModifierDef의
+    프로젝트 내부 값_귀속은 AST직렬모듈귀속?이다.
+
+프로젝트 내부 구조체 AST직렬추가_LoopModifierDef의
+    프로젝트 내부 값_귀속은 AST직렬모듈귀속?이다.
+
+프로젝트 내부 구조체 AST직렬추가_FunctionModifierDef의
+    프로젝트 내부 값_귀속은 AST직렬모듈귀속?이다.
+
+프로젝트 내부 구조체 AST직렬추가_StorageModifierDef의
+    프로젝트 내부 값_귀속은 AST직렬모듈귀속?이고,
+    프로젝트 내부 값_registry_phrase는 문자열?이다.
+
+프로젝트 내부 구조체 AST직렬추가_TraitDef의
+    프로젝트 내부 값_귀속은 AST직렬모듈귀속?이다.
+
+프로젝트 내부 구조체 AST직렬추가_EnumDef의
+    프로젝트 내부 값_귀속은 AST직렬모듈귀속?이다.
+
+프로젝트 내부 구조체 AST직렬추가_ExprStmt의
+    프로젝트 내부 값_귀속은 AST직렬모듈귀속?이다.
+
+프로젝트 내부 구조체 AST직렬추가_StructFieldMetadata의
+    프로젝트 내부 값_line은 AST파서정수원문?이고,
+    프로젝트 내부 값_mutability는 문자열?이고,
+    프로젝트 내부 값_storage_phrase는 문자열?이고,
+    프로젝트 내부 값_storage_type는 문자열?이고,
+    프로젝트 내부 값_storage_read는 문자열?이고,
+    프로젝트 내부 값_storage_write는 문자열?이고,
+    프로젝트 내부 값_storage_init는 문자열?이고,
+    프로젝트 내부 값_storage_registry_key는 문자열?이다.
+
+프로젝트 내부 구조체 AST직렬추가_UnsafeBlock의
+    프로젝트 내부 값_귀속은 AST직렬모듈귀속?이다.
+
+# 노드별 payload와 별개인 기존 JSON wrapper의 표현만 정본에 함께 둔다.
+# tuple의 원소 순서/타입은 위 구조체 필드 순서에서 생성한다.
+프로젝트 내부 전역 상수 AST직렬표현모형은 "AST직렬준비기원=map:문자열\nAST직렬포함파일=map:문자열\nAST직렬HMIR메타=map:문자열\nAST파서문장줄=tuple\nAST파서분기=tuple\nAST파서타입제약=tuple\nAST파서호출인자=tuple\nAST파서열거사례=tuple\nAST파서훅=tuple\nAST파서문장경고=tuple\nAST파서문자경고=tuple\nAST파서고유조합=tuple\nAST파서정수원문=raw:integer\nAST파서실수원문=raw:float\nAST파서문자지도=map:문자열\nAST파서노드지도=map:AST파서노드\nAST파서식인자=union:AST파서노드:AST파서호출인자"이고, 문자열이다.

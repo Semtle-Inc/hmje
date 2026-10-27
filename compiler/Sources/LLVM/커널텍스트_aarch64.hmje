@@ -1364,6 +1364,9 @@
 # emit_aarch64_limine_kernel_llvm_ir가 지우는 선언 줄
 함수 aarch64커널제거줄인가은 (줄: 문자열)를 받아
     상수 다듬은줄은 문자열다듬기(줄)이고, 문자열이다.
+    # 숫자 진단이 추가한 선언은 커널 런타임의 HMJE 정의와 중복된다.
+    만약 다듬은줄이 "declare i64 @hmje_arch_syscall3(i64, i64, i64, i64)"이면
+        참을 참거짓으로 반환한다.
     만약 다듬은줄이 "declare i64 @hmje_arch_copy_to_user(i64, i64, i64)"이면
         참을 참거짓으로 반환한다.
     만약 다듬은줄이 "declare i64 @hmje_arch_copy_from_user(i64, i64, i64)"이면

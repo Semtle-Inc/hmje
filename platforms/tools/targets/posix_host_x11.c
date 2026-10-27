@@ -3,16 +3,18 @@
 #define _GNU_SOURCE
 #define _POSIX_C_SOURCE 200809L
 #include <X11/Xlib.h>
+#include <X11/XKBlib.h>
 #include <X11/Xatom.h>
 #include <X11/keysym.h>
 #include <X11/Xutil.h>
+#include <X11/Xresource.h>
 #include <stdint.h>
+#include "device_scale.h"
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
 #include <locale.h>
 #include <time.h>
-#include <ucontext.h>
 #include <wchar.h>
 #include <sys/socket.h>
 #include <sys/un.h>
@@ -26,11 +28,13 @@
 #include <arpa/inet.h>
 #include "pointer_input.h"
 #include "text_input_control.h"
-#include "guarded_stack.h"
+#include "posix_host_ime_policy.h"
 
 typedef int64_t i64;
 typedef uint64_t u64;
 #include "window_persist.h"
+#include "window_core.h"
+#include "window_close_reason.h"
 typedef struct DropRecord {
     struct DropRecord *next;
     size_t length;
@@ -38,16 +42,27 @@ typedef struct DropRecord {
 } DropRecord;
 #define KIND(n) ((u64)(n) << 56)
 #define ENOSYS_ (-38LL)
+i64 hmje_posix_ui_window(i64 operation, i64 a, i64 b);
 static Display *display;
+/* Integer surface scale, fixed for the process (see x11_pick_scale). Windows and
+ * the surface are in X pixels (= physical pixels); this is what HmjeUI divides by. */
+static u64 host_scale = 1;
+static u64 host_scale_fixed = 65536;
 static Atom wm_delete;
 static u64 pending_activation_id;
 static XIM xim;
+#include "accessibility_snapshot.h"
+
 typedef struct XWindowState {
     struct XWindowState *next;
-    struct XWindowState *opener;
+    AxSnapshot *ax_snapshot;
+    AxQueue ax_queue;
+    u64 close_reason;
     u64 id;
     Window w_window;
     GC w_gc;
+    Pixmap w_backing;
+    unsigned w_backing_width, w_backing_height;
     XIC w_xic;
     unsigned w_width, w_height;
     uint32_t *w_pixels;
@@ -69,18 +84,17 @@ typedef struct XWindowState {
     Atom w_drag_data_type;
     uint32_t w_preedit[256];
     unsigned w_preedit_count, w_preedit_caret;
-    ucontext_t context;
-    HmjeGuardedStack stack;
-    void *(*entry)(void *);
-    void *argument;
-    int state; /* 0=main/new, 1=running, 2=waiting, 3=parked, 4=dead */
-    uint64_t deadline_ms;
 } XWindowState;
 static XWindowState *find_id(u64 id);
 static XWindowState main_state;
 static XWindowState *active = &main_state, *window_states;
+static u64 g_window_core[HMJE_WINDOW_CORE_WORDS];
+static const hmje_window_primitive *window_primitives(void);
+static void window_core_ensure(void) {
+    (void)hmje_window_core_init((uintptr_t)g_window_core, (uintptr_t)window_primitives());
+}
 static u64 next_window_id = 1;
-static int window_events_aware, quit_requested;
+static int window_events_aware, quit_requested, close_reason_events;
 static u64 last_window_policy = 1;
 static Window selection_window;
 static Atom clipboard_atom, primary_atom, utf8_atom, targets_atom, selection_property;
@@ -117,17 +131,122 @@ static XWindowState *find_window(Window xid) {
         if (state->w_window == xid) return state;
     return NULL;
 }
+/* V2 exposes a rounded integer scale; V4 exposes exact 16.16 density.
+ * Native pixel coordinates stay physical. RESOURCE_MANAGER changes notify all
+ * windows even when their pixel size is unchanged. GDK_SCALE stays integer. */
+static u64 scale_from_integer_text(const char *text) {
+    if (!text) return 0;
+    u64 value = 0; int digits = 0;
+    while (*text >= '0' && *text <= '9') {
+        value = value * 10 + (u64)(*text++ - '0');
+        if (++digits > 6) return 0;
+    }
+    return digits && !*text && value >= 1 && value <= 4 ? value : 0;
+}
+/* Xft.dpi and HMJE_LINUX_SCALE preserve decimal device density in v4.
+ * GDK_SCALE keeps its documented integer meaning. Conversion here is ABI glue;
+ * logical geometry, raster sizes and scroll phase policy belong to HmjeUI. */
+static u64 fixed_from_text(const char *text, int dpi) {
+    if (!text || !*text) return 0;
+    const char *scan = text;
+    while (*scan == ' ' || *scan == '\t') scan++;
+    int digits = 0;
+    while (*scan >= '0' && *scan <= '9') { scan++; if (++digits > 6) return 0; }
+    if (!digits) return 0;
+    if (*scan == '.') {
+        scan++;
+        if (*scan < '0' || *scan > '9') return 0;
+        while (*scan >= '0' && *scan <= '9') scan++;
+    }
+    while (*scan == ' ' || *scan == '\t' || *scan == '\n') scan++;
+    if (*scan) return 0;
+    char *end = NULL;
+    double v = strtod(text, &end);
+    if (end == text) return 0;
+    while (*end == ' ' || *end == '\t' || *end == '\n') end++;
+    if (*end || !(v > 0.0 && v <= 999999.0)) return 0;
+    if (dpi) v /= 96.0;
+    else if (v < 1.0 || v > 4.0) return 0;
+    if (v < 1.0) v = 1.0;
+    if (v > 4.0) v = 4.0;
+    return (u64)(v * 65536.0 + 0.5);
+}
+static u64 x11_pick_scale_fixed(const char *override, const char *gdk, const char *xft_dpi) {
+    u64 scale = fixed_from_text(override, 0);
+    if (!scale) scale = scale_from_integer_text(gdk) * 65536;
+    if (!scale) scale = fixed_from_text(xft_dpi, 1);
+    return scale ? scale : 65536;
+}
+#ifdef HMJE_X11_TEST
+static u64 x11_pick_scale(const char *override, const char *gdk, const char *xft_dpi) {
+    return (x11_pick_scale_fixed(override, gdk, xft_dpi) + 32768) / 65536;
+}
+#endif
+static u64 resolve_host_scale_fixed(Display *connection) {
+    const char *override = getenv("HMJE_LINUX_SCALE"), *gdk = getenv("GDK_SCALE");
+    if (override && *override && !fixed_from_text(override, 0))
+        fprintf(stderr, "hmje-linux-gui: ignoring HMJE_LINUX_SCALE=%s (want 1..4, decimal allowed)\n", override);
+    if (gdk && *gdk && !scale_from_integer_text(gdk))
+        fprintf(stderr, "hmje-linux-gui: ignoring GDK_SCALE=%s (want 1..4)\n", gdk);
+    char dpi_text[32] = "";
+    unsigned char *property = NULL;
+    Atom type = None; int format = 0; unsigned long count = 0, left = 0;
+    XGetWindowProperty(connection, DefaultRootWindow(connection), XA_RESOURCE_MANAGER,
+                       0, 262144, False, XA_STRING, &type, &format, &count, &left, &property);
+    char *resources = type == XA_STRING && format == 8 ? (char *)property : NULL;
+    if (resources) {
+        XrmInitialize();
+        XrmDatabase database = XrmGetStringDatabase(resources);
+        if (database) {
+            char *type = NULL; XrmValue value = {0, NULL};
+            if (XrmGetResource(database, "Xft.dpi", "Xft.Dpi", &type, &value) &&
+                type && !strcmp(type, "String") && value.addr && value.size > 0 &&
+                value.size < sizeof(dpi_text)) {
+                memcpy(dpi_text, value.addr, value.size);
+                dpi_text[sizeof(dpi_text) - 1] = 0;
+            }
+            XrmDestroyDatabase(database);
+        }
+    }
+    if (property) XFree(property);
+    return x11_pick_scale_fixed(override, gdk, dpi_text);
+}
+#ifdef HMJE_X11_TEST
+u64 hmje_posix_test_window_id(void) { return (u64)cur_window; }
+u64 hmje_posix_test_pick_scale_fixed(const char *override, const char *gdk, const char *xft_dpi) {
+    return x11_pick_scale_fixed(override, gdk, xft_dpi);
+}
+u64 hmje_posix_test_pick_scale(const char *override, const char *gdk, const char *xft_dpi) {
+    return x11_pick_scale(override, gdk, xft_dpi);
+}
+#endif
+/* Window sizes cross the host ABI and the persisted frame in points (the macOS
+ * unit); X windows, the surface and pointer events are in pixels. */
+static unsigned points_to_pixels(u64 points) {
+    if (points > 16384) return 16385; /* reject oversized ABI dimensions before multiplying */
+    return (unsigned)((points * host_scale_fixed + 32768) / 65536);
+}
+static int pixels_to_points(int device) {
+    return device <= 0 ? device : (int)hmje_device_point_extent((u64)device, host_scale_fixed);
+}
 static int ensure_display(void) {
     if (display) return 1;
     setlocale(LC_CTYPE, ""); XSetLocaleModifiers("");
     display = XOpenDisplay(NULL);
-    if (!display) { fprintf(stderr, "hmje-linux-gui: cannot open DISPLAY\n"); return 0; }
+    if (!display) { fprintf(stderr, "hmje-linux-gui: 디스플레이(DISPLAY)를 열 수 없습니다. X 서버가 켜져 있는지 확인하세요\n"); return 0; }
+    /* Repeats are KeyPress, not synthetic KeyRelease/KeyPress pairs. HMJE
+     * owns the pressed/consumed state until the actual physical release. */
+    Bool detectable = False;
+    (void)XkbSetDetectableAutoRepeat(display, True, &detectable);
     int screen = DefaultScreen(display);
     Visual *visual = DefaultVisual(display, screen);
     if (DefaultDepth(display, screen) != 24 || visual->red_mask != 0xff0000 ||
         visual->green_mask != 0x00ff00 || visual->blue_mask != 0x0000ff) {
-        fprintf(stderr, "hmje-linux-gui: XRGB8888 TrueColor visual required\n"); return 0;
+        fprintf(stderr, "hmje-linux-gui: XRGB8888 TrueColor 시각 정보가 필요합니다\n"); return 0;
     }
+    host_scale_fixed = resolve_host_scale_fixed(display);
+    host_scale = (host_scale_fixed + 32768) / 65536;
+    XSelectInput(display, DefaultRootWindow(display), PropertyChangeMask);
     wm_delete = XInternAtom(display, "WM_DELETE_WINDOW", False);
     clipboard_atom = XInternAtom(display, "CLIPBOARD", False);
     primary_atom = XA_PRIMARY;
@@ -218,13 +337,24 @@ static void push(u64 event) {
     if (next != event_tail) { events[event_head] = event; event_head = next; }
 }
 static u64 pop(void) {
+    active->close_reason = 0;
     if (event_head == event_tail) return 0;
-    u64 event = events[event_tail]; event_tail = (event_tail + 1) % 1024; return event;
+    u64 event = events[event_tail]; event_tail = (event_tail + 1) % 1024; return hmje_window_close_decode(event, &active->close_reason, close_reason_events);
 }
 static void resize_surface(unsigned w, unsigned h) {
     if (!w || !h || w > 16384 || h > 16384 || (w == cur_width && h == cur_height && pixels)) return;
     uint32_t *next = calloc((size_t)w * h, 4);
     if (!next) return;
+    /* Resize is an input notification, not a completed application frame.
+     * Expose can arrive before the CPU renderer finishes its next frame. Keep
+     * the last image visible at the new extent instead of presenting zeroes. */
+    if (pixels && cur_width && cur_height) {
+        for (unsigned y = 0; y < h; ++y) {
+            size_t source_y = (uint64_t)y * cur_height / h;
+            for (unsigned x = 0; x < w; ++x)
+                next[(size_t)y * w + x] = pixels[source_y * cur_width + (uint64_t)x * cur_width / w];
+        }
+    }
     free(pixels); pixels = next; cur_width = w; cur_height = h; resize_pending = 1;
 }
 static void preedit_start(XIM im, XPointer client, XPointer call);
@@ -240,11 +370,12 @@ static void set_window_title(Window target, const char *value) {
                     (const unsigned char *)value, (int)strlen(value));
 }
 static int ensure_window(void) {
+    window_core_ensure();
     if (cur_window) return 1;
     if (!ensure_display()) return 0;
     int screen = DefaultScreen(display);
-    if (!cur_width) cur_width = 1180;
-    if (!cur_height) cur_height = 860;
+    if (!cur_width) cur_width = points_to_pixels(1180);
+    if (!cur_height) cur_height = points_to_pixels(860);
     cur_window = XCreateSimpleWindow(display, RootWindow(display, screen), 0, 0,
                                   cur_width, cur_height, 0, 0, 0);
     if (!cur_window) return 0;
@@ -283,23 +414,44 @@ static int ensure_window(void) {
         active->next = window_states; window_states = active; active->linked = 1;
     }
     if (active == &main_state) {
+        (void)hmje_window_core_bind_root((uintptr_t)g_window_core, active->id);
         hmje_persist_record *saved = hmje_persist_bind(active->id, "__main__", 8, "", 0, 0);
         if (saved && saved->has_frame) {
             active->had_saved_frame = 1;
             XMoveResizeWindow(display, cur_window, saved->x, saved->y,
-                              (unsigned)saved->width, (unsigned)saved->height);
-            resize_surface((unsigned)saved->width, (unsigned)saved->height);
+                              points_to_pixels((u64)saved->width), points_to_pixels((u64)saved->height));
+            resize_surface(points_to_pixels((u64)saved->width), points_to_pixels((u64)saved->height));
         }
     }
     return 1;
 }
-static void present(void) {
-    if (!cur_window || !pixels) return;
+/* The server can apply a resize after poll returns, while the application is
+ * drawing. Its background must already contain a completed frame: waiting for
+ * the next Expose leaves the server-cleared window black during that draw. */
+static int prepare_backing_frame(void) {
+    if (!cur_window || !pixels) return 0;
+    Pixmap previous = active->w_backing, next = previous;
+    if (!next || active->w_backing_width != cur_width || active->w_backing_height != cur_height)
+        next = XCreatePixmap(display, cur_window, cur_width, cur_height, 24);
+    if (!next) return 0;
     XImage *image = XCreateImage(display, DefaultVisual(display, DefaultScreen(display)),
         24, ZPixmap, 0, (char *)pixels, cur_width, cur_height, 32, (int)cur_width * 4);
-    if (!image) return;
-    XPutImage(display, cur_window, gc, image, 0, 0, 0, 0, cur_width, cur_height);
-    image->data = NULL; XDestroyImage(image); XFlush(display);
+    if (!image) { if (next != previous) XFreePixmap(display, next); return 0; }
+    XPutImage(display, next, gc, image, 0, 0, 0, 0, cur_width, cur_height);
+    image->data = NULL; XDestroyImage(image);
+    if (next != previous) {
+        XSetWindowBackgroundPixmap(display, cur_window, next);
+        if (previous) XFreePixmap(display, previous);
+        active->w_backing = next;
+        active->w_backing_width = cur_width; active->w_backing_height = cur_height;
+    }
+    return 1;
+}
+static void present(void) {
+    if (!prepare_backing_frame()) return;
+    XCopyArea(display, active->w_backing, cur_window, gc, 0, 0,
+              cur_width, cur_height, 0, 0);
+    XFlush(display);
 }
 static void emit_preedit(void) {
     for (unsigned i = 0; i < active->w_preedit_count; i++)
@@ -691,12 +843,95 @@ static void pointer_sample(unsigned phase, int x, int y, unsigned button, int sx
         (phase == HMJE_POINTER_PHASE_SCROLL ? HMJE_POINTER_CAP_SCROLL : 0);
     hmje_pointer_ring_push(&pointers, record);
 }
+#include "linux_accessibility.inc"
+
 static void url_pump(void);
+static unsigned x11_key_scan(XKeyEvent *key, KeySym sym) {
+    unsigned scan = key->keycode >= 8 ? key->keycode - 8 : key->keycode;
+    if (sym == XK_Tab || sym == XK_ISO_Left_Tab) scan = 15;
+    else if (sym == XK_Return || sym == XK_KP_Enter) scan = 28;
+    else if (sym == XK_BackSpace) scan = 14;
+    else if (sym == XK_Escape) scan = 1;
+    else if (sym == XK_Home) scan = 71;
+    else if (sym == XK_End) scan = 79;
+    else if (sym == XK_Left) scan = 75;
+    else if (sym == XK_Right) scan = 77;
+    else if (sym == XK_Up) scan = 72;
+    else if (sym == XK_Down) scan = 80;
+    else if (sym == XK_Page_Up) scan = 73;
+    else if (sym == XK_Page_Down) scan = 81;
+    else if (sym == XK_Insert) scan = 82;
+    else if (sym == XK_Delete) scan = 83;
+    else if (sym == XK_Control_L || sym == XK_Control_R) scan = 29;
+    else if (sym == XK_Alt_L || sym == XK_Alt_R || sym == XK_ISO_Level3_Shift) scan = 56;
+    else if (sym == XK_Super_L || sym == XK_Super_R) scan = 91;
+    else if (scan > 88) scan = 0;
+    return scan;
+}
+static u64 x11_key_modifiers(unsigned state) {
+    u64 mods = (1ULL << 22) | (1ULL << 23);
+    if (state & ShiftMask) mods |= 1ULL << 16;
+    if (state & ControlMask) {
+        mods |= 1ULL << 17;
+        if (!(state & (Mod1Mask | Mod5Mask))) mods |= 1ULL << 20;
+    }
+    if (state & (Mod1Mask | Mod5Mask)) mods |= 1ULL << 18;
+    if (state & Mod4Mask) mods |= 1ULL << 19;
+    return mods;
+}
+static void commit_navigation_preedit(void) {
+    uint32_t pending[256];
+    unsigned count = active->w_preedit_count;
+    memcpy(pending, active->w_preedit, count * sizeof(*pending));
+    char *text = xic ? Xutf8ResetIC(xic) : NULL;
+    if (text && *text) push_text(text, (int)strlen(text));
+    else {
+        clear_preedit();
+        for (unsigned i = 0; i < count; i++)
+            push(KIND(4) | pending[i] | (i ? 2097152ULL : 0));
+    }
+    if (text) XFree(text);
+}
+
+#ifdef HMJE_X11_TEST
+void hmje_posix_test_navigation_commit(void) { commit_navigation_preedit(); }
+void hmje_posix_test_navigation_context(XIC context) {
+    XIC previous = xic;
+    xic = context;
+    commit_navigation_preedit();
+    xic = previous;
+}
+#endif
+
 static void pump(void) {
     url_pump();
+    ax_bus_pump();
     if (!display) return;
     while (XPending(display)) {
         XEvent e; XNextEvent(display, &e);
+        if (e.type == PropertyNotify && e.xproperty.window == DefaultRootWindow(display) &&
+            e.xproperty.atom == XA_RESOURCE_MANAGER) {
+            u64 next = resolve_host_scale_fixed(display);
+            if (next != host_scale_fixed) {
+                u64 old = host_scale_fixed;
+                host_scale_fixed = next; host_scale = (next + 32768) / 65536;
+                XWindowState *saved = active;
+                for (XWindowState *w = window_states; w; w = w->next) {
+                    if (!w->w_window || w->closing) continue;
+                    active = w;
+                    unsigned width = points_to_pixels(hmje_device_point_extent(cur_width, old));
+                    unsigned height = points_to_pixels(hmje_device_point_extent(cur_height, old));
+                    if (width && height && width <= 16384 && height <= 16384) {
+                        resize_surface(width, height);
+                        prepare_backing_frame();
+                        XResizeWindow(display, cur_window, width, height);
+                    }
+                    resize_pending = 1;
+                }
+                active = saved; XFlush(display);
+            }
+            continue;
+        }
         if (e.type == MappingNotify) { XRefreshKeyboardMapping(&e.xmapping); continue; }
         if (e.type == SelectionRequest || e.type == SelectionClear ||
             (e.type == SelectionNotify && e.xselection.requestor == selection_window)) {
@@ -716,7 +951,11 @@ static void pump(void) {
         if (e.type == FocusIn) target->key_active = 1;
         if (e.type == FocusOut) target->key_active = 0;
         int was_preedit = target->w_preedit_count > 0;
-        if (XFilterEvent(&e, cur_window)) { active = previous; continue; }
+        KeySym movement = e.type == KeyPress && was_preedit ? XLookupKeysym(&e.xkey, 0) : NoSymbol;
+        int navigation = movement >= XK_Home && movement <= XK_Begin && was_preedit &&
+            hmje_ime_navigation_key(x11_key_scan(&e.xkey, movement), x11_key_modifiers(e.xkey.state), 0);
+        if (navigation) commit_navigation_preedit();
+        if (!navigation && XFilterEvent(&e, cur_window)) { active = previous; continue; }
         switch (e.type) {
         case PropertyNotify:
             if (target->w_drag_incremental && e.xproperty.atom == xdnd_property &&
@@ -729,7 +968,8 @@ static void pump(void) {
         case ConfigureNotify:
             resize_surface((unsigned)e.xconfigure.width, (unsigned)e.xconfigure.height);
             hmje_persist_frame(target->id, e.xconfigure.x, e.xconfigure.y,
-                               e.xconfigure.width, e.xconfigure.height);
+                               pixels_to_points(e.xconfigure.width),
+                               pixels_to_points(e.xconfigure.height));
             break;
         case Expose: if (e.xexpose.count == 0) present(); break;
         case ClientMessage:
@@ -739,7 +979,7 @@ static void pump(void) {
                 e.xclient.message_type == xdnd_drop)
                 xdnd_message(target, &e.xclient);
             else if ((Atom)e.xclient.data.l[0] == wm_delete)
-                push(window_events_aware ? KIND(9) | 1 : KIND(6));
+                push(window_events_aware ? hmje_window_close_event(KIND(9) | 1, WINDOW_CLOSE_REASON_BUTTON) : KIND(6));
             break;
         case FocusIn: target->key_active = 1; if (xic) XSetICFocus(xic); if (window_events_aware) push(KIND(9) | 2); break;
         case FocusOut: target->key_active = 0; if (xic) XUnsetICFocus(xic); if (window_events_aware) push(KIND(9) | 3); break;
@@ -751,10 +991,17 @@ static void pump(void) {
             unsigned b = e.xbutton.button;
             if (b >= 4 && b <= 7) {
                 if (e.type == ButtonPress) {
-                    int sx = b == 6 ? -1 : b == 7 ? 1 : 0;
-                    int sy = b == 4 ? -1 : b == 5 ? 1 : 0;
-                    pointer_sample(HMJE_POINTER_PHASE_SCROLL, e.xbutton.x, e.xbutton.y, 0, sx, sy);
-                    push(KIND(3) | 1 | ((b == 5 || b == 7) ? (1ULL << 55) : 0));
+                    /* Match the AppKit/Windows notch contract: vertical POLL1
+                     * only. A second POLL2 drag delta resets its pending target. */
+                    if (b <= 5) {
+                        push(pointer_event(1, e.xbutton.x, e.xbutton.y, 0, 0));
+                        push(KIND(3) | 1 | (b == 5 ? (1ULL << 55) : 0));
+                    } else {
+                        /* POLL1 has no horizontal axis. One notch is 48 points;
+                         * AppKit signs are positive for seeing left/up. */
+                        pointer_sample(HMJE_POINTER_PHASE_SCROLL, e.xbutton.x, e.xbutton.y,
+                                       0, b == 6 ? 48 : -48, 0);
+                    }
                 }
             } else {
                 unsigned mapped = b == 1 ? 0 : b == 3 ? 1 : b == 2 ? 2 : b;
@@ -771,27 +1018,35 @@ static void pump(void) {
         }
         case KeyPress: case KeyRelease: {
             KeySym sym = XLookupKeysym(&e.xkey, 0);
-            unsigned scan = e.xkey.keycode >= 8 ? e.xkey.keycode - 8 : e.xkey.keycode;
-            if (sym == XK_Tab) scan = 250; else if (sym == XK_Return || sym == XK_KP_Enter) scan = 251;
-            else if (sym == XK_space) scan = 252; else if (sym == XK_comma) scan = 253;
-            else if (sym == XK_Caps_Lock) scan = 254;
-            /* X11's set-1 slash (53) collides with macOS Escape in HmjeUI. */
-            else if (sym == XK_slash) scan = 255;
-            u64 mods = 0; unsigned state = e.xkey.state;
-            if (state & ShiftMask) mods |= 1ULL << 16;
-            if (state & ControlMask) mods |= (1ULL << 17) | (1ULL << 20);
-            if (state & Mod1Mask) mods |= 1ULL << 18;
-            if (state & Mod4Mask) mods |= 1ULL << 19;
+            unsigned scan = x11_key_scan(&e.xkey, sym);
             int down = e.type == KeyPress;
-            if (scan != 251) push((scan & 255) | (down ? 256 : 0) | mods);
-            if (down && !(state & ControlMask)) {
+            unsigned state = e.xkey.state;
+            unsigned changed = 0;
+            if (sym == XK_Shift_L || sym == XK_Shift_R) changed = ShiftMask;
+            else if (sym == XK_Control_L || sym == XK_Control_R) changed = ControlMask;
+            else if (sym == XK_Alt_L || sym == XK_Alt_R) changed = Mod1Mask;
+            else if (sym == XK_ISO_Level3_Shift) changed = Mod5Mask;
+            else if (sym == XK_Super_L || sym == XK_Super_R) changed = Mod4Mask;
+            /* XKeyEvent state precedes this key transition. */
+            state = down ? state | changed : state & ~changed;
+            u64 mods = x11_key_modifiers(state);
+            if (down && window_events_aware && (state & ControlMask) && !(state & (Mod1Mask | Mod4Mask)) && sym == XK_w) {
+                push(hmje_window_close_event(KIND(9) | 1, (state & ShiftMask) ? WINDOW_CLOSE_REASON_WINDOW : WINDOW_CLOSE_REASON_KEY));
+                break;
+            }
+            if (down && window_events_aware && (state & ControlMask) && !(state & (Mod1Mask | Mod4Mask)) && sym == XK_q) {
+                (void)hmje_posix_ui_window(10, 0, 0);
+                break;
+            }
+            if (scan != 28) push((scan & 255) | (down ? 256 : 0) | mods);
+            if (down && !navigation && (!(state & ControlMask) || (state & Mod5Mask))) {
                 char buf[256]; KeySym unused; Status status; int n;
                 if (xic) n = Xutf8LookupString(xic, &e.xkey, buf, sizeof(buf), &unused, &status);
                 else n = XLookupString(&e.xkey, buf, sizeof(buf), &unused, NULL);
                 if (n > 0) push_text(buf, n);
             }
             /* Enter actions can distinguish IME commit from ordinary Return. */
-            if (scan == 251)
+            if (scan == 28)
                 push((scan & 255) | (down ? 256 : 0) | mods |
                      ((down && was_preedit) ? (1ULL << 21) : 0));
             break;
@@ -822,7 +1077,11 @@ i64 hmje_posix_framebuffer_info(i64 address, i64 length) {
     u64 *out = (u64 *)(uintptr_t)address;
     out[0] = cur_width; out[1] = cur_height; out[2] = (u64)cur_width * 4;
     out[3] = 4; out[4] = 1; out[5] = 1;
-    if (length >= 56) { out[6] = 1; return 56; }
+    if (length >= 96) {
+        out[6] = host_scale; out[7] = out[8] = out[9] = out[10] = 0;
+        out[11] = host_scale_fixed; return 96;
+    }
+    if (length >= 56) { out[6] = host_scale; return 56; }
     return 48;
 }
 i64 hmje_posix_framebuffer_blit(i64 address, i64 w, i64 h, i64 pitch, i64 x, i64 y) {
@@ -838,12 +1097,16 @@ i64 hmje_posix_framebuffer_blit(i64 address, i64 w, i64 h, i64 pitch, i64 x, i64
 }
 i64 hmje_posix_framebuffer_present(i64 rects, i64 count) {
     (void)rects; if (!ensure_window()) return ENOSYS_;
-    pump(); if (count <= 0) return 0; present(); return 1;
+    /* A blit/present pair is one frame. Pumping here could replace the just
+     * blitted surface with a resize before it is ever shown. Poll owns input. */
+    if (count <= 0) return 0;
+    present(); return 1;
 }
 i64 hmje_posix_input_poll(void) {
+    active->close_reason = 0;
     if (!ensure_window()) return 0;
     pump(); if (resize_pending) { resize_pending = 0;
-        return (i64)(KIND(5) | (u64)cur_width | ((u64)cur_height << 24) | (1ULL << 48)); }
+        return (i64)(KIND(5) | (u64)cur_width | ((u64)cur_height << 24) | (host_scale << 48)); }
     return (i64)pop();
 }
 i64 hmje_posix_input_poll2(i64 address, i64 length) {
@@ -873,6 +1136,7 @@ i64 hmje_posix_text_input_control2(i64 version, i64 client, i64 flags) {
     return ((u64)flags & HMJE_TEXT_INPUT_SECURE) ? ENOSYS_ : 1;
 }
 i64 hmje_posix_ui_clipboard(i64 operation, i64 address, i64 length) {
+    if (operation == 2) return 3;
     if (operation == 0) {
         if (!ensure_display()) return ENOSYS_;
         unsigned char *text = NULL;
@@ -920,6 +1184,7 @@ i64 hmje_posix_ui_clipboard(i64 operation, i64 address, i64 length) {
 }
 
 i64 hmje_posix_ui_drag_drop(i64 operation, i64 address, i64 capacity) {
+    if (operation == 2) return active->w_window ? 15 : 0;
     if (!ensure_window()) return ENOSYS_;
     DropRecord *head = active->w_drop_head;
     if (operation == 0) return head ? (i64)head->length : 0;
@@ -935,8 +1200,7 @@ i64 hmje_posix_ui_drag_drop(i64 operation, i64 address, i64 capacity) {
     return length;
 }
 
-/* HmjeUI keeps each window's view tree on its own stack. ucontext switches
- * these cooperative stacks on the X11 thread, so Xlib and XIM stay serialized. */
+/* Xlib·XIM과 창 자원은 UI 스레드에 남고 실행 순서는 HMJE 코어가 맡는다. */
 static XWindowState *find_id(u64 id) {
     for (XWindowState *state = window_states; state; state = state->next)
         if (state->id == id) return state;
@@ -945,15 +1209,20 @@ static XWindowState *find_id(u64 id) {
 static unsigned live_count(void) {
     unsigned count = 0;
     for (XWindowState *state = window_states; state; state = state->next)
-        if (state->w_window && state->state != 4) count++;
+        if (state->w_window && !state->closing) count++;
     return count;
 }
 static void destroy_active_window(void) {
+    ax_bus_close(active);
     if (!cur_window) return;
     if (active->w_drag_source)
         xdnd_reply(active->w_drag_source, xdnd_finished, cur_window, 0);
     xdnd_clear_transfer(active);
     if (xic) { XDestroyIC(xic); xic = NULL; }
+    if (active->w_backing) {
+        XFreePixmap(display, active->w_backing); active->w_backing = 0;
+        active->w_backing_width = active->w_backing_height = 0;
+    }
     if (gc) { XFreeGC(display, gc); gc = 0; }
     Window xid = cur_window; cur_window = 0;
     XDestroyWindow(display, xid); XFlush(display);
@@ -968,290 +1237,352 @@ static void destroy_active_window(void) {
     active->w_drop_count = 0;
     close_sent = 1;
 }
-static void reap_dead(void) {
+static void release_window(u64 id) {
+    XWindowState *target = find_id(id);
+    if (!target) return;
+    XWindowState *previous = active;
+    active = target;
+    destroy_active_window();
     XWindowState **link = &window_states;
-    while (*link) {
-        XWindowState *state = *link;
-        if (state != &main_state && state->state == 4) {
-            *link = state->next;
-            hmje_guarded_stack_release(&state->stack); free(state);
-        } else link = &state->next;
-    }
+    while (*link && *link != target) link = &(*link)->next;
+    if (*link) *link = target->next;
+    active = previous == target ? &main_state : previous;
+    if (target == &main_state) memset(target, 0, sizeof(*target));
+    else free(target);
 }
 static void sleep_ms(uint64_t milliseconds) {
     struct timespec delay = {(time_t)(milliseconds / 1000),
                              (long)(milliseconds % 1000) * 1000000L};
     nanosleep(&delay, NULL);
 }
-static void *(*entry_for(u64 address))(void *) {
-    return (void *(*)(void *))(uintptr_t)address;
+static i64 window_primitive_query(i64 a, i64 b) {
+    window_core_ensure();
+    if (b) {
+        i64 result = hmje_window_core_configure((uintptr_t)g_window_core, (u64)b);
+        if (result < 0) return result;
+    }
+    /* QUERY: MULTIPLE | QUITTING */
+    if (((u64)a & 1) != 0) window_events_aware = 1;
+    if (((u64)a & WINDOW_QUERY_CLOSE_REASON_EVENTS) != 0) close_reason_events = 1;
+    return 1 | WINDOW_CAPABILITY_CLOSE_REASON | WINDOW_CAPABILITY_COROUTINES | (quit_requested ? 4 : 0);
 }
-i64 hmje_posix_ui_window(i64 operation, i64 a, i64 b);
-static void fiber_entry(int id) {
-    XWindowState *state = find_id((u64)id);
-    if (!state) abort();
-    active = state;
-    (void)state->entry(state->argument);
-    (void)hmje_posix_ui_window(7, 0, 0);
-    abort();
+
+static i64 window_primitive_contract_version(i64 a, i64 b) {
+    (void)a;
+    (void)b;
+    return WINDOW_CONTRACT_VERSION;
+}
+
+static i64 window_primitive_close_reason(i64 a, i64 b) {
+    (void)a;
+    (void)b;
+    return (i64)active->close_reason;
+}
+
+static i64 window_primitive_open(i64 a, i64 b) {
+    window_core_ensure();
+    i64 valid = hmje_window_core_validate_open((uintptr_t)g_window_core, (u64)a, (u64)b);
+    if (valid < 0) return valid;
+    if (!ensure_display()) return ENOSYS_;
+    const u64 *descriptor = (const u64 *)(uintptr_t)a;
+    if (points_to_pixels(descriptor[1]) > 16384 || points_to_pixels(descriptor[2]) > 16384 ||
+        descriptor[6] > 4096 || (descriptor[6] && !descriptor[5])) return -22;
+    XWindowState *opener = active;
+    XWindowState *child = calloc(1, sizeof(*child));
+    if (!child) return -12;
+    child->id = next_window_id++;
+    child->w_width = points_to_pixels(descriptor[1] ? descriptor[1] : 1180);
+    child->w_height = points_to_pixels(descriptor[2] ? descriptor[2] : 860);
+    child->w_title = calloc((size_t)descriptor[6] + 1, 1);
+    if (!child->w_title) { free(child); return -12; }
+    if (descriptor[6]) memcpy(child->w_title, (void *)(uintptr_t)descriptor[5], (size_t)descriptor[6]);
+    active = child;
+    if (!ensure_window()) { active = opener; free(child->w_title); free(child); return ENOSYS_; }
+    if ((descriptor[9] & 1) != 0)
+        XMoveWindow(display, cur_window, (int)(i64)descriptor[3], (int)(i64)descriptor[4]);
+    active = opener;
+    return hmje_window_core_open((uintptr_t)g_window_core, child->id, (uintptr_t)descriptor);
+}
+
+static i64 window_primitive_close(i64 a, i64 b) {
+    (void)b;
+    /* CLOSE */
+    XWindowState *target = a ? find_id((u64)a) : active;
+    if (!target || !target->w_window) return -2;
+    if (!target->closing) {
+        XWindowAttributes frame;
+        if (XGetWindowAttributes(display, target->w_window, &frame))
+            hmje_persist_frame(target->id, frame.x, frame.y,
+                               pixels_to_points(frame.width), pixels_to_points(frame.height));
+        hmje_persist_close(target->id, quit_requested);
+        target->closing = 1;
+        XUnmapWindow(display, target->w_window);
+        XWindowState *previous = active; active = target;
+        push(KIND(9) | 4); active = previous;
+    }
+    return 0;
+}
+
+static i64 window_primitive_current(i64 a, i64 b) {
+    (void)a;
+    (void)b;
+    return active->w_window ? (i64)active->id : 0; /* CURRENT */
+}
+
+static i64 window_primitive_policy(i64 a, i64 b) {
+    (void)b;
+    /* POLICY */
+    u64 previous = last_window_policy;
+    if (a == 1 || a == 2) last_window_policy = (u64)a;
+    return (i64)previous;
+}
+
+static i64 window_primitive_count(i64 a, i64 b) {
+    (void)a;
+    (void)b;
+    return (i64)live_count();
+}
+
+static i64 window_primitive_activate(i64 a, i64 b) {
+    (void)b;
+    /* ACTIVATE */
+    XWindowState *target = find_id((u64)a);
+    if (!target || !target->w_window || target->closing) return -2;
+    pending_activation_id = target->id;
+    XMapRaised(display, target->w_window);
+    XFlush(display); return 0;
+}
+
+static i64 window_primitive_set_title(i64 a, i64 b) {
+    /* SET_TITLE */
+    XWindowState *target = find_id((u64)a);
+    if (!target || !target->w_window || target->closing || !b) return -22;
+    const u64 *value = (const u64 *)(uintptr_t)b;
+    if (value[1] > 4096 || (value[1] && !value[0])) return -22;
+    char *copy = calloc((size_t)value[1] + 1, 1);
+    if (!copy) return -12;
+    if (value[1]) memcpy(copy, (const void *)(uintptr_t)value[0], (size_t)value[1]);
+    free(target->w_title);
+    target->w_title = copy;
+    set_window_title(target->w_window, copy);
+    XFlush(display);
+    return 0;
+}
+
+static i64 window_primitive_app_state(i64 a, i64 b) {
+    (void)a;
+    (void)b;
+    /* APP_STATE */
+    if (!display || !live_count()) return 3;
+    Window focused = None;
+    int revert = 0;
+    XGetInputFocus(display, &focused, &revert);
+    for (XWindowState *state = window_states; state; state = state->next) {
+        if (!state->w_window || state->closing) continue;
+        if (state->w_window == focused) return 1;
+    }
+    return 2;
+}
+
+static i64 window_primitive_is_open(i64 a, i64 b) {
+    (void)b;
+    /* IS_OPEN */
+    XWindowState *target = find_id((u64)a);
+    return target && target->w_window && !target->closing ? 1 : 0;
+}
+
+static i64 window_primitive_window_state(i64 a, i64 b) {
+    (void)b;
+    /* WINDOW_STATE */
+    XWindowState *target = find_id((u64)a);
+    if (!display || !target || !target->w_window || target->closing) return 2;
+    return target->key_active ? 1 : 2;
+}
+
+static i64 window_primitive_fit_content(i64 a, i64 b) {
+    (void)b;
+    /* FIT_CONTENT: EWMH work area excludes panels/taskbars */
+    if (!display || !active->w_window || !a) return -22;
+    const u64 *size = (const u64 *)(uintptr_t)a;
+    if (size[0] > 2 || size[1] > 2) return -22;
+    if (active->had_saved_frame && (size[0] == 2 || size[1] == 2)) return 0;
+    int screen = DefaultScreen(display);
+    long left = 0, top = 0;
+    unsigned work_w = (unsigned)DisplayWidth(display, screen);
+    unsigned work_h = (unsigned)DisplayHeight(display, screen);
+    Atom work_atom = XInternAtom(display, "_NET_WORKAREA", True);
+    if (work_atom != None) {
+        Atom actual; int format; unsigned long count, after; unsigned char *data = NULL;
+        if (XGetWindowProperty(display, RootWindow(display, screen), work_atom, 0, 4, False,
+                               XA_CARDINAL, &actual, &format, &count, &after, &data) == Success &&
+            format == 32 && count >= 4 && data != NULL) {
+            unsigned long *v = (unsigned long *)data;
+            left = (long)v[0]; top = (long)v[1];
+            if (v[2] > 0 && v[2] <= 16384) work_w = (unsigned)v[2];
+            if (v[3] > 0 && v[3] <= 16384) work_h = (unsigned)v[3];
+        }
+        if (data) XFree(data);
+    }
+    unsigned width = cur_width, height = cur_height;
+    if (active == &main_state && size[0] == 2) width = work_w;
+    else if (size[0] != 2 && size[2] > 0) width = points_to_pixels(size[2]);
+    if (active == &main_state && size[1] == 2) height = work_h;
+    else if (size[1] != 2 && size[3] > 0) height = points_to_pixels(size[3]);
+    if (width == 0 || height == 0 || width > 16384 || height > 16384) return -22;
+    XWindowAttributes attributes;
+    XGetWindowAttributes(display, cur_window, &attributes);
+    int x = active == &main_state && !active->had_saved_frame ? (int)(left + ((long)work_w - width) / 2) : attributes.x;
+    int y = active == &main_state && !active->had_saved_frame ? (int)(top + ((long)work_h - height) / 2) : attributes.y;
+    XMoveResizeWindow(display, cur_window, x, y, width, height);
+    hmje_persist_frame(active->id, x, y, pixels_to_points((int)width), pixels_to_points((int)height));
+    XSizeHints hints = {0};
+    if (size[0] != 2 && size[1] != 2) {
+        hints.flags = PMinSize | PMaxSize;
+        hints.min_width = hints.max_width = (int)width;
+        hints.min_height = hints.max_height = (int)height;
+    }
+    XSetWMNormalHints(display, cur_window, &hints);
+    resize_surface(width, height);
+    XFlush(display);
+    return 0;
+}
+
+static i64 window_primitive_bind(i64 a, i64 b) {
+    /* BIND */
+    XWindowState *target = find_id((u64)a);
+    if (!target || !target->w_window || !b) return -22;
+    const u64 *data = (const u64 *)(uintptr_t)b;
+    if (!hmje_policy_persist_bindvalid((uintptr_t)data)) return -22;
+    hmje_persist_record *record = hmje_persist_bind(target->id, (const char *)(uintptr_t)data[0],
+        (size_t)data[1], (const char *)(uintptr_t)data[2], (size_t)data[3], data[4] != 0);
+    if (!record) return -12;
+    if (record->has_frame && record->width > 0 && record->height > 0 &&
+        points_to_pixels((u64)record->width) <= 16384 && points_to_pixels((u64)record->height) <= 16384) {
+        target->had_saved_frame = 1;
+        XMoveResizeWindow(display, target->w_window, record->x, record->y,
+                          points_to_pixels((u64)record->width), points_to_pixels((u64)record->height));
+        XWindowState *previous = active; active = target;
+        resize_surface(points_to_pixels((u64)record->width), points_to_pixels((u64)record->height));
+        active = previous;
+    }
+    if (getenv("HMJE_WINDOW_PERSIST_DEBUG"))
+        fprintf(stderr, "x11-window: frame id=%llu restored=%d %d,%d %dx%d\n",
+                (unsigned long long)target->id, target->had_saved_frame,
+                record->x, record->y, record->width, record->height);
+    return 0;
+}
+
+static i64 window_primitive_restore(i64 a, i64 b) {
+    (void)b;
+    /* RESTORE */
+    if (!a) return -22;
+    const u64 *data = (const u64 *)(uintptr_t)a;
+    if (!hmje_policy_persist_restorevalid((uintptr_t)data)) return -22;
+    return hmje_persist_restore((const char *)(uintptr_t)data[0], (size_t)data[1],
+        (uint32_t)data[2], (char *)(uintptr_t)data[3], (size_t)data[4]);
+}
+
+static i64 window_primitive_finish(i64 a, i64 b) {
+    (void)a; (void)b;
+    window_core_ensure();
+    return hmje_window_core_finish((uintptr_t)g_window_core);
+}
+
+static i64 window_primitive_run(i64 a, i64 b) {
+    (void)a; (void)b;
+    window_core_ensure();
+    return hmje_window_core_run((uintptr_t)g_window_core);
+}
+
+static i64 window_primitive_quit_cancel(i64 a, i64 b) {
+    (void)a;
+    (void)b;
+    quit_requested = 0; return 0; /* QUIT_CANCEL */
+}
+
+static i64 window_primitive_quit(i64 a, i64 b) {
+    (void)a;
+    (void)b;
+    /* QUIT */
+    quit_requested = 1;
+    for (XWindowState *state = window_states; state; state = state->next) {
+        if (!state->w_window) continue;
+        XWindowState *previous = active; active = state;
+        push(hmje_window_close_event(KIND(9) | 1 | 256, WINDOW_CLOSE_REASON_QUIT)); active = previous;
+    }
+    return 0;
+}
+
+static i64 window_primitive_started(i64 a, i64 b) {
+    (void)a;
+    window_core_ensure();
+    return hmje_window_core_await((uintptr_t)g_window_core, 12, 0, (u64)b);
+}
+
+static i64 window_primitive_wait(i64 a, i64 b) {
+    window_core_ensure();
+    return hmje_window_core_await((uintptr_t)g_window_core, 11, (u64)a, (u64)b);
+}
+
+static i64 window_native_select(i64 a, i64 b) {
+    (void)b; active = a ? find_id((u64)a) : &main_state;
+    if (!active) active = &main_state;
+    return 0;
+}
+static i64 window_native_pump(i64 a, i64 b) { (void)a; (void)b; pump(); return 0; }
+static i64 window_native_clock(i64 a, i64 b) { (void)a; (void)b; return (i64)now_ms(); }
+static i64 window_native_input(i64 a, i64 b) {
+    (void)b; XWindowState *w = find_id((u64)a);
+    return w && (w->ax_queue.read != w->ax_queue.write || w->w_event_head != w->w_event_tail ||
+                 w->w_pointers.head != w->w_pointers.tail || w->w_resize_pending);
+}
+static i64 window_native_zero(i64 a, i64 b) { (void)a; (void)b; return 0; }
+static i64 window_native_flags(i64 a, i64 b) {
+    (void)a; (void)b; return (i64)((last_window_policy << 8) | (quit_requested ? 1 : 0));
+}
+static i64 window_native_block(i64 a, i64 b) { (void)b; sleep_ms((u64)a); return 0; }
+static i64 window_native_release(i64 a, i64 b) { (void)b; release_window((u64)a); return 0; }
+
+static const hmje_window_primitive *window_primitives(void) {
+    static const hmje_window_primitive primitives[HMJE_WINDOW_NATIVE_SLOTS] = {
+        [0] = window_primitive_query,
+        [1] = window_primitive_open,
+        [2] = window_primitive_close,
+        [3] = window_primitive_current,
+        [4] = window_primitive_policy,
+        [5] = window_primitive_count,
+        [6] = window_primitive_activate,
+        [7] = window_primitive_finish,
+        [8] = window_primitive_run,
+        [9] = window_primitive_quit_cancel,
+        [10] = window_primitive_quit,
+        [11] = window_primitive_wait,
+        [12] = window_primitive_started,
+        [13] = window_primitive_set_title,
+        [14] = window_primitive_app_state,
+        [15] = window_primitive_is_open,
+        [16] = window_primitive_fit_content,
+        [17] = window_primitive_bind,
+        [18] = window_primitive_restore,
+        [21] = window_primitive_window_state,
+        [22] = window_primitive_contract_version,
+        [23] = window_primitive_close_reason,
+        [24] = hmje_window_frame_start,
+        [25] = window_native_select,
+        [26] = window_native_pump,
+        [27] = window_native_clock,
+        [28] = window_native_input,
+        [29] = window_native_zero,
+        [30] = window_native_zero,
+        [31] = window_native_flags,
+        [32] = window_native_block,
+        [33] = window_native_release,
+        [34] = window_native_zero,
+    };
+    return primitives;
 }
 i64 hmje_posix_ui_window(i64 operation, i64 a, i64 b) {
-    switch (operation) {
-    case 0: /* QUERY: MULTIPLE | QUITTING */
-        if (((u64)a & 1) != 0) window_events_aware = 1;
-        return 1 | (quit_requested ? 4 : 0);
-    case 1: { /* OPEN */
-        if (!a || b < 80) return -22;
-        const u64 *descriptor = (const u64 *)(uintptr_t)a;
-        if (!descriptor[7] || descriptor[1] > 16384 || descriptor[2] > 16384 ||
-            descriptor[6] > 4096 || (descriptor[6] && !descriptor[5])) return -22;
-        XWindowState *opener = active;
-        XWindowState *child = calloc(1, sizeof(*child));
-        if (!child) return -12;
-        child->id = next_window_id++;
-        child->w_width = descriptor[1] ? (unsigned)descriptor[1] : 1180;
-        child->w_height = descriptor[2] ? (unsigned)descriptor[2] : 860;
-        child->w_title = calloc((size_t)descriptor[6] + 1, 1);
-        int stack_error = hmje_guarded_stack_allocate(&child->stack, 8 * 1024 * 1024, 0);
-        if (!child->w_title || stack_error != 0) {
-            free(child->w_title); hmje_guarded_stack_release(&child->stack); free(child);
-            return stack_error != 0 ? -(i64)stack_error : -12;
-        }
-        if (descriptor[6]) memcpy(child->w_title, (void *)(uintptr_t)descriptor[5], (size_t)descriptor[6]);
-        child->entry = entry_for(descriptor[7]);
-        child->argument = (void *)(uintptr_t)descriptor[8];
-        child->opener = opener;
-        active = child;
-        if (!ensure_window()) { active = opener; free(child->w_title); hmje_guarded_stack_release(&child->stack); free(child); return ENOSYS_; }
-        if ((descriptor[9] & 1) != 0)
-            XMoveWindow(display, cur_window, (int)(i64)descriptor[3], (int)(i64)descriptor[4]);
-        getcontext(&child->context);
-        child->context.uc_stack.ss_sp = child->stack.usable;
-        child->context.uc_stack.ss_size = child->stack.usable_size;
-        child->context.uc_link = &main_state.context;
-        makecontext(&child->context, (void (*)(void))fiber_entry, 1, (int)child->id);
-        child->state = 1;
-        opener->state = 3;
-        swapcontext(&opener->context, &child->context);
-        active = opener; opener->state = 1;
-        return (i64)child->id;
-    }
-    case 2: { /* CLOSE */
-        XWindowState *target = a ? find_id((u64)a) : active;
-        if (!target || !target->w_window) return -2;
-        if (!target->closing) {
-            XWindowAttributes frame;
-            if (XGetWindowAttributes(display, target->w_window, &frame))
-                hmje_persist_frame(target->id, frame.x, frame.y, frame.width, frame.height);
-            hmje_persist_close(target->id, quit_requested);
-            target->closing = 1;
-            XUnmapWindow(display, target->w_window);
-            XWindowState *previous = active; active = target;
-            push(KIND(9) | 4); active = previous;
-        }
-        return 0;
-    }
-    case 3: return active->w_window ? (i64)active->id : 0; /* CURRENT */
-    case 4: { /* POLICY */
-        u64 previous = last_window_policy;
-        if (a == 1 || a == 2) last_window_policy = (u64)a;
-        return (i64)previous;
-    }
-    case 5: return (i64)live_count();
-    case 6: { /* ACTIVATE */
-        XWindowState *target = find_id((u64)a);
-        if (!target || !target->w_window || target->closing) return -2;
-        pending_activation_id = target->id;
-        XMapRaised(display, target->w_window);
-        XFlush(display); return 0;
-    }
-    case 13: { /* SET_TITLE */
-        XWindowState *target = find_id((u64)a);
-        if (!target || !target->w_window || target->closing || !b) return -22;
-        const u64 *value = (const u64 *)(uintptr_t)b;
-        if (value[1] > 4096 || (value[1] && !value[0])) return -22;
-        char *copy = calloc((size_t)value[1] + 1, 1);
-        if (!copy) return -12;
-        if (value[1]) memcpy(copy, (const void *)(uintptr_t)value[0], (size_t)value[1]);
-        free(target->w_title);
-        target->w_title = copy;
-        set_window_title(target->w_window, copy);
-        XFlush(display);
-        return 0;
-    }
-    case 14: { /* APP_STATE */
-        if (!display || !live_count()) return 3;
-        Window focused = None;
-        int revert = 0;
-        XGetInputFocus(display, &focused, &revert);
-        for (XWindowState *state = window_states; state; state = state->next) {
-            if (!state->w_window || state->closing) continue;
-            if (state->w_window == focused) return 1;
-        }
-        return 2;
-    }
-    case 15: { /* IS_OPEN */
-        XWindowState *target = find_id((u64)a);
-        return target && target->w_window && !target->closing ? 1 : 0;
-    }
-    case 21: { /* WINDOW_STATE */
-        XWindowState *target = find_id((u64)a);
-        if (!display || !target || !target->w_window || target->closing) return 2;
-        return target->key_active ? 1 : 2;
-    }
-    case 16: { /* FIT_CONTENT: EWMH work area excludes panels/taskbars */
-        if (!display || !active->w_window || !a) return -22;
-        const u64 *size = (const u64 *)(uintptr_t)a;
-        if (size[0] > 2 || size[1] > 2) return -22;
-        if (active->had_saved_frame && (size[0] == 2 || size[1] == 2)) return 0;
-        int screen = DefaultScreen(display);
-        long left = 0, top = 0;
-        unsigned work_w = (unsigned)DisplayWidth(display, screen);
-        unsigned work_h = (unsigned)DisplayHeight(display, screen);
-        Atom work_atom = XInternAtom(display, "_NET_WORKAREA", True);
-        if (work_atom != None) {
-            Atom actual; int format; unsigned long count, after; unsigned char *data = NULL;
-            if (XGetWindowProperty(display, RootWindow(display, screen), work_atom, 0, 4, False,
-                                   XA_CARDINAL, &actual, &format, &count, &after, &data) == Success &&
-                format == 32 && count >= 4 && data != NULL) {
-                unsigned long *v = (unsigned long *)data;
-                left = (long)v[0]; top = (long)v[1];
-                if (v[2] > 0 && v[2] <= 16384) work_w = (unsigned)v[2];
-                if (v[3] > 0 && v[3] <= 16384) work_h = (unsigned)v[3];
-            }
-            if (data) XFree(data);
-        }
-        unsigned width = cur_width, height = cur_height;
-        if (active == &main_state && size[0] == 2) width = work_w;
-        else if (size[0] != 2 && size[2] > 0) width = (unsigned)size[2];
-        if (active == &main_state && size[1] == 2) height = work_h;
-        else if (size[1] != 2 && size[3] > 0) height = (unsigned)size[3];
-        if (width == 0 || height == 0 || width > 16384 || height > 16384) return -22;
-        XWindowAttributes attributes;
-        XGetWindowAttributes(display, cur_window, &attributes);
-        int x = active == &main_state && !active->had_saved_frame ? (int)(left + ((long)work_w - width) / 2) : attributes.x;
-        int y = active == &main_state && !active->had_saved_frame ? (int)(top + ((long)work_h - height) / 2) : attributes.y;
-        XMoveResizeWindow(display, cur_window, x, y, width, height);
-        hmje_persist_frame(active->id, x, y, (int)width, (int)height);
-        XSizeHints hints = {0};
-        if (size[0] != 2 && size[1] != 2) {
-            hints.flags = PMinSize | PMaxSize;
-            hints.min_width = hints.max_width = (int)width;
-            hints.min_height = hints.max_height = (int)height;
-        }
-        XSetWMNormalHints(display, cur_window, &hints);
-        resize_surface(width, height);
-        XFlush(display);
-        return 0;
-    }
-    case 17: { /* BIND */
-        XWindowState *target = find_id((u64)a);
-        if (!target || !target->w_window || !b) return -22;
-        const u64 *data = (const u64 *)(uintptr_t)b;
-        if (!data[0] || !data[1] || data[1] > HMJE_PERSIST_MAX_TEXT || data[3] > HMJE_PERSIST_MAX_TEXT ||
-            (data[3] && !data[2])) return -22;
-        hmje_persist_record *record = hmje_persist_bind(target->id, (const char *)(uintptr_t)data[0],
-            (size_t)data[1], (const char *)(uintptr_t)data[2], (size_t)data[3], data[4] != 0);
-        if (!record) return -12;
-        if (record->has_frame && record->width > 0 && record->height > 0 &&
-            record->width <= 16384 && record->height <= 16384) {
-            target->had_saved_frame = 1;
-            XMoveResizeWindow(display, target->w_window, record->x, record->y,
-                              (unsigned)record->width, (unsigned)record->height);
-            XWindowState *previous = active; active = target;
-            resize_surface((unsigned)record->width, (unsigned)record->height);
-            active = previous;
-        }
-        if (getenv("HMJE_WINDOW_PERSIST_DEBUG"))
-            fprintf(stderr, "x11-window: frame id=%llu restored=%d %d,%d %dx%d\n",
-                    (unsigned long long)target->id, target->had_saved_frame,
-                    record->x, record->y, record->width, record->height);
-        return 0;
-    }
-    case 18: { /* RESTORE */
-        if (!a) return -22;
-        const u64 *data = (const u64 *)(uintptr_t)a;
-        if (!data[0] || !data[1] || data[1] > HMJE_PERSIST_MAX_TEXT || !data[3]) return -22;
-        return hmje_persist_restore((const char *)(uintptr_t)data[0], (size_t)data[1],
-            (uint32_t)data[2], (char *)(uintptr_t)data[3], (size_t)data[4]);
-    }
-    case 7: { /* FINISH */
-        XWindowState *me = active;
-        destroy_active_window();
-        /* The HMJE main-window loop hands remaining window fibers to FINISH.
-         * Keep the process alive after a launcher transfers to a project. */
-        if (me == &main_state) return hmje_posix_ui_window(8, 0, 0);
-        me->state = 4;
-        active = &main_state;
-        swapcontext(&me->context, &main_state.context);
-        abort();
-    }
-    case 8: { /* RUN */
-        if (active != &main_state) return -22;
-        while (live_count()) {
-            pump(); reap_dead();
-            uint64_t now = now_ms();
-            XWindowState *ready = NULL;
-            for (XWindowState *state = window_states; state; state = state->next) {
-                if (state == &main_state || state->state != 2) continue;
-                if (state->deadline_ms <= now || state->w_event_head != state->w_event_tail ||
-                    state->w_resize_pending) { ready = state; break; }
-            }
-            if (!ready) { sleep_ms(1); continue; }
-            ready->state = 1; active = ready;
-            swapcontext(&main_state.context, &ready->context);
-            active = &main_state;
-        }
-        reap_dead(); return 0;
-    }
-    case 9: quit_requested = 0; return 0; /* QUIT_CANCEL */
-    case 10: /* QUIT */
-        quit_requested = 1;
-        for (XWindowState *state = window_states; state; state = state->next) {
-            if (!state->w_window) continue;
-            XWindowState *previous = active; active = state;
-            push(KIND(9) | 1 | 256); active = previous;
-        }
-        return 0;
-    case 12: { /* STARTED */
-        XWindowState *me = active, *opener = me->opener;
-        if (me == &main_state || !opener) return -22;
-        me->opener = NULL; me->state = 2; me->deadline_ms = 0;
-        opener->state = 1; active = opener;
-        swapcontext(&me->context, &opener->context);
-        active = me; return 0;
-    }
-    case 11: { /* WAIT */
-        if (a < 0) return -22;
-        if (active == &main_state) {
-            pump();
-            /* The first window's UI loop owns the main context. Additional
-             * windows must run during its idle waits, not only after FINISH
-             * enters RUN (which would leave them blank until it closes). */
-            uint64_t now = now_ms();
-            XWindowState *ready = NULL;
-            for (XWindowState *state = window_states; state; state = state->next) {
-                if (state == &main_state || state->state != 2) continue;
-                if (state->deadline_ms <= now || state->w_event_head != state->w_event_tail ||
-                    state->w_resize_pending) { ready = state; break; }
-            }
-            if (ready) {
-                ready->state = 1;
-                active = ready;
-                swapcontext(&main_state.context, &ready->context);
-                active = &main_state;
-            } else sleep_ms((uint64_t)a);
-            return 0;
-        }
-        XWindowState *me = active;
-        me->state = 2; me->deadline_ms = now_ms() + (uint64_t)a;
-        active = &main_state;
-        swapcontext(&me->context, &main_state.context);
-        active = me;
-        return (me->w_event_head != me->w_event_tail || me->w_resize_pending ? 4 : 0) | 8;
-    }
-    default: return ENOSYS_;
-    }
+    return hmje_window_dispatch(window_primitives(), HMJE_WINDOW_NATIVE_SLOTS, operation, a, b);
 }
 
 #include "posix_host_x11_url.inc"

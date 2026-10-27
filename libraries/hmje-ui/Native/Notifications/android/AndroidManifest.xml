@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="net.semtle.hmje.ui.notifications">
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <application>
+        <activity android:name="net.semtle.hmje.ui.HmjeNotificationClick"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay"/>
+    </application>
+</manifest>

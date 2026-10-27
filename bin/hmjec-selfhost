@@ -22,6 +22,8 @@ while [ -L "$HMJE_DRIVER" ]; do
 done
 ROOT=$(CDPATH= cd -- "$(dirname -- "$HMJE_DRIVER")/.." && pwd)
 . "$ROOT/bin/hmje-environment.sh"
+hmje_check_toolchain_root
+hmje_reserve_compiler_stack
 # stage0 자산은 플랫폼별로 갈린다. 릴리스 자산 슬롯은 uname으로 고르고,
 # 슬롯이 없으면 Darwin 시절부터 있던 bootstrap/current 심링크로 되돌아간다.
 hmje_bootstrap_slot() {
@@ -73,6 +75,7 @@ MEASURE=0
 NO_CACHE=0
 LIBRARY_ROOT=$TOOLCHAIN_ROOT/library
 MODULE_MAP=
+MODULE_INTERFACE=
 NATIVE_PLAN=
 IOS_SIM=0
 WINDOWS=0
@@ -98,36 +101,50 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 
 usage() {
-    echo 'Native worker limit: --jobs N / -j N (1..64); defaults to min(CPUs, 4).'
-    echo 'Platform libraries: hmjec --platform-libraries lists the bundled libraries; project builds accept --verbose to show where each 의존 라이브러리 resolved.'
-    echo "Shared cache: $HMJE_CACHE_HOME/v1 (override with --cache-dir DIR)."
-    echo "usage: hmjec --project ROOT --artifact NAME --target TARGET -o OUTPUT [--define NAME=VALUE] [--cache-dir DIR] [--no-cache]"
-    echo "additional native targets: user hmir posix-host-hmir limine-hmir app-hmir aarch64-limine-kernel-hmir limine-llvm-ir app-llvm-ir aarch64-llvm-ir aarch64-limine-llvm-ir aarch64-limine-kernel-llvm-ir aarch64-stdapp-llvm-ir aarch64-app-llvm-ir"
-    echo "usage: hmjec-selfhost --target {posix-host-llvm-ir|posix-host-exe|macos-app|macos-launch-agent-pkg|ios-sim-llvm-ir|ios-llvm-ir|ios-sim-app|ios-app|android-llvm-ir|android-exe|android-apk|windows-llvm-ir|windows-exe|llvm-ir|limine-elf64|app-elf64|aarch64-elf64|aarch64-limine-elf64|aarch64-limine-kernel-elf64|aarch64-stdapp-elf64|aarch64-app-elf64} source.hmje|source.hmir -o output [--platform {darwin|linux}] [--target-arch {aarch64|x86_64}] [--os-root DIR] [--ui-root DIR] [--llvm-ir FILE] [--ios-deployment-target VERSION] [--계측] [--캐시끄기]"
+    echo '네이티브 작업 수 제한: --jobs N / -j N (1..64). clang 동시 작업 수의 상한이며 환경변수 HMJE_JOBS=N도 같습니다. 기본값은 min(CPU 수, 32, 가용 RAM 1 GiB당 1)입니다.'
+    echo '디버그 정보: -g 또는 --profile development (HMJE 원문 DWARF, O0, macOS dSYM). 기본은 --profile release입니다.'
+    echo 'macOS 최종 링크(ThinLTO) 스레드 수: 환경변수 HMJE_LINK_THREADS=N (1..64)이 자동 예산을 덮어씁니다. 기본값은 CPU 수와 남은 RAM(바탕 3 GiB + 스레드당 0.625 GiB)으로 정하며, 코어가 4개 이상이면 최소 4개입니다. --계측에서 "계측 링크스레드 N (가용 X GiB)"와 "계측 clang작업 N"으로 실제 값을 봅니다.'
+    echo '플랫폼 라이브러리: hmjec --platform-libraries가 함께 설치된 라이브러리를 보여 줍니다. 프로젝트 빌드에 --verbose를 주면 각 의존 라이브러리를 어디서 가져왔는지 보여 줍니다.'
+    echo "공유 캐시: $HMJE_CACHE_HOME/v1 (--cache-dir DIR로 바꿀 수 있습니다)."
+    echo '환경 점검: hmjec --환경점검 (또는 --doctor)이 clang·개발 패키지·PATH 상태를 한국어로 알려 줍니다.'
+    echo "사용법: hmjec --project ROOT --artifact NAME --target TARGET -o OUTPUT [--define NAME=VALUE] [--cache-dir DIR] [--no-cache]"
+    echo '프로젝트 전용: --define NAME=VALUE는 프로젝트의 외부 구현(C 등)에 전달하는 정의입니다. 단일 소스 빌드에서는 지원하지 않습니다.'
+    echo "그 밖의 네이티브 타깃: user hmir posix-host-hmir limine-hmir app-hmir aarch64-limine-kernel-hmir limine-llvm-ir app-llvm-ir aarch64-llvm-ir aarch64-limine-llvm-ir aarch64-limine-kernel-llvm-ir aarch64-stdapp-llvm-ir aarch64-app-llvm-ir"
+    echo "사용법: hmjec --target {posix-host-llvm-ir|posix-host-exe|macos-app|macos-launch-agent-pkg|ios-sim-llvm-ir|ios-llvm-ir|ios-sim-app|ios-app|android-llvm-ir|android-exe|android-apk|windows-llvm-ir|windows-exe|llvm-ir|limine-elf64|app-elf64|aarch64-elf64|aarch64-limine-elf64|aarch64-limine-kernel-elf64|aarch64-stdapp-elf64|aarch64-app-elf64} source.hmje|source.hmir -o output [--cache-dir DIR] [--platform {darwin|linux}] [--target-arch {aarch64|x86_64}] [--os-root DIR] [--ui-root DIR] [--llvm-ir FILE] [--ios-deployment-target VERSION] [--계측] [--캐시끄기]"
 }
 
+BUILD_PROFILE=
 while [ "$#" -gt 0 ]; do
     case "$1" in
+        -g) BUILD_PROFILE=development; shift ;;
+        --profile)
+            [ "$#" -ge 2 ] || { hmje_error '--profile에는 development 또는 release가 필요합니다'; exit 2; }
+            case "$2" in development|release) ;; *) hmje_error '--profile에는 development 또는 release가 필요합니다'; exit 2 ;; esac
+            BUILD_PROFILE=$2; shift 2 ;;
+        --doctor|--환경점검)
+            hmje_doctor || exit $?
+            exit 0
+            ;;
         --jobs|-j)
-            [ "$#" -ge 2 ] || { echo 'error: --jobs requires a value' >&2; exit 2; }
+            [ "$#" -ge 2 ] || { hmje_error '--jobs에는 값이 필요합니다'; exit 2; }
             HMJE_JOBS=$2; hmje_validate_jobs; export HMJE_JOBS; shift 2 ;;
         --target)
-            [ "$#" -ge 2 ] || { echo "error: --target requires a value" >&2; exit 2; }
+            [ "$#" -ge 2 ] || { hmje_error "--target에는 값이 필요합니다"; exit 2; }
             TARGET=$2
             shift 2
             ;;
         -o|--output)
-            [ "$#" -ge 2 ] || { echo "error: -o requires a value" >&2; exit 2; }
+            [ "$#" -ge 2 ] || { hmje_error "-o에는 값이 필요합니다"; exit 2; }
             OUTPUT=$2
             shift 2
             ;;
         --target-arch)
-            [ "$#" -ge 2 ] || { echo "error: --target-arch requires a value" >&2; exit 2; }
+            [ "$#" -ge 2 ] || { hmje_error "--target-arch에는 값이 필요합니다"; exit 2; }
             TARGET_ARCH=$2
             shift 2
             ;;
         --cache-dir|--cache-root)
-            [ "$#" -ge 2 ] && [ -n "$2" ] || { echo "error: $1 requires a value" >&2; exit 2; }
+            [ "$#" -ge 2 ] && [ -n "$2" ] || { hmje_error "$1에는 값이 필요합니다"; exit 2; }
             CACHE_ROOT=$2
             HMJE_CACHE_ROOT=$CACHE_ROOT
             HMJE_PARSE_CACHE=$CACHE_ROOT/parse
@@ -136,51 +153,55 @@ while [ "$#" -gt 0 ]; do
             shift 2
             ;;
         --platform)
-            [ "$#" -ge 2 ] || { echo "error: --platform requires a value" >&2; exit 2; }
+            [ "$#" -ge 2 ] || { hmje_error "--platform에는 값이 필요합니다"; exit 2; }
             TARGET_OS=$2
             shift 2
             ;;
+        --module-interface)
+            [ "$#" -ge 2 ] || { hmje_error "--module-interface에는 값이 필요합니다"; exit 2; }
+            MODULE_INTERFACE=$2
+            shift 2 ;;
         --module-map)
-            [ "$#" -ge 2 ] || { echo "error: --module-map requires a value" >&2; exit 2; }
+            [ "$#" -ge 2 ] || { hmje_error "--module-map에는 값이 필요합니다"; exit 2; }
             MODULE_MAP=$2
             shift 2
             ;;
         --native-plan)
-            [ "$#" -ge 2 ] || { echo "error: --native-plan requires a value" >&2; exit 2; }
+            [ "$#" -ge 2 ] || { hmje_error "--native-plan에는 값이 필요합니다"; exit 2; }
             NATIVE_PLAN=$2
             shift 2
             ;;
         --library-root)
-            [ "$#" -ge 2 ] && [ -f "$2/Project.hmjep" ] || { echo 'error: invalid library root' >&2; exit 2; }
+            [ "$#" -ge 2 ] && [ -f "$2/Project.hmjep" ] || { hmje_error '--library-root가 올바르지 않습니다(Project.hmjep이 있는 폴더여야 합니다)'; exit 2; }
             LIBRARY_ROOT=$2
             shift 2
             ;;
         --os-root)
-            [ "$#" -ge 2 ] || { echo "error: --os-root requires a value" >&2; exit 2; }
+            [ "$#" -ge 2 ] || { hmje_error "--os-root에는 값이 필요합니다"; exit 2; }
             OS_ROOT=$2
             shift 2
             ;;
         # UI·그래픽 소스를 소유하는 저장소(hmje-ui). 정본 project_paths가 읽는
         # 환경변수와 같은 이름을 쓰므로 옵션은 그 변수로 옮기기만 한다.
         --ui-root)
-            [ "$#" -ge 2 ] || { echo "error: --ui-root requires a value" >&2; exit 2; }
+            [ "$#" -ge 2 ] || { hmje_error "--ui-root에는 값이 필요합니다"; exit 2; }
             HMJE_UI_ROOT=$2
             export HMJE_UI_ROOT
             shift 2
             ;;
         --llvm-ir)
-            [ "$#" -ge 2 ] || { echo "error: --llvm-ir requires a value" >&2; exit 2; }
+            [ "$#" -ge 2 ] || { hmje_error "--llvm-ir에는 값이 필요합니다"; exit 2; }
             LLVM_IR=$2
             shift 2
             ;;
         --android-min-sdk)
-            [ "$#" -ge 2 ] || { echo 'error: --android-min-sdk requires a value' >&2; exit 2; }
+            [ "$#" -ge 2 ] || { hmje_error '--android-min-sdk에는 값이 필요합니다'; exit 2; }
             HMJE_ANDROID_MIN_SDK=$2
             export HMJE_ANDROID_MIN_SDK
             shift 2
             ;;
         --ios-deployment-target)
-            [ "$#" -ge 2 ] || { echo "error: --ios-deployment-target requires a value" >&2; exit 2; }
+            [ "$#" -ge 2 ] || { hmje_error "--ios-deployment-target에는 값이 필요합니다"; exit 2; }
             IOS_DEPLOYMENT=$2
             shift 2
             ;;
@@ -216,11 +237,11 @@ while [ "$#" -gt 0 ]; do
             exit 0
             ;;
         --*)
-            echo "error: unsupported self-hosted option: $1" >&2
+            hmje_error "지원하지 않는 옵션입니다: $1 (hmjec --help)"
             exit 2
             ;;
         *)
-            [ -z "$SOURCE" ] || { echo "error: multiple source files are not supported" >&2; exit 2; }
+            [ -z "$SOURCE" ] || { hmje_error "소스 파일은 하나만 지정할 수 있습니다"; exit 2; }
             SOURCE=$1
             shift
             ;;
@@ -241,7 +262,7 @@ fi
 case "$TARGET_ARCH" in
     ""|aarch64|x86_64) ;;
     arm64) TARGET_ARCH=aarch64 ;;
-    *) echo "error: unsupported --target-arch: $TARGET_ARCH" >&2; exit 2 ;;
+    *) hmje_error "지원하지 않는 --target-arch입니다: $TARGET_ARCH (aarch64 또는 x86_64)"; exit 2 ;;
 esac
 # IR aliases select the same lowering policy as their executable counterpart.
 case "$TARGET" in
@@ -263,10 +284,14 @@ case "$TARGET" in
         OUTPUT=$USER_WORK/program ;;
 esac
 [ -z "${HMJE_JOBS+x}" ] || hmje_validate_jobs
-[ -n "$TARGET" ] || { echo "error: --target is required; use --target posix-host-exe for a console program (hmjec --help lists targets)" >&2; exit 2; }
-[ -n "$SOURCE" ] || { echo "error: source is required" >&2; exit 2; }
+[ -n "$TARGET" ] || { hmje_error "--target이 필요합니다. 콘솔 프로그램이면 --target posix-host-exe를 쓰세요(hmjec --help에 타깃 목록이 있습니다)"; exit 2; }
+[ -n "$SOURCE" ] || { hmje_error "소스 파일이 필요합니다"; exit 2; }
+if [ -n "$MODULE_INTERFACE" ]; then
+    case "$SOURCE" in *.hmir) hmje_error '모듈 요약은 앱 원본 입력에만 적용합니다'; exit 2 ;; esac
+    [ "$RUN_USER" -eq 0 ] || { hmje_error '모듈 요약은 user 타깃을 지원하지 않습니다'; exit 2; }
+fi
 if [ "$DUMP_DEPS" -eq 1 ] && [ -z "$OUTPUT" ]; then OUTPUT=/dev/null; fi
-[ -n "$OUTPUT" ] || { echo "error: -o output is required" >&2; exit 2; }
+[ -n "$OUTPUT" ] || { hmje_error "-o 출력 경로가 필요합니다"; exit 2; }
 
 case "$TARGET" in
     posix-host-llvm-ir) OUTPUT_KIND=llvm ;;
@@ -309,29 +334,29 @@ case "$TARGET" in
     aarch64-limine-kernel-elf64) OUTPUT_KIND=aarch64-kernel-elf; SEMTLEOS_ELF=1; SEMTLEOS_ARCH=aarch64; SEMTLEOS_PLATFORM=limine-aarch64 ;;
     aarch64-stdapp-elf64) OUTPUT_KIND=aarch64-stdapp-elf; SEMTLEOS_ELF=1; SEMTLEOS_ARCH=aarch64; SEMTLEOS_PLATFORM=app-aarch64 ;;
     aarch64-app-elf64) OUTPUT_KIND=aarch64-app-elf; SEMTLEOS_ELF=1; SEMTLEOS_ARCH=aarch64; SEMTLEOS_PLATFORM=app-min-aarch64 ;;
-    *) echo "error: target is not self-hosted yet: $TARGET" >&2; exit 2 ;;
+    *) hmje_error "아직 지원하지 않는 타깃입니다: $TARGET (hmjec --help)"; exit 2 ;;
 esac
 
 if [ -n "$IOS_DEPLOYMENT" ] && [ "$IOS_SIM" -eq 0 ]; then
-    echo 'error: --ios-deployment-target only applies to iOS targets' >&2; exit 2
+    hmje_error '--ios-deployment-target은 iOS 타깃에서만 쓸 수 있습니다'; exit 2
 fi
 if [ -n "$LLVM_IR" ] && [ "$SEMTLEOS_ELF" -eq 0 ]; then
-    echo 'error: --llvm-ir only applies to semtleOS executable targets' >&2; exit 2
+    hmje_error '--llvm-ir은 semtleOS 실행 파일 타깃에서만 쓸 수 있습니다'; exit 2
 fi
 if [ "$SEMTLEOS_ELF" -eq 1 ] && [ -n "$TARGET_ARCH" ] && [ "$TARGET_ARCH" != "$SEMTLEOS_ARCH" ]; then
-    echo "error: --target-arch $TARGET_ARCH conflicts with $TARGET" >&2; exit 2
+    hmje_error "--target-arch $TARGET_ARCH가 타깃 $TARGET과 맞지 않습니다"; exit 2
 fi
 SYSTEM=$(uname -s)
 MACHINE=$(uname -m)
 case "$SYSTEM" in
     Darwin) PLATFORM=darwin ;;
     Linux) PLATFORM=linux ;;
-    *) echo "error: unsupported hosted system: $SYSTEM" >&2; exit 2 ;;
+    *) hmje_error "지원하지 않는 운영체제입니다: $SYSTEM (macOS·Linux만 지원)"; exit 2 ;;
 esac
 case "$MACHINE" in
     arm64|aarch64) HOST_ARCH=aarch64 ;;
     x86_64|amd64) HOST_ARCH=x86_64 ;;
-    *) echo "error: unsupported hosted architecture: $MACHINE" >&2; exit 2 ;;
+    *) hmje_error "지원하지 않는 CPU 아키텍처입니다: $MACHINE (arm64·x86_64만 지원)"; exit 2 ;;
 esac
 HMJE_BUILD_HOST_ARCH=$HOST_ARCH
 export HMJE_BUILD_HOST_ARCH
@@ -341,14 +366,14 @@ export HMJE_BUILD_HOST_ARCH
 if [ -n "$TARGET_OS" ]; then
     case "$TARGET_OS" in
         darwin|linux) ;;
-        *) echo "error: unsupported --platform: $TARGET_OS" >&2; exit 2 ;;
+        *) hmje_error "지원하지 않는 --platform입니다: $TARGET_OS (darwin 또는 linux)"; exit 2 ;;
     esac
     if [ "$IOS_SIM" -eq 1 ] || [ "$SEMTLEOS_ELF" -eq 1 ] || [ "$SEMTLEOS_LLVM" -eq 1 ] || [ "$ANDROID" -eq 1 ] || [ "$WINDOWS" -eq 1 ]; then
-        echo "error: --platform only applies to posix-host targets" >&2
+        hmje_error "--platform은 posix-host 타깃에서만 쓸 수 있습니다"
         exit 2
     fi
     if [ "$TARGET_OS" != "$PLATFORM" ] && [ "$OUTPUT_KIND" != llvm ]; then
-        echo "error: cross OS build needs --target posix-host-llvm-ir: $TARGET_OS" >&2
+        hmje_error "다른 운영체제용 빌드는 --target posix-host-llvm-ir(IR만 만들기)로만 할 수 있습니다: $TARGET_OS"
         exit 2
     fi
     PLATFORM=$TARGET_OS
@@ -359,7 +384,7 @@ if [ "$IOS_SIM" -eq 0 ] && [ "$SEMTLEOS_ELF" -eq 0 ] && [ "$SEMTLEOS_LLVM" -eq 0
     # 교차 아키텍처는 링크가 없는 IR 출력에서만 연다(Linux stage0 씨앗 경로).
     # 백엔드에는 트리플만의 문제다.
     if [ "$OUTPUT_KIND" != llvm ] && [ "$PLATFORM" != darwin ]; then
-        echo "error: cross architecture is not self-hosted yet: $TARGET_ARCH" >&2
+        hmje_error "다른 CPU 아키텍처용 링크는 아직 지원하지 않습니다: $TARGET_ARCH (이 컴퓨터는 $HOST_ARCH)"
         exit 2
     fi
     HOST_ARCH=$TARGET_ARCH
@@ -390,7 +415,7 @@ if [ "$SEMTLEOS_ELF" -eq 1 ]; then
     if [ -z "${HMJE_LD_LLD:-}" ]; then
         HMJE_LD_LLD=$(first_existing /opt/homebrew/opt/lld/bin/ld.lld /usr/local/opt/lld/bin/ld.lld /opt/homebrew/opt/llvm/bin/ld.lld /usr/local/opt/llvm/bin/ld.lld) || HMJE_LD_LLD=$(command -v ld.lld || true)
     fi
-    [ "$EMIT_IR_ONLY" -eq 1 ] || [ "$HMIR_ONLY" -eq 1 ] || [ -n "$HMJE_LD_LLD" ] || { echo "error: $TARGET needs ld.lld (macOS: brew install lld)" >&2; exit 2; }
+    [ "$EMIT_IR_ONLY" -eq 1 ] || [ "$HMIR_ONLY" -eq 1 ] || [ -n "$HMJE_LD_LLD" ] || { hmje_error "$TARGET에는 lld 링커(ld.lld)가 필요합니다. 해결: brew install lld (Linux: $(hmje_pkg_cmd lld lld lld))"; exit 2; }
 elif [ "$SEMTLEOS_LLVM" -eq 1 ]; then
     PLATFORM=bare-x86_64
     HOST_ARCH=x86_64
@@ -401,7 +426,7 @@ elif [ "$WINDOWS" -eq 1 ]; then
     if [ -n "$TARGET_ARCH" ]; then
         TRIPLE=$TARGET_ARCH-pc-windows-msvc
         if [ -n "${HMJE_WINDOWS_TRIPLE:-}" ] && [ "$HMJE_WINDOWS_TRIPLE" != "$TRIPLE" ]; then
-            echo 'error: --target-arch conflicts with HMJE_WINDOWS_TRIPLE' >&2; exit 2
+            hmje_error '--target-arch가 HMJE_WINDOWS_TRIPLE과 맞지 않습니다'; exit 2
         fi
     else
         TRIPLE=${HMJE_WINDOWS_TRIPLE:-aarch64-pc-windows-msvc}
@@ -416,14 +441,14 @@ elif [ "$IOS_SIM" -eq 1 ]; then
     PLATFORM=ios
     HOST_ARCH=${TARGET_ARCH:-aarch64}
     if [ "$IOS_DEVICE" -eq 1 ] && [ "$HOST_ARCH" != aarch64 ]; then
-        echo 'error: iOS devices require --target-arch aarch64' >&2; exit 2
+        hmje_error 'iOS 기기용 빌드는 --target-arch aarch64여야 합니다'; exit 2
     fi
     # 정본 ios_sim_deployment_target: 빌드 호스트의 최신 SDK와 배포 버전을 떼어
     # 재현 가능한 트리플을 만든다. 프로젝트 모드는 manifest의 최소 시스템 버전을
     # --ios-deployment-target으로 넘긴다.
     [ -n "$IOS_DEPLOYMENT" ] || IOS_DEPLOYMENT=${HMJE_IOS_SIM_DEPLOYMENT_TARGET:-17.0}
     case "$IOS_DEPLOYMENT" in
-        *[!0-9.]*|.*|*.|*..*|"") echo "error: invalid iOS deployment target: $IOS_DEPLOYMENT" >&2; exit 2 ;;
+        *[!0-9.]*|.*|*.|*..*|"") hmje_error "iOS 배포 대상 버전이 올바르지 않습니다: $IOS_DEPLOYMENT (예: 17.0)"; exit 2 ;;
     esac
     if [ "$IOS_DEVICE" -eq 1 ]; then
         TRIPLE=arm64-apple-ios$IOS_DEPLOYMENT
@@ -433,34 +458,34 @@ elif [ "$IOS_SIM" -eq 1 ]; then
     fi
     if [ "$OUTPUT_KIND" = ios-app ]; then
         if [ "$IOS_DEVICE" -eq 1 ]; then IOS_SDK_NAME=iphoneos; else IOS_SDK_NAME=iphonesimulator; fi
+        hmje_ios_prepare "$IOS_SDK_NAME"
         IOS_SDK_PATH=$(/usr/bin/xcrun -sdk "$IOS_SDK_NAME" --show-sdk-path 2>/dev/null) || IOS_SDK_PATH=
-        [ -n "$IOS_SDK_PATH" ] || { echo "error: $TARGET needs the Xcode $IOS_SDK_NAME SDK (xcrun)" >&2; exit 2; }
+        [ -n "$IOS_SDK_PATH" ] || { hmje_error "HMJE-E0102: $TARGET에는 Xcode의 $IOS_SDK_NAME SDK가 필요합니다(xcrun으로 찾지 못함)"; exit 2; }
         if [ -z "${HMJE_CLANG:-}" ]; then
             HMJE_CLANG=$(/usr/bin/xcrun -sdk "$IOS_SDK_NAME" -find clang 2>/dev/null) || HMJE_CLANG=
-            [ -n "$HMJE_CLANG" ] || { echo "error: cannot find Xcode clang for $IOS_SDK_NAME" >&2; exit 2; }
+            [ -n "$HMJE_CLANG" ] || { hmje_error "HMJE-E0101: $IOS_SDK_NAME용 Xcode clang을 찾지 못했습니다(Xcode 전체가 설치돼 있어야 합니다)"; exit 2; }
         fi
     fi
 elif [ "$ANDROID" -eq 1 ]; then
     # 정본 android_triple(): aarch64-linux-android<minSdk>. NDK/SDK 도구 해석은
     # bin/hmje-android-tools가 맡고 자립 Android 코드가 환경변수로 읽는다.
-    if [ -n "$TARGET_ARCH" ] && [ "$TARGET_ARCH" != aarch64 ]; then
-        echo 'error: Android currently requires --target-arch aarch64 (arm64-v8a)' >&2; exit 2
-    fi
-    [ -f "$ROOT/bin/hmje-android-tools" ] || { echo "error: Android tool resolver is missing: $ROOT/bin/hmje-android-tools" >&2; exit 2; }
+    HMJE_ANDROID_ARCH=${TARGET_ARCH:-aarch64}
+    export HMJE_ANDROID_ARCH
+    [ -f "$ROOT/bin/hmje-android-tools" ] || { hmje_error "Android 도구 찾기 스크립트가 없습니다: $ROOT/bin/hmje-android-tools"; exit 2; }
     . "$ROOT/bin/hmje-android-tools"
     if [ "$OUTPUT_KIND" = android-llvm ]; then
         HMJE_ANDROID_MIN_SDK=${HMJE_ANDROID_MIN_SDK:-33}
         case "$HMJE_ANDROID_MIN_SDK" in
-            ''|*[!0-9]*) echo 'error: invalid Android minimum SDK' >&2; exit 2 ;;
+            ''|*[!0-9]*) hmje_error 'Android 최소 SDK 값이 올바르지 않습니다'; exit 2 ;;
         esac
-        [ "$HMJE_ANDROID_MIN_SDK" -ge 21 ] || { echo 'error: Android arm64 requires API 21 or later' >&2; exit 2; }
+        [ "$HMJE_ANDROID_MIN_SDK" -ge 21 ] || { hmje_error 'Android 64비트는 API 21 이상이 필요합니다'; exit 2; }
         export HMJE_ANDROID_MIN_SDK
     else
         hmje_android_resolve "$ANDROID_KIND"
     fi
     PLATFORM=android
-    HOST_ARCH=aarch64
-    TRIPLE=aarch64-linux-android$HMJE_ANDROID_MIN_SDK
+    HOST_ARCH=$HMJE_ANDROID_ARCH
+    TRIPLE=$HMJE_ANDROID_ARCH-linux-android$HMJE_ANDROID_MIN_SDK
 elif [ "$PLATFORM" = darwin ]; then
     if [ "$HOST_ARCH" = aarch64 ]; then
         TRIPLE=arm64-apple-darwin
@@ -482,14 +507,22 @@ else
 fi
 
 if [ "$MACOS_PRODUCT" -eq 1 ] && [ "$PLATFORM" != darwin ]; then
-    echo "error: $TARGET needs a Darwin host" >&2
+    hmje_error "$TARGET은 macOS에서만 만들 수 있습니다"
     exit 2
+fi
+
+# 링크까지 하는 빌드는 시작 전에 clang(Linux)·명령줄 도구(macOS)를 확인한다. 조정기가 ICE로
+# 바꿔 삼키기 전에 한국어로 빠진 것과 설치 명령을 알린다(HMJE_SKIP_PREFLIGHT=1로 끌 수 있다).
+HMJE_HINT_OS=other
+case "$PLATFORM" in darwin) HMJE_HINT_OS=macos ;; linux) HMJE_HINT_OS=linux ;; ios) HMJE_HINT_OS=ios ;; esac
+if [ "$EMIT_IR_ONLY" -eq 0 ] && [ "$HMIR_ONLY" -eq 0 ] && [ "$DUMP_DEPS" -eq 0 ]; then
+    hmje_preflight "$HMJE_HINT_OS" "$TARGET"
 fi
 
 # Apple native sources must use the selected Xcode toolchain, regardless of PATH.
 # An explicit HMJE_CLANG remains authoritative (including SDK selection).
 if [ "$PLATFORM" = darwin ] && [ -z "${HMJE_CLANG:-}" ]; then
-    HMJE_CLANG=$(/usr/bin/xcrun --sdk macosx --find clang) || exit 2
+    HMJE_CLANG=$(/usr/bin/xcrun --sdk macosx --find clang) || { hmje_error "HMJE-E0101: macOS용 clang을 찾지 못했습니다(xcode-select --install로 명령줄 도구를 설치하고 xcode-select 경로를 확인하세요)"; exit 2; }
     SDKROOT=$(/usr/bin/xcrun --sdk macosx --show-sdk-path) || exit 2
     export SDKROOT
 fi
@@ -509,22 +542,30 @@ if [ "$PLATFORM" = windows ] && [ -z "${HMJE_WINDOWS_IR_CC+x}" ]; then
 fi
 if [ "$PLATFORM" = windows ] && [ -n "${HMJE_WINDOWS_IR_CC:-}" ] && [ "$HMJE_WINDOWS_IR_CC" != guest ]; then
     HMJE_WINDOWS_IR_CC=$(realpath "$HMJE_WINDOWS_IR_CC") || {
-        echo "Windows IR compiler path cannot be resolved: $HMJE_WINDOWS_IR_CC" >&2
+        hmje_error "Windows용 IR 컴파일러 경로를 찾을 수 없습니다: $HMJE_WINDOWS_IR_CC"
         exit 2
     }
     export HMJE_WINDOWS_IR_CC
 fi
 FRONTEND=${HMJE_FRONTEND:-"$BOOTSTRAP_BIN/컴파일러"}
 BACKEND=${HMJE_BACKEND:-"$BOOTSTRAP_BIN/hmir을llvm으로"}
+if [ -n "$MODULE_INTERFACE" ]; then
+    HMJE_BACKEND=$BACKEND
+    export HMJE_BACKEND
+fi
+if [ "${HMJE_CHECK_ONLY:-0}" = 1 ] && { [ "${HMJE_SEPARATE_COMPILATION:-}" = internal ] || [ "${HMJE_SEPARATE_COMPILATION:-}" = internal-verify ]; }; then
+    HMJE_BACKEND=$BACKEND HMJE_CACHE_ROOT=$CACHE_ROOT HMJE_CHECK_SUMMARY_TARGET=$TRIPLE
+    export HMJE_BACKEND HMJE_CACHE_ROOT HMJE_CHECK_SUMMARY_TARGET
+fi
 if [ "$PLATFORM" = windows ]; then
     HOST_SUPPORT=${HMJE_HOST_SUPPORT:-"$COMPILER_ROOT/runtime/host_app_windows.c"}
 else
     HOST_SUPPORT=${HMJE_HOST_SUPPORT:-"$COMPILER_ROOT/runtime/host_app.c"}
 fi
 for REQUIRED in "$COORDINATOR" "$FRONTEND" "$BACKEND"; do
-    [ -x "$REQUIRED" ] || { echo "error: missing self-hosted executable: $REQUIRED" >&2; exit 2; }
+    [ -x "$REQUIRED" ] || { hmje_error "툴체인 실행 파일이 없습니다: $REQUIRED (설치가 온전한지 확인하세요)"; exit 2; }
 done
-[ -f "$HOST_SUPPORT" ] || { echo "error: missing host runtime: $HOST_SUPPORT" >&2; exit 2; }
+[ -f "$HOST_SUPPORT" ] || { hmje_error "호스트 런타임 파일이 없습니다: $HOST_SUPPORT"; exit 2; }
 
 if [ "$RUN_USER" -eq 1 ] && [ "$DUMP_DEPS" -eq 0 ]; then
     # The interpreter target's contract executes top-level statements. Emit that
@@ -532,6 +573,8 @@ if [ "$RUN_USER" -eq 1 ] && [ "$DUMP_DEPS" -eq 0 ]; then
     USER_HMIR=$USER_WORK/program.hmir
     set -- "$FRONTEND" "$SOURCE" "$LIBRARY_ROOT" "$PLATFORM" \
         "$COMPILER_ROOT/Sources/준비/기본동적배열.hmje" "$USER_HMIR"
+    [ "$BUILD_PROFILE" != development ] || set -- "$@" -g
+    [ -z "$MODULE_INTERFACE" ] || set -- "$@" --module-interface "$MODULE_INTERFACE"
     [ -z "$MODULE_MAP" ] || set -- "$@" --module-map "$MODULE_MAP"
     [ -z "$NATIVE_PLAN" ] || set -- "$@" --native-plan "$NATIVE_PLAN"
     [ "$NO_CACHE" -eq 0 ] || set -- "$@" --캐시끄기
@@ -548,8 +591,10 @@ if [ "$HMIR_ONLY" -eq 1 ] && [ "$DUMP_DEPS" -eq 0 ]; then
     esac
     set -- "$FRONTEND" "$SOURCE" "$LIBRARY_ROOT" "$PLATFORM" \
         "$COMPILER_ROOT/Sources/준비/기본동적배열.hmje" "$OUTPUT"
+    [ "$BUILD_PROFILE" != development ] || set -- "$@" -g
     [ "$NO_CACHE" -eq 0 ] || set -- "$@" --캐시끄기
     [ "$MEASURE" -eq 0 ] || set -- "$@" --계측
+    [ -z "$MODULE_INTERFACE" ] || set -- "$@" --module-interface "$MODULE_INTERFACE"
     [ -z "$MODULE_MAP" ] || set -- "$@" --module-map "$MODULE_MAP"
     [ -z "$NATIVE_PLAN" ] || set -- "$@" --native-plan "$NATIVE_PLAN"
     [ -z "$OS_ROOT" ] || set -- "$@" --os-root "$OS_ROOT"
@@ -576,6 +621,7 @@ if [ "$DUMP_DEPS" -eq 1 ]; then
     # 정본 --dump-deps: 적재한 파일 경로만 낸다. 프론트엔드 적재 단계로 충분하다.
     set -- "$FRONTEND" "$SOURCE" "$LIBRARY_ROOT" "$PLATFORM" \
         "$COMPILER_ROOT/Sources/준비/기본동적배열.hmje" "$OUTPUT" --dump-deps --캐시끄기
+    if [ -n "$MODULE_INTERFACE" ]; then set -- "$@" --module-interface "$MODULE_INTERFACE"; fi
     if [ -n "$MODULE_MAP" ]; then set -- "$@" --module-map "$MODULE_MAP"; fi
     if [ "$SEMTLEOS_ELF" -eq 1 ] || [ "$SEMTLEOS_LLVM" -eq 1 ] || [ "$RUN_USER" -eq 1 ]; then set -- "$@" --os-root "$OS_ROOT"; fi
     if [ -n "${USER_WORK:-}" ]; then
@@ -589,9 +635,11 @@ set -- "$COORDINATOR" "$FRONTEND" "$BACKEND" "$SOURCE" \
     "$LIBRARY_ROOT" "$PLATFORM" "$COMPILER_ROOT/Sources/준비/기본동적배열.hmje" \
     "$CACHE_ROOT" "$OUTPUT" "$TRIPLE" "$OUTPUT_KIND" \
     "$TOOLCHAIN_ROOT" "$HOST_SUPPORT" "$HOST_ARCH" "${HMJE_CLANG:-clang}"
+[ -z "$BUILD_PROFILE" ] || set -- "$@" --profile "$BUILD_PROFILE"
 if [ "$EMIT_IR_ONLY" -eq 1 ]; then set -- "$@" --emit-llvm-only; fi
 if [ "$MEASURE" -eq 1 ]; then set -- "$@" --계측; fi
 if [ "$NO_CACHE" -eq 1 ]; then set -- "$@" --캐시끄기; fi
+if [ -n "$MODULE_INTERFACE" ]; then set -- "$@" --module-interface "$MODULE_INTERFACE"; fi
 if [ -n "$MODULE_MAP" ]; then set -- "$@" --module-map "$MODULE_MAP"; fi
 if [ -n "$NATIVE_PLAN" ]; then set -- "$@" --native-plan "$NATIVE_PLAN"; fi
 if [ "$SEMTLEOS_LLVM" -eq 1 ]; then
@@ -624,9 +672,11 @@ else
         "$@"
         exit $?
     fi
-    "$@"
+    # --계측·--verbose 빌드(IDE가 늘 계측으로 부른다)는 stderr의 진행 줄이 실시간으로 흘러야 한다.
+if [ "$MEASURE" -eq 1 ] || [ -n "${HMJE_PROJECT_VERBOSE:-}" ]; then HMJE_LIVE_STDERR=1; else HMJE_LIVE_STDERR=0; fi
+hmje_run_hinted "$HMJE_HINT_OS" "$TARGET" "$@"
     case "$TARGET" in
-        android-*) [ -s "$OUTPUT" ] || { echo "error: Android compiler returned success without output: $OUTPUT" >&2; exit 1; } ;;
+        android-*) [ -s "$OUTPUT" ] || { hmje_error "Android 컴파일러가 성공했다고 했지만 출력 파일이 없습니다: $OUTPUT"; exit 1; } ;;
     esac
     exit 0
 fi

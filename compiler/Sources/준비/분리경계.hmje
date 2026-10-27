@@ -1,0 +1,84 @@
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러타입검사를 가져온다.
+
+# UI 등록 입력은 컴파일러 자신의 파서 AST와 줄 묶음을 그대로 보존한다.
+# 일반 함수 본문이나 낮춤 결과를 다시 만드는 경로가 아니다.
+프로젝트 내부 전역 변수 준비직렬표면선언들은 []이고, JSON값의 배열이다.
+
+프로젝트 내부 함수 준비직렬표면선언설정은 (문장들: JSON값의 배열)를 실행한다.
+    준비직렬표면선언들은 문장들이다.
+
+# 준비 등록부의 감사 경계. 주소 색인과 캐시 계수는 의미 상태가 아니다.
+프로젝트 내부 함수 분리감사표면상태는
+    JSON객체값(["function_modifiers", "function_modifier_lines", "storage_modifiers", "storage_modifier_lines", "user_functions", "pending_classes", "window_lines", "current_value_fields", "window_codec", "memory_local", "surface_declarations", "user_function_declarations"], [JSON배열값(UI함수정의들), 준비캐시자연수들(UI함수정의줄들), JSON배열값(UI저장정의들), 준비캐시자연수들(UI저장정의줄들), 준비캐시문자열들(UI사용자함수이름표), 준비캐시문자열들(클래스생성보류이름들), 준비캐시문자열들(UI창관련줄들), 준비캐시문자열들(UI현재값필드들), JSON자연수값(UI창코덱번호), JSON자연수값(UI기억지역번), JSON배열값(준비직렬표면선언들), JSON배열값(UI사용자함수원문장들)])를 JSON값으로 반환한다.
+
+프로젝트 내부 함수 분리감사표면복원은 (상태: JSON값)를 받아
+    준비직렬표면선언들은 AST객체필드(상태, "surface_declarations").배열값이다.
+    UI사용자함수원문장들은 AST객체필드(상태, "user_function_declarations").배열값이다.
+    UI함수정의들은 AST객체필드(상태, "function_modifiers").배열값이다.
+    UI함수정의줄들은 준비캐시자연수복원(AST객체필드(상태, "function_modifier_lines"))이다.
+    UI저장정의들은 AST객체필드(상태, "storage_modifiers").배열값이다.
+    UI저장정의줄들은 준비캐시자연수복원(AST객체필드(상태, "storage_modifier_lines"))이다.
+    UI사용자함수이름표는 준비캐시문자열복원(AST객체필드(상태, "user_functions"))이다.
+    클래스생성보류이름들은 준비캐시문자열복원(AST객체필드(상태, "pending_classes"))이다.
+    UI창관련줄들은 준비캐시문자열복원(AST객체필드(상태, "window_lines"))이다.
+    UI현재값필드들은 준비캐시문자열복원(AST객체필드(상태, "current_value_fields"))이다.
+    상수 코덱번호는 JSON값을자연수로(AST객체필드(상태, "window_codec"))이고, 자연수?이다.
+    상수 지역번은 JSON값을자연수로(AST객체필드(상태, "memory_local"))이고, 자연수?이다.
+    만약 코덱번호가 없으면
+        거짓을 참거짓으로 반환한다.
+    만약 지역번이 없으면
+        거짓을 참거짓으로 반환한다.
+    UI창코덱번호는 코덱번호!이다.
+    UI기억지역번은 지역번!이다.
+    참을 참거짓으로 반환한다.
+
+
+# 새 내부 표현에는 의미 정의만 저장한다. 실행 번호·주소 해시 표는 제외한다.
+프로젝트 내부 함수 준비직렬정의들은
+    JSON객체값(["function_modifiers", "function_modifier_lines", "storage_modifiers", "storage_modifier_lines", "surface_declarations", "user_function_declarations"], [JSON배열값(UI함수정의들), 준비캐시자연수들(UI함수정의줄들), JSON배열값(UI저장정의들), 준비캐시자연수들(UI저장정의줄들), JSON배열값(준비직렬표면선언들), JSON배열값(UI사용자함수원문장들)])를 JSON값으로 반환한다.
+
+프로젝트 내부 함수 준비직렬정의복원은 (값: JSON값)를 받아
+    만약 값.종류 != JSON종류_객체 또는 값.객체키들.길이 != 6이면
+        거짓을 참거짓으로 반환한다.
+    상수 함수들은 AST객체필드(값, "function_modifiers")이고, JSON값이다.
+    상수 함수줄들은 AST객체필드(값, "function_modifier_lines")이고, JSON값이다.
+    상수 저장들은 AST객체필드(값, "storage_modifiers")이고, JSON값이다.
+    상수 저장줄들은 AST객체필드(값, "storage_modifier_lines")이고, JSON값이다.
+    만약 함수들.종류 != JSON종류_배열 또는 함수줄들.종류 != JSON종류_배열 또는 저장들.종류 != JSON종류_배열 또는 저장줄들.종류 != JSON종류_배열 또는 함수들.배열값.길이 != 함수줄들.배열값.길이 또는 저장들.배열값.길이 != 저장줄들.배열값.길이이면
+        거짓을 참거짓으로 반환한다.
+    상수 표면선언들은 AST객체필드(값, "surface_declarations")이고, JSON값이다.
+    만약 표면선언들.종류 != JSON종류_배열 또는 표면선언들.배열값.길이 > 4096이면
+        거짓을 참거짓으로 반환한다.
+    상수 원함수들은 AST객체필드(값, "user_function_declarations")이고, JSON값이다.
+    만약 원함수들.종류 != JSON종류_배열 또는 원함수들.배열값.길이 > 100000이면
+        거짓을 참거짓으로 반환한다.
+    UI사용자함수원문장들은 원함수들.배열값이다.
+    준비직렬표면선언들은 표면선언들.배열값이다.
+    UI함수정의들은 함수들.배열값이다.
+    UI함수정의줄들은 준비캐시자연수복원(함수줄들)이다.
+    UI저장정의들은 저장들.배열값이다.
+    UI저장정의줄들은 준비캐시자연수복원(저장줄들)이다.
+    (JSON직렬화(준비직렬정의들()) == JSON직렬화(값))을 참거짓으로 반환한다.
+
+# 화면 인터페이스에는 실제 분석한 필드 줄만 남긴다. 유산 자리/배치/쓰기/
+# 경고 기여가 있는 화면은 그 기여의 재생이 구현되기 전 소비하지 않는다.
+프로젝트 내부 함수 준비직렬화면머리설정은 (원본: JSON값, 필드줄들: 자연수의 배열, 본문기여: 참거짓)를 실행한다.
+    변수 번호는 0이고, 자연수이다.
+    번호 < 준비직렬표면선언들.길이일 동안
+        상수 문장은 준비직렬표면선언들[번호]이고, JSON값이다.
+        변수 노드는 문장.배열값[1]이고, JSON값이다.
+        만약 AST종류(노드) == "SurfaceScreenDef" 그리고 AST문자열필드(노드, "name") == AST문자열필드(원본, "name") 그리고 AST문자열필드(노드, "source_path") == AST문자열필드(원본, "source_path")이면
+            변수 머리줄들은 []이고, JSON값의 배열이다.
+            AST필드(노드, "lines").배열값에서 각 줄노드마다
+                상수 줄은 자연수64파싱(AST태그문자열(AST필드(줄노드, "line_no"), "integer"))이고, 자연수?이다.
+                만약 줄이 있으면
+                    필드줄들에서 각 필드줄마다
+                        만약 줄! == 필드줄이면
+                            머리줄들에 줄노드를 추가한다.
+                            반복을 종료한다.
+            노드는 JSON노드필드교체(노드, "lines", JSON배열값(머리줄들))이다.
+            노드는 JSON노드필드교체(노드, "compiler_ui_requires_body_replay", JSON참거짓값(본문기여))이다.
+            준비직렬표면선언들[번호]는 JSON배열값([문장.배열값[0], 노드])이다.
+        번호는 번호 + 1이다.

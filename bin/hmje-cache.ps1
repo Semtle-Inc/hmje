@@ -1,4 +1,4 @@
-param(
+﻿param(
     [Parameter(Mandatory = $true)][string]$Root,
     [switch]$Automatic,
     [long]$MaxGiB = -1,
@@ -23,7 +23,7 @@ $lowMaxGiB = PolicyValue 'HMJE_CACHE_LOW_MAX_GIB' 4 1 1024
 $lowMinAgeMinutes = PolicyValue 'HMJE_CACHE_LOW_MIN_AGE_MINUTES' 10 0 5256000
 $lowIntervalMinutes = [Math]::Min((PolicyValue 'HMJE_CACHE_LOW_INTERVAL_MINUTES' 5 0 5256000), $intervalMinutes)
 if ($MaxGiB -lt 1 -or $MaxGiB -gt 1024 -or $MinAgeMinutes -gt 5256000) {
-    throw 'cache limits are out of range'
+    throw '캐시 한도 값이 범위를 벗어났습니다(--max-gib, --min-age-hours를 확인하세요)'
 }
 $rootPath = [IO.Path]::GetFullPath($Root)
 if (!(Test-Path -LiteralPath $rootPath -PathType Container)) { exit 0 }

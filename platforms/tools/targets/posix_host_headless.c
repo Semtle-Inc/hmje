@@ -56,3 +56,12 @@ i64 hmje_posix_gpu_command(i64 kind, i64 request_address, i64 request_length) {
     }
     return HMJE_POSIX_ENOSYS;
 }
+
+#if defined(__APPLE__)
+/* The macOS console backend has no gesture event source. */
+__attribute__((used)) int64_t hmje_plat_gesture_supported(void) { return 0; }
+__attribute__((used)) int64_t hmje_plat_gesture_poll(void *out, uint64_t length) {
+    (void)out; (void)length;
+    return -38;
+}
+#endif

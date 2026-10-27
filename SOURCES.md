@@ -4,23 +4,25 @@
 
 | 구성 | 원본 프로젝트 | 정확한 커밋 |
 | --- | --- | --- |
-| compiler / library / platforms | hmje-toolchain | `032483bd83c275837d0a277db125f651bf34b678` |
-| libraries/hmje-llm | hmje-llm | `796fdc10c92342070268eb5075d2228b6f960871` |
-| libraries/hmje-sem | hmje-sem | `9a0986e66342242d57469b17b17428f58075f820` |
-| libraries/hmje-realtime | hmje-realtime | `3ae56612ec60c49697e0ecf2112e29867abe53e8` |
-| libraries/hmje-network | hmje-network | `5257cb8d0843e213906cfbab0059427201a04786` |
-| libraries/hmje-ui | hmje-ui | `f86d7421e77349f4c053d25a836862dde89c1358` |
-| libraries/hmje-crypto | hmje-crypto | `e22f5a33c01cc528918125dcb5a7138c3470abca` |
-| libraries/hmje-vault | hmje-vault | `d0a9cc3ace78ffbb1d83c50c29b1e0fa10369b19` |
-| libraries/hmje-jindo | hmje-jindo | `18f7d3c90bd702316aee753ac197c32fc0e40bdd` |
-| libraries/hmje-host | semtle-ide/libs/hmje-host | `43400f8b176c3a630c93b55dedb8b8a75823de4f` |
-| libraries/hmje-syntax | semtle-ide/libs/hmje-syntax | `43400f8b176c3a630c93b55dedb8b8a75823de4f` |
+| compiler / library / platforms | hmje-toolchain | `4f59bc3332f145dd33109750ea56ba2496299bd5` |
+| libraries/hmje-llm | hmje-llm | `7dcdf68fd198dbc07951cbe03f7fba9ab049bdc3` |
+| libraries/hmje-sem | hmje-sem | `177b02364863084685fa89c1cc54ef4e414accbe` |
+| libraries/hmje-realtime | hmje-realtime | `26186e12f1e692cc207f2baef183f5892e69806e` |
+| libraries/hmje-network | hmje-network | `6f4b18f16b495a9b45215bcc6cf013079b8ad5d0` |
+| libraries/hmje-ui | hmje-ui | `ca3f09e49bd04cc5e633e4febe90c782ffc04700` |
+| libraries/hmje-crypto | hmje-crypto | `27d1a65b6ca30510c2b5135c4b57986c3db84129` |
+| libraries/hmje-vault | hmje-vault | `75f33b36d79de129345ab3d3de4c0715e6a2c686` |
+| libraries/hmje-jindo | hmje-jindo | `339c7a15e4f1962ee080d02b6b59596c27ebc59e` |
+| libraries/hmje-host | semtle-ide/libs/hmje-host | `c5dd6844e2537998adb1488d0fc1910e11f22543` |
+| libraries/hmje-syntax | semtle-ide/libs/hmje-syntax | `c5dd6844e2537998adb1488d0fc1910e11f22543` |
 
 ## 배포 소스 구성
 
 이 저장소에는 컴파일러·런타임·플랫폼 연결과 공개 라이브러리 10개를 포함합니다. IDE 본체, 비공개 구성요소, 이전 빌드 도구와 실험 자료는 포함하지 않습니다. 의존성 경로와 문서 링크는 이 저장소의 디렉터리 구성을 사용하며, 컴파일러의 안내 진단은 공개 라이브러리 범위를 기준으로 합니다.
 
-Beta 1 빌드 `2026100804`의 패키지 툴체인 커밋은 `d2ce1c947dcc32ea40fd242a530e36bbf22a1790`입니다. 컴파일러·런타임·플랫폼·드라이버 소스는 위 `032483bd` 기준과 동일하며, 패키지 커밋은 HmjeUI 고정 버전을 갱신합니다. HmjeUI의 도형 검사 HMJE 소스는 보존하고 실행기는 POSIX 셸로 제공합니다.
+Beta 2 빌드 `2026102606`의 툴체인 출처는 `4f59bc3332f145dd33109750ea56ba2496299bd5`입니다. 패키지의 macOS ARM64 네이티브 도구는 `e1f06a0c9b37e14249fb86b73db32e7a05670806`에서 만든 바이트를 재사용합니다. 두 커밋의 compiler/library/bin/tools 소스는 동일합니다. 공개 디렉터리 배치·공개 진단·설치와 고지는 이 저장소에 맞춥니다.
+
+패키지 IDE 버전은 `9933659e0589ecdac5a5f34283b441c0eb088d34`, HmjeUI는 위 고정 커밋입니다. IDE 본체 소스는 포함하지 않습니다.
 
 ## 문서 및 검증
 

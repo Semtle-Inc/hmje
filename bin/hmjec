@@ -22,16 +22,46 @@ while [ -L "$HMJE_DRIVER" ]; do
 done
 ROOT=$(CDPATH= cd -- "$(dirname -- "$HMJE_DRIVER")/.." && pwd)
 . "$ROOT/bin/hmje-environment.sh"
+hmje_check_toolchain_root
+hmje_reserve_compiler_stack
+# Machine diagnostics and one immutable editor snapshot travel with child tools.
+HMJE_OPTION_COUNT=$#
+while [ "$HMJE_OPTION_COUNT" -gt 0 ]; do
+    HMJE_OPTION=$1; shift
+    HMJE_OPTION_COUNT=$((HMJE_OPTION_COUNT - 1))
+    case "$HMJE_OPTION" in
+        --diagnostics-format)
+            [ "$HMJE_OPTION_COUNT" -ge 1 ] && [ "$1" = json ] || { hmje_error '--diagnostics-format에는 json이 필요합니다'; exit 2; }
+            HMJE_DIAGNOSTICS_FORMAT=$1; export HMJE_DIAGNOSTICS_FORMAT
+            shift; HMJE_OPTION_COUNT=$((HMJE_OPTION_COUNT - 1)) ;;
+        --dependency-warnings|--의존경고보기) HMJE_DEPENDENCY_WARNINGS=1; export HMJE_DEPENDENCY_WARNINGS ;;
+        --check) HMJE_CHECK_ONLY=1; export HMJE_CHECK_ONLY ;;
+        --check-server)
+            HMJE_CHECK_SERVER=1 HMJE_CHECK_ONLY=1 HMJE_DIAGNOSTICS_FORMAT=json
+            export HMJE_CHECK_SERVER HMJE_CHECK_ONLY HMJE_DIAGNOSTICS_FORMAT ;;
+        --overlay-file)
+            [ "$HMJE_OPTION_COUNT" -ge 2 ] && [ -f "$2" ] || { hmje_error '--overlay-file에는 원본 경로와 버퍼 파일이 필요합니다'; exit 2; }
+            HMJE_OVERLAY_PATH=$(CDPATH= cd -- "$(dirname -- "$1")" && pwd -P)/$(basename -- "$1"); HMJE_OVERLAY_FILE=$2
+            export HMJE_OVERLAY_PATH HMJE_OVERLAY_FILE
+            shift 2; HMJE_OPTION_COUNT=$((HMJE_OPTION_COUNT - 2)) ;;
+        *) set -- "$@" "$HMJE_OPTION" ;;
+    esac
+done
+case "${1:-}" in
+    --doctor|--환경점검)
+        hmje_doctor || exit $?
+        exit 0 ;;
+esac
 if [ "${1:-}" = --macos-signing ]; then
     shift
     exec "$ROOT/bin/hmje-macos-signing" "$@"
 fi
 if [ "${1:-}" = cache ]; then
     shift
-    [ "${1:-}" = prune ] || { echo 'usage: hmjec cache prune [--max-gib N] [--min-age-hours N|--min-age-minutes N] [--dry-run]' >&2; exit 2; }
+    [ "${1:-}" = prune ] || { echo '사용법: hmjec cache prune [--max-gib N] [--min-age-hours N|--min-age-minutes N] [--dry-run]' >&2; exit 2; }
     shift
     CACHE_TOOL=$(hmje_cache_tool "${HMJE_TOOL_BIN:-${HMJE_BOOTSTRAP_BIN:-}}") || CACHE_TOOL=
-    [ -n "$CACHE_TOOL" ] && [ -x "$CACHE_TOOL" ] || { echo 'error: native cache tool is not installed' >&2; exit 2; }
+    [ -n "$CACHE_TOOL" ] && [ -x "$CACHE_TOOL" ] || { hmje_error '네이티브 캐시 도구가 설치되어 있지 않습니다'; exit 2; }
     exec "$CACHE_TOOL" prune "$HMJE_CACHE_HOME/v1" "$@"
 fi
 hmje_project_coordinator() {
@@ -40,10 +70,10 @@ hmje_project_coordinator() {
         Darwin/x86_64|Darwin/amd64) BOOTSTRAP_SLOT=darwin-x86_64 ;;
         Linux/arm64|Linux/aarch64) BOOTSTRAP_SLOT=linux-aarch64 ;;
         Linux/x86_64|Linux/amd64) BOOTSTRAP_SLOT=linux-x86_64 ;;
-        *) echo 'error: unsupported native compiler host' >&2; exit 2 ;;
+        *) hmje_error '지원하지 않는 컴파일러 호스트입니다(macOS·Linux의 arm64·x86_64만 지원)'; exit 2 ;;
     esac
     PROJECT_COORDINATOR=${HMJE_PROJECT_COORDINATOR:-${HMJE_TOOL_BIN:-${HMJE_BOOTSTRAP_BIN:-$ROOT/bootstrap/$BOOTSTRAP_SLOT/bin}}/프로젝트조정기}
-    [ -x "$PROJECT_COORDINATOR" ] || { echo "error: missing native project coordinator: $PROJECT_COORDINATOR" >&2; exit 2; }
+    [ -x "$PROJECT_COORDINATOR" ] || { hmje_error "프로젝트 조정기를 찾을 수 없습니다: $PROJECT_COORDINATOR (툴체인이 온전히 설치됐는지 확인하세요)"; exit 2; }
 }
 
 # --target-arch universal2 (macOS): build the arm64 and x86_64 products with
@@ -58,7 +88,7 @@ for ARG in "$@"; do
     HMJE_UNIVERSAL_PREV=$ARG
 done
 if [ "$HMJE_UNIVERSAL" -eq 1 ]; then
-    [ "$(uname -s)" = Darwin ] || { echo 'error: --target-arch universal2 needs a Darwin host' >&2; exit 2; }
+    [ "$(uname -s)" = Darwin ] || { hmje_error '--target-arch universal2는 macOS에서만 쓸 수 있습니다'; exit 2; }
     U_TARGET= U_OUTPUT= U_PREV=
     for ARG in "$@"; do
         case "$U_PREV" in --target) U_TARGET=$ARG ;; -o|--output) U_OUTPUT=$ARG ;; esac
@@ -66,9 +96,9 @@ if [ "$HMJE_UNIVERSAL" -eq 1 ]; then
     done
     case "$U_TARGET" in
         posix-host-exe|macos-app) ;;
-        *) echo "error: --target-arch universal2 supports posix-host-exe and macos-app: ${U_TARGET:-none}" >&2; exit 2 ;;
+        *) hmje_error "--target-arch universal2는 posix-host-exe와 macos-app만 지원합니다: ${U_TARGET:-지정 없음}"; exit 2 ;;
     esac
-    [ -n "$U_OUTPUT" ] || { echo 'error: -o output is required' >&2; exit 2; }
+    [ -n "$U_OUTPUT" ] || { hmje_error '-o 출력 경로가 필요합니다'; exit 2; }
     U_OUTPUT_DIR=$(CDPATH= cd -- "$(dirname -- "$U_OUTPUT")" && pwd)
     U_NAME=$(basename -- "$U_OUTPUT")
     U_WORK=$(mktemp -d "$U_OUTPUT_DIR/.hmje-universal.XXXXXXXX")
@@ -112,15 +142,15 @@ if [ "$HMJE_UNIVERSAL" -eq 1 ]; then
             (cd "$U_THIS" && find . ! -path '*/_CodeSignature' ! -path '*/_CodeSignature/*') | while IFS= read -r U_FILE; do
                 if [ -L "$U_THIS/$U_FILE" ]; then
                     [ -L "$U_OTHER/$U_FILE" ] && [ "$(readlink "$U_THIS/$U_FILE")" = "$(readlink "$U_OTHER/$U_FILE")" ] || {
-                        echo "error: universal2 symlinks differ in $U_FILE" >&2; exit 1;
+                        hmje_error "universal2: 두 아키텍처 산출물의 심볼릭 링크가 다릅니다: $U_FILE"; exit 1;
                     }
                 elif [ -d "$U_THIS/$U_FILE" ]; then
                     [ ! -L "$U_OTHER/$U_FILE" ] && [ -d "$U_OTHER/$U_FILE" ] || {
-                        echo "error: universal2 directory missing in $U_FILE" >&2; exit 1;
+                        hmje_error "universal2: 한쪽 산출물에 폴더가 없습니다: $U_FILE"; exit 1;
                     }
                 else
                     [ ! -L "$U_OTHER/$U_FILE" ] && [ -f "$U_OTHER/$U_FILE" ] || {
-                        echo "error: universal2 file missing in $U_FILE" >&2; exit 1;
+                        hmje_error "universal2: 한쪽 산출물에 파일이 없습니다: $U_FILE"; exit 1;
                     }
                 fi
             done || return $?
@@ -128,10 +158,10 @@ if [ "$HMJE_UNIVERSAL" -eq 1 ]; then
         cp -R "$1" "$3"
         (cd "$1" && find . -type f ! -path '*/_CodeSignature/*') | while IFS= read -r U_FILE; do
             if /usr/bin/lipo -archs "$1/$U_FILE" >/dev/null 2>&1; then
-                [ -f "$2/$U_FILE" ] || { echo "error: x86_64 product lacks $U_FILE" >&2; exit 1; }
+                [ -f "$2/$U_FILE" ] || { hmje_error "universal2: x86_64 산출물에 파일이 없습니다: $U_FILE"; exit 1; }
                 /usr/bin/lipo -create "$1/$U_FILE" "$2/$U_FILE" -output "$3/$U_FILE"
             elif ! cmp -s "$1/$U_FILE" "$2/$U_FILE"; then
-                echo "error: arm64 and x86_64 products differ in $U_FILE" >&2; exit 1
+                hmje_error "universal2: arm64와 x86_64 산출물이 서로 달라 합칠 수 없습니다: $U_FILE"; exit 1
             fi
         done
     }
@@ -151,6 +181,20 @@ if [ "$HMJE_UNIVERSAL" -eq 1 ]; then
             mv "$U_OUT.assets" "$U_OUTPUT.assets"
         fi
     fi
+    # 각 슬라이스의 오브젝트는 자식 조정기가 정리한다. 이미 만든 dSYM의
+    # DWARF Mach-O를 함께 합쳐 최종 universal 실행본의 두 UUID를 보존한다.
+    if [ -d "$U_ARM.dSYM" ] || [ -d "$U_X86.dSYM" ]; then
+        U_ARM_RELOC=$U_ARM.dSYM/Contents/Resources/Relocations
+        U_X86_RELOC=$U_X86.dSYM/Contents/Resources/Relocations
+        if [ -d "$U_ARM_RELOC" ] || [ -d "$U_X86_RELOC" ]; then
+            mkdir -p "$U_ARM_RELOC" "$U_X86_RELOC"
+            cp -R "$U_ARM_RELOC/." "$U_X86_RELOC/"
+            cp -R "$U_X86_RELOC/." "$U_ARM_RELOC/"
+        fi
+        hmje_universal_merge "$U_ARM.dSYM" "$U_X86.dSYM" "$U_OUT.dSYM"
+        rm -rf "$U_OUTPUT.dSYM"
+        mv "$U_OUT.dSYM" "$U_OUTPUT.dSYM"
+    fi
     if [ -d "$U_OUT" ]; then
         hmje_project_coordinator
         HMJE_BUNDLE_PUBLISHER=${HMJE_COORDINATOR:-${HMJE_TOOL_BIN:-${HMJE_BOOTSTRAP_BIN:-$ROOT/bootstrap/$BOOTSTRAP_SLOT/bin}}/제품조정기}
@@ -158,18 +202,18 @@ if [ "$HMJE_UNIVERSAL" -eq 1 ]; then
     else
         mv -f "$U_OUT" "$U_OUTPUT"
     fi
-    echo "wrote $U_OUTPUT (universal2: arm64 x86_64)"
+    echo "만들었습니다: $U_OUTPUT (universal2: arm64 x86_64)"
     exit 0
 fi
 # 설치본이 함께 싣는 플랫폼 라이브러리(docs/platform-libraries.md)와 고정 커밋.
 case "${1:-}" in
     --platform-libraries|--플랫폼라이브러리)
-        [ "$#" -eq 1 ] || { echo "usage: hmjec $1" >&2; exit 2; }
+        [ "$#" -eq 1 ] || { echo "사용법: hmjec $1" >&2; exit 2; }
         hmje_project_coordinator
         exec "$PROJECT_COORDINATOR" --platform-libraries "$ROOT/bin/hmjec-selfhost" ;;
     # 설치 직후 한 번: 모든 플랫폼 라이브러리를 가져오는 예열 프로젝트를 빌드해 공유 캐시를 채운다.
     --warm-platform-libraries|--플랫폼라이브러리예열)
-        [ "$#" -eq 1 ] || { echo "usage: hmjec $1" >&2; exit 2; }
+        [ "$#" -eq 1 ] || { echo "사용법: hmjec $1" >&2; exit 2; }
         hmje_project_coordinator
         WARM_ROOT=$(mktemp -d "${TMPDIR:-/tmp}/hmje-platform-warm.XXXXXXXX")
         trap 'hmje_temp_remove "$WARM_ROOT"' EXIT
@@ -184,11 +228,11 @@ case "${1:-}" in
             "$ROOT/bin/hmjec" --project "$WARM_PROJECT" --artifact 예열 --target "posix-host-$WARM_TARGET" \
                 -o "$WARM_PROJECT/예열" >"$WARM_PROJECT.log" 2>&1 || {
                 tail -n 20 "$WARM_PROJECT.log" >&2
-                echo "warning: platform library warm-up failed for $(basename -- "$WARM_PROJECT")" >&2
+                echo "hmjec: 경고: 플랫폼 라이브러리 예열에 실패했습니다: $(basename -- "$WARM_PROJECT")" >&2
                 WARM_STATUS=1
             }
         done < "$WARM_ROOT/projects"
-        [ "$WARM_STATUS" -eq 0 ] || { echo 'warning: first builds will fill the rest of the cache' >&2; exit 1; }
+        [ "$WARM_STATUS" -eq 0 ] || { echo 'hmjec: 경고: 예열하지 못한 부분은 첫 빌드가 캐시를 채웁니다' >&2; exit 1; }
         echo "플랫폼 라이브러리 캐시 예열 완료: $HMJE_CACHE_HOME/v1"
         exit 0 ;;
 esac
@@ -209,13 +253,19 @@ TARGET= PROJECT_ROOT= PROJECT_ARTIFACT= PROJECT_OUTPUT= PROJECT_CACHE=
 TARGET_ARCH= TARGET_OS= IOS_DEPLOYMENT= OS_ROOT= UI_ROOT= LLVM_IR=
 PROJECT_DEFINES= PROJECT_NO_CACHE=0 PROJECT_DUMP_DEPS=0 MEASURE=0 PROJECT_CACHE_EXPLICIT=0
 trap 'HMJE_EXIT_STATUS=$?; hmje_failed_output_remove "$HMJE_EXIT_STATUS" "$PROJECT_OUTPUT"; exit "$HMJE_EXIT_STATUS"' EXIT
+PROJECT_PROFILE=
 while [ "$#" -gt 0 ]; do
     case "$1" in
+        -g) PROJECT_PROFILE=development; shift ;;
+        --profile)
+            [ "$#" -ge 2 ] || { hmje_error '--profile에는 development 또는 release가 필요합니다'; exit 2; }
+            case "$2" in development|release) ;; *) hmje_error '--profile에는 development 또는 release가 필요합니다'; exit 2 ;; esac
+            PROJECT_PROFILE=$2; shift 2 ;;
         --jobs|-j)
-            [ "$#" -ge 2 ] || { echo 'error: --jobs requires a value' >&2; exit 2; }
+            [ "$#" -ge 2 ] || { hmje_error '--jobs에는 값이 필요합니다'; exit 2; }
             HMJE_JOBS=$2; hmje_validate_jobs; export HMJE_JOBS; shift 2 ;;
         --target|--project|--artifact|-o|--output|--cache-dir|--cache-root|--define|--target-arch|--platform|--ios-deployment-target|--os-root|--ui-root|--llvm-ir)
-            [ "$#" -ge 2 ] && [ -n "$2" ] || { echo "error: $1 requires a value" >&2; exit 2; }
+            [ "$#" -ge 2 ] && [ -n "$2" ] || { hmje_error "$1에는 값이 필요합니다"; exit 2; }
             case "$1" in
                 --target) TARGET=$2 ;; --project) PROJECT_ROOT=$2 ;;
                 --artifact) PROJECT_ARTIFACT=$2 ;; -o|--output) PROJECT_OUTPUT=$2 ;;
@@ -231,14 +281,14 @@ while [ "$#" -gt 0 ]; do
         --계측) MEASURE=1; shift ;;
         # 의존 라이브러리가 어디서 풀렸는지(플랫폼 라이브러리·로컬 의존 프로젝트) 알린다.
         -v|--verbose|--자세히) HMJE_PROJECT_VERBOSE=1; export HMJE_PROJECT_VERBOSE; shift ;;
-        *) echo "error: unsupported project argument: $1" >&2; exit 2 ;;
+        *) hmje_error "프로젝트 모드에서 지원하지 않는 인자입니다: $1 (hmjec --help)"; exit 2 ;;
     esac
 done
 [ -z "${HMJE_JOBS+x}" ] || hmje_validate_jobs
-[ -n "$TARGET" ] || { echo 'error: --target is required; use --target posix-host-exe for a console program (hmjec --help lists targets)' >&2; exit 2; }
-[ -n "$PROJECT_ARTIFACT" ] || { echo 'error: --artifact is required' >&2; exit 2; }
+[ -n "$TARGET" ] || { hmje_error '--target이 필요합니다. 콘솔 프로그램이면 --target posix-host-exe를 쓰세요(hmjec --help에 타깃 목록이 있습니다)'; exit 2; }
+[ -n "$PROJECT_ARTIFACT" ] || { hmje_error '--artifact가 필요합니다'; exit 2; }
 if [ "$PROJECT_DUMP_DEPS" -eq 1 ] && [ -z "$PROJECT_OUTPUT" ]; then PROJECT_OUTPUT=/dev/null; fi
-[ -n "$PROJECT_OUTPUT" ] || { echo 'error: -o output is required' >&2; exit 2; }
+[ -n "$PROJECT_OUTPUT" ] || { hmje_error '-o 출력 경로가 필요합니다'; exit 2; }
 case "$TARGET" in
     ios-*) PROJECT_PLATFORM=iOS ;;
     android-*) PROJECT_PLATFORM=Android ;;
@@ -248,18 +298,29 @@ case "$TARGET" in
         case "${TARGET_OS:-$(uname -s)}" in
             darwin|Darwin|macOS) PROJECT_PLATFORM=macOS ;;
             linux|Linux) PROJECT_PLATFORM=Linux ;;
-            *) echo 'error: unsupported project platform' >&2; exit 2 ;;
+            *) hmje_error '지원하지 않는 프로젝트 플랫폼입니다'; exit 2 ;;
         esac ;;
     llvm-ir|hmir|limine-*|app-*|aarch64-*) PROJECT_PLATFORM=semtleOS ;;
-    *) echo "error: unsupported native project target: $TARGET" >&2; exit 2 ;;
+    *) hmje_error "지원하지 않는 프로젝트 타깃입니다: $TARGET (hmjec --help)"; exit 2 ;;
 esac
 hmje_project_coordinator
 case "$TARGET_OS" in macOS) TARGET_OS=darwin ;; Linux) TARGET_OS=linux ;; esac
+# 빌드 전 사전 점검(clang·macOS 명령줄 도구·iOS SDK)과 실패 요약에 쓰는 운영체제 이름.
+case "$PROJECT_PLATFORM" in
+    macOS) HMJE_HINT_OS=macos ;; Linux) HMJE_HINT_OS=linux ;; iOS) HMJE_HINT_OS=ios ;; *) HMJE_HINT_OS=other ;;
+esac
+case "$TARGET" in
+    ios-sim-app) hmje_ios_prepare iphonesimulator ;;
+    ios-app) hmje_ios_prepare iphoneos ;;
+esac
+hmje_preflight "$HMJE_HINT_OS" "$TARGET"
 if [ -f "$PROJECT_ROOT" ]; then
-    [ "$(basename -- "$PROJECT_ROOT")" = Project.hmjep ] || { echo 'error: project manifest must be named Project.hmjep' >&2; exit 2; }
+    [ "$(basename -- "$PROJECT_ROOT")" = Project.hmjep ] || { hmje_error '프로젝트 매니페스트의 이름은 Project.hmjep여야 합니다'; exit 2; }
     PROJECT_ROOT=$(dirname -- "$PROJECT_ROOT")
 fi
-PROJECT_ROOT=$(CDPATH= cd -- "$PROJECT_ROOT" && pwd)
+[ -d "$PROJECT_ROOT" ] || { hmje_error "프로젝트 폴더를 찾을 수 없습니다: $PROJECT_ROOT"; exit 2; }
+PROJECT_CANONICAL_ROOT=$(CDPATH= cd -- "$PROJECT_ROOT" 2>/dev/null && pwd) || { hmje_error "프로젝트 폴더를 열 수 없습니다: $PROJECT_ROOT (접근 권한을 확인하세요)"; exit 2; }
+PROJECT_ROOT=$PROJECT_CANONICAL_ROOT
 # Only the compiler project needs compiler host services. Ordinary projects use
 # the app runtime, even when they share the posix-host-exe product target.
 if [ "$PROJECT_ROOT" = "$ROOT/compiler" ] && [ -z "${HMJE_HOST_SUPPORT:-}" ]; then
@@ -271,8 +332,9 @@ if [ "$PROJECT_ROOT" = "$ROOT/compiler" ] && [ -z "${HMJE_HOST_SUPPORT:-}" ]; th
     export HMJE_HOST_SUPPORT
 fi
 [ -n "$PROJECT_CACHE" ] || PROJECT_CACHE=${HMJE_BUILD_CACHE_DIR:-$HMJE_CACHE_HOME/v1}
-mkdir -p "$PROJECT_CACHE"
-PROJECT_CACHE=$(CDPATH= cd -- "$PROJECT_CACHE" && pwd)
+mkdir -p "$PROJECT_CACHE" 2>/dev/null || { hmje_error "빌드 캐시 폴더를 만들 수 없습니다: $PROJECT_CACHE (권한을 확인하세요)"; exit 1; }
+PROJECT_CANONICAL_CACHE=$(CDPATH= cd -- "$PROJECT_CACHE" 2>/dev/null && pwd) || { hmje_error "빌드 캐시 폴더를 열 수 없습니다: $PROJECT_CACHE (권한을 확인하세요)"; exit 1; }
+PROJECT_CACHE=$PROJECT_CANONICAL_CACHE
 HMJE_CACHE_ROOT=$PROJECT_CACHE/products
 if [ "$PROJECT_CACHE_EXPLICIT" -eq 1 ]; then
     HMJE_PARSE_CACHE=$PROJECT_CACHE/parse
@@ -280,8 +342,16 @@ else
     HMJE_PARSE_CACHE=${HMJE_PARSE_CACHE:-$PROJECT_CACHE/parse}
 fi
 export HMJE_CACHE_ROOT HMJE_PARSE_CACHE
+# Project coordinators canonicalize cache paths. Run maintenance here, before
+# that handoff, so a symlinked cache home cannot bypass the child driver's string
+# comparison. Explicit caller-owned caches keep their existing opt-out.
+if [ "$PROJECT_NO_CACHE" -eq 0 ] && [ "$PROJECT_CACHE_EXPLICIT" -eq 0 ] \
+    && [ "${HMJE_CACHE_GC:-on}" != off ] && [ "$PROJECT_CACHE" -ef "$HMJE_CACHE_HOME/v1" ]; then
+    HMJE_GC_TOOL=$(hmje_cache_tool "${HMJE_TOOL_BIN:-${HMJE_BOOTSTRAP_BIN:-}}" 2>/dev/null) || HMJE_GC_TOOL=
+    [ -z "$HMJE_GC_TOOL" ] || "$HMJE_GC_TOOL" prune "$PROJECT_CACHE" --automatic >/dev/null 2>&1 || true
+fi
 # Generated plans must never be overwritten by another target or invocation.
-HMJE_PROJECT_SCRATCH=$(mktemp -d "$PROJECT_CACHE/invocation.$$.XXXXXXXX")
+HMJE_PROJECT_SCRATCH=$(mktemp -d "$PROJECT_CACHE/invocation.$$.XXXXXXXX" 2>/dev/null) || { hmje_error "빌드 임시 폴더를 만들 수 없습니다: $PROJECT_CACHE (권한과 남은 공간을 확인하세요)"; exit 1; }
 HMJE_PROJECT_SCRATCH=$(CDPATH= cd -- "$HMJE_PROJECT_SCRATCH" && pwd -P)
 HMJE_PROJECT_SOURCE_ID="$PROJECT_ROOT|$PROJECT_ARTIFACT|$TARGET|$TARGET_ARCH|$TARGET_OS|$IOS_DEPLOYMENT"
 HMJE_PROJECT_SOURCE_PATH=$HMJE_PROJECT_SCRATCH/entry.hmje
@@ -290,7 +360,17 @@ trap 'HMJE_EXIT_STATUS=$?; hmje_failed_output_remove "$HMJE_EXIT_STATUS" "$PROJE
 trap 'exit 129' HUP
 trap 'exit 130' INT
 trap 'exit 143' TERM
+# The experimental coordinator pins the same tool selection as the child driver.
+if [ "${HMJE_SEPARATE_COMPILATION:-}" = 1 ] || [ "${HMJE_SEPARATE_COMPILATION:-}" = verify ] || [ "${HMJE_SEPARATE_COMPILATION:-}" = internal ] || [ "${HMJE_SEPARATE_COMPILATION:-}" = internal-verify ]; then
+    HMJE_SEPARATE_TOOL_DEFAULT=$ROOT/bootstrap/current/bin
+    [ ! -d "$ROOT/bootstrap/$BOOTSTRAP_SLOT/bin" ] || HMJE_SEPARATE_TOOL_DEFAULT=$ROOT/bootstrap/$BOOTSTRAP_SLOT/bin
+    HMJE_SEPARATE_TOOL_BIN=${HMJE_TOOL_BIN:-${HMJE_BOOTSTRAP_BIN:-$HMJE_SEPARATE_TOOL_DEFAULT}}
+    HMJE_SEPARATE_FRONTEND=${HMJE_FRONTEND:-$HMJE_SEPARATE_TOOL_BIN/컴파일러}
+    HMJE_SEPARATE_BACKEND=${HMJE_BACKEND:-$HMJE_SEPARATE_TOOL_BIN/hmir을llvm으로}
+    export HMJE_SEPARATE_FRONTEND HMJE_SEPARATE_BACKEND
+fi
 set -- "$PROJECT_COORDINATOR" "$ROOT/bin/hmjec-selfhost" "$PROJECT_ROOT" "$PROJECT_ARTIFACT" "$TARGET" "$PROJECT_OUTPUT" "$PROJECT_CACHE" "$PROJECT_PLATFORM"
+[ -z "$PROJECT_PROFILE" ] || set -- "$@" --profile "$PROJECT_PROFILE"
 [ "$PROJECT_NO_CACHE" -eq 0 ] || set -- "$@" --캐시끄기
 [ "$PROJECT_DUMP_DEPS" -eq 0 ] || set -- "$@" --dump-deps
 [ "$MEASURE" -eq 0 ] || set -- "$@" --계측
@@ -301,4 +381,6 @@ set -- "$PROJECT_COORDINATOR" "$ROOT/bin/hmjec-selfhost" "$PROJECT_ROOT" "$PROJE
 [ -z "$OS_ROOT" ] || set -- "$@" --os-root "$OS_ROOT"
 [ -z "$UI_ROOT" ] || set -- "$@" --ui-root "$UI_ROOT"
 [ -z "$LLVM_IR" ] || set -- "$@" --llvm-ir "$LLVM_IR"
-"$@"
+# --계측·--verbose 빌드(IDE가 늘 계측으로 부른다)는 stderr의 진행 줄이 실시간으로 흘러야 한다.
+if [ "$MEASURE" -eq 1 ] || [ -n "${HMJE_PROJECT_VERBOSE:-}" ]; then HMJE_LIVE_STDERR=1; else HMJE_LIVE_STDERR=0; fi
+hmje_run_hinted "$HMJE_HINT_OS" "$TARGET" "$@"

@@ -1,3 +1,4 @@
+#include "../../../platforms/tools/targets/host_policy_symbols.h"
 #if defined(__linux__) && !defined(_GNU_SOURCE)
 /* lstat/mkstemp/clock_gettime와 renameat2 선언보다 먼저 적용하며 이 C 파일에만 한정한다. */
 #define _GNU_SOURCE 1
@@ -106,10 +107,7 @@ enum {
 };
 
 typedef struct hmje_sha256_context {
-    uint32_t state[8];
-    uint64_t total_bytes;
-    unsigned char block[HMJE_SHA256_BLOCK_SIZE];
-    size_t block_length;
+    uint64_t workspace[82]; /* SHA256상태크기: caller-owned 656 bytes. */
 } hmje_sha256_context;
 
 typedef struct restore_source_snapshot {
@@ -119,193 +117,16 @@ typedef struct restore_source_snapshot {
     unsigned char digest[HMJE_SHA256_DIGEST_SIZE];
 } restore_source_snapshot;
 
-static uint32_t rotate_right_u32(uint32_t value, unsigned int count) {
-    return (value >> count) | (value << (32U - count));
-}
-
-static uint32_t load_be_u32(const unsigned char *bytes) {
-    return ((uint32_t)bytes[0] << 24U) |
-           ((uint32_t)bytes[1] << 16U) |
-           ((uint32_t)bytes[2] << 8U) |
-           (uint32_t)bytes[3];
-}
-
-static void store_be_u32(unsigned char *bytes, uint32_t value) {
-    bytes[0] = (unsigned char)(value >> 24U);
-    bytes[1] = (unsigned char)(value >> 16U);
-    bytes[2] = (unsigned char)(value >> 8U);
-    bytes[3] = (unsigned char)value;
-}
-
-static void sha256_transform(hmje_sha256_context *context,
-                             const unsigned char *block) {
-    static const uint32_t constants[64] = {
-        UINT32_C(0x428a2f98), UINT32_C(0x71374491),
-        UINT32_C(0xb5c0fbcf), UINT32_C(0xe9b5dba5),
-        UINT32_C(0x3956c25b), UINT32_C(0x59f111f1),
-        UINT32_C(0x923f82a4), UINT32_C(0xab1c5ed5),
-        UINT32_C(0xd807aa98), UINT32_C(0x12835b01),
-        UINT32_C(0x243185be), UINT32_C(0x550c7dc3),
-        UINT32_C(0x72be5d74), UINT32_C(0x80deb1fe),
-        UINT32_C(0x9bdc06a7), UINT32_C(0xc19bf174),
-        UINT32_C(0xe49b69c1), UINT32_C(0xefbe4786),
-        UINT32_C(0x0fc19dc6), UINT32_C(0x240ca1cc),
-        UINT32_C(0x2de92c6f), UINT32_C(0x4a7484aa),
-        UINT32_C(0x5cb0a9dc), UINT32_C(0x76f988da),
-        UINT32_C(0x983e5152), UINT32_C(0xa831c66d),
-        UINT32_C(0xb00327c8), UINT32_C(0xbf597fc7),
-        UINT32_C(0xc6e00bf3), UINT32_C(0xd5a79147),
-        UINT32_C(0x06ca6351), UINT32_C(0x14292967),
-        UINT32_C(0x27b70a85), UINT32_C(0x2e1b2138),
-        UINT32_C(0x4d2c6dfc), UINT32_C(0x53380d13),
-        UINT32_C(0x650a7354), UINT32_C(0x766a0abb),
-        UINT32_C(0x81c2c92e), UINT32_C(0x92722c85),
-        UINT32_C(0xa2bfe8a1), UINT32_C(0xa81a664b),
-        UINT32_C(0xc24b8b70), UINT32_C(0xc76c51a3),
-        UINT32_C(0xd192e819), UINT32_C(0xd6990624),
-        UINT32_C(0xf40e3585), UINT32_C(0x106aa070),
-        UINT32_C(0x19a4c116), UINT32_C(0x1e376c08),
-        UINT32_C(0x2748774c), UINT32_C(0x34b0bcb5),
-        UINT32_C(0x391c0cb3), UINT32_C(0x4ed8aa4a),
-        UINT32_C(0x5b9cca4f), UINT32_C(0x682e6ff3),
-        UINT32_C(0x748f82ee), UINT32_C(0x78a5636f),
-        UINT32_C(0x84c87814), UINT32_C(0x8cc70208),
-        UINT32_C(0x90befffa), UINT32_C(0xa4506ceb),
-        UINT32_C(0xbef9a3f7), UINT32_C(0xc67178f2)
-    };
-    uint32_t schedule[64];
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
-    uint32_t d;
-    uint32_t e;
-    uint32_t f;
-    uint32_t g;
-    uint32_t h;
-    size_t index;
-
-    for (index = 0; index < 16; index += 1) {
-        schedule[index] = load_be_u32(block + (index * 4));
-    }
-    for (index = 16; index < 64; index += 1) {
-        uint32_t left = schedule[index - 15];
-        uint32_t right = schedule[index - 2];
-        uint32_t sigma_zero =
-            rotate_right_u32(left, 7U) ^
-            rotate_right_u32(left, 18U) ^ (left >> 3U);
-        uint32_t sigma_one =
-            rotate_right_u32(right, 17U) ^
-            rotate_right_u32(right, 19U) ^ (right >> 10U);
-        schedule[index] = schedule[index - 16] + sigma_zero +
-                          schedule[index - 7] + sigma_one;
-    }
-
-    a = context->state[0];
-    b = context->state[1];
-    c = context->state[2];
-    d = context->state[3];
-    e = context->state[4];
-    f = context->state[5];
-    g = context->state[6];
-    h = context->state[7];
-    for (index = 0; index < 64; index += 1) {
-        uint32_t sigma_one =
-            rotate_right_u32(e, 6U) ^
-            rotate_right_u32(e, 11U) ^
-            rotate_right_u32(e, 25U);
-        uint32_t choose = (e & f) ^ ((~e) & g);
-        uint32_t first = h + sigma_one + choose +
-                         constants[index] + schedule[index];
-        uint32_t sigma_zero =
-            rotate_right_u32(a, 2U) ^
-            rotate_right_u32(a, 13U) ^
-            rotate_right_u32(a, 22U);
-        uint32_t majority = (a & b) ^ (a & c) ^ (b & c);
-        uint32_t second = sigma_zero + majority;
-
-        h = g;
-        g = f;
-        f = e;
-        e = d + first;
-        d = c;
-        c = b;
-        b = a;
-        a = first + second;
-    }
-    context->state[0] += a;
-    context->state[1] += b;
-    context->state[2] += c;
-    context->state[3] += d;
-    context->state[4] += e;
-    context->state[5] += f;
-    context->state[6] += g;
-    context->state[7] += h;
-}
-
 static void sha256_initialize(hmje_sha256_context *context) {
-    static const uint32_t initial_state[8] = {
-        UINT32_C(0x6a09e667), UINT32_C(0xbb67ae85),
-        UINT32_C(0x3c6ef372), UINT32_C(0xa54ff53a),
-        UINT32_C(0x510e527f), UINT32_C(0x9b05688c),
-        UINT32_C(0x1f83d9ab), UINT32_C(0x5be0cd19)
-    };
-    memcpy(context->state, initial_state, sizeof(initial_state));
-    context->total_bytes = 0;
-    context->block_length = 0;
+    hmje_policy_sha256_init((uintptr_t)context);
 }
-
 static int sha256_update(hmje_sha256_context *context,
                          const unsigned char *bytes, size_t length) {
-    size_t copied;
-    if (context == NULL || (length != 0 && bytes == NULL) ||
-        (uint64_t)length > UINT64_MAX - context->total_bytes) {
-        return SQLITE_TOOBIG;
-    }
-    context->total_bytes += (uint64_t)length;
-    while (length != 0) {
-        size_t available =
-            (size_t)HMJE_SHA256_BLOCK_SIZE - context->block_length;
-        copied = length < available ? length : available;
-        memcpy(context->block + context->block_length, bytes, copied);
-        context->block_length += copied;
-        bytes += copied;
-        length -= copied;
-        if (context->block_length == (size_t)HMJE_SHA256_BLOCK_SIZE) {
-            sha256_transform(context, context->block);
-            context->block_length = 0;
-        }
-    }
-    return SQLITE_OK;
+    return (int)hmje_policy_sha256_update((uintptr_t)context, (uintptr_t)bytes, length);
 }
-
 static int sha256_finish(hmje_sha256_context *context,
                          unsigned char digest[HMJE_SHA256_DIGEST_SIZE]) {
-    uint64_t bit_length;
-    size_t index;
-    if (context == NULL || digest == NULL ||
-        context->total_bytes > UINT64_MAX / UINT64_C(8)) {
-        return SQLITE_TOOBIG;
-    }
-    bit_length = context->total_bytes * UINT64_C(8);
-    context->block[context->block_length] = 0x80U;
-    context->block_length += 1;
-    if (context->block_length > 56) {
-        memset(context->block + context->block_length, 0,
-               (size_t)HMJE_SHA256_BLOCK_SIZE - context->block_length);
-        sha256_transform(context, context->block);
-        context->block_length = 0;
-    }
-    memset(context->block + context->block_length, 0,
-           56 - context->block_length);
-    for (index = 0; index < 8; index += 1) {
-        context->block[56 + index] =
-            (unsigned char)(bit_length >> ((7U - (unsigned int)index) * 8U));
-    }
-    sha256_transform(context, context->block);
-    for (index = 0; index < 8; index += 1) {
-        store_be_u32(digest + (index * 4), context->state[index]);
-    }
-    return SQLITE_OK;
+    return (int)hmje_policy_sha256_finish((uintptr_t)context, (uintptr_t)digest);
 }
 
 static int sha256_self_test(void) {

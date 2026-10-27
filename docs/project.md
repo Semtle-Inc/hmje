@@ -81,8 +81,8 @@ NoteApp 앱의 iOS 설정의
 프로젝트 NoteApp의
     버전은 "0.1.0"이다.
 
-의존 프로젝트 hmje-ui의
-    깃 주소는 "https://public.example.invalid/hmje/hmje-ui.git"이고,
+의존 프로젝트 마크다운도구의
+    깃 주소는 "https://github.com/예시사용자/markdown-hmje.git"이고,
     요구 버전은 "1.0.0 이상 2.0.0 미만"이다.
 
 모듈 NotesCore의

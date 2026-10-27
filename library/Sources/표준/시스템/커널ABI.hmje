@@ -1,3 +1,4 @@
+# library/contract/계약표.tsv에서 생성. 직접 수정하지 않는다.
 # 커널과 표준 런타임이 공유하는 시스템 호출 번호, 오류 번호, 파일·소켓 레코드 계약.
 # 표준 내부 선언이다. 자유 실행 커널 대상은 컴파일러가 이 파일을 직접 싣는다.
 # UI·GPU·객체·입력·오디오 계약 상수는 운영체제 모듈(Sources/운영체제/계약.hmje)이 공개한다.
@@ -101,16 +102,11 @@
 프로젝트 내부 전역 상수 ERR_NO_MESSAGE는 61이고, 정수이다.
 프로젝트 내부 전역 상수 ERR_TOO_FRAGMENTED는 84이고, 정수이다.
 
-# ===== 범용 파일 API (runtime/user/file.hmje) =====
-# object.hmje(STFS/객체그래프 전용 API, SYS_OBJECT_*)와는 별개 표면이다. hosted에서는
-# 네이티브 파일시스템에, semtleOS에서는 기존 객체 그래프에 저장하되 같은 파일 syscall과
-# 같은 모드/경로/레코드 계약을 양쪽 다 지킨다. 열기 이후의 읽기/쓰기/닫기/기본 정보조회는
-# 기존 SYS_OBJECT_READ_AT(37)/SYS_OBJECT_WRITE_AT(38)/SYS_CLOSE(21)/
-# SYS_OBJECT_STAT(22)를 그대로 재사용한다 — 이들은 이미 "핸들 하나"를 다루는 오프셋
-# 기반 계약이라 그래프 노드 핸들이든 hosted 실제 fd든 동일하게 맞아떨어진다(둘 다
-# posix_host_shim.c/kernel/syscall/dispatcher.hmje에 이미 구현돼 있다). pathname
-# alias 판정에 필요한 hosted filesystem identity는 object metadata 레코드를
-# 재해석하지 않고 별도 SYS_FILE_IDENTITY로 요청한다.
+# ===== semtleOS 범용 파일 syscall =====
+# hosted 파일 API는 표준호스트의 직접 FFI 백엔드를 쓰며 이 번호를 호출하지 않는다.
+# 호스트 C 심의 예전 SYS_FILE_* 경로는 시험 전용 오라클로만 보존한다.
+# semtleOS는 객체 그래프의 열기·목록·잠금·삭제·식별자 구현을 계속 사용한다.
+# 읽기·쓰기·닫기·기본 정보조회는 SYS_OBJECT_READ_AT/WRITE_AT/CLOSE/STAT를 재사용한다.
 프로젝트 내부 전역 상수 SYS_FILE_OPEN는 75이고, 자연수이다.
 프로젝트 내부 전역 상수 SYS_FILE_LIST는 76이고, 자연수이다.
 프로젝트 내부 전역 상수 SYS_THREAD_CREATE는 77이고, 자연수이다.
@@ -298,3 +294,5 @@
 프로젝트 내부 전역 상수 SYS_UI_SYSTEM_THEME는 110이고, 자연수이다.
 # Hosted UI semantic snapshot/action bridge. Unimplemented kernels return ENOSYS.
 프로젝트 내부 전역 상수 SYS_UI_ACCESSIBILITY는 109이고, 자연수이다.
+
+프로젝트 내부 전역 상수 ERR_CANCELED는 125이고, 정수이다.

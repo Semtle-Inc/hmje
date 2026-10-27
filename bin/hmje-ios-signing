@@ -13,12 +13,12 @@ hmje_temp_remove() {
 # Prepare explicitly selected device credentials. Never search the user's keychain
 # or choose a profile/certificate implicitly.
 set -eu
-[ "$#" -eq 4 ] || { echo 'usage: hmje-ios-signing bundle-id profile-output entitlements-output requested-entitlements' >&2; exit 2; }
+[ "$#" -eq 4 ] || { echo '사용법: hmje-ios-signing 번들-식별자 프로파일-출력 권한-출력 요청-권한' >&2; exit 2; }
 BUNDLE_ID=$1 PROFILE_OUTPUT=$2 ENTITLEMENTS_OUTPUT=$3 REQUESTED_ENTITLEMENTS=$4
-: "${HMJE_IOS_SIGNING_IDENTITY:?ios-app requires HMJE_IOS_SIGNING_IDENTITY}"
-: "${HMJE_IOS_PROVISIONING_PROFILE:?ios-app requires HMJE_IOS_PROVISIONING_PROFILE}"
-[ "$HMJE_IOS_SIGNING_IDENTITY" != - ] || { echo 'error: a device application needs a signing certificate, not ad-hoc signing' >&2; exit 2; }
-[ -f "$HMJE_IOS_PROVISIONING_PROFILE" ] || { echo 'error: provisioning profile does not exist' >&2; exit 2; }
+: "${HMJE_IOS_SIGNING_IDENTITY:?기기용 앱에는 HMJE_IOS_SIGNING_IDENTITY가 필요합니다}"
+: "${HMJE_IOS_PROVISIONING_PROFILE:?기기용 앱에는 HMJE_IOS_PROVISIONING_PROFILE이 필요합니다}"
+[ "$HMJE_IOS_SIGNING_IDENTITY" != - ] || { echo '오류: 기기용 앱에는 서명 인증서가 필요합니다. HMJE_IOS_SIGNING_IDENTITY를 지정하세요' >&2; exit 2; }
+[ -f "$HMJE_IOS_PROVISIONING_PROFILE" ] || { echo '오류: 프로비저닝 프로파일이 없습니다. HMJE_IOS_PROVISIONING_PROFILE 경로를 확인하세요' >&2; exit 2; }
 SIGNING_WORK=$(mktemp -d "${TMPDIR:-/tmp}/hmje-ios-signing.XXXXXXXX")
 trap 'hmje_temp_remove "$SIGNING_WORK"' EXIT
 trap 'exit 129' HUP
@@ -35,14 +35,14 @@ case "$TEAM_PREFIX.$BUNDLE_ID" in
                 PROFILE_PREFIX=${PROFILE_APPLICATION%\*}
                 case "$TEAM_PREFIX.$BUNDLE_ID" in
                     "$PROFILE_PREFIX"*) ;;
-                    *) echo 'error: provisioning profile wildcard does not match bundle identifier' >&2; exit 2 ;;
+                    *) echo '오류: 프로파일의 와일드카드가 번들 식별자와 맞지 않습니다' >&2; exit 2 ;;
                 esac ;;
-            *) echo 'error: provisioning profile application identifier does not match the project bundle identifier' >&2; exit 2 ;;
+            *) echo '오류: 프로파일의 앱 식별자가 프로젝트 번들 식별자와 다릅니다' >&2; exit 2 ;;
         esac ;;
 esac
 PROFILE_EXPIRATION=$(/usr/bin/plutil -extract ExpirationDate xml1 -o - "$SIGNING_WORK/profile.plist" | sed -n 's/.*<date>\(.*\)<\/date>.*/\1/p')
 PROFILE_EXPIRATION_SECONDS=$(/bin/date -j -u -f '%Y-%m-%dT%H:%M:%SZ' "$PROFILE_EXPIRATION" +%s)
-[ "$PROFILE_EXPIRATION_SECONDS" -gt "$(/bin/date +%s)" ] || { echo 'error: provisioning profile has expired' >&2; exit 2; }
+[ "$PROFILE_EXPIRATION_SECONDS" -gt "$(/bin/date +%s)" ] || { echo '오류: 프로비저닝 프로파일이 만료됐습니다. 새 프로파일을 지정하세요' >&2; exit 2; }
 if [ -n "$REQUESTED_ENTITLEMENTS" ]; then
     /bin/cp "$REQUESTED_ENTITLEMENTS" "$ENTITLEMENTS_OUTPUT"
 else
@@ -52,5 +52,5 @@ else
     /usr/bin/plutil -replace keychain-access-groups -json "[\"$TEAM_PREFIX.$BUNDLE_ID\"]" "$ENTITLEMENTS_OUTPUT"
 fi
 ENTITLEMENT_APPLICATION=$(/usr/libexec/PlistBuddy -c 'Print :application-identifier' "$ENTITLEMENTS_OUTPUT")
-[ "$ENTITLEMENT_APPLICATION" = "$TEAM_PREFIX.$BUNDLE_ID" ] || { echo 'error: signing entitlements application identifier does not match the bundle/profile' >&2; exit 2; }
+[ "$ENTITLEMENT_APPLICATION" = "$TEAM_PREFIX.$BUNDLE_ID" ] || { echo '오류: 서명 권한의 앱 식별자가 번들·프로파일과 다릅니다' >&2; exit 2; }
 /bin/cp "$HMJE_IOS_PROVISIONING_PROFILE" "$PROFILE_OUTPUT"

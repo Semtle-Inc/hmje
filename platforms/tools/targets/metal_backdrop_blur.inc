@@ -76,7 +76,7 @@ static BOOL hmje_gpu_prepare_blur_pipelines(void) {
     id<MTLLibrary> library = [g_device newLibraryWithSource:[NSString stringWithUTF8String:hmje_gpu_blur_msl]
                                                     options:nil error:&error];
     if (library == nil) {
-        fprintf(stderr, "posix-host-gpu: blur shader compile failed: %s\n",
+        fprintf(stderr, "posix-host-gpu: 흐림 셰이더 컴파일 실패: %s\n",
                 error.localizedDescription.UTF8String);
         return NO;
     }

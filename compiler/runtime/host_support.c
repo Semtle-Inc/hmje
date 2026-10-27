@@ -1,3 +1,4 @@
+#include "../../platforms/tools/targets/host_policy_symbols.h"
 #include <errno.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -12,8 +13,12 @@
 #include <unistd.h>
 #include <signal.h>
 #include <sys/wait.h>
+#if defined(__linux__)
+#include <glob.h>
+#endif
 #if defined(__APPLE__)
 #include <mach/mach.h>
+#include <sys/sysctl.h>
 #endif
 
 /* Best-effort cache publication: per-call O_EXCL scratch files, same-directory
@@ -183,8 +188,87 @@ uint64_t hmje_compiler_cpu_count(void) {
     return cpus < 1 ? 1 : (uint64_t)cpus;
 }
 
-/* Free plus reclaimable (inactive) physical memory in bytes; 0 when unknown.
- * Active pages of running processes, including this driver, are excluded. */
+/* OS topology only; HMJE owns the default HMIR worker limit and overrides. */
+uint64_t hmje_compiler_physical_cpu_count(void) {
+#if defined(__APPLE__)
+    uint32_t count = 0;
+    size_t size = sizeof(count);
+    if (sysctlbyname("hw.perflevel0.physicalcpu", &count, &size, NULL, 0) == 0 && count)
+        return count;
+    size = sizeof(count);
+    if (sysctlbyname("hw.physicalcpu", &count, &size, NULL, 0) == 0 && count)
+        return count;
+#elif defined(__linux__)
+    glob_t paths = {0};
+    if (glob("/sys/devices/system/cpu/cpu[0-9]*/topology/core_id", 0, NULL, &paths) == 0) {
+        struct core { int package, id; unsigned capacity; } *cores = calloc(paths.gl_pathc, sizeof(*cores));
+        size_t count = 0;
+        if (cores) for (size_t i = 0; i < paths.gl_pathc; ++i) {
+            char path[PATH_MAX];
+            int id, package;
+            FILE *file = fopen(paths.gl_pathv[i], "r");
+            int ok = file && fscanf(file, "%d", &id) == 1;
+            if (file) fclose(file);
+            if (!ok) continue;
+            size_t prefix = strlen(paths.gl_pathv[i]) - strlen("topology/core_id");
+            if (snprintf(path, sizeof(path), "%.*sonline", (int)prefix, paths.gl_pathv[i]) >= (int)sizeof(path)) continue;
+            file = fopen(path, "r");
+            int online = 1;
+            if (file) { ok = fscanf(file, "%d", &online) == 1; fclose(file); }
+            if (!ok || !online) continue;
+            if (snprintf(path, sizeof(path), "%.*stopology/physical_package_id", (int)prefix, paths.gl_pathv[i]) >= (int)sizeof(path)) continue;
+            file = fopen(path, "r");
+            ok = file && fscanf(file, "%d", &package) == 1;
+            if (file) fclose(file);
+            if (!ok || id < 0 || package < 0) continue;
+            unsigned capacity = 0;
+            if (snprintf(path, sizeof(path), "%.*scpu_capacity", (int)prefix, paths.gl_pathv[i]) < (int)sizeof(path)) {
+                file = fopen(path, "r");
+                if (file) { if (fscanf(file, "%u", &capacity) != 1) capacity = 0; fclose(file); }
+            }
+            size_t j = 0;
+            while (j < count && (cores[j].package != package || cores[j].id != id)) ++j;
+            if (j == count) cores[count++] = (struct core){package, id, capacity};
+        }
+        unsigned best = 0;
+        uint64_t performance = 0;
+        for (size_t i = 0; i < count; ++i) {
+            if (cores[i].capacity > best) { best = cores[i].capacity; performance = 0; }
+            if (cores[i].capacity == best) ++performance;
+        }
+        free(cores);
+        globfree(&paths);
+        if (performance) return performance;
+    } else globfree(&paths);
+#endif
+    /* Unknown topology must not mistake SMT threads for physical cores. */
+    return 1;
+}
+
+/* Darwin keeps most RAM as file cache, purgeable and inactive pages, so "free
+ * plus inactive" reads a few GiB on a machine that could start a dozen links.
+ * Reclaimable memory = free (vm free_count already includes speculative pages)
+ * + the larger of inactive and file-backed (external) pages, since the two sets
+ * overlap and only the union is reclaimable without swapping live work, + purgeable.
+ * Wired pages, active anonymous pages and the compressor are never counted; the
+ * result is also capped at physical pages minus wired. Counts are in pages.
+ * Kept free of OS calls so tests can feed fake counts. */
+uint64_t hmje_compiler_darwin_available_bytes(uint64_t free_pages, uint64_t inactive_pages,
+                                              uint64_t external_pages, uint64_t purgeable_pages,
+                                              uint64_t wired_pages, uint64_t total_pages,
+                                              uint64_t page_size) {
+    uint64_t pages = free_pages + (inactive_pages > external_pages ? inactive_pages : external_pages) +
+                     purgeable_pages;
+    if (total_pages) {
+        uint64_t ceiling = total_pages > wired_pages ? total_pages - wired_pages : 0;
+        if (pages > ceiling) pages = ceiling;
+    }
+    return pages * page_size;
+}
+
+/* Physical memory that could back a new process in bytes; 0 when unknown.
+ * Active pages of running processes, including this driver, are excluded
+ * (Darwin: free + inactive/file cache + purgeable; Linux: MemAvailable). */
 uint64_t hmje_compiler_available_memory(void) {
     uint64_t available = 0;
 #if defined(__APPLE__)
@@ -193,8 +277,14 @@ uint64_t hmje_compiler_available_memory(void) {
     mach_msg_type_number_t count = HOST_VM_INFO64_COUNT;
     if (host_statistics64(host, HOST_VM_INFO64, (host_info64_t)&vm, &count) == KERN_SUCCESS) {
         vm_size_t page_size = 0;
-        if (host_page_size(host, &page_size) == KERN_SUCCESS)
-            available = ((uint64_t)vm.free_count + vm.inactive_count) * page_size;
+        if (host_page_size(host, &page_size) == KERN_SUCCESS) {
+            uint64_t memsize = 0;
+            size_t memsize_length = sizeof(memsize);
+            if (sysctlbyname("hw.memsize", &memsize, &memsize_length, NULL, 0) != 0) memsize = 0;
+            available = hmje_compiler_darwin_available_bytes(
+                vm.free_count, vm.inactive_count, vm.external_page_count, vm.purgeable_count,
+                vm.wire_count, page_size ? memsize / page_size : 0, page_size);
+        }
     }
     mach_port_deallocate(mach_task_self(), host);
 #elif defined(__linux__)
@@ -216,8 +306,11 @@ uint64_t hmje_compiler_available_memory(void) {
 
 uint64_t hmje_compiler_default_jobs(void) {
     uint64_t available = hmje_compiler_available_memory();
-    /* Budget 2 GiB per clang process optimizing a split LLVM unit. The
-     * available-memory reading excludes active processes and leaves their
+    /* Budget 1 GiB per clang process optimizing a split LLVM unit. Measured on
+     * the 680-unit IDE build: per-process peak RSS median 33 MB, p90 127 MB,
+     * p99 1.1 GiB, max 1.24 GiB; 32 concurrent Mojori workers used 17.3 GiB in
+     * total. The former 2 GiB per job reserved about twice the real peak.
+     * The available-memory reading excludes active processes and leaves their
      * current working sets to the frontend, linker and other apps.
      * An explicit HMJE_JOBS overrides this default in the product coordinator. */
     uint64_t jobs = hmje_compiler_cpu_count();
@@ -226,7 +319,7 @@ uint64_t hmje_compiler_default_jobs(void) {
         /* Unknown memory: retain the former conservative cap. */
         if (jobs > 4) jobs = 4;
     } else {
-        uint64_t memory_jobs = available / (2ULL << 30);
+        uint64_t memory_jobs = available / (1ULL << 30);
         if (memory_jobs < 1) memory_jobs = 1;
         if (jobs > memory_jobs) jobs = memory_jobs;
     }
@@ -236,47 +329,11 @@ uint64_t hmje_compiler_default_jobs(void) {
 /* Stream SHA-256 so a large LLVM module does not have to be copied into a
  * shared-cache key. No OS crypto library or package-manager dependency. */
 struct hmje_sha256 {
-    uint32_t h[8], w[64];
+    uint32_t h[8];
     uint8_t block[64];
     uint64_t bytes;
     size_t used;
 };
-static uint32_t hmje_rotr32(uint32_t x, unsigned n) {
-    return (x >> n) | (x << (32 - n));
-}
-static void hmje_sha256_block(struct hmje_sha256 *s);
-static void hmje_sha256_portable_block(struct hmje_sha256 *s) {
-    static const uint32_t k[64] = {
-        0x428a2f98u,0x71374491u,0xb5c0fbcfu,0xe9b5dba5u,0x3956c25bu,0x59f111f1u,0x923f82a4u,0xab1c5ed5u,
-        0xd807aa98u,0x12835b01u,0x243185beu,0x550c7dc3u,0x72be5d74u,0x80deb1feu,0x9bdc06a7u,0xc19bf174u,
-        0xe49b69c1u,0xefbe4786u,0x0fc19dc6u,0x240ca1ccu,0x2de92c6fu,0x4a7484aau,0x5cb0a9dcu,0x76f988dau,
-        0x983e5152u,0xa831c66du,0xb00327c8u,0xbf597fc7u,0xc6e00bf3u,0xd5a79147u,0x06ca6351u,0x14292967u,
-        0x27b70a85u,0x2e1b2138u,0x4d2c6dfcu,0x53380d13u,0x650a7354u,0x766a0abbu,0x81c2c92eu,0x92722c85u,
-        0xa2bfe8a1u,0xa81a664bu,0xc24b8b70u,0xc76c51a3u,0xd192e819u,0xd6990624u,0xf40e3585u,0x106aa070u,
-        0x19a4c116u,0x1e376c08u,0x2748774cu,0x34b0bcb5u,0x391c0cb3u,0x4ed8aa4au,0x5b9cca4fu,0x682e6ff3u,
-        0x748f82eeu,0x78a5636fu,0x84c87814u,0x8cc70208u,0x90befffau,0xa4506cebu,0xbef9a3f7u,0xc67178f2u
-    };
-    for (unsigned i=0; i<16; ++i) {
-        const uint8_t *p=s->block+i*4;
-        s->w[i]=((uint32_t)p[0]<<24)|((uint32_t)p[1]<<16)|((uint32_t)p[2]<<8)|p[3];
-    }
-    for (unsigned i=16; i<64; ++i) {
-        uint32_t a=s->w[i-15], b=s->w[i-2];
-        s->w[i]=s->w[i-16]+(hmje_rotr32(a,7)^hmje_rotr32(a,18)^(a>>3))+
-                s->w[i-7]+(hmje_rotr32(b,17)^hmje_rotr32(b,19)^(b>>10));
-    }
-    uint32_t a=s->h[0],b=s->h[1],c=s->h[2],d=s->h[3];
-    uint32_t e=s->h[4],f=s->h[5],g=s->h[6],h=s->h[7];
-    for (unsigned i=0; i<64; ++i) {
-        uint32_t t1=h+(hmje_rotr32(e,6)^hmje_rotr32(e,11)^hmje_rotr32(e,25))+
-                    ((e&f)^(~e&g))+k[i]+s->w[i];
-        uint32_t t2=(hmje_rotr32(a,2)^hmje_rotr32(a,13)^hmje_rotr32(a,22))+
-                    ((a&b)^(a&c)^(b&c));
-        h=g;g=f;f=e;e=d+t1;d=c;c=b;b=a;a=t1+t2;
-    }
-    s->h[0]+=a;s->h[1]+=b;s->h[2]+=c;s->h[3]+=d;
-    s->h[4]+=e;s->h[5]+=f;s->h[6]+=g;s->h[7]+=h;
-}
 #if defined(__aarch64__) && defined(__ARM_FEATURE_SHA2)
 #include <arm_neon.h>
 /* ARMv8 SHA-256 instructions (the same FIPS 180-4 digest, no library): about
@@ -320,7 +377,7 @@ static void hmje_sha256_block(struct hmje_sha256 *s) {
 #if defined(HMJE_SHA256_HARDWARE)
     hmje_sha256_hardware_blocks(s->h,s->block,1);
 #else
-    hmje_sha256_portable_block(s);
+    hmje_policy_sha256_block((uintptr_t)s->h, (uintptr_t)s->block);
 #endif
 }
 static void hmje_sha256_init(struct hmje_sha256 *s) {

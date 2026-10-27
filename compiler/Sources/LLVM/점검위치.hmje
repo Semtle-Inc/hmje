@@ -9,17 +9,17 @@
     번 < 끝일 동안
         상수 생성줄은 입력[번]이고, 문자열이다.
         변수 종류는 ""이고, 문자열이다.
-        만약 문자열찾기(생성줄, "@__hmje_checked_")가 있으면
+        만약 문자열포함하는가(생성줄, "@__hmje_checked_") 또는 문자열포함하는가(생성줄, "@__hmje_at_checked_")이면
             종류는 "integer_arithmetic"이다.
-        그렇지 않고 문자열찾기(생성줄, "@__hmje_wrapped_div_")가 있으면
+        그렇지 않고 문자열포함하는가(생성줄, "@__hmje_wrapped_div_") 또는 문자열포함하는가(생성줄, "@__hmje_at_wrapped_div_")이면
             종류는 "division_zero"이다.
-        그렇지 않고 문자열찾기(생성줄, "@__hmje_range_")가 있으면
+        그렇지 않고 문자열포함하는가(생성줄, "@__hmje_range_") 또는 문자열포함하는가(생성줄, "@__hmje_at_range_")이면
             종류는 "conversion_range"이다.
-        그렇지 않고 문자열찾기(생성줄, "@__hmje_numeric_guard(")가 있으면
+        그렇지 않고 문자열포함하는가(생성줄, "@__hmje_numeric_guard(") 또는 (문자열포함하는가(생성줄, "@__hmje_runtime_guard_at(") 그리고 문자열포함하는가(생성줄, "@__hmje_numeric_message"))이면
             종류는 "index_bounds"이다.
             만약 문자열시작하는가(명령, "나누기 ") 또는 문자열시작하는가(명령, "나머지 ")이면
                 종류는 "division_zero"이다.
-        그렇지 않고 문자열찾기(생성줄, "@__hmje_runtime_guard(")가 있으면
+        그렇지 않고 문자열바이트찾기(생성줄, "@__hmje_runtime_guard(")가 있으면
             종류는 "optional_unwrap"이다.
         만약 종류 != ""이면
             상수 기록은 JSON객체값(["kind", "file", "line", "function", "instruction", "llvm"], [JSON문자열값(종류), JSON문자열값(파일), JSON문자열값(줄), JSON문자열값(함수이름), JSON문자열값(명령), JSON문자열값(문자열다듬기(생성줄))])이고, JSON값이다.

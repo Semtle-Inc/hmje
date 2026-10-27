@@ -1,6 +1,21 @@
 #ifndef HMJE_POSIX_HOST_IME_POLICY_H
 #define HMJE_POSIX_HOST_IME_POLICY_H
 
+#include <stdint.h>
+
+/* Host boundary only: normalized PC scan codes and legacy modifier bits.
+ * Shift extends the same movement. Plain arrows remain owned by an IME clause;
+ * AltGr and unrelated modifier chords must not terminate composition. */
+static inline int hmje_ime_navigation_key(unsigned scan, uint64_t mods, int mac) {
+    const uint64_t ctrl = UINT64_C(1) << 17, alt = UINT64_C(1) << 18;
+    const uint64_t super = UINT64_C(1) << 19, primary = UINT64_C(1) << 20;
+    uint64_t chord = mods & (ctrl | alt | super | primary);
+    uint64_t command = mac ? super | primary : ctrl | primary;
+    if (scan == 71 || scan == 79) return chord == 0 || chord == command;
+    if (scan == 75 || scan == 77) return chord == (mac ? alt : command) || (mac && chord == command);
+    return mac && (scan == 72 || scan == 80) && chord == command;
+}
+
 /* Decide whether a keyDown that went through the input context must also be
  * queued as a physical key for HMJE's document editor.
  *

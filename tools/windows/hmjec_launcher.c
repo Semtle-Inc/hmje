@@ -6,6 +6,23 @@
 #include <string.h>
 #include <wchar.h>
 
+/* 사용자에게 보이는 오류. 콘솔에 직접 찍을 때는 WriteConsoleW(콘솔 코드 페이지와 무관하게 한글이
+ * 맞게 나온다), 파이프로 이어졌을 때(IDE)는 UTF-8로 쓴다. 줄은 "hmjec: 오류: …"로 시작한다
+ * (IDE가 빌드 출력에서 런처 오류를 가려내는 표지다). */
+static void report(const wchar_t *message) {
+    HANDLE error = GetStdHandle(STD_ERROR_HANDLE);
+    DWORD mode = 0, written = 0;
+    char utf8[2048];
+    int length;
+    if (error == NULL || error == INVALID_HANDLE_VALUE) return;
+    if (GetConsoleMode(error, &mode)) {
+        WriteConsoleW(error, message, (DWORD)wcslen(message), &written, NULL);
+        return;
+    }
+    length = WideCharToMultiByte(CP_UTF8, 0, message, -1, utf8, (int)sizeof(utf8), NULL, NULL);
+    if (length > 1) WriteFile(error, utf8, (DWORD)(length - 1), &written, NULL);
+}
+
 /* The installed entry point is a native PE. PowerShell only orchestrates the
  * already-native compiler stages; no Unix shell, Mac share, or VM API is used. */
 static int append(wchar_t *out, size_t cap, size_t *used, wchar_t value) {
@@ -75,7 +92,7 @@ int main(void) {
          * copy of this launcher and hmjec.ini naming the active toolchain's
          * hmjec.ps1, so switching versions rewrites one line, not PATH. */
         if (!redirected_script(script, slash)) {
-            fputs("hmjec.ps1 is missing beside hmjec.exe (and no hmjec.ini names one)\n", stderr);
+            report(L"hmjec: 오류: hmjec.exe 옆에 hmjec.ps1이 없고 hmjec.ini가 가리키는 파일도 없습니다. 툴체인을 다시 설치하세요\n");
             return 2;
         }
     }
@@ -96,14 +113,21 @@ int main(void) {
     for (int i = 1; ok && i < argc; ++i)
         ok = append(command, 32768, &used, L' ') && quoted(command, 32768, &used, argv[i]);
     LocalFree(argv);
-    if (!ok) { free(command); fputs("hmjec command line is too long\n", stderr); return 2; }
+    if (!ok) { free(command); report(L"hmjec: 오류: 명령줄이 너무 깁니다\n"); return 2; }
     STARTUPINFOW startup = {0};
     PROCESS_INFORMATION child = {0};
     startup.cb = sizeof(startup);
     ok = CreateProcessW(powershell, command, NULL, NULL, TRUE, 0, NULL, NULL,
                         &startup, &child);
     free(command);
-    if (!ok) { fprintf(stderr, "PowerShell launch failed: %lu\n", GetLastError()); return 2; }
+    if (!ok) {
+        wchar_t failure[160];
+        swprintf_s(failure, sizeof(failure) / sizeof(failure[0]),
+                   L"hmjec: 오류: PowerShell을 실행하지 못했습니다(Windows 오류 %lu). Windows PowerShell 5.1이 설치돼 있는지 확인하세요\n",
+                   GetLastError());
+        report(failure);
+        return 2;
+    }
     CloseHandle(child.hThread);
     WaitForSingleObject(child.hProcess, INFINITE);
     DWORD code = 2;

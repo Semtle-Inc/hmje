@@ -1,4 +1,4 @@
-param(
+﻿param(
     # Toolchain prefix to activate (default: the installation holding this script).
     [string]$Prefix,
     # Per-user activation home (default %LOCALAPPDATA%\hmje): bin\hmjec.exe + hmjec.ini.
@@ -15,7 +15,7 @@ param(
 # the active version's hmjec.ps1, so installing another version rewrites one line.
 $ErrorActionPreference = 'Stop'
 if (!$HmjeHome) {
-    if (!$env:LOCALAPPDATA) { throw 'LOCALAPPDATA is not set; pass -HmjeHome' }
+    if (!$env:LOCALAPPDATA) { throw 'LOCALAPPDATA 환경변수가 없습니다. -HmjeHome으로 위치를 지정하세요' }
     $HmjeHome = Join-Path $env:LOCALAPPDATA 'hmje'
 }
 $HmjeHome = [IO.Path]::GetFullPath($HmjeHome)
@@ -45,7 +45,7 @@ if ($Remove) {
     $key.Close()
     [Environment]::SetEnvironmentVariable('HMJE_HOME', $null, 'User')
     if (Test-Path -LiteralPath $bin) { Remove-Item -LiteralPath $bin -Recurse -Force }
-    Write-Output "hmje activation removed: $bin"
+    Write-Output "hmje 활성화를 해제했습니다: $bin"
     exit 0
 }
 
@@ -54,7 +54,7 @@ $Prefix = [IO.Path]::GetFullPath($Prefix)
 $script = Join-Path $Prefix 'lib\hmje\bin\hmjec.ps1'
 $launcher = Join-Path $Prefix 'lib\hmje\bin\hmjec.exe'
 foreach ($required in @($script, $launcher)) {
-    if (!(Test-Path -LiteralPath $required -PathType Leaf)) { throw "not an hmje toolchain prefix: $Prefix (missing $required)" }
+    if (!(Test-Path -LiteralPath $required -PathType Leaf)) { throw "hmje 툴체인 설치 위치가 아닙니다: $Prefix (없는 파일: $required)" }
 }
 New-Item -ItemType Directory -Force -Path $bin | Out-Null
 # Replace the launcher copy atomically; a running hmjec.exe keeps the old image.
@@ -65,7 +65,7 @@ try {
 } catch {
     Remove-Item -LiteralPath $staged -Force -ErrorAction SilentlyContinue
     if (!(Test-Path -LiteralPath (Join-Path $bin 'hmjec.exe'))) { throw }
-    Write-Warning "hmjec.exe is in use; keeping the existing launcher copy ($($_.Exception.Message))"
+    Write-Warning "hmjec.exe를 다른 프로그램이 쓰고 있어 기존 실행기를 그대로 둡니다($($_.Exception.Message))"
 }
 $utf8 = New-Object Text.UTF8Encoding $false
 [IO.File]::WriteAllText((Join-Path $bin 'hmjec.ini'), $script + "`r`n", $utf8)
@@ -79,4 +79,4 @@ if (!$NoPath) {
     $key.Close()
     Broadcast
 }
-Write-Output "hmjec active: $bin\hmjec.exe -> $Prefix"
+Write-Output "hmjec를 활성화했습니다: $bin\hmjec.exe -> $Prefix"

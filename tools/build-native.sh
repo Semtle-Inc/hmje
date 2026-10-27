@@ -98,7 +98,7 @@ if [ "$NATIVE_ARCH" = universal2 ]; then
     rm -rf "$NATIVE_OUTPUT/.arch-aarch64" "$NATIVE_OUTPUT/.arch-x86_64"
     # Same deployment target as the five HMJE tools above (MACOSX_DEPLOYMENT_TARGET, default 14.0).
     "${CC:-cc}" -arch arm64 -arch x86_64 -mmacosx-version-min="$MACOSX_DEPLOYMENT_TARGET" -std=c11 -O2 -Wall -Wextra -Werror \
-        "$ROOT/tools/cache-prune.c" -o "$NATIVE_OUTPUT/hmjec-cache"
+        -Wno-override-module "$ROOT/tools/cache-prune.c" "$ROOT/tools/cache-policy.ll" -o "$NATIVE_OUTPUT/hmjec-cache"
     # Only the arm64 slice is linker-signed; sign both like the other tools.
     /usr/bin/codesign --force --sign - --timestamp=none "$NATIVE_OUTPUT/hmjec-cache"
 else
@@ -112,14 +112,14 @@ else
     build_tools "$NATIVE_OUTPUT" "$NATIVE_ARCH"
     rm -rf "$NATIVE_OUTPUT/.host-backend"
     if [ "$NATIVE_ARCH" = "$HOST_ARCH" ] && [ "$(uname -s)" != Darwin ]; then
-        "${CC:-cc}" -std=c11 -O2 -Wall -Wextra -Werror "$ROOT/tools/cache-prune.c" -o "$NATIVE_OUTPUT/hmjec-cache"
+        "${CC:-cc}" -std=c11 -O2 -Wall -Wextra -Werror -Wno-override-module "$ROOT/tools/cache-prune.c" "$ROOT/tools/cache-policy.ll" -o "$NATIVE_OUTPUT/hmjec-cache"
     elif [ "$NATIVE_ARCH" = "$HOST_ARCH" ]; then
         # Name the slice: Xcode's cc shim runs arm64 even inside a Rosetta shell.
-        "${CC:-cc}" -arch "$(uname -m)" -std=c11 -O2 -Wall -Wextra -Werror "$ROOT/tools/cache-prune.c" -o "$NATIVE_OUTPUT/hmjec-cache"
+        "${CC:-cc}" -arch "$(uname -m)" -std=c11 -O2 -Wall -Wextra -Werror -Wno-override-module "$ROOT/tools/cache-prune.c" "$ROOT/tools/cache-policy.ll" -o "$NATIVE_OUTPUT/hmjec-cache"
     else
         [ "$NATIVE_ARCH" = aarch64 ] && CACHE_ARCH=arm64 || CACHE_ARCH=x86_64
         "${CC:-cc}" -arch "$CACHE_ARCH" -mmacosx-version-min="$MACOSX_DEPLOYMENT_TARGET" -std=c11 -O2 -Wall -Wextra -Werror \
-            "$ROOT/tools/cache-prune.c" -o "$NATIVE_OUTPUT/hmjec-cache"
+            -Wno-override-module "$ROOT/tools/cache-prune.c" "$ROOT/tools/cache-policy.ll" -o "$NATIVE_OUTPUT/hmjec-cache"
     fi
 fi
 if [ "$(uname -s)" = Darwin ]; then
@@ -144,4 +144,5 @@ if [ -f "$NATIVE_OUTPUT/hmje-macos-signing" ]; then
 fi
 
 rm -rf "$BOOTSTRAP_TOOLS"
-sh "$ROOT/tools/write-tool-revisions.sh" "$NATIVE_OUTPUT"
+# The public monorepo records its exported toolchain origin separately from GitHub history.
+sh "$ROOT/tools/write-tool-revisions.sh" "$NATIVE_OUTPUT" "$(head -n 1 "$ROOT/SOURCE-REVISION")"

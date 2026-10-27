@@ -277,3 +277,5 @@ int64_t hmje_ui_choose_folder(const uint8_t *initial, uint64_t initial_length,
     free(path);
     return status;
 }
+
+#include "file_dialog_async_stub.c"

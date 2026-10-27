@@ -29,7 +29,8 @@
         HMJEGPU_BACKEND_VIRGL을 자연수로 반환한다.
 
     변수 요청은 [0, 0, 0, 0]이고, 자연수 4개의 고정배열이다.
-    상수 결과는 GPU시스템호출명령(GPU_COMMAND_QUERY, 요청의 주소, 자연수(32))이고, 정수이다.
+    위험 작업은
+        상수 결과는 GPU시스템호출명령(GPU_COMMAND_QUERY, 요청의 주소, 자연수(32))이고, 정수이다.
     만약 결과 > 0이면
         HmjeGPU선택상태는 3이다.
         HMJEGPU_BACKEND_HOSTED를 자연수로 반환한다.

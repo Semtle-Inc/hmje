@@ -1,24 +1,113 @@
 #ifndef HMJE_POSIX_HOST_KEYMAP_H
 #define HMJE_POSIX_HOST_KEYMAP_H
 
-/* Native macOS key codes share numbers with the guest's set-1 command keys.
- * Only semantic editing/navigation keys retain their code. All other hosted
- * keys move into a disjoint range; committed text travels through TEXT events. */
+/* AppKit virtual positions -> common set-1 key names. Text stays in the IME.
+ * Keypad/navigation and left/right control share their common command name. */
 static inline unsigned short hmje_posix_normalize_key_code(unsigned short key_code) {
-    /* F2 toggles the HmjeUI frame profiler (set-1 scan code 60) like the
-     * other desktop hosts. Normalized codes below 128 are otherwise unused. */
-    if (key_code == 120) return 60; /* F2 */
-    if (key_code == 48) return 250; /* Tab */
-    if (key_code == 36) return 251; /* Return */
-    if (key_code == 49) return 252; /* Space */
-    if (key_code == 51 || key_code == 53 || key_code == 115 || key_code == 116 ||
-        key_code == 117 || key_code == 119 || key_code == 121 ||
-        (key_code >= 123 && key_code <= 126)) {
-        return key_code; /* delete, escape, navigation */
-    }
-    if (key_code <= 121) return (unsigned short)(128 + key_code);
-    if (key_code <= 127) return (unsigned short)(240 + key_code - 122);
-    return key_code;
+    static const unsigned char set1[128] = {
+        [0] = 30,
+        [1] = 31,
+        [2] = 32,
+        [3] = 33,
+        [4] = 35,
+        [5] = 34,
+        [6] = 44,
+        [7] = 45,
+        [8] = 46,
+        [9] = 47,
+        [11] = 48,
+        [12] = 16,
+        [13] = 17,
+        [14] = 18,
+        [15] = 19,
+        [16] = 21,
+        [17] = 20,
+        [18] = 2,
+        [19] = 3,
+        [20] = 4,
+        [21] = 5,
+        [22] = 7,
+        [23] = 6,
+        [24] = 13,
+        [25] = 10,
+        [26] = 8,
+        [27] = 12,
+        [28] = 9,
+        [29] = 11,
+        [30] = 27,
+        [31] = 24,
+        [32] = 22,
+        [33] = 26,
+        [34] = 23,
+        [35] = 25,
+        [36] = 28,
+        [37] = 38,
+        [38] = 36,
+        [39] = 40,
+        [40] = 37,
+        [41] = 39,
+        [42] = 43,
+        [43] = 51,
+        [44] = 53,
+        [45] = 49,
+        [46] = 50,
+        [47] = 52,
+        [48] = 15,
+        [49] = 57,
+        [50] = 41,
+        [51] = 14,
+        [53] = 1,
+        [54] = 91,
+        [55] = 91,
+        [56] = 42,
+        [57] = 58,
+        [58] = 56,
+        [59] = 29,
+        [60] = 54,
+        [61] = 56,
+        [62] = 29,
+        [65] = 83,
+        [67] = 55,
+        [69] = 78,
+        [71] = 69,
+        [75] = 53,
+        [76] = 28,
+        [78] = 74,
+        [81] = 13,
+        [82] = 82,
+        [83] = 79,
+        [84] = 80,
+        [85] = 81,
+        [86] = 75,
+        [87] = 76,
+        [88] = 77,
+        [89] = 71,
+        [91] = 72,
+        [92] = 73,
+        [96] = 63,
+        [97] = 64,
+        [98] = 65,
+        [99] = 61,
+        [100] = 66,
+        [101] = 67,
+        [103] = 87,
+        [109] = 68,
+        [111] = 88,
+        [114] = 82,
+        [115] = 71,
+        [116] = 73,
+        [117] = 83,
+        [118] = 62,
+        [119] = 79,
+        [120] = 60,
+        [121] = 81,
+        [122] = 59,
+        [123] = 75,
+        [124] = 77,
+        [125] = 80,
+        [126] = 72,
+    };
+    return key_code < 128 ? set1[key_code] : 0;
 }
 
 /* Command shortcuts are identified by the letter the user sees on an ASCII

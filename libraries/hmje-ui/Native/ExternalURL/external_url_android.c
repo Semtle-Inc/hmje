@@ -6,7 +6,7 @@ extern JavaVM *hmje_android_java_vm(void);
 extern jobject hmje_android_application_context(JNIEnv *env);
 
 int64_t hmje_ui_open_external_url(const uint8_t *bytes, uint64_t length) {
-    if (bytes == NULL || length == 0 || length > 4096) return 0;
+    if (bytes == NULL || length == 0 || length > 4096 || memchr(bytes, 0, (size_t)length) != NULL) return 0;
     char url[4097];
     memcpy(url, bytes, (size_t)length);
     url[length] = 0;
@@ -28,8 +28,19 @@ int64_t hmje_ui_open_external_url(const uint8_t *bytes, uint64_t length) {
     if (uriClass == NULL) goto done;
     jmethodID parse = (*e)->GetStaticMethodID(e, uriClass, "parse", "(Ljava/lang/String;)Landroid/net/Uri;");
     if (parse == NULL) goto done;
-    jstring text = (*e)->NewStringUTF(e, url);
-    if (text == NULL) goto done;
+    /* JNI NewStringUTF expects modified UTF-8, while HMJE strings use UTF-8. */
+    jbyteArray encoded = (*e)->NewByteArray(e, (jsize)length);
+    if (encoded == NULL) goto done;
+    (*e)->SetByteArrayRegion(e, encoded, 0, (jsize)length, (const jbyte *)bytes);
+    if ((*e)->ExceptionCheck(e)) goto done;
+    jclass stringClass = (*e)->FindClass(e, "java/lang/String");
+    if (stringClass == NULL) goto done;
+    jmethodID stringCtor = (*e)->GetMethodID(e, stringClass, "<init>", "([BLjava/lang/String;)V");
+    if (stringCtor == NULL) goto done;
+    jstring encoding = (*e)->NewStringUTF(e, "UTF-8");
+    if (encoding == NULL) goto done;
+    jstring text = (*e)->NewObject(e, stringClass, stringCtor, encoded, encoding);
+    if (text == NULL || (*e)->ExceptionCheck(e)) goto done;
     jobject uri = (*e)->CallStaticObjectMethod(e, uriClass, parse, text);
     if (uri == NULL || (*e)->ExceptionCheck(e)) goto done;
     jclass intentClass = (*e)->FindClass(e, "android/content/Intent");

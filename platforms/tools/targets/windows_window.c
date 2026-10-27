@@ -26,9 +26,6 @@
  * non-blocking 드레인만 한다(posix_host_window.m의 "[NSApp run]을 안 부른다" 원칙과 동일).
  */
 
-
-
-
 /* The self-test script parser (windows_selftest.inc) uses sscanf on bounded, NUL-terminated
  * actions; without this every app build printed 17 MSVC CRT deprecation warnings. */
 #define _CRT_SECURE_NO_WARNINGS
@@ -36,7 +33,9 @@
 #define WIN32_LEAN_AND_MEAN
 #define COBJMACROS /* d3d11.h의 C 호출 매크로(ID3D11Device_CreateTexture2D 등)를 활성화한다. */
 
-
+#include "hmje_platform_test.h"
+#include "window_close_reason.h"
+#include "device_scale.h"
 #include <windows.h>
 #include <oleidl.h>
 #include <shellapi.h>
@@ -52,6 +51,7 @@
 
 #include "pointer_input.h"
 #include "legacy_input.h"
+#include "posix_host_ime_policy.h"
 
 #pragma comment(lib, "user32.lib")
 #pragma comment(lib, "gdi32.lib")
@@ -72,6 +72,7 @@
 typedef long long i64;
 typedef unsigned long long u64;
 #include "window_persist.h"
+#include "window_dispatch.h"
 typedef struct HmjeDropRecord {
     struct HmjeDropRecord *next;
     size_t length;
@@ -81,6 +82,8 @@ typedef struct HmjeDropRecord {
 #define HMJE_WINDOWS_ENOSYS_LOCAL (-38LL)
 
 static u64 hmje_scale_for_dpi(UINT dpi);
+static u64 hmje_fixed_scale_for_dpi(UINT dpi);
+static UINT hmje_window_dpi(HWND hwnd);
 
 #define DEFAULT_WIDTH 1180
 #define DEFAULT_HEIGHT 860
@@ -88,19 +91,22 @@ static u64 hmje_scale_for_dpi(UINT dpi);
 #define MIN_CLIENT_HEIGHT 240
 
 /* ---- 창 하나의 상태 ------------------------------------------------------
- * 창마다 한 구조체로 상태를 묶고, 지금 syscall을 부른 창 fiber의 창을 g_win이 가리킨다.
+ * 창마다 한 구조체로 상태를 묶고, 지금 syscall을 부른 코루틴의 창을 g_win이 가리킨다.
  * `#define g_width (HMJE_WIN->width)` 같은 별칭으로 현재 창의 상태를 읽고 쓴다.
  * window_proc은 메시지의 HWND로 창을 찾아 g_win을 잠깐 바꾼다(route).
  * 창이 없으면 모든 필드가 0인 g_null_win을 가리킨다(단위 시험의 가짜 HWND도 이쪽). */
 
 typedef struct hmje_windows_window {
     struct hmje_windows_window *next;
+    u64 close_reason;
     u64 id;
     u64 kind;
     HWND hwnd;
+    struct AxWin *ax;
     BOOL ready, closed, resize_pending, closing, shown, primary, had_saved_frame, key_active;
     u64 acked_width, acked_height;
     u64 width, height, pitch;
+    u64 scale_fixed; /* v4: 16.16 pixels per logical point */
     u64 scale; /* 정수 표면 배율(픽셀/포인트) — 모니터 DPI에서 반올림, 최소 1 */
     unsigned char *backbuffer; /* canonical 0x00RRGGBB, LE u32/px, malloc */
     IDXGISwapChain *swapchain;
@@ -140,6 +146,7 @@ static u64 g_next_window_id = 1;
 #define g_height (HMJE_WIN->height)
 #define g_pitch (HMJE_WIN->pitch)
 #define g_scale (HMJE_WIN->scale != 0 ? HMJE_WIN->scale : 1ull)
+#define g_scale_fixed (HMJE_WIN->scale_fixed != 0 ? HMJE_WIN->scale_fixed : g_scale * 65536ull)
 #define g_backbuffer (HMJE_WIN->backbuffer)
 #define g_swapchain (HMJE_WIN->swapchain)
 #define g_backbuffer_tex (HMJE_WIN->backbuffer_tex)
@@ -456,6 +463,7 @@ static void windows_drop_register(hmje_windows_window *window) {
 
 i64 hmje_windows_ui_drag_drop(i64 operation, i64 address, i64 capacity) {
     hmje_windows_window *window = HMJE_WIN;
+    if (operation == 2) return window->drop_target ? 15 : 0;
     HmjeDropRecord *head = window->drop_head;
     if (operation == 0) return head ? (i64)head->length : 0;
     if (operation != 1) return -22;
@@ -480,6 +488,7 @@ i64 hmje_windows_ui_drag_drop(i64 operation, i64 address, i64 capacity) {
 /* HmjeUI가 KIND_WINDOW 사건을 다룬다고 알렸다(UI_WINDOW_OP_QUERY a2 bit0). 알리지
  * 않은 앱은 닫기 = 창 파괴 = APP_CLOSE다. */
 static BOOL g_window_events_aware = FALSE;
+static BOOL g_close_reason_events = FALSE;
 static BOOL g_quit_requested = FALSE;
 /* 마지막 창이 닫힌 뒤의 정책(WINDOW_POLICY_*). Windows 기본은 앱 종료. */
 static u64 g_last_window_policy = 1;
@@ -555,7 +564,6 @@ i64 hmje_windows_ui_window_config(i64 title_address, i64 title_length, i64 flags
 /* Like the macOS surface, geometry is acknowledged by INPUT_POLL, not by a
  * bounded event queue. A pointer storm cannot discard the only resize notice. */
 
-
 static void hmje_d3d_resize_invalidate(void);
 
 static ID3D11Device *g_device = NULL;
@@ -590,7 +598,7 @@ static i64 legacy_input_pop(void) {
     AcquireSRWLockExclusive(&g_legacy_lock);
     i64 value = hmje_legacy_input_ring_pop(&g_legacy_input);
     ReleaseSRWLockExclusive(&g_legacy_lock);
-    return value;
+    return (i64)hmje_window_close_decode((u64)value, &HMJE_WIN->close_reason, g_close_reason_events);
 }
 
 static BOOL windows_debug_enabled(void) {
@@ -616,9 +624,8 @@ static void request_application_quit(void) {
     g_quit_requested = TRUE;
     if (windows_debug_enabled()) fprintf(stderr, "windows-window: quit requested\n");
     for (hmje_windows_window *window = g_windows; window != NULL; window = window->next)
-        if (!window->closing) window_push_event(window, HMJE_WINDOW_EVENT_CLOSE_REQUEST | HMJE_WINDOW_EVENT_QUIT_FLAG);
+        if (!window->closing) window_push_event(window, hmje_window_close_event(HMJE_WINDOW_EVENT_CLOSE_REQUEST | HMJE_WINDOW_EVENT_QUIT_FLAG, WINDOW_CLOSE_REASON_QUIT));
 }
-
 
 /* ---- IME (IMM32) -------------------------------------------------------
  * The host draws nothing for the IME. Committed text becomes KIND_TEXT, the
@@ -686,9 +693,13 @@ static unsigned g_ime_ending = 0;
 #define HMJE_EDIT_UNDO 5ULL
 #define HMJE_EDIT_REDO 6ULL
 
-static void edit_command_push(u64 command) {
+static u64 windows_key_event(WPARAM key, LPARAM detail, BOOL down);
+
+static void edit_command_push(u64 command, WPARAM key, LPARAM detail) {
+    u64 physical = windows_key_event(key, detail, TRUE);
     legacy_input_push((HMJE_INPUT_KIND_EDIT_COMMAND << HMJE_INPUT_KIND_SHIFT)
-                      | (command & 255ULL));
+                      | (command & 255ULL) | ((physical & 255ULL) << 32)
+                      | (physical & 0xff0000ULL));
 }
 
 static void end_composition(HWND hwnd, BOOL commit);
@@ -697,13 +708,15 @@ static void end_composition(HWND hwnd, BOOL commit);
  * 창 사건을 아는 앱은 거부할 수 있다(저장 안 한 변경). 창 사건을 모르는 앱은 창을 부순다. */
 static void shortcut_window_key(HWND hwnd, WPARAM key) {
     if (!g_window_events_aware) DestroyWindow(hwnd);
-    else if (key == 'W') window_push_event(HMJE_WIN, HMJE_WINDOW_EVENT_CLOSE_REQUEST);
+    else if (key == 'W') window_push_event(HMJE_WIN, hmje_window_close_event(HMJE_WINDOW_EVENT_CLOSE_REQUEST, (GetKeyState(VK_SHIFT) & 0x8000) ? WINDOW_CLOSE_REASON_WINDOW : WINDOW_CLOSE_REASON_KEY));
     else request_application_quit();
 }
 
 static BOOL handle_windows_shortcut(HWND hwnd, UINT msg, WPARAM key, LPARAM detail) {
     BOOL down = msg == WM_KEYDOWN || msg == WM_SYSKEYDOWN;
-    if (!(GetKeyState(VK_CONTROL) & 0x8000)) return FALSE;
+    BOOL insert_paste = key == VK_INSERT && (GetKeyState(VK_SHIFT) & 0x8000);
+    if (!insert_paste && !(GetKeyState(VK_CONTROL) & 0x8000)) return FALSE;
+    if (GetKeyState(VK_MENU) & 0x8000) return FALSE;
     /* A shortcut ends the syllable the way a click does, so Ctrl+S saves it
      * and Ctrl+Z undoes it as a whole. */
     if (down && key != VK_CONTROL && key != VK_SHIFT && key != VK_MENU && key != VK_PROCESSKEY)
@@ -713,14 +726,15 @@ static BOOL handle_windows_shortcut(HWND hwnd, UINT msg, WPARAM key, LPARAM deta
         return TRUE;
     }
     u64 command = 0;
-    if (key == 'A') command = HMJE_EDIT_SELECT_ALL;
+    if (insert_paste) command = HMJE_EDIT_PASTE;
+    else if (key == 'A') command = HMJE_EDIT_SELECT_ALL;
     else if (key == 'C') command = HMJE_EDIT_COPY;
     else if (key == 'X') command = HMJE_EDIT_CUT;
     else if (key == 'V') command = HMJE_EDIT_PASTE;
     else if (key == 'Y') command = HMJE_EDIT_REDO;
     else if (key == 'Z') command = (GetKeyState(VK_SHIFT) & 0x8000) ? HMJE_EDIT_REDO : HMJE_EDIT_UNDO;
     if (command == 0) return FALSE;
-    if (down && !(detail & (1LL << 30))) edit_command_push(command);
+    if (down && !(detail & (1LL << 30))) edit_command_push(command, key, detail);
     return TRUE;
 }
 
@@ -853,18 +867,8 @@ static void committed_utf16_push(WCHAR unit) {
 static u64 windows_key_event(WPARAM key, LPARAM detail, BOOL down) {
     u64 scan = ((u64)detail >> 16) & 255;
     if (scan == 0) scan = MapVirtualKeyW((UINT)key, MAPVK_VK_TO_VSC) & 255;
-    /* Hosted control aliases avoid collisions in the UI's shared macOS/set-1
-     * editor. In particular set-1 comma is macOS backspace; hosted Caps Lock
-     * must not enable the QEMU-only Korean keyboard composer. */
-    if (key == VK_TAB) scan = 250;
-    else if (key == VK_RETURN) scan = 251;
-    else if (key == VK_SPACE) scan = 252;
-    else if (key == VK_OEM_COMMA) scan = 253;
-    else if (key == VK_CAPITAL) scan = 254;
-    /* Set-1 slash is 53, also the shared UI's macOS Escape code.
-     * Its printable text still arrives separately through WM_CHAR. */
-    else if (key == VK_OEM_2 || key == VK_DIVIDE) scan = 255;
-    u64 value = scan | (down ? 256ull : 0);
+    if (scan == 92) scan = 91; /* common Super key name */
+    u64 value = scan | (down ? 256ull : 0) | (1ull << 22) | (1ull << 23);
     if (GetKeyState(VK_SHIFT) & 0x8000) value |= 1ull << 16;
     /* Control is the primary shortcut modifier here (`명령 S키` = Ctrl+S).
      * AltGr is reported as Ctrl+Alt; it types characters, not shortcuts. */
@@ -947,11 +951,23 @@ static void apply_ime_windows(HWND hwnd) {
     imm_release_context(hwnd, context);
 }
 
+static void hmje_adjust_rect_for_dpi(RECT *rect, DWORD style, DWORD exstyle, UINT dpi) {
+    typedef BOOL (WINAPI *AdjustForDpi)(LPRECT, DWORD, BOOL, DWORD, UINT);
+    HMODULE user32 = GetModuleHandleW(L"user32.dll");
+    AdjustForDpi adjust = user32 ? (AdjustForDpi)(void *)GetProcAddress(user32, "AdjustWindowRectExForDpi") : NULL;
+    if (adjust) (void)adjust(rect, style, FALSE, exstyle, dpi);
+    else (void)AdjustWindowRectEx(rect, style, FALSE, exstyle);
+}
+
+static LONG hmje_dpi_pixel(LONG point) {
+    int64_t v = (int64_t)point * (int64_t)g_scale_fixed + 32768;
+    return (LONG)(v >= 0 ? v / 65536 : -((-v + 65535) / 65536));
+}
+
 /* SYS_TEXT_INPUT_CONTROL2(2, x | y << 32, width | height << 32): logical
  * units (points); the IME windows are placed in client pixels (× surface scale). */
 i64 hmje_windows_text_input_caret(i64 position, i64 size) {
     RECT rect;
-    LONG scale = (LONG)g_scale;
     rect.left = (LONG)((u64)position & 0x7fffffffull);
     rect.top = (LONG)(((u64)position >> 32) & 0x7fffffffull);
     rect.right = rect.left + (LONG)((u64)size & 0x7fffffffull);
@@ -964,7 +980,8 @@ i64 hmje_windows_text_input_caret(i64 position, i64 size) {
                     rect.right - rect.left, rect.bottom - rect.top);
         last = rect;
     }
-    rect.left *= scale; rect.top *= scale; rect.right *= scale; rect.bottom *= scale;
+    rect.left = hmje_dpi_pixel(rect.left); rect.top = hmje_dpi_pixel(rect.top);
+    rect.right = hmje_dpi_pixel(rect.right); rect.bottom = hmje_dpi_pixel(rect.bottom);
     if (!g_caret_rect_valid || !EqualRect(&rect, &g_caret_rect)) {
         g_caret_rect = rect;
         g_caret_rect_valid = TRUE;
@@ -1146,6 +1163,8 @@ static void handle_native_pointer(UINT msg, WPARAM wparam) {
     }
 }
 
+#include "windows_accessibility.inc"
+
 static LRESULT window_proc_routed(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam);
 
 /* 메시지의 HWND로 창을 찾아 그 창 상태로 처리한다. 모르는 HWND(생성 중, 단위 시험의
@@ -1168,9 +1187,12 @@ static LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 
 static LRESULT window_proc_routed(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
     switch (msg) {
+    case WM_GETOBJECT:
+        if ((LONG)lparam == UiaRootObjectId) return ax_get_object(hwnd, wparam, lparam);
+        return DefWindowProcW(hwnd, msg, wparam, lparam);
     case WM_GETMINMAXINFO: {
-        RECT minimum = {0, 0, (LONG)(MIN_CLIENT_WIDTH * g_scale), (LONG)(MIN_CLIENT_HEIGHT * g_scale)};
-        AdjustWindowRect(&minimum, WS_OVERLAPPEDWINDOW, FALSE);
+        RECT minimum = {0, 0, hmje_dpi_pixel(MIN_CLIENT_WIDTH), hmje_dpi_pixel(MIN_CLIENT_HEIGHT)};
+        hmje_adjust_rect_for_dpi(&minimum, WS_OVERLAPPEDWINDOW, 0, hmje_window_dpi(hwnd));
         MINMAXINFO *limits = (MINMAXINFO *)lparam;
         limits->ptMinTrackSize.x = minimum.right - minimum.left;
         limits->ptMinTrackSize.y = minimum.bottom - minimum.top;
@@ -1201,9 +1223,23 @@ static LRESULT window_proc_routed(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpa
         /* Moved to a monitor with another DPI: take the suggested rectangle; the
          * surface is recreated and the next resize event carries the new scale. */
         u64 scale = hmje_scale_for_dpi(HIWORD(wparam));
+        u64 fixed = hmje_fixed_scale_for_dpi(HIWORD(wparam));
         RECT suggested = *(const RECT *)lparam;
+        if (!IsZoomed(hwnd) && g_width && g_height) {
+            /* Preserve the logical client, not a scaled outer frame: nonclient
+             * borders change separately and otherwise lose pixels on each move. */
+            u64 points_w = hmje_device_point_extent(g_width, g_scale_fixed);
+            u64 points_h = hmje_device_point_extent(g_height, g_scale_fixed);
+            RECT client = {0, 0, (LONG)((points_w * fixed + 32768) / 65536),
+                                (LONG)((points_h * fixed + 32768) / 65536)};
+            hmje_adjust_rect_for_dpi(&client, (DWORD)GetWindowLongPtrW(hwnd, GWL_STYLE),
+                                    (DWORD)GetWindowLongPtrW(hwnd, GWL_EXSTYLE), HIWORD(wparam));
+            suggested.right = suggested.left + client.right - client.left;
+            suggested.bottom = suggested.top + client.bottom - client.top;
+        }
         hmje_constrain_window_frame(&suggested);
-        if (scale != g_scale) {
+        if (fixed != g_scale_fixed) {
+            HMJE_WIN->scale_fixed = fixed;
             HMJE_WIN->scale = scale;
             g_acked_width = 0;
         }
@@ -1224,6 +1260,15 @@ static LRESULT window_proc_routed(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpa
     }
     case WM_KEYDOWN: case WM_KEYUP:
     case WM_SYSKEYDOWN: case WM_SYSKEYUP:
+        if ((msg == WM_KEYDOWN || msg == WM_SYSKEYDOWN) && g_ime_composing) {
+            WPARAM physical = wparam == VK_PROCESSKEY ? imm_get_virtual_key(hwnd) : wparam;
+            u64 movement = windows_key_event(physical, lparam, TRUE);
+            if (physical >= VK_PRIOR && physical <= VK_DOWN &&
+                hmje_ime_navigation_key((unsigned)(movement & 255), movement, 0)) {
+                end_composition(hwnd, TRUE);
+                wparam = physical; /* Do not suppress a navigation VK_PROCESSKEY. */
+            }
+        }
         if (wparam == VK_RETURN && (msg == WM_KEYDOWN || msg == WM_SYSKEYDOWN) &&
             (g_ime_composing || g_ime_commit_return)) {
             g_ime_commit_return = FALSE;
@@ -1299,7 +1344,7 @@ static LRESULT window_proc_routed(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpa
         /* 닫기 단추·Alt+F4. 창 사건을 아는 앱은 닫기 요청을 받아 거부할 수 있고,
          * 창은 앱이 루프를 끝낼 때(UI_WINDOW_OP_FINISH) 부순다. */
         if (g_window_events_aware && hmje_window_for_hwnd(hwnd) != NULL) {
-            if (!HMJE_WIN->closing) window_push_event(HMJE_WIN, HMJE_WINDOW_EVENT_CLOSE_REQUEST);
+            if (!HMJE_WIN->closing) window_push_event(HMJE_WIN, hmje_window_close_event(HMJE_WINDOW_EVENT_CLOSE_REQUEST, WINDOW_CLOSE_REASON_BUTTON));
             return 0;
         }
         DestroyWindow(hwnd);
@@ -1318,6 +1363,7 @@ static LRESULT window_proc_routed(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpa
                 ? HMJE_WINDOW_EVENT_RESIGNED_KEY : HMJE_WINDOW_EVENT_BECAME_KEY);
         return DefWindowProcW(hwnd, msg, wparam, lparam);
     case WM_DESTROY:
+        ax_window_close(g_win);
         g_closed = TRUE;
         if (g_window_events_aware) return 0;
         legacy_input_push(HMJE_INPUT_KIND_APP_CLOSE << HMJE_INPUT_KIND_SHIFT);
@@ -1384,8 +1430,10 @@ static BOOL init_d3d11(void) {
             feature_levels, ARRAYSIZE(feature_levels), D3D11_SDK_VERSION,
             &desc, &g_swapchain, &g_device, &obtained_level, &g_context);
         if (SUCCEEDED(hr)) {
-            fprintf(stderr, "windows-surface: D3D11 device created (driver_type=%d, feature_level=0x%x)\n",
+#if defined(HMJE_DEBUG)
+            if (windows_debug_enabled()) fprintf(stderr, "windows-surface: D3D11 device created (driver_type=%d, feature_level=0x%x)\n",
                     (int)driver_types[i], (unsigned)obtained_level);
+#endif
             break;
         }
     }
@@ -1504,9 +1552,10 @@ static i64 surface_resize_event_if_needed(void) {
 /* ---- HiDPI ------------------------------------------------------------------
  * 프로세스는 모니터별 DPI 인식(v2)이다: 창·표면·포인터 좌표는 물리 픽셀이고, HmjeUI는
  * 표면 배율(macOS Retina와 같은 정수 배율)로 포인트를 그린다. 배율 = DPI/96을 반올림
- * (100% → 1, 150%·200% → 2). HMJE_WINDOWS_SCALE=n은 배율을 고정하고, 1이면
- * DPI 비인식(시스템 확대)으로 둔다. */
+ * v2는 반올림한 정수, v4는 dpi/96의 16.16이다.
+ * HMJE_WINDOWS_SCALE은 1..4의 소수 배율도 받으며 PMv2 인식은 항상 켠다. */
 static u64 g_forced_scale = 0;
+static u64 g_forced_scale_fixed = 0;
 static void hmje_dpi_init(void) {
     static BOOL initialized = FALSE;
     if (initialized) return;
@@ -1514,14 +1563,23 @@ static void hmje_dpi_init(void) {
     char value[16];
     DWORD length = GetEnvironmentVariableA("HMJE_WINDOWS_SCALE", value, sizeof(value));
     if (length > 0 && length < sizeof(value)) {
-        unsigned long long forced = strtoull(value, NULL, 10);
-        if (forced >= 1 && forced <= 4) g_forced_scale = forced;
-        if (forced == 1) return;
+        char *end = NULL;
+        double forced = strtod(value, &end);
+        if (end != value && *end == 0 && forced >= 1.0 && forced <= 4.0) {
+            g_forced_scale_fixed = (u64)(forced * 65536.0 + 0.5);
+            g_forced_scale = (g_forced_scale_fixed + 32768) / 65536;
+        }
     }
     typedef BOOL (WINAPI *SetContext)(HANDLE);
     HMODULE user32 = GetModuleHandleW(L"user32.dll");
     SetContext set = user32 ? (SetContext)(void *)GetProcAddress(user32, "SetProcessDpiAwarenessContext") : NULL;
     if (set != NULL) (void)set((HANDLE)-4); /* DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2 */
+}
+
+static u64 hmje_fixed_scale_for_dpi(UINT dpi) {
+    if (g_forced_scale_fixed) return g_forced_scale_fixed;
+    u64 scale = ((u64)dpi * 65536u + 48u) / 96u;
+    return scale < 65536 ? 65536 : scale > 262144 ? 262144 : scale;
 }
 
 static u64 hmje_scale_for_dpi(UINT dpi) {
@@ -1577,11 +1635,13 @@ static hmje_windows_window *create_window(u64 kind, u64 width, u64 height, BOOL 
     if (height == 0) height = DEFAULT_HEIGHT;
     hmje_dpi_init();
     window->scale = hmje_scale_for_dpi(hmje_window_dpi(NULL));
-    width *= window->scale;
-    height *= window->scale;
+    window->scale_fixed = hmje_fixed_scale_for_dpi(hmje_window_dpi(NULL));
+    u64 logical_width = width, logical_height = height;
+    width = (width * window->scale_fixed + 32768) / 65536;
+    height = (height * window->scale_fixed + 32768) / 65536;
     RECT rect = {0, 0, (LONG)width, (LONG)height};
     DWORD style = window->kind == 2 ? (WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX) : WS_OVERLAPPEDWINDOW;
-    AdjustWindowRect(&rect, style, FALSE);
+    hmje_adjust_rect_for_dpi(&rect, style, 0, hmje_window_dpi(NULL));
     int outer_w = rect.right - rect.left, outer_h = rect.bottom - rect.top;
     int left = CW_USEDEFAULT, top = CW_USEDEFAULT;
     if (positioned) {
@@ -1616,18 +1676,28 @@ static hmje_windows_window *create_window(u64 kind, u64 width, u64 height, BOOL 
     {
         /* The monitor the window landed on decides its scale (it may differ from the system DPI). */
         u64 actual = hmje_scale_for_dpi(hmje_window_dpi(g_hwnd));
-        if (actual != window->scale) {
-            RECT sized = {0, 0, (LONG)(width / window->scale * actual), (LONG)(height / window->scale * actual)};
-            AdjustWindowRect(&sized, style, FALSE);
+        u64 fixed = hmje_fixed_scale_for_dpi(hmje_window_dpi(g_hwnd));
+        if (fixed != window->scale_fixed) {
+            RECT sized = {0, 0, (LONG)((logical_width * fixed + 32768) / 65536), (LONG)((logical_height * fixed + 32768) / 65536)};
+            hmje_adjust_rect_for_dpi(&sized, style, 0, hmje_window_dpi(g_hwnd));
             SetWindowPos(g_hwnd, NULL, 0, 0, sized.right - sized.left, sized.bottom - sized.top,
                          SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
             window->scale = actual;
+            window->scale_fixed = fixed;
         }
     }
     RECT initial_frame;
     if (GetWindowRect(g_hwnd, &initial_frame))
         hmje_restore_window_frame(g_hwnd, initial_frame.left, initial_frame.top,
                                   initial_frame.right - initial_frame.left, initial_frame.bottom - initial_frame.top);
+    if (primary) {
+        /* The saved frame decides the client area, so apply it before the surface is sized. */
+        hmje_persist_record *saved = hmje_persist_bind(window->id, "__main__", 8, "", 0, 0);
+        if (saved && saved->has_frame) {
+            window->had_saved_frame = TRUE;
+            hmje_restore_window_frame(g_hwnd, saved->x, saved->y, saved->width, saved->height);
+        }
+    }
     RECT client;
     GetClientRect(g_hwnd, &client);
     g_width = (u64)(client.right - client.left);
@@ -1635,31 +1705,36 @@ static hmje_windows_window *create_window(u64 kind, u64 width, u64 height, BOOL 
     g_pitch = g_width * 4;
     g_backbuffer = (unsigned char *)calloc(1, (size_t)(g_pitch * g_height));
 
-    fprintf(stderr, "windows-surface: window created %llux%llu\n",
-            (unsigned long long)g_width, (unsigned long long)g_height);
-    if (windows_debug_enabled())
-        /* In points like the macOS host line (the surface itself is width x height pixels). */
-        fprintf(stderr, "windows-window: open id=%llu kind=%llu %llux%llu\n", (unsigned long long)window->id,
-                (unsigned long long)window->kind, (unsigned long long)(width / window->scale),
-                (unsigned long long)(height / window->scale));
-
     if (!g_backbuffer || !init_d3d11()) {
-        fprintf(stderr, "windows-surface: D3D11 init failed — framebuffer syscalls will report ENOSYS\n");
+        fprintf(stderr, "windows-surface: D3D11 초기화 실패: 화면 시스템 호출은 ENOSYS를 돌려줍니다\n");
     }
     if (primary) {
-        hmje_persist_record *saved = hmje_persist_bind(window->id, "__main__", 8, "", 0, 0);
-        if (saved && saved->has_frame) {
-            window->had_saved_frame = TRUE;
-            hmje_restore_window_frame(g_hwnd, saved->x, saved->y, saved->width, saved->height);
-        }
         ShowWindow(g_hwnd, SW_SHOW);
         UpdateWindow(g_hwnd);
         window->shown = TRUE;
     }
     g_ready = TRUE;
+    /* Showing can still change the client area (the launcher's maximize/minimize request is
+     * applied by the first ShowWindow, and the shell may adjust the frame). Those WM_SIZEs
+     * arrived before g_ready, so adopt the real size now, before the app's first
+     * framebuffer-info query. Clearing the request instead left a surface of the old size
+     * stretched into a differently shaped client area, with pointer positions outside the
+     * surface, until the user resized the window. If the adoption fails, the request stays
+     * pending and the next pump retries it. */
+    g_resize_pending = TRUE;
+    (void)resize_surface();
     g_acked_width = g_width;
     g_acked_height = g_height;
-    g_resize_pending = FALSE;
+
+#if defined(HMJE_DEBUG)
+    if (windows_debug_enabled()) fprintf(stderr, "windows-surface: window created %llux%llu\n",
+            (unsigned long long)g_width, (unsigned long long)g_height);
+#endif
+    if (windows_debug_enabled())
+        /* In points like the macOS host line (the surface itself is width x height pixels). */
+        fprintf(stderr, "windows-window: open id=%llu kind=%llu %llux%llu\n", (unsigned long long)window->id,
+                (unsigned long long)window->kind, (unsigned long long)(hmje_device_point_extent(g_width, g_scale_fixed)),
+                (unsigned long long)(hmje_device_point_extent(g_height, g_scale_fixed)));
     g_win = previous;
     return window;
 }
@@ -1675,18 +1750,18 @@ static void show_window(hmje_windows_window *window) {
     SetForegroundWindow(window->hwnd);
 }
 
-/* 첫 창(주 fiber) — 처음 표면을 쓸 때 만든다. */
-static BOOL hmje_on_window_fiber(void);
-static void hmje_fiber_main_bind(hmje_windows_window *window);
+/* 첫 창(주 문맥) — 처음 표면을 쓸 때 만든다. */
+static BOOL window_core_is_child(void);
+static void window_core_bind_root(hmje_windows_window *window);
 static void ensure_window(void) {
     if (g_win != NULL && g_win->ready) {
         return;
     }
-    if (hmje_on_window_fiber()) return; /* 창 fiber의 창은 OPEN이 이미 만들었다. */
+    if (window_core_is_child()) return; /* 자식 창은 OPEN이 이미 만들었다. */
     hmje_windows_window *window = create_window(1, DEFAULT_WIDTH, DEFAULT_HEIGHT, FALSE, 0, 0, NULL, TRUE);
     if (window != NULL) {
         g_win = window;
-        hmje_fiber_main_bind(window);
+        window_core_bind_root(window);
     }
 }
 
@@ -1742,6 +1817,12 @@ i64 hmje_windows_framebuffer_info(i64 out_address, i64 out_length) {
     out[3] = 4; /* pixel_bytes */
     out[4] = 1; /* FRAMEBUFFER_FORMAT_XRGB8888 (canonical) */
     out[5] = 1; /* FRAMEBUFFER_FLAG_PRESENT */
+    if (out_length >= 96) {
+        out[6] = g_scale;
+        out[7] = out[8] = out[9] = out[10] = 0;
+        out[11] = g_scale_fixed;
+        return 96;
+    }
     if (out_length >= 56) {
         out[6] = g_scale; /* v2 확장: 표면 배율(HiDPI 절 참고) */
         return 56;
@@ -1846,6 +1927,7 @@ i64 hmje_windows_framebuffer_present(i64 rects_address, i64 count) {
 static void maybe_selftest(void);
 
 i64 hmje_windows_input_poll(void) {
+    HMJE_WIN->close_reason = 0;
     ensure_window();
     pump_messages();
     i64 resize = surface_resize_event_if_needed();
@@ -1881,48 +1963,19 @@ i64 hmje_windows_system_theme(void) {
     return status == ERROR_SUCCESS ? (light ? 1 : 2) : 0;
 }
 
-/* ---- 창 fiber ------------------------------------------------------------
- * macOS 호스트(posix_host_window.m)와 같은 모델: 창마다 HmjeUI 앱 루프가 하나씩
- * 돌고, 루프의 지역 상태를 창마다 따로 두려고 창마다 fiber를 쓴다. HWND 메시지는
- * 만든 스레드로 오므로 모든 창이 같은 HMJE 스레드의 fiber여야 한다. fiber는
- * UI_WINDOW_OP_WAIT(루프의 유휴 대기)·FINISH·RUN·OPEN/STARTED에서만 바뀐다. */
-enum { HMJE_FIBER_NEW, HMJE_FIBER_RUNNING, HMJE_FIBER_WAITING, HMJE_FIBER_PARKED, HMJE_FIBER_DEAD };
-
-typedef struct hmje_fiber {
-    struct hmje_fiber *next;
-    LPVOID handle;
-    hmje_windows_window *win;
-    void *(*entry)(void *);
-    void *arg;
-    int state;
-    ULONGLONG deadline;
-    BOOL is_main;
-    struct hmje_fiber *opener;
-} hmje_fiber;
-
-static hmje_fiber g_fiber_main_storage;
-static hmje_fiber *g_fiber_main = NULL;
-static hmje_fiber *g_fiber_current = NULL;
-static hmje_fiber *g_fibers = NULL;   /* 주 fiber를 뺀 살아 있는 fiber */
-static hmje_fiber *g_fiber_zombies = NULL;
-
-static void hmje_fibers_init(void) {
-    if (g_fiber_main != NULL) return;
-    g_fiber_main = &g_fiber_main_storage;
-    g_fiber_main->is_main = TRUE;
-    g_fiber_main->state = HMJE_FIBER_RUNNING;
-    g_fiber_main->win = g_win; /* 이미 만든 첫 창(표시 함수 앱)은 주 fiber의 창이다 */
-    g_fiber_main->handle = ConvertThreadToFiber(NULL);
-    if (g_fiber_main->handle == NULL) g_fiber_main->handle = GetCurrentFiber();
-    g_fiber_current = g_fiber_main;
+/* 창 장부와 선택은 HMJE 공통 코어, HWND/D3D/메시지는 이 파일 소유다. */
+#include "window_core.h"
+static uint64_t g_window_core[HMJE_WINDOW_CORE_WORDS];
+static const hmje_window_primitive *window_primitives(void);
+static void window_core_ensure(void) {
+    (void)hmje_window_core_init((uintptr_t)g_window_core, (uintptr_t)window_primitives());
 }
-
-static void hmje_fiber_main_bind(hmje_windows_window *window) {
-    if (g_fiber_main != NULL) g_fiber_main->win = window;
+static void window_core_bind_root(hmje_windows_window *window) {
+    window_core_ensure();
+    (void)hmje_window_core_bind_root((uintptr_t)g_window_core, window->id);
 }
-
-static BOOL hmje_on_window_fiber(void) {
-    return g_fiber_current != NULL && g_fiber_current != g_fiber_main;
+static BOOL window_core_is_child(void) {
+    return hmje_window_core_is_child((uintptr_t)g_window_core) != 0;
 }
 
 static u64 hmje_live_window_count(void) {
@@ -1934,6 +1987,7 @@ static u64 hmje_live_window_count(void) {
 
 static BOOL hmje_window_has_input(hmje_windows_window *window) {
     if (window == NULL) return FALSE;
+    if (ax_window_pending(window)) return TRUE;
     if (window->legacy_input.count != 0) return TRUE;
     if (window->pointer_samples.head != window->pointer_samples.tail) return TRUE;
     if (window->ready && !window->resize_pending &&
@@ -1941,103 +1995,10 @@ static BOOL hmje_window_has_input(hmje_windows_window *window) {
     return FALSE;
 }
 
-static BOOL hmje_main_should_return(void) {
-    if (hmje_live_window_count() > 0) return FALSE;
-    return TRUE; /* Windows에는 Dock 다시 열기가 없다 — 창이 없으면 RUN이 끝난다. */
-}
-
-static BOOL hmje_fiber_ready(hmje_fiber *fiber, ULONGLONG now) {
-    switch (fiber->state) {
-    case HMJE_FIBER_NEW: return TRUE;
-    case HMJE_FIBER_WAITING: return now >= fiber->deadline || hmje_window_has_input(fiber->win);
-    case HMJE_FIBER_PARKED: return hmje_main_should_return();
-    default: return FALSE;
-    }
-}
-
-static void hmje_fiber_switch_to(hmje_fiber *next) {
-    if (next == g_fiber_current) {
-        next->state = HMJE_FIBER_RUNNING;
-        return;
-    }
-    g_fiber_current = next;
-    next->state = HMJE_FIBER_RUNNING;
-    g_win = next->win;
-    SwitchToFiber(next->handle);
-}
-
-static void hmje_fiber_reap(void) {
-    hmje_fiber **link = &g_fiber_zombies;
-    while (*link != NULL) {
-        hmje_fiber *fiber = *link;
-        if (fiber == g_fiber_current) {
-            link = &fiber->next;
-            continue;
-        }
-        *link = fiber->next;
-        DeleteFiber(fiber->handle);
-        free(fiber);
-    }
-}
-
-static hmje_fiber *hmje_fiber_pick(hmje_fiber *exclude, ULONGLONG now) {
-    /* 지금 fiber 다음부터 돌아가며 찾는다(한 창이 독차지하지 않게). */
-    hmje_fiber *order[64];
-    size_t count = 0, start = 0;
-    for (hmje_fiber *fiber = g_fibers; fiber != NULL && count < 63; fiber = fiber->next) order[count++] = fiber;
-    order[count++] = g_fiber_main;
-    for (size_t i = 0; i < count; i++) if (order[i] == g_fiber_current) start = i + 1;
-    for (size_t step = 0; step < count; step++) {
-        hmje_fiber *candidate = order[(start + step) % count];
-        if (candidate != exclude && hmje_fiber_ready(candidate, now)) return candidate;
-    }
-    return NULL;
-}
-
-static ULONGLONG hmje_fiber_earliest_deadline(ULONGLONG fallback) {
-    ULONGLONG earliest = fallback;
-    for (hmje_fiber *fiber = g_fibers; fiber != NULL; fiber = fiber->next)
-        if (fiber->state == HMJE_FIBER_WAITING && fiber->deadline < earliest) earliest = fiber->deadline;
-    if (g_fiber_main->state == HMJE_FIBER_WAITING && g_fiber_main->deadline < earliest) earliest = g_fiber_main->deadline;
-    return earliest;
-}
-
-static void hmje_fiber_block(int state, ULONGLONG deadline) {
-    hmje_fiber *me = g_fiber_current;
-    me->state = state;
-    me->deadline = deadline;
-    for (;;) {
-        pump_messages();
-        hmje_fiber_reap();
-        ULONGLONG now = GetTickCount64();
-        hmje_fiber *next = hmje_fiber_pick(me, now);
-        if (next != NULL) {
-            hmje_fiber_switch_to(next);
-            if (me->state == HMJE_FIBER_RUNNING) return;
-            continue;
-        }
-        if (state != HMJE_FIBER_DEAD && hmje_fiber_ready(me, now)) {
-            me->state = HMJE_FIBER_RUNNING;
-            return;
-        }
-        ULONGLONG until = hmje_fiber_earliest_deadline(now + 250);
-        if (state == HMJE_FIBER_WAITING && deadline < until) until = deadline;
-        DWORD wait = until > now ? (DWORD)(until - now) : 0;
-        if (wait > 1000) wait = 1000;
-        (void)MsgWaitForMultipleObjectsEx(0, NULL, wait, QS_ALLINPUT, MWMO_INPUTAVAILABLE);
-    }
-}
-
 extern i64 hmje_windows_ui_window(i64 operation, i64 argument1, i64 argument2);
 
-static VOID CALLBACK hmje_fiber_entry(LPVOID parameter) {
-    hmje_fiber *fiber = (hmje_fiber *)parameter;
-    (void)fiber->entry(fiber->arg);
-    (void)hmje_windows_ui_window(7, 0, 0); /* FINISH — 돌아오지 않는다 */
-    abort();
-}
-
 static void destroy_window(hmje_windows_window *window) {
+    ax_window_close(window);
     if (window == NULL) return;
     hmje_windows_window *previous = g_win;
     g_win = window;
@@ -2077,39 +2038,20 @@ static void destroy_window(hmje_windows_window *window) {
 }
 
 static i64 hmje_window_run_main(void) {
-    hmje_fibers_init();
-    if (g_fiber_current != g_fiber_main) return -22;
-    for (;;) {
-        hmje_fiber_block(HMJE_FIBER_PARKED, 0);
-        if (hmje_live_window_count() == 0) {
-            if (windows_debug_enabled()) fprintf(stderr, "windows-window: run -> quit\n");
-            return 0;
-        }
-    }
+    window_core_ensure();
+    i64 result = hmje_window_core_run((uintptr_t)g_window_core);
+    if (windows_debug_enabled() && result >= 0)
+        fprintf(stderr, "windows-window: run -> %s\n", result == 1 ? "reopen" : "quit");
+    return result;
 }
 
 static i64 hmje_window_finish(void) {
-    hmje_fibers_init();
-    hmje_fiber *me = g_fiber_current;
-    hmje_windows_window *window = me->win != NULL ? me->win : g_win;
-    if (window != NULL) destroy_window(window);
-    me->win = NULL;
-    g_win = NULL;
-    if (!me->is_main) {
-        if (me->opener != NULL) {
-            me->opener->state = HMJE_FIBER_WAITING;
-            me->opener->deadline = 0;
-            me->opener = NULL;
-        }
-        hmje_fiber **link = &g_fibers;
-        while (*link != NULL && *link != me) link = &(*link)->next;
-        if (*link == me) *link = me->next;
-        me->next = g_fiber_zombies;
-        g_fiber_zombies = me;
-        hmje_fiber_block(HMJE_FIBER_DEAD, 0);
-        abort();
-    }
-    return hmje_window_run_main();
+    window_core_ensure();
+    int child = hmje_window_core_is_child((uintptr_t)g_window_core) != 0;
+    i64 result = hmje_window_core_finish((uintptr_t)g_window_core);
+    if (!child && windows_debug_enabled() && result >= 0)
+        fprintf(stderr, "windows-window: run -> %s\n", result == 1 ? "reopen" : "quit");
+    return result;
 }
 
 static wchar_t *hmje_wide_title(u64 address, u64 length) {
@@ -2122,206 +2064,322 @@ static wchar_t *hmje_wide_title(u64 address, u64 length) {
 }
 
 /* SYS_UI_WINDOW(117). 연산은 운영체제 계약.hmje UI_WINDOW_OP_*. */
-i64 hmje_windows_ui_window(i64 operation, i64 argument1, i64 argument2) {
-    switch (operation) {
-    case 0: /* QUERY */
-        if (((u64)argument1 & 1u) != 0) {
-            g_window_events_aware = TRUE;
-            hmje_fibers_init();
-        }
-        return 1 | (g_quit_requested ? 4 : 0); /* MULTIPLE (계속 실행 기본 아님) */
-    case 1: { /* OPEN */
-        if (argument1 == 0 || argument2 < 80) return -22;
-        const u64 *descriptor = (const u64 *)(uintptr_t)(u64)argument1;
-        if (descriptor[7] == 0) return -22;
-        hmje_fibers_init();
-        g_window_events_aware = TRUE;
-        wchar_t *title = hmje_wide_title(descriptor[5], descriptor[6]);
-        hmje_windows_window *window = create_window(descriptor[0], descriptor[1], descriptor[2],
-                                                    (descriptor[9] & 1u) != 0, (i64)descriptor[3],
-                                                    (i64)descriptor[4], title, FALSE);
-        free(title);
-        if (window == NULL) return -12;
-        hmje_fiber *fiber = (hmje_fiber *)calloc(1, sizeof(*fiber));
-        if (fiber == NULL) { destroy_window(window); return -12; }
-        fiber->win = window;
-        fiber->entry = (void *(*)(void *))(uintptr_t)descriptor[7];
-        fiber->arg = (void *)(uintptr_t)descriptor[8];
-        fiber->state = HMJE_FIBER_NEW;
-        fiber->handle = CreateFiber((SIZE_T)64 << 20, hmje_fiber_entry, fiber);
-        if (fiber->handle == NULL) { free(fiber); destroy_window(window); return -12; }
-        fiber->next = g_fibers;
-        g_fibers = fiber;
-        /* 새 fiber로 곧장 넘어가 진입 값(훅)을 복사하게 한 뒤 STARTED로 돌아온다. */
-        hmje_fiber *opener = g_fiber_current;
-        fiber->opener = opener;
-        opener->state = HMJE_FIBER_PARKED;
-        hmje_fiber_switch_to(fiber);
-        return (i64)window->id;
+static i64 window_primitive_query(i64 argument1, i64 argument2) {
+    window_core_ensure();
+    if (argument2 != 0) {
+        i64 result = hmje_window_core_configure((uintptr_t)g_window_core, (u64)argument2);
+        if (result < 0) return result;
     }
-    case 2: { /* CLOSE */
-        hmje_windows_window *window = argument1 == 0 ? g_win : hmje_window_for_id((u64)argument1);
-        if (window == NULL || window->hwnd == NULL) return -2;
-        if (!window->closing) {
-            RECT frame;
-            if (GetWindowRect(window->hwnd, &frame))
-                hmje_persist_frame(window->id, frame.left, frame.top,
-                                   frame.right - frame.left, frame.bottom - frame.top);
-            hmje_persist_close(window->id, g_quit_requested);
-            window->closing = TRUE;
-            ShowWindow(window->hwnd, SW_HIDE);
-            window_push_event(window, HMJE_WINDOW_EVENT_CLOSE);
-        }
-        return 0;
-    }
-    case 3: /* CURRENT */
-        return g_win != NULL ? (i64)g_win->id : 0;
-    case 4: { /* POLICY — Windows에는 Dock이 없어 계속 실행이어도 창이 없으면 끝난다 */
-        u64 previous = g_last_window_policy;
-        if (argument1 == 1 || argument1 == 2) g_last_window_policy = (u64)argument1;
-        return (i64)previous;
-    }
-    case 5: /* COUNT */
-        return (i64)hmje_live_window_count();
-    case 6: { /* ACTIVATE */
-        hmje_windows_window *window = hmje_window_for_id((u64)argument1);
-        if (window == NULL || window->closing) return -2;
-        window->shown = TRUE;
-        g_front_window = window;
-        ShowWindow(window->hwnd, SW_SHOW);
-        SetForegroundWindow(window->hwnd);
-        return 0;
-    }
-    case 13: { /* SET_TITLE */
-        hmje_windows_window *window = hmje_window_for_id((u64)argument1);
-        if (window == NULL || window->hwnd == NULL || window->closing || argument2 == 0) return -22;
-        const u64 *value = (const u64 *)(uintptr_t)(u64)argument2;
-        if (value[1] > (1u << 20) || (value[1] && !value[0])) return -22;
-        wchar_t *title = hmje_wide_title(value[0], value[1]);
-        BOOL ok = hmje_set_window_title(window->hwnd, title != NULL ? title : L"");
-        free(title);
-        return ok ? 0 : -5;
-    }
-    case 14: { /* APP_STATE */
-        if (hmje_live_window_count() == 0) return 3;
-        BOOL visible = FALSE;
-        for (hmje_windows_window *window = g_windows; window != NULL; window = window->next)
-            if (window->hwnd != NULL && !window->closing && IsWindowVisible(window->hwnd) && !IsIconic(window->hwnd)) {
-                visible = TRUE;
-                break;
-            }
-        if (!visible) return 3;
-        HWND foreground = GetForegroundWindow();
-        for (hmje_windows_window *window = g_windows; window != NULL; window = window->next)
-            if (window->hwnd == foreground && !window->closing) return 1;
-        return 2;
-    }
-    case 15: { /* IS_OPEN */
-        hmje_windows_window *window = hmje_window_for_id((u64)argument1);
-        return window != NULL && window->hwnd != NULL && !window->closing ? 1 : 0;
-    }
-    case 21: { /* WINDOW_STATE */
-        hmje_windows_window *window = hmje_window_for_id((u64)argument1);
-        return window != NULL && window->hwnd != NULL && !window->closing &&
-            (g_selftest_active ? g_front_window == window : window->key_active) ? 1 : 2;
-    }
-    case 16: { /* FIT_CONTENT */
-        if (g_win == NULL || g_hwnd == NULL || argument1 == 0) return -22;
-        const u64 *size = (const u64 *)(uintptr_t)(u64)argument1;
-        if (size[0] > 2 || size[1] > 2) return -22;
-        LONG_PTR style = GetWindowLongPtrW(g_hwnd, GWL_STYLE);
-        if (size[0] == 2 || size[1] == 2) style |= WS_THICKFRAME | WS_MAXIMIZEBOX;
-        else style &= ~(WS_THICKFRAME | WS_MAXIMIZEBOX);
-        SetWindowLongPtrW(g_hwnd, GWL_STYLE, style);
-        if (g_win->had_saved_frame && (size[0] == 2 || size[1] == 2)) return 0;
-        RECT current = {0}; GetClientRect(g_hwnd, &current);
-        int width = current.right, height = current.bottom;
-        MONITORINFO monitor = {sizeof(monitor)};
-        GetMonitorInfoW(MonitorFromWindow(g_hwnd, MONITOR_DEFAULTTONEAREST), &monitor);
-        RECT work = monitor.rcWork;
-        if (size[0] != 2 && size[2]) width = (int)(size[2] * g_win->scale);
-        if (size[1] != 2 && size[3]) height = (int)(size[3] * g_win->scale);
-        if (width < 1) width = 1;
-        if (height < 1) height = 1;
-        RECT wanted = {0, 0, width, height}; AdjustWindowRect(&wanted, (DWORD)style, FALSE);
-        int outer_w = wanted.right - wanted.left, outer_h = wanted.bottom - wanted.top;
-        RECT old; GetWindowRect(g_hwnd, &old);
-        int x = g_win->primary && !g_win->had_saved_frame ? work.left + (work.right - work.left - outer_w) / 2 : old.left;
-        int y = g_win->primary && !g_win->had_saved_frame ? work.top + (work.bottom - work.top - outer_h) / 2 : old.top;
-        RECT bounded = {x, y, x + outer_w, y + outer_h};
-        hmje_constrain_window_frame(&bounded);
-        SetWindowPos(g_hwnd, NULL, bounded.left, bounded.top, bounded.right - bounded.left,
-                     bounded.bottom - bounded.top, SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
-        hmje_persist_frame(g_win->id, bounded.left, bounded.top,
-                           bounded.right - bounded.left, bounded.bottom - bounded.top);
-        return 0;
-    }
-    case 17: { /* BIND */
-        hmje_windows_window *window = hmje_window_for_id((u64)argument1);
-        if (!window || !window->hwnd || !argument2) return -22;
-        const u64 *data = (const u64 *)(uintptr_t)(u64)argument2;
-        if (!data[0] || !data[1] || data[1] > HMJE_PERSIST_MAX_TEXT || data[3] > HMJE_PERSIST_MAX_TEXT ||
-            (data[3] && !data[2])) return -22;
-        hmje_persist_record *record = hmje_persist_bind(window->id, (const char *)(uintptr_t)data[0],
-            (size_t)data[1], (const char *)(uintptr_t)data[2], (size_t)data[3], data[4] != 0);
-        if (!record) return -12;
-        if (record->has_frame) {
-            window->had_saved_frame = TRUE;
-            hmje_restore_window_frame(window->hwnd, record->x, record->y, record->width, record->height);
-        }
-        if (windows_debug_enabled())
-            fprintf(stderr, "windows-window: frame id=%llu restored=%d %d,%d %dx%d\n",
-                    (unsigned long long)window->id, window->had_saved_frame,
-                    record->x, record->y, record->width, record->height);
-        return 0;
-    }
-    case 18: { /* RESTORE */
-        if (!argument1) return -22;
-        const u64 *data = (const u64 *)(uintptr_t)(u64)argument1;
-        if (!data[0] || !data[1] || data[1] > HMJE_PERSIST_MAX_TEXT || !data[3]) return -22;
-        return hmje_persist_restore((const char *)(uintptr_t)data[0], (size_t)data[1],
-            (uint32_t)data[2], (char *)(uintptr_t)data[3], (size_t)data[4]);
-    }
-    case 7: /* FINISH */
-        return hmje_window_finish();
-    case 8: /* RUN */
-        g_window_events_aware = TRUE;
-        return hmje_window_run_main();
-    case 9: /* QUIT_CANCEL */
-        g_quit_requested = FALSE;
-        if (windows_debug_enabled()) fprintf(stderr, "windows-window: quit cancelled\n");
-        return 0;
-    case 10: /* QUIT */
-        request_application_quit();
-        return 0;
-    case 11: { /* WAIT */
-        hmje_fibers_init();
-        if (argument1 < 0) return -22;
-        hmje_fiber *me = g_fiber_current;
-        hmje_fiber_block(HMJE_FIBER_WAITING, GetTickCount64() + (ULONGLONG)argument1);
-        /* SYS_SLEEP_MS = Sleep 대기는 비동기 완료로 깨지 않는다.
-         * 루프가 프레임마다 비동기 작업을 돌린다. 입력(bit 2)과 native 대기(bit 3)만 알린다. */
-        return (i64)((hmje_window_has_input(me->win) ? 4 : 0) | 8);
-    }
-    case 12: { /* STARTED */
-        hmje_fiber *me = g_fiber_current;
-        hmje_fiber *opener = me != NULL ? me->opener : NULL;
-        if (me == NULL || me->is_main || opener == NULL) return -22;
-        me->opener = NULL;
-        me->state = HMJE_FIBER_WAITING;
-        me->deadline = 0;
-        g_fiber_current = opener;
-        opener->state = HMJE_FIBER_RUNNING;
-        g_win = opener->win;
-        SwitchToFiber(opener->handle);
-        return 0;
-    }
-    default:
-        return HMJE_WINDOWS_ENOSYS_LOCAL;
-    }
+    if (((u64)argument1 & 1u) != 0) g_window_events_aware = TRUE;
+    if (((u64)argument1 & WINDOW_QUERY_CLOSE_REASON_EVENTS) != 0) g_close_reason_events = TRUE;
+    return 1 | WINDOW_CAPABILITY_COROUTINES | WINDOW_CAPABILITY_CLOSE_REASON | (g_quit_requested ? 4 : 0);
 }
 
+static i64 window_primitive_contract_version(i64 argument1, i64 argument2) {
+    (void)argument1;
+    (void)argument2;
+    return WINDOW_CONTRACT_VERSION;
+}
+
+static i64 window_primitive_close_reason(i64 argument1, i64 argument2) {
+    (void)argument1;
+    (void)argument2;
+    return (i64)HMJE_WIN->close_reason;
+}
+
+static i64 window_primitive_open(i64 argument1, i64 argument2) {
+    window_core_ensure();
+    i64 valid = hmje_window_core_validate_open((uintptr_t)g_window_core, (u64)argument1, (u64)argument2);
+    if (valid < 0) return valid;
+    const u64 *descriptor = (const u64 *)(uintptr_t)(u64)argument1;
+    g_window_events_aware = TRUE;
+    wchar_t *title = hmje_wide_title(descriptor[5], descriptor[6]);
+    hmje_windows_window *window = create_window(descriptor[0], descriptor[1], descriptor[2],
+                                               (descriptor[9] & 1u) != 0, (i64)descriptor[3],
+                                               (i64)descriptor[4], title, FALSE);
+    free(title);
+    if (window == NULL) return -12;
+    return hmje_window_core_open((uintptr_t)g_window_core, window->id, (uintptr_t)descriptor);
+}
+
+static i64 window_primitive_close(i64 argument1, i64 argument2) {
+    (void)argument2;
+    /* CLOSE */
+    hmje_windows_window *window = argument1 == 0 ? g_win : hmje_window_for_id((u64)argument1);
+    if (window == NULL || window->hwnd == NULL) return -2;
+    if (!window->closing) {
+        RECT frame;
+        if (GetWindowRect(window->hwnd, &frame))
+            hmje_persist_frame(window->id, frame.left, frame.top,
+                               frame.right - frame.left, frame.bottom - frame.top);
+        hmje_persist_close(window->id, g_quit_requested);
+        window->closing = TRUE;
+        ShowWindow(window->hwnd, SW_HIDE);
+        window_push_event(window, HMJE_WINDOW_EVENT_CLOSE);
+    }
+    return 0;
+}
+
+static i64 window_primitive_current(i64 argument1, i64 argument2) {
+    (void)argument1;
+    (void)argument2;
+    /* CURRENT */
+    return g_win != NULL ? (i64)g_win->id : 0;
+}
+
+static i64 window_primitive_policy(i64 argument1, i64 argument2) {
+    (void)argument2;
+    /* POLICY — Windows에는 Dock이 없어 계속 실행이어도 창이 없으면 끝난다 */
+    u64 previous = g_last_window_policy;
+    if (argument1 == 1 || argument1 == 2) g_last_window_policy = (u64)argument1;
+    return (i64)previous;
+}
+
+static i64 window_primitive_count(i64 argument1, i64 argument2) {
+    (void)argument1;
+    (void)argument2;
+    /* COUNT */
+    return (i64)hmje_live_window_count();
+}
+
+static i64 window_primitive_activate(i64 argument1, i64 argument2) {
+    (void)argument2;
+    /* ACTIVATE */
+    hmje_windows_window *window = hmje_window_for_id((u64)argument1);
+    if (window == NULL || window->closing) return -2;
+    window->shown = TRUE;
+    g_front_window = window;
+    ShowWindow(window->hwnd, SW_SHOW);
+    SetForegroundWindow(window->hwnd);
+    return 0;
+}
+
+static i64 window_primitive_set_title(i64 argument1, i64 argument2) {
+    /* SET_TITLE */
+    hmje_windows_window *window = hmje_window_for_id((u64)argument1);
+    if (window == NULL || window->hwnd == NULL || window->closing || argument2 == 0) return -22;
+    const u64 *value = (const u64 *)(uintptr_t)(u64)argument2;
+    if (value[1] > (1u << 20) || (value[1] && !value[0])) return -22;
+    wchar_t *title = hmje_wide_title(value[0], value[1]);
+    BOOL ok = hmje_set_window_title(window->hwnd, title != NULL ? title : L"");
+    free(title);
+    return ok ? 0 : -5;
+}
+
+static i64 window_primitive_app_state(i64 argument1, i64 argument2) {
+    (void)argument1;
+    (void)argument2;
+    /* APP_STATE */
+    if (hmje_live_window_count() == 0) return 3;
+    BOOL visible = FALSE;
+    for (hmje_windows_window *window = g_windows; window != NULL; window = window->next)
+        if (window->hwnd != NULL && !window->closing && IsWindowVisible(window->hwnd) && !IsIconic(window->hwnd)) {
+            visible = TRUE;
+            break;
+        }
+    if (!visible) return 3;
+    HWND foreground = GetForegroundWindow();
+    for (hmje_windows_window *window = g_windows; window != NULL; window = window->next)
+        if (window->hwnd == foreground && !window->closing) return 1;
+    return 2;
+}
+
+static i64 window_primitive_is_open(i64 argument1, i64 argument2) {
+    (void)argument2;
+    /* IS_OPEN */
+    hmje_windows_window *window = hmje_window_for_id((u64)argument1);
+    return window != NULL && window->hwnd != NULL && !window->closing ? 1 : 0;
+}
+
+static i64 window_primitive_window_state(i64 argument1, i64 argument2) {
+    (void)argument2;
+    /* WINDOW_STATE */
+    hmje_windows_window *window = hmje_window_for_id((u64)argument1);
+    return window != NULL && window->hwnd != NULL && !window->closing &&
+        (g_selftest_active ? g_front_window == window : window->key_active) ? 1 : 2;
+}
+
+static i64 window_primitive_fit_content(i64 argument1, i64 argument2) {
+    (void)argument2;
+    /* FIT_CONTENT */
+    if (g_win == NULL || g_hwnd == NULL || argument1 == 0) return -22;
+    const u64 *size = (const u64 *)(uintptr_t)(u64)argument1;
+    if (size[0] > 2 || size[1] > 2) return -22;
+    if (size[2] > 16384 || size[3] > 16384) return -22;
+    LONG_PTR style = GetWindowLongPtrW(g_hwnd, GWL_STYLE);
+    if (size[0] == 2 || size[1] == 2) style |= WS_THICKFRAME | WS_MAXIMIZEBOX;
+    else style &= ~(WS_THICKFRAME | WS_MAXIMIZEBOX);
+    SetWindowLongPtrW(g_hwnd, GWL_STYLE, style);
+    if (g_win->had_saved_frame && (size[0] == 2 || size[1] == 2)) return 0;
+    RECT current = {0}; GetClientRect(g_hwnd, &current);
+    int width = current.right, height = current.bottom;
+    MONITORINFO monitor = {sizeof(monitor)};
+    GetMonitorInfoW(MonitorFromWindow(g_hwnd, MONITOR_DEFAULTTONEAREST), &monitor);
+    RECT work = monitor.rcWork;
+    if (size[0] != 2 && size[2]) width = (int)hmje_dpi_pixel((LONG)size[2]);
+    if (size[1] != 2 && size[3]) height = (int)hmje_dpi_pixel((LONG)size[3]);
+    if (width < 1) width = 1;
+    if (height < 1) height = 1;
+    RECT wanted = {0, 0, width, height};
+    hmje_adjust_rect_for_dpi(&wanted, (DWORD)style, (DWORD)GetWindowLongPtrW(g_hwnd, GWL_EXSTYLE), hmje_window_dpi(g_hwnd));
+    int outer_w = wanted.right - wanted.left, outer_h = wanted.bottom - wanted.top;
+    RECT old; GetWindowRect(g_hwnd, &old);
+    int x = g_win->primary && !g_win->had_saved_frame ? work.left + (work.right - work.left - outer_w) / 2 : old.left;
+    int y = g_win->primary && !g_win->had_saved_frame ? work.top + (work.bottom - work.top - outer_h) / 2 : old.top;
+    RECT bounded = {x, y, x + outer_w, y + outer_h};
+    hmje_constrain_window_frame(&bounded);
+    SetWindowPos(g_hwnd, NULL, bounded.left, bounded.top, bounded.right - bounded.left,
+                 bounded.bottom - bounded.top, SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
+    hmje_persist_frame(g_win->id, bounded.left, bounded.top,
+                       bounded.right - bounded.left, bounded.bottom - bounded.top);
+    return 0;
+}
+
+static i64 window_primitive_bind(i64 argument1, i64 argument2) {
+    /* BIND */
+    hmje_windows_window *window = hmje_window_for_id((u64)argument1);
+    if (!window || !window->hwnd || !argument2) return -22;
+    const u64 *data = (const u64 *)(uintptr_t)(u64)argument2;
+    if (!hmje_policy_persist_bindvalid((uintptr_t)data)) return -22;
+    hmje_persist_record *record = hmje_persist_bind(window->id, (const char *)(uintptr_t)data[0],
+        (size_t)data[1], (const char *)(uintptr_t)data[2], (size_t)data[3], data[4] != 0);
+    if (!record) return -12;
+    if (record->has_frame) {
+        window->had_saved_frame = TRUE;
+        hmje_restore_window_frame(window->hwnd, record->x, record->y, record->width, record->height);
+    }
+    if (windows_debug_enabled())
+        fprintf(stderr, "windows-window: frame id=%llu restored=%d %d,%d %dx%d\n",
+                (unsigned long long)window->id, window->had_saved_frame,
+                record->x, record->y, record->width, record->height);
+    return 0;
+}
+
+static i64 window_primitive_restore(i64 argument1, i64 argument2) {
+    (void)argument2;
+    /* RESTORE */
+    if (!argument1) return -22;
+    const u64 *data = (const u64 *)(uintptr_t)(u64)argument1;
+    if (!hmje_policy_persist_restorevalid((uintptr_t)data)) return -22;
+    return hmje_persist_restore((const char *)(uintptr_t)data[0], (size_t)data[1],
+        (uint32_t)data[2], (char *)(uintptr_t)data[3], (size_t)data[4]);
+}
+
+static i64 window_primitive_finish(i64 argument1, i64 argument2) {
+    (void)argument1;
+    (void)argument2;
+    /* FINISH */
+    return hmje_window_finish();
+}
+
+static i64 window_primitive_run(i64 argument1, i64 argument2) {
+    (void)argument1;
+    (void)argument2;
+    /* RUN */
+    g_window_events_aware = TRUE;
+    return hmje_window_run_main();
+}
+
+static i64 window_primitive_quit_cancel(i64 argument1, i64 argument2) {
+    (void)argument1;
+    (void)argument2;
+    /* QUIT_CANCEL */
+    g_quit_requested = FALSE;
+    if (windows_debug_enabled()) fprintf(stderr, "windows-window: quit cancelled\n");
+    return 0;
+}
+
+static i64 window_primitive_quit(i64 argument1, i64 argument2) {
+    (void)argument1;
+    (void)argument2;
+    /* QUIT */
+    request_application_quit();
+    return 0;
+}
+
+static i64 window_primitive_wait(i64 argument1, i64 argument2) {
+    window_core_ensure();
+    return hmje_window_core_await((uintptr_t)g_window_core, 11, (u64)argument1, (u64)argument2);
+}
+
+static i64 window_primitive_started(i64 argument1, i64 argument2) {
+    (void)argument1;
+    window_core_ensure();
+    return hmje_window_core_await((uintptr_t)g_window_core, 12, 0, (u64)argument2);
+}
+
+static i64 window_native_select(i64 a, i64 b) {
+    (void)b; g_win = a == 0 ? NULL : hmje_window_for_id((u64)a); return 0;
+}
+static i64 window_native_pump(i64 a, i64 b) {
+    (void)a; (void)b; pump_messages(); return 0;
+}
+static i64 window_native_clock(i64 a, i64 b) {
+    (void)a; (void)b; return (i64)GetTickCount64();
+}
+static i64 window_native_input(i64 a, i64 b) {
+    (void)b; return hmje_window_has_input(hmje_window_for_id((u64)a));
+}
+static i64 window_native_zero(i64 a, i64 b) { (void)a; (void)b; return 0; }
+static i64 window_native_flags(i64 a, i64 b) {
+    (void)a; (void)b; return (i64)((g_last_window_policy << 8) | (g_quit_requested ? 1 : 0));
+}
+static i64 window_native_block(i64 a, i64 b) {
+    (void)b; (void)MsgWaitForMultipleObjectsEx(0, NULL, (DWORD)a, QS_ALLINPUT, MWMO_INPUTAVAILABLE); return 0;
+}
+static i64 window_native_release(i64 a, i64 b) {
+    (void)b; destroy_window(hmje_window_for_id((u64)a)); return 0;
+}
+
+static const hmje_window_primitive *window_primitives(void) {
+    static const hmje_window_primitive primitives[HMJE_WINDOW_NATIVE_SLOTS] = {
+        [0] = window_primitive_query,
+        [1] = window_primitive_open,
+        [2] = window_primitive_close,
+        [3] = window_primitive_current,
+        [4] = window_primitive_policy,
+        [5] = window_primitive_count,
+        [6] = window_primitive_activate,
+        [7] = window_primitive_finish,
+        [8] = window_primitive_run,
+        [9] = window_primitive_quit_cancel,
+        [10] = window_primitive_quit,
+        [11] = window_primitive_wait,
+        [12] = window_primitive_started,
+        [13] = window_primitive_set_title,
+        [14] = window_primitive_app_state,
+        [15] = window_primitive_is_open,
+        [16] = window_primitive_fit_content,
+        [17] = window_primitive_bind,
+        [18] = window_primitive_restore,
+        [21] = window_primitive_window_state,
+        [22] = window_primitive_contract_version,
+        [23] = window_primitive_close_reason,
+        [24] = hmje_window_frame_start,
+        [25] = window_native_select,
+        [26] = window_native_pump,
+        [27] = window_native_clock,
+        [28] = window_native_input,
+        [29] = window_native_zero,
+        [30] = window_native_zero,
+        [31] = window_native_flags,
+        [32] = window_native_block,
+        [33] = window_native_release,
+        [34] = window_native_zero,
+    };
+    return primitives;
+}
+
+i64 hmje_windows_ui_window(i64 operation, i64 argument1, i64 argument2) {
+    return hmje_window_dispatch(window_primitives(), HMJE_WINDOW_NATIVE_SLOTS, operation, argument1, argument2);
+}
+
+#if defined(HMJE_PLATFORM_TEST_BUILD) && HMJE_PLATFORM_TEST_BUILD
 #include "windows_selftest.inc"
+#else
+static void maybe_selftest(void) {}
+static void selftest_after_present(void) {}
+#endif
 
 /* 앱을 연 주소(SYS_APP_OPEN_URL)·URL 스킴 등록·단일 인스턴스 넘기기. */
 #include "windows_open_url.inc"

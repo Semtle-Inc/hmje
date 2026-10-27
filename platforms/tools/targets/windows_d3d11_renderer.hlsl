@@ -46,7 +46,8 @@ float4 ps_shape(VertexOut i) : SV_TARGET {
 }
 float4 ps_image(VertexOut i) : SV_TARGET {
     float2 local=i.position.xy-origin;
-    int2 cell=(int2)floor(sourceRect.xy+local/size*sourceRect.zw);
+    // Match the CPU nearest path: select with integer destination offsets.
+    int2 cell=(int2)((uint2)sourceRect.xy+(uint2)floor(local)*(uint2)sourceRect.zw/max((uint2)size,uint2(1,1)));
     cell=clamp(cell,int2(0,0),(int2)sourceInfo.xy-1);
     float4 sampled=source.Load(int3(cell,0));
     // The 112-byte image request explicitly uses straight source alpha.

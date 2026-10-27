@@ -1,4 +1,6 @@
+#define HMJE_GLYPH_CACHE_HMJE
 #include "gpu_glyph_cache.h"
+#undef HMJE_GLYPH_CACHE_HMJE
 static hmje_glyph_cache g_metal_glyph_cache;
 static id<MTLTexture> g_metal_glyph_textures[HMJE_GLYPH_CACHE_SLOTS];
 static id<MTLDevice> g_metal_glyph_device;
@@ -25,36 +27,12 @@ static void hmje_metal_glyph_release(unsigned slot) {
     g_metal_glyph_textures[slot] = nil;
     ++g_metal_glyph_slot_serial[slot];
 }
-static unsigned hmje_metal_glyph_front_index(const unsigned char *source, uint64_t width,
-                                             uint64_t height, uint64_t pitch) {
-    uint64_t key = (uint64_t)(uintptr_t)source * UINT64_C(0x9e3779b97f4a7c15);
-    key ^= (width << 1) ^ (height << 17) ^ (pitch << 33);
-    key ^= key >> 29;
-    return (unsigned)(key & (HMJE_METAL_GLYPH_FRONT_SLOTS - 1));
-}
-static id<MTLTexture> hmje_metal_glyph_front_lookup(const unsigned char *source, uint64_t width,
-                                                    uint64_t height, uint64_t pitch) {
-    hmje_metal_glyph_front_entry *front =
-        &g_metal_glyph_front[hmje_metal_glyph_front_index(source, width, height, pitch)];
-    if (front->source != source || front->width != width || front->height != height ||
-        front->pitch != pitch || front->slot < 0) return nil;
-    unsigned slot = (unsigned)front->slot;
-    if (slot >= HMJE_GLYPH_CACHE_SLOTS || g_metal_glyph_slot_serial[slot] != front->serial) return nil;
-    hmje_glyph_cache_entry *entry = &g_metal_glyph_cache.entries[slot];
-    id<MTLTexture> texture = g_metal_glyph_textures[slot];
-    if (texture == nil || entry->bytes == NULL || entry->width != width || entry->height != height) return nil;
-    for (uint64_t row = 0; row < height; ++row)
-        if (memcmp(entry->bytes + row * width, source + row * pitch, (size_t)width) != 0) return nil;
-    entry->used = ++g_metal_glyph_cache.clock;
-    return texture;
-}
+_Static_assert(sizeof(hmje_metal_glyph_front_entry) == 48, "HMJE glyph front ABI");
 static void hmje_metal_glyph_front_store(const unsigned char *source, uint64_t width,
                                          uint64_t height, uint64_t pitch, int slot) {
-    if (slot < 0) return;
-    hmje_metal_glyph_front_entry *front =
-        &g_metal_glyph_front[hmje_metal_glyph_front_index(source, width, height, pitch)];
-    *front = (hmje_metal_glyph_front_entry){source, width, height, pitch,
-                                            g_metal_glyph_slot_serial[slot], slot};
+    hmje_policy_gpu_frontstore((uint64_t)(uintptr_t)g_metal_glyph_front,
+        (uint64_t)(uintptr_t)g_metal_glyph_slot_serial, (uint64_t)(uintptr_t)source,
+        width, height, pitch, slot);
 }
 static id<MTLTexture> hmje_metal_glyph_texture(id<MTLDevice> device,
     const unsigned char *source, uint64_t width, uint64_t height, uint64_t pitch) {
@@ -64,7 +42,11 @@ static id<MTLTexture> hmje_metal_glyph_texture(id<MTLDevice> device,
         hmje_glyph_cache_clear(&g_metal_glyph_cache, hmje_metal_glyph_release);
         g_metal_glyph_device = device;
     }
-    id<MTLTexture> front = hmje_metal_glyph_front_lookup(source, width, height, pitch);
+    int front_slot = hmje_policy_gpu_frontlookup((uint64_t)(uintptr_t)g_metal_glyph_front,
+        (uint64_t)(uintptr_t)g_metal_glyph_slot_serial,
+        (uint64_t)(uintptr_t)&g_metal_glyph_cache, (uint64_t)(uintptr_t)source,
+        width, height, pitch);
+    id<MTLTexture> front = front_slot >= 0 ? g_metal_glyph_textures[front_slot] : nil;
     if (front != nil) {
         ++g_metal_glyph_front_hits;
         return front;

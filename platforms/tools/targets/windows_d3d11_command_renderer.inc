@@ -78,7 +78,7 @@ static int hmje_d3d_surface_ensure(HmjeD3DSurface *s,u64 width,u64 height,DXGI_F
 static ID3DBlob *hmje_d3d_compile(const char *entry,const char *profile) {
     ID3DBlob *code=NULL,*error=NULL;
     HRESULT hr=D3DCompile(hmje_d3d_shader_source,sizeof(hmje_d3d_shader_source)-1,"hmje-windows.hlsl",NULL,NULL,entry,profile,D3DCOMPILE_ENABLE_STRICTNESS,0,&code,&error);
-    if(FAILED(hr)) fprintf(stderr,"windows-gpu: shader %s failed: %s\n",entry,error?(char*)ID3D10Blob_GetBufferPointer(error):"D3DCompile");
+    if(FAILED(hr)) fprintf(stderr,"windows-gpu: 셰이더 %s 컴파일 실패: %s\n",entry,error?(char*)ID3D10Blob_GetBufferPointer(error):"D3DCompile");
     HMJE_D3D_RELEASE(ID3D10Blob,error);
     if(FAILED(hr))HMJE_D3D_RELEASE(ID3D10Blob,code);
     return code;
@@ -309,7 +309,9 @@ static i64 hmje_d3d_end(void) {
         g_repaint_pending=FALSE;result=present_staging_frame();if(result>0)g_has_presented_frame=TRUE;
     }
     ++g_d3d_transactions;
-    if(g_d3d_transactions==1)fprintf(stderr,"windows-gpu: direct D3D11 transaction committed\n");
+#if defined(HMJE_DEBUG)
+    if(windows_debug_enabled() && g_d3d_transactions==1)fprintf(stderr,"windows-gpu: direct D3D11 transaction committed\n");
+#endif
     hmje_d3d_resize_invalidate();
     if(g_d3d_target_index==0&&result>0)show_window(g_win);
     pump_messages();return result;

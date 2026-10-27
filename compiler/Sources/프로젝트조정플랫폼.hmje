@@ -66,7 +66,7 @@
 
 함수 프로젝트조정짧은커밋은 (커밋: 문자열)를 받아
     만약 문자열바이트길이(커밋) == 40이면
-        문자열부분(커밋, 0, 12)를 문자열로 반환한다.
+        문자열바이트부분(커밋, 0, 12)를 문자열로 반환한다.
     커밋을 문자열로 반환한다.
 
 함수 프로젝트조정플랫폼추가는 (이름: 문자열, 뿌리: 문자열, 커밋: 문자열)를 받아
@@ -314,3 +314,46 @@
         프로젝트조정예열프로젝트쓰기를 (폴더: 문자열붙인값(폴더, "/base"), 라이브러리들: ["기반"], 예열대상: "exe")로 실행한다.
     변수 빈목록은 []이고, 문자열의 배열이다.
     프로젝트조정예열프로젝트쓰기를 (폴더: 문자열붙인값(폴더, "/std"), 라이브러리들: 빈목록, 예열대상: "exe")로 실행한다.
+
+# 설치가 끝난 사용자 계정에서 실행한다. 인증키나 세대를 패키지에 복사하지
+# 않고 고정 SDK 문맥의 요약/목적 코드를 현지 게시한다. 기본 켜기는 별도다.
+함수 프로젝트조정플랫폼사전게시는 (실행본: 문자열, 호출기: 문자열, 폴더: 문자열)를 실행한다.
+    만약 문자열시작하는가(폴더, "/") == 거짓이면
+        프로젝트조정오류를 (내용: "플랫폼 요약 게시 폴더는 절대 경로여야 합니다", 코드: 2)로 실행한다.
+    상수 도구는 포직스프로젝트절대경로(호출기)이고, 문자열이다.
+    상수 설치는 프로젝트조정부모경로(프로젝트조정부모경로(도구))이고, 문자열이다.
+    프로젝트조정플랫폼적재를 (설치뿌리: 설치)로 실행한다.
+    변수 범위들은 ["std"]이고, 문자열의 배열이다.
+    만약 프로젝트문자열있는가(조정플랫폼라이브러리들, "HmjeGraphics")이면
+        범위들에 "graphics"를 추가한다.
+    상수 방식들은 ["build", "check", "check-json"]이고, 문자열의 배열이다.
+    상수 비울환경들은 ["HMJE_CHECK_ONLY", "HMJE_CHECK_SERVER", "HMJE_DIAGNOSTICS_FORMAT", "HMJE_OVERLAY_PATH", "HMJE_OVERLAY_FILE", "HMJE_INTERNAL_LOGICAL_ORIGINS", "HMJE_INTERNAL_MODULE_CACHE", "HMJE_INTERNAL_MODULE_GENERATION", "HMJE_INTERNAL_MODULE_BINDINGS", "HMJE_INTERNAL_MODULE_ENTRY", "HMJE_INTERNAL_APP_MODULES", "HMJE_INTERNAL_APP_SOURCES", "HMJE_INTERNAL_PREPUBLISHED_PROJECT", "HMJE_INTERNAL_PREPUBLISHED_PLATFORM", "HMJE_PROJECT_SCRATCH", "HMJE_PROJECT_SOURCE_ID", "HMJE_PROJECT_SOURCE_PATH", "HMJE_COMPILER_ROOT", "HMJE_TOOLCHAIN_ROOT", "HMJE_PARSE_CACHE", "HMJE_CACHE_ROOT", "HMJE_MODULE_PRODUCT_ARTIFACTS", "HMJE_INTERNAL_STATE_PATH", "HMJE_GLOBAL_REGISTRATION_AUDIT_PATH", "HMJE_MODULE_FILE_CATALOG_PATH", "HMJE_INTERNAL_ORIGINS_PATH", "HMJE_INTERNAL_RAW_HMIR_PATH", "HMJE_FIX_PROOFS", "HMJE_CHECK_REPORT_DIR"]이고, 문자열의 배열이다.
+    범위들에서 각 범위마다
+        변수 라이브러리들은 []이고, 문자열의 배열이다.
+        변수 선택은 "[\"표준\"]"이고, 문자열이다.
+        만약 범위 == "graphics"이면
+            라이브러리들에 "HmjeGraphics"를 추가한다.
+            선택은 "[\"표준\",\"HmjeGraphics\"]"이다.
+        상수 프로젝트는 폴더 + "/projects/" + 범위이고, 문자열이다.
+        프로젝트조정예열프로젝트쓰기를 (폴더: 프로젝트, 라이브러리들: 라이브러리들, 예열대상: "exe")로 실행한다.
+        방식들에서 각 방식마다
+            상수 기록은 폴더 + "/" + 범위 + "-" + 방식 + ".json"이고, 문자열이다.
+            변수 명령은 ["/usr/bin/env", "-u", "HMJE_INTERNAL_PREPUBLISHED_CONTEXT", "-u", "HMJE_INTERNAL_DISPLAY_CONTRIBUTIONS_PATH"]이고, 문자열의 배열이다.
+            비울환경들에서 각 이름마다
+                명령에 "-u"를 추가한다.
+                명령에 이름을 추가한다.
+            상수 고정은 ["HMJE_PROJECT_COORDINATOR=" + 포직스프로젝트절대경로(실행본), "HMJE_SEPARATE_COMPILATION=internal-verify", "HMJE_INTERNAL_PARTIAL_MODULES=" + 선택, "HMJE_INTERNAL_PREPUBLISH_ONLY=1", "HMJE_SEPARATE_PROJECT_RECEIPT=" + 기록, "HMJE_CACHE_HOME=" + 폴더 + "/cache", 프로젝트조정부모경로(도구) + "/hmjec", "--project", 프로젝트, "--artifact", "예열", "--target", "posix-host-exe", "--profile", "development", "-o", 폴더 + "/no-app"]이고, 문자열의 배열이다.
+            고정에서 각 값마다
+                명령에 값을 추가한다.
+            만약 방식 != "build"이면
+                명령에 "--check"를 추가한다.
+            만약 방식 == "check-json"이면
+                명령에 "--diagnostics-format"을 추가한다.
+                명령에 "json"을 추가한다.
+            상수 시작은 자연수(현재마이크로초())이고, 자연수이다.
+            상수 결과는 프로젝트모듈실행(명령)이고, 프로젝트모듈실행결과이다.
+            상수 경과는 자연수(현재마이크로초()) - 시작이고, 자연수이다.
+            JSON직렬화(JSON객체값(["scope", "variant", "receipt", "exit", "elapsed_us"], [JSON문자열값(범위), JSON문자열값(방식), JSON문자열값(기록), JSON정수값(결과.코드), JSON자연수값(경과)]))를 출력한다.
+            만약 결과.코드 != 0이면
+                프로젝트모듈출력을 (결과.표준오류, 참)로 실행한다.
+                프로젝트조정오류를 (내용: "플랫폼 요약 사전 게시 실패", 코드: 1)로 실행한다.

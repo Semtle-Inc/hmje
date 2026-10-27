@@ -23,6 +23,7 @@
 모듈 HmjeUI의
     원본 경로는 "Sources/HmjeUI"이고,
     외부 구현은
+        HmjeTrackpad과,
         HmjeExternalURL과,
         HmjeDesktopFiles와,
         HmjeDesktopWatch와,
@@ -63,7 +64,8 @@
     Android 설정의
         원본 파일은 "external_url_android.c"이다.
     Linux 설정의
-        원본 파일은 "external_url_stub.c"이다.
+        원본 파일은 "external_url_linux.c"이고,
+        시스템 라이브러리는 pthread이다.
     Windows 설정의
         원본 파일은 "external_url_windows.c"이고,
         시스템 라이브러리는
@@ -87,9 +89,15 @@
             shell32과,
             uuid이다.
     iOS 설정의
-        원본 파일은 "file_dialog_stub.c"이다.
+        원본 파일은 "file_dialog_ios.m"이고,
+        시스템 프레임워크는
+            Foundation과,
+            UIKit과,
+            UniformTypeIdentifiers이다.
     Android 설정의
-        원본 파일은 "file_dialog_stub.c"이다.
+        원본 파일은
+            "file_dialog_android.c"와,
+            "HmjeFilePicker.java"이다.
     Linux 설정의
         원본 파일은 "file_dialog_linux.c"이다.
     semtleOS 설정의
@@ -119,17 +127,41 @@
             AppKit과,
             UserNotifications이다.
     Windows 설정의
-        원본 파일은 "notifications_windows.cpp"이고,
+        원본 파일은 "notifications_windows.c"이고,
         시스템 라이브러리는
             runtimeobject과,
             shell32과,
-            windowsapp과,
-            msvcprt이다.
+            windowsapp이다.
     Linux 설정의
         원본 파일은 "notifications_stub.c"이다.
     iOS 설정의
-        원본 파일은 "notifications_stub.c"이다.
+        원본 파일은 "notifications_apple.m"이고,
+        시스템 프레임워크는
+            Foundation과,
+            UIKit과,
+            UserNotifications이다.
     Android 설정의
-        원본 파일은 "notifications_stub.c"이다.
+        원본 파일은
+            "notifications_android.c"와,
+            "HmjeNotifications.java"와,
+            "HmjeNotificationClick.java"와,
+            "HmjeNotificationPermission.java"와,
+            "notifications.android.lock.json"이다.
     semtleOS 설정의
         원본 파일은 "notifications_stub.c"이다.
+
+# 원시 제스처 계약을 안전한 HMJE 값으로 읽는 최소 POD 글루.
+외부 구현 HmjeTrackpad의
+    원본 경로는 "Native/Trackpad"이다.
+    macOS 설정의
+        원본 파일은 "gesture_bridge.c"이다.
+    iOS 설정의
+        원본 파일은 "gesture_stub.c"이다.
+    Android 설정의
+        원본 파일은 "gesture_stub.c"이다.
+    Windows 설정의
+        원본 파일은 "gesture_stub.c"이다.
+    Linux 설정의
+        원본 파일은 "gesture_stub.c"이다.
+    semtleOS 설정의
+        원본 파일은 "gesture_stub.c"이다.

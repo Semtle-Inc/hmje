@@ -214,6 +214,23 @@ static UINT selftest_mac_key(unsigned code) {
         case 99: return VK_F3;
         case 118: return VK_F4;
         case 96: return VK_F5;
+        case 97: return VK_F6;
+        case 98: return VK_F7;
+        case 100: return VK_F8;
+        case 101: return VK_F9;
+        case 109: return VK_F10;
+        case 103: return VK_F11;
+        case 111: return VK_F12;
+        case 105: return VK_F13;
+        case 107: return VK_F14;
+        case 113: return VK_F15;
+        case 106: return VK_F16;
+        case 64: return VK_F17;
+        case 79: return VK_F18;
+        case 80: return VK_F19;
+        case 90: return VK_F20;
+        case 114: return VK_HELP;
+        case 71: return VK_CLEAR;
         default: return 0;
     }
 }

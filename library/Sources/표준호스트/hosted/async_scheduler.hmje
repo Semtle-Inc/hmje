@@ -1,0 +1,1547 @@
+# 공통 비동기 스케줄러. 공유 상태는 잠금으로 보호한 POD뿐이며 ARC를 사용하지 않는다.
+외부 함수 AsyncLock은 (n: 자연수)를 받아 주소로 반환하며 외부에서 "hmje_async_plat_global_lock"이라는 이름으로 구현된다.
+외부 함수 AsyncOnce는 (n: 자연수)를 받아 주소로 반환하며 외부에서 "hmje_async_plat_global_once"라는 이름으로 구현된다.
+외부 함수 AsyncWakeCondition은 주소로 반환하며 외부에서 "hmje_async_plat_global_condition"이라는 이름으로 구현된다.
+외부 함수 AsyncTlsGet은 (n: 자연수)를 받아 자연수로 반환하며 외부에서 "hmje_async_plat_tls_get"이라는 이름으로 구현된다.
+외부 함수 AsyncTlsSet은 (n: 자연수, v: 자연수)를 받아 외부에서 "hmje_async_plat_tls_set"이라는 이름으로 구현된다.
+
+위험 모듈 내부 함수 AsyncNativemalloc는 (a0: 자연수)를 받아 주소로 반환하며 외부에서 "hmje_async_plat_malloc"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_async_channel_lock는 (a0: 자연수)를 받아 외부에서 "hmje_async_plat_channel_lock"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_async_channel_unlock는 (a0: 자연수)를 받아 외부에서 "hmje_async_plat_channel_unlock"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativefree는 (a0: 주소)를 받아 외부에서 "free"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_rt_mutex_lock는 (a0: 주소)를 받아 외부에서 "hmje_async_plat_mutex_lock"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_rt_mutex_unlock는 (a0: 주소)를 받아 외부에서 "hmje_async_plat_mutex_unlock"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNative__builtin_trap는 외부에서 "hmje_async_plat_trap"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativeabort는 외부에서 "abort"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativememcpy는 (a0: 주소, a1: 주소, a2: 자연수)를 받아 주소로 반환하며 외부에서 "memcpy"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_rt_cond_signal는 (a0: 주소)를 받아 외부에서 "hmje_async_plat_cond_signal"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativerealloc는 (a0: 주소, a1: 자연수)를 받아 주소로 반환하며 외부에서 "realloc"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_async_db_milliseconds는 자연수로 반환하며 외부에서 "hmje_async_plat_db_milliseconds"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_async_plat_warn는 (a0: 주소, a1: 주소)를 받아 외부에서 "hmje_async_plat_warn"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_async_monotonic_after는 (a0: 자연수)를 받아 자연수로 반환하며 외부에서 "hmje_async_plat_monotonic_after"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_async_condition_wait_until는 (a0: 주소, a1: 주소, a2: 주소)를 받아 정수32로 반환하며 외부에서 "hmje_async_plat_condition_wait_until"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_rt_cond_wait는 (a0: 주소, a1: 주소)를 받아 정수32로 반환하며 외부에서 "hmje_async_plat_cond_wait"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_async_plat_callback는 (a0: 주소, a1: 자연수, a2: 자연수, a3: 자연수, a4: 자연수)를 받아 자연수로 반환하며 외부에서 "hmje_async_plat_callback"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativecalloc는 (a0: 자연수, a1: 자연수)를 받아 주소로 반환하며 외부에서 "hmje_async_plat_calloc"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_rt_mutex_init는 (a0: 주소, a1: 주소)를 받아 정수32로 반환하며 외부에서 "hmje_async_plat_mutex_init"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_async_condition_init는 (a0: 주소)를 받아 정수32로 반환하며 외부에서 "hmje_async_plat_condition_init"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_rt_mutex_destroy는 (a0: 주소)를 받아 정수32로 반환하며 외부에서 "hmje_async_plat_mutex_destroy"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_rt_create는 (a0: 주소, a1: 주소, a2: 주소, a3: 주소)를 받아 정수32로 반환하며 외부에서 "hmje_async_plat_create"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_rt_cond_destroy는 (a0: 주소)를 받아 정수32로 반환하며 외부에서 "hmje_async_plat_cond_destroy"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_rt_cond_init는 (a0: 주소, a1: 주소)를 받아 정수32로 반환하며 외부에서 "hmje_async_plat_cond_init"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_rt_equal는 (a0: 자연수, a1: 자연수)를 받아 정수32로 반환하며 외부에서 "hmje_async_plat_equal"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_rt_self는 자연수로 반환하며 외부에서 "hmje_async_plat_self"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_rt_join는 (a0: 자연수, a1: 주소)를 받아 정수32로 반환하며 외부에서 "hmje_async_plat_join"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_rt_attr_init는 (a0: 주소)를 받아 정수32로 반환하며 외부에서 "hmje_async_plat_attr_init"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_rt_attr_setdetachstate는 (a0: 주소, a1: 정수32)를 받아 정수32로 반환하며 외부에서 "hmje_async_plat_attr_setdetachstate"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_rt_attr_destroy는 (a0: 주소)를 받아 정수32로 반환하며 외부에서 "hmje_async_plat_attr_destroy"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_async_plat_error는 (a0: 정수32)를 받아 정수32로 반환하며 외부에서 "hmje_async_plat_error"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_async_monotonic_milliseconds는 자연수로 반환하며 외부에서 "hmje_async_plat_monotonic_milliseconds"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_rt_detach는 (a0: 자연수)를 받아 정수32로 반환하며 외부에서 "hmje_async_plat_detach"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_rt_once는 (a0: 주소, a1: 주소)를 받아 외부에서 "hmje_async_plat_once"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_async_host_wake는 외부에서 "hmje_async_host_wake"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_async_plat_cleanup는 (a0: 주소, a1: 자연수)를 받아 외부에서 "hmje_async_plat_cleanup"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_async_plat_poll는 (a0: 주소)를 받아 정수32로 반환하며 외부에서 "hmje_async_plat_poll"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_async_plat_entry는 (a0: 주소, a1: 주소)를 받아 외부에서 "hmje_async_plat_entry"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativeatexit는 (a0: 주소)를 받아 정수32로 반환하며 외부에서 "hmje_async_plat_atexit"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativegetenv는 (a0: 주소)를 받아 주소로 반환하며 외부에서 "getenv"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_rt_sleep_ms는 (a0: 자연수)를 받아 외부에서 "hmje_async_plat_sleep_ms"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_rt_cond_broadcast는 (a0: 주소)를 받아 외부에서 "hmje_async_plat_cond_broadcast"라는 이름으로 구현된다.
+위험 모듈 내부 함수 AsyncNativehmje_async_host_wait_ms는 (a0: 자연수)를 받아 정수32로 반환하며 외부에서 "hmje_async_host_wait_ms"라는 이름으로 구현된다.
+
+모듈 내부 전역 변수 hmje_async_next_token는 자연수(1)이고, 자연수이다.
+모듈 내부 전역 변수 hmje_async_pending_wakes는 자연수(0)이고, 자연수이다.
+모듈 내부 전역 변수 hmje_async_blocking_wait_count는 자연수(0)이고, 자연수이다.
+모듈 내부 전역 변수 hmje_async_wake_generation는 자연수(0)이고, 자연수이다.
+모듈 내부 전역 변수 hmje_async_wake_generation_seen는 자연수(0)이고, 자연수이다.
+모듈 내부 전역 변수 hmje_async_frame_generation는 자연수(0)이고, 자연수이다.
+모듈 내부 전역 변수 hmje_async_frame_generation_seen는 자연수(0)이고, 자연수이다.
+모듈 내부 전역 변수 hmje_async_events는 주소(0)이고, 주소이다.
+모듈 내부 전역 변수 hmje_async_handles는 주소(0)이고, 주소이다.
+모듈 내부 전역 변수 hmje_async_next_handle_generation는 자연수(1)이고, 자연수이다.
+모듈 내부 전역 변수 hmje_async_limits는 주소(0)이고, 주소이다.
+모듈 내부 전역 변수 hmje_async_permits는 주소(0)이고, 주소이다.
+모듈 내부 전역 변수 hmje_async_next_limit_identifier는 자연수(1)이고, 자연수이다.
+모듈 내부 전역 변수 hmje_async_next_permit_identifier는 자연수(1)이고, 자연수이다.
+모듈 내부 전역 변수 hmje_async_channel_waiters는 주소(0)이고, 주소이다.
+모듈 내부 전역 변수 hmje_async_db_workers는 주소(0)이고, 주소이다.
+모듈 내부 전역 변수 hmje_async_db_next_identifier는 자연수(1)이고, 자연수이다.
+모듈 내부 전역 변수 hmje_async_db_task_children는 주소(0)이고, 주소이다.
+모듈 내부 전역 변수 hmje_async_timer_condition는 자연수(0)이고, 자연수이다.
+모듈 내부 전역 변수 hmje_async_timers는 주소(0)이고, 주소이다.
+모듈 내부 전역 변수 hmje_async_timer_start_status는 정수32(0)이고, 정수32이다.
+모듈 내부 전역 변수 hmje_async_next_deadline_token는 자연수(1)이고, 자연수이다.
+모듈 내부 전역 변수 hmje_async_unstructured_head는 주소(0)이고, 주소이다.
+모듈 내부 전역 변수 hmje_async_unstructured_tail는 주소(0)이고, 주소이다.
+모듈 내부 전역 변수 hmje_async_unstructured_atexit_registered는 정수32(0)이고, 정수32이다.
+모듈 내부 전역 변수 hmje_async_debug_quantum_ms는 자연수(0)이고, 자연수이다.
+
+위험 모듈 내부 함수 AsyncReadAddress는 (p: 주소)를 받아
+    p에서 주소 값을 주소로 반환한다.
+위험 모듈 내부 함수 AsyncWriteAddress는 (p: 주소, v: 주소)를 받아
+    p에서 주소 값은 v이다.
+
+위험 모듈 내부 함수 AsyncReadU64는 (p: 주소)를 받아
+    p에서 자연수 값을 자연수로 반환한다.
+위험 모듈 내부 함수 AsyncWriteU64는 (p: 주소, v: 자연수)를 받아
+    p에서 자연수 값은 v이다.
+
+위험 모듈 내부 함수 AsyncReadI32는 (p: 주소)를 받아
+    p에서 정수32 값을 정수32로 반환한다.
+위험 모듈 내부 함수 AsyncWriteI32는 (p: 주소, v: 정수32)를 받아
+    p에서 정수32 값은 v이다.
+
+위험 모듈 내부 함수 AsyncReadI64는 (p: 주소)를 받아
+    p에서 정수 값을 정수로 반환한다.
+위험 모듈 내부 함수 AsyncWriteI64는 (p: 주소, v: 정수)를 받아
+    p에서 정수 값은 v이다.
+
+위험 모듈 내부 함수 AsyncReadU32는 (p: 주소)를 받아
+    p에서 자연수32 값을 자연수32로 반환한다.
+위험 모듈 내부 함수 AsyncWriteU32는 (p: 주소, v: 자연수32)를 받아
+    p에서 자연수32 값은 v이다.
+
+위험 모듈 내부 함수 AsyncReadU8는 (p: 주소)를 받아
+    p에서 자연수8 값을 자연수8로 반환한다.
+위험 모듈 내부 함수 AsyncWriteU8는 (p: 주소, v: 자연수8)를 받아
+    p에서 자연수8 값은 v이다.
+
+모듈 내부 함수 AsyncBool은 (v: 참거짓)를 받아
+    만약 v이면
+        1을 정수32로 반환한다.
+    0을 정수32로 반환한다.
+
+# 채널 잠금을 잡은 채 상태를 확인하고 대기자를 등록한다. 알림과의 lost wake를 막는다.
+위험 모듈 내부 함수 AsyncCorechannel_ready_locked는 (channel: 자연수, operation: 자연수)를 받아
+    변수 base는 주소(자연수(channel))이고, 주소이다.
+    변수 capacity는 자연수(AsyncReadU64(주소((base + 자연수(8) * 1))))이고, 자연수이다.
+    변수 stride는 자연수(AsyncReadU64(주소((base + 자연수(24) * 1))))이고, 자연수이다.
+    변수 head는 자연수(AsyncReadU64(주소((base + 자연수(32) * 1))))이고, 자연수이다.
+    변수 occupied는 자연수(AsyncReadU64(주소((base + 자연수(48) * 1))))이고, 자연수이다.
+    변수 senders는 자연수(AsyncReadU64(주소((base + 자연수(56) * 1))))이고, 자연수이다.
+    변수 receivers는 자연수(AsyncReadU64(주소((base + 자연수(64) * 1))))이고, 자연수이다.
+    만약 (자연수(operation) == 자연수(1))이면
+        만약 (자연수(senders) == 자연수(0))이면
+            정수32(1)를 정수32로 반환한다.
+        만약 ((자연수(occupied) == 자연수(0)) 또는 (자연수(head) >= 자연수(capacity)))이면
+            정수32(0)를 정수32로 반환한다.
+        변수 state는 자연수(AsyncReadU64(주소(((base + 자연수(152) * 1) + 자연수((자연수(head) * 자연수(stride))) * 1))))이고, 자연수이다.
+        정수32(AsyncBool((자연수(state) == 자연수(3))))를 정수32로 반환한다.
+    만약 (자연수(operation) == 자연수(2))이면
+        정수32(AsyncBool(((자연수(receivers) == 자연수(0)) 또는 (자연수(occupied) < 자연수(capacity)))))를 정수32로 반환한다.
+    정수32(1)를 정수32로 반환한다.
+
+위험 모듈 내부 함수 AsyncCorechannel_wait는 (channel: 자연수, operation: 자연수, token: 자연수)를 받아
+    만약 ((자연수(channel) == 자연수(0)) 또는 ((자연수(operation) != 자연수(1)) 그리고 (자연수(operation) != 자연수(2))))이면
+        AsyncCorecomplete_void를 (자연수(token), 정수32(22))로 실행한다.
+        반환한다.
+    변수 waiter는 주소(AsyncNativemalloc(자연수(32)))이고, 주소이다.
+    만약 (주소(waiter) == 주소(0))이면
+        AsyncCorecomplete_void를 (자연수(token), 정수32(12))로 실행한다.
+        반환한다.
+    AsyncWriteU64를 ((waiter + 0), 자연수(channel))로 실행한다.
+    AsyncWriteU64를 ((waiter + 8), 자연수(operation))로 실행한다.
+    AsyncWriteU64를 ((waiter + 16), 자연수(token))로 실행한다.
+    AsyncNativehmje_async_channel_lock를 (자연수(channel))로 실행한다.
+    만약 (AsyncCorechannel_ready_locked(자연수(channel), 자연수(operation)) != 0)이면
+        AsyncNativehmje_async_channel_unlock를 (자연수(channel))로 실행한다.
+        AsyncNativefree를 (주소(waiter))로 실행한다.
+        AsyncCorecomplete_void를 (자연수(token), 정수32(0))로 실행한다.
+        반환한다.
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(1)))로 실행한다.
+    AsyncWriteAddress를 ((waiter + 24), 주소(hmje_async_channel_waiters))로 실행한다.
+    hmje_async_channel_waiters는 주소(waiter)이다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(1)))로 실행한다.
+    AsyncNativehmje_async_channel_unlock를 (자연수(channel))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCorechannel_wake는 (channel: 자연수, operation: 자연수, destroy: 정수32)를 받아
+    변수 ready는 주소(0)이고, 주소이다.
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(1)))로 실행한다.
+    변수 link는 주소(hmje_async_channel_waiters의 주소)이고, 주소이다.
+    (주소(AsyncReadAddress(link)) != 주소(0))일 동안
+        변수 waiter는 주소(AsyncReadAddress(link))이고, 주소이다.
+        만약 ((자연수(AsyncReadU64((waiter + 0))) == 자연수(channel)) 그리고 ((destroy != 0) 또는 (자연수((자연수(AsyncReadU64((waiter + 8))) & 자연수(operation))) != 자연수(0))))이면
+            AsyncWriteAddress를 (link, 주소(AsyncReadAddress((waiter + 24))))로 실행한다.
+            AsyncWriteAddress를 ((waiter + 24), 주소(ready))로 실행한다.
+            ready는 주소(waiter)이다.
+            반복을 계속한다.
+        link는 주소((waiter + 24))이다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(1)))로 실행한다.
+    (주소(ready) != 주소(0))일 동안
+        변수 waiter는 주소(ready)이고, 주소이다.
+        ready는 주소(AsyncReadAddress((waiter + 24)))이다.
+        AsyncCorecomplete_void를 (자연수(AsyncReadU64((waiter + 16))), 정수32(0))로 실행한다.
+        AsyncNativefree를 (주소(waiter))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCorechannel_notify는 (channel: 자연수, operation: 자연수)를 받아
+    만약 ((자연수(channel) != 자연수(0)) 그리고 (자연수(operation) != 자연수(0)))이면
+        AsyncCorechannel_wake를 (자연수(channel), 자연수(operation), 정수32(0))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCorechannel_destroy는 (channel: 자연수)를 받아
+    만약 (자연수(channel) != 자연수(0))이면
+        AsyncCorechannel_wake를 (자연수(channel), 자연수(3), 정수32(1))로 실행한다.
+
+# DB 작업 범위는 POD TLS로만 공유한다. 다른 작업의 요청은 열린 트랜잭션 뒤에 보류한다.
+위험 모듈 내부 함수 AsyncCoredb_register_child는 (handle: 주소)를 받아
+    만약 (((주소(AsyncTlsGet(0)) == 주소(0)) 또는 (주소(handle) == 주소(0))) 또는 (주소(handle) == 주소(AsyncReadAddress((주소(AsyncTlsGet(0)) + 0)))))이면
+        반환한다.
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(2)))로 실행한다.
+    변수 child는 주소(hmje_async_db_task_children)이고, 주소이다.
+    ((주소(child) != 주소(0)) 그리고 (주소(AsyncReadAddress((child + 0))) != 주소(handle)))일 동안
+        child는 주소(AsyncReadAddress((child + 16)))이다.
+    만약 (주소(child) == 주소(0))이면
+        child는 주소(AsyncNativemalloc(자연수(24)))이다.
+        만약 (주소(child) == 주소(0))이면
+            AsyncNative__builtin_trap를 실행한다.
+        AsyncWriteAddress를 ((child + 0), 주소(handle))로 실행한다.
+        AsyncWriteAddress를 ((child + 16), 주소(hmje_async_db_task_children))로 실행한다.
+        hmje_async_db_task_children는 주소(child)이다.
+    AsyncWriteAddress를 ((child + 8), 주소(AsyncReadAddress((주소(AsyncTlsGet(0)) + 0))))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(2)))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCoredb_forget_child는 (handle: 주소)를 받아
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(2)))로 실행한다.
+    변수 link는 주소(hmje_async_db_task_children의 주소)이고, 주소이다.
+    ((주소(AsyncReadAddress(link)) != 주소(0)) 그리고 (주소(AsyncReadAddress((AsyncReadAddress(link) + 0))) != 주소(handle)))일 동안
+        link는 주소((AsyncReadAddress(link) + 16))이다.
+    변수 child는 주소(AsyncReadAddress(link))이고, 주소이다.
+    만약 (주소(child) != 주소(0))이면
+        AsyncWriteAddress를 (link, 주소(AsyncReadAddress((child + 16))))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(2)))로 실행한다.
+    AsyncNativefree를 (주소(child))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCoredb_task_push는 (handle: 주소)를 받아
+    변수 scope는 주소(AsyncNativemalloc(자연수(16)))이고, 주소이다.
+    만약 (주소(scope) == 주소(0))이면
+        AsyncNative__builtin_trap를 실행한다.
+    변수 tmp1는 주소(0)이고, 주소이다.
+    만약 (주소(AsyncTlsGet(0)) == 주소(0))이면
+        tmp1는 주소(handle)이다.
+    아니면
+        tmp1는 주소(AsyncReadAddress((주소(AsyncTlsGet(0)) + 0)))이다.
+    AsyncWriteAddress를 ((scope + 0), 주소(tmp1))로 실행한다.
+    AsyncWriteAddress를 ((scope + 8), 주소(AsyncTlsGet(0)))로 실행한다.
+    AsyncTlsSet를 (0, 자연수(scope))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCoredb_task_pop는
+    변수 scope는 주소(AsyncTlsGet(0))이고, 주소이다.
+    만약 (주소(scope) == 주소(0))이면
+        AsyncNativeabort를 실행한다.
+    AsyncTlsSet를 (0, 자연수(AsyncReadAddress((scope + 8))))로 실행한다.
+    AsyncNativefree를 (주소(scope))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCoredb_read_u64는 (bytes: 주소)를 받아
+    변수 value는 자연수(0)이고, 자연수이다.
+    변수 index는 자연수(0)이고, 자연수이다.
+    (자연수(index) < 자연수(8))일 동안
+        value는 자연수((value | 자연수((자연수(AsyncReadU8((bytes + 자연수(index) * 1))) << 자연수((자연수(index) * 자연수(8)))))))이다.
+        변수 tmp1는 index이고, 자연수이다.
+        index는 AsyncNextU64(tmp1)이다.
+    자연수(value)를 자연수로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoredb_write_u64는 (bytes: 주소, value: 자연수)를 받아
+    변수 index는 자연수(0)이고, 자연수이다.
+    (자연수(index) < 자연수(8))일 동안
+        AsyncWriteU8를 ((bytes + 자연수(index) * 1), 자연수8(자연수((자연수(value) >> 자연수((자연수(index) * 자연수(8))))) & 255))로 실행한다.
+        변수 tmp1는 index이고, 자연수이다.
+        index는 AsyncNextU64(tmp1)이다.
+
+위험 모듈 내부 함수 AsyncCoredb_request_location는 (request: 주소, length: 자연수)를 받아
+    만약 ((자연수(length) < 자연수(40)) 또는 (자연수(AsyncCoredb_read_u64(주소(request))) != 자연수(1)))이면
+        주소(0)를 주소로 반환한다.
+    변수 isolation_length는 자연수(AsyncCoredb_read_u64(주소((request + 자연수(16) * 1))))이고, 자연수이다.
+    만약 (자연수(isolation_length) > 자연수((자연수(length) - 자연수(40))))이면
+        주소(0)를 주소로 반환한다.
+    변수 position는 자연수((자연수((자연수(24) + 자연수(isolation_length))) + 자연수(8)))이고, 자연수이다.
+    변수 source_length는 자연수(AsyncCoredb_read_u64(주소((request + 자연수(position) * 1))))이고, 자연수이다.
+    만약 (((자연수(source_length) == 자연수(0)) 또는 (자연수(source_length) > 자연수((자연수((자연수(length) - 자연수(position))) - 자연수(8))))) 또는 (자연수(source_length) > 자연수(4096)))이면
+        주소(0)를 주소로 반환한다.
+    변수 source는 주소(AsyncNativemalloc(자연수((자연수(source_length) + 자연수(1)))))이고, 주소이다.
+    만약 (주소(source) == 주소(0))이면
+        주소(0)를 주소로 반환한다.
+    AsyncNativememcpy를 (주소(source), 주소(((request + 자연수(position) * 1) + 자연수(8) * 1)), 자연수(source_length))로 실행한다.
+    변수 index는 자연수(0)이고, 자연수이다.
+    (자연수(index) < 자연수(source_length))일 동안
+        만약 (자연수8(AsyncReadU8((source + 자연수(index) * 1))) == 자연수8(0))이면
+            AsyncWriteU8를 ((source + 자연수(index) * 1), 자연수8(63))로 실행한다.
+        변수 tmp1는 index이고, 자연수이다.
+        index는 AsyncNextU64(tmp1)이다.
+    AsyncWriteU8를 ((source + 자연수(source_length) * 1), 자연수8(0))로 실행한다.
+    주소(source)를 주소로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoredb_cancel_owner는 (handle: 주소, follow_child: 정수32)를 받아
+    변수 handleCopy는 handle이고, 주소이다.
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(2)))로 실행한다.
+    만약 (follow_child != 0)이면
+        변수 child는 주소(hmje_async_db_task_children)이고, 주소이다.
+        (주소(child) != 주소(0))일 동안
+            만약 (주소(AsyncReadAddress((child + 0))) == 주소(handleCopy))이면
+                handleCopy는 주소(AsyncReadAddress((child + 8)))이다.
+                반복을 종료한다.
+            child는 주소(AsyncReadAddress((child + 16)))이다.
+    변수 worker는 주소(hmje_async_db_workers)이고, 주소이다.
+    (주소(worker) != 주소(0))일 동안
+        AsyncNativehmje_rt_mutex_lock를 (주소((worker + 16)))로 실행한다.
+        만약 (주소(AsyncReadAddress((worker + 96))) == 주소(handleCopy))이면
+            AsyncWriteI32를 ((worker + 88), 정수32(1))로 실행한다.
+        만약 (((주소(AsyncReadAddress((worker + 48))) != 주소(0)) 그리고 (주소(AsyncReadAddress((AsyncReadAddress((worker + 48)) + 64))) == 주소(handleCopy))) 그리고 ((자연수(AsyncReadU64((AsyncReadAddress((worker + 48)) + 72))) == 자연수(AsyncReadU64((worker + 120)))) 또는 ((자연수(AsyncReadU64((AsyncReadAddress((worker + 48)) + 72))) == 자연수(AsyncReadU64((worker + 144)))) 그리고 ((AsyncReadI32((AsyncReadAddress((worker + 48)) + 56)) != 0) == 거짓))))이면
+            AsyncWriteI32를 ((AsyncReadAddress((worker + 48)) + 48), 정수32(1))로 실행한다.
+        변수 job는 주소(AsyncReadAddress((worker + 32)))이고, 주소이다.
+        (주소(job) != 주소(0))일 동안
+            만약 ((주소(AsyncReadAddress((job + 64))) == 주소(handleCopy)) 그리고 ((자연수(AsyncReadU64((job + 72))) == 자연수(AsyncReadU64((worker + 120)))) 또는 (자연수(AsyncReadU64((job + 72))) == 자연수(AsyncReadU64((worker + 144))))))이면
+                AsyncWriteI32를 ((job + 48), 정수32(1))로 실행한다.
+            job는 주소(AsyncReadAddress((job + 112)))이다.
+        AsyncNativehmje_rt_cond_signal를 (주소((worker + 24)))로 실행한다.
+        AsyncNativehmje_rt_mutex_unlock를 (주소((worker + 16)))로 실행한다.
+        worker는 주소(AsyncReadAddress((worker + 152)))이다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(2)))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCoredb_find_worker_locked는 (identifier: 자연수)를 받아
+    변수 worker는 주소(hmje_async_db_workers)이고, 주소이다.
+    (주소(worker) != 주소(0))일 동안
+        만약 (자연수(AsyncReadU64((worker + 0))) == 자연수(identifier))이면
+            주소(worker)를 주소로 반환한다.
+        worker는 주소(AsyncReadAddress((worker + 152)))이다.
+    주소(0)를 주소로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoredb_worker_is_live는 (identifier: 자연수)를 받아
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(2)))로 실행한다.
+    변수 worker는 주소(AsyncCoredb_find_worker_locked(자연수(identifier)))이고, 주소이다.
+    변수 live는 정수32(0)이고, 정수32이다.
+    만약 (주소(worker) != 주소(0))이면
+        AsyncNativehmje_rt_mutex_lock를 (주소((worker + 16)))로 실행한다.
+        live는 정수32(AsyncBool(((AsyncReadI32((worker + 72)) != 0) == 거짓)))이다.
+        AsyncNativehmje_rt_mutex_unlock를 (주소((worker + 16)))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(2)))로 실행한다.
+    정수32(live)를 정수32로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoredb_worker_set_migration_opcode는 (identifier: 자연수, opcode: 자연수)를 받아
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(2)))로 실행한다.
+    변수 worker는 주소(AsyncCoredb_find_worker_locked(자연수(identifier)))이고, 주소이다.
+    만약 (주소(worker) != 주소(0))이면
+        AsyncNativehmje_rt_mutex_lock를 (주소((worker + 16)))로 실행한다.
+        AsyncWriteU64를 ((worker + 144), 자연수(opcode))로 실행한다.
+        AsyncNativehmje_rt_mutex_unlock를 (주소((worker + 16)))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(2)))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCoredb_migration_commit_enter는
+    변수 worker는 주소(AsyncTlsGet(1))이고, 주소이다.
+    변수 job는 주소(AsyncTlsGet(2))이고, 주소이다.
+    만약 (((주소(worker) == 주소(0)) 또는 (주소(job) == 주소(0))) 또는 (자연수(AsyncReadU64((job + 72))) != 자연수(AsyncReadU64((worker + 144)))))이면
+        정수32(1)를 정수32로 반환한다.
+    AsyncNativehmje_rt_mutex_lock를 (주소((worker + 16)))로 실행한다.
+    만약 ((AsyncReadI32((job + 48)) != 0) 또는 (AsyncReadI32((worker + 72)) != 0))이면
+        AsyncNativehmje_rt_mutex_unlock를 (주소((worker + 16)))로 실행한다.
+        정수32(0)를 정수32로 반환한다.
+    AsyncWriteI32를 ((job + 56), 정수32(1))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소((worker + 16)))로 실행한다.
+    정수32(1)를 정수32로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoredb_bytes_resize는 (bytes: 자연수, size: 자연수)를 받아
+    만약 (자연수(size) > 자연수(18446744073709551615))이면
+        자연수(0)를 자연수로 반환한다.
+    변수 tmp1는 0이고, 자연수이다.
+    만약 (자연수(size) == 자연수(0))이면
+        tmp1는 자연수(1)이다.
+    아니면
+        tmp1는 자연수(size)이다.
+    자연수(AsyncNativerealloc(주소(자연수(bytes)), 자연수(tmp1)))를 자연수로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoredb_bytes_free는 (bytes: 자연수)를 받아
+    AsyncNativefree를 (주소(자연수(bytes)))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCoredb_result_free는 (result: 자연수)를 받아
+    변수 value는 주소(자연수(result))이고, 주소이다.
+    만약 (주소(value) != 주소(0))이면
+        AsyncNativefree를 (주소(AsyncReadAddress((value + 0))))로 실행한다.
+        AsyncNativefree를 (주소(value))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCoredb_result_data는 (result: 자연수)를 받아
+    변수 value는 주소(자연수(result))이고, 주소이다.
+    변수 tmp1는 0이고, 자연수이다.
+    만약 (주소(value) == 주소(0))이면
+        tmp1는 자연수(0)이다.
+    아니면
+        tmp1는 자연수(AsyncReadAddress((value + 0)))이다.
+    자연수(tmp1)를 자연수로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoredb_result_length는 (result: 자연수)를 받아
+    변수 value는 주소(자연수(result))이고, 주소이다.
+    변수 tmp1는 0이고, 자연수이다.
+    만약 (주소(value) == 주소(0))이면
+        tmp1는 자연수(0)이다.
+    아니면
+        tmp1는 자연수(AsyncReadU64((value + 8)))이다.
+    자연수(tmp1)를 자연수로 반환한다.
+
+# 워커는 잠금 밖에서 바이트 콜백을 호출한다. 소유 값의 ARC는 경계를 넘지 않는다.
+위험 모듈 내부 함수 AsyncCoredb_worker_run는 (argument: 주소)를 받아
+    변수 worker는 주소(argument)이고, 주소이다.
+    참일 동안
+        AsyncNativehmje_rt_mutex_lock를 (주소((worker + 16)))로 실행한다.
+        변수 job는 주소(0)이고, 주소이다.
+        참일 동안
+            만약 ((주소(AsyncReadAddress((worker + 96))) != 주소(0)) 그리고 ((AsyncReadI32((worker + 88)) != 0) 또는 (AsyncReadI32((worker + 72)) != 0)))이면
+                반복을 종료한다.
+            변수 link는 주소((worker + 32))이고, 주소이다.
+            만약 (주소(AsyncReadAddress((worker + 96))) != 주소(0))이면
+                ((주소(AsyncReadAddress(link)) != 주소(0)) 그리고 (주소(AsyncReadAddress((AsyncReadAddress(link) + 64))) != 주소(AsyncReadAddress((worker + 96)))))일 동안
+                    link는 주소((AsyncReadAddress(link) + 112))이다.
+            만약 (주소(AsyncReadAddress(link)) != 주소(0))이면
+                job는 주소(AsyncReadAddress(link))이다.
+                AsyncWriteAddress를 (link, 주소(AsyncReadAddress((job + 112))))로 실행한다.
+                만약 (주소(AsyncReadAddress((worker + 40))) == 주소(job))이면
+                    AsyncWriteAddress를 ((worker + 40), 주소(0))로 실행한다.
+                    변수 tail는 주소(AsyncReadAddress((worker + 32)))이고, 주소이다.
+                    (주소(tail) != 주소(0))일 동안
+                        AsyncWriteAddress를 ((worker + 40), 주소(tail))로 실행한다.
+                        tail는 주소(AsyncReadAddress((tail + 112)))이다.
+                AsyncWriteAddress를 ((worker + 48), 주소(job))로 실행한다.
+                반복을 종료한다.
+            만약 ((주소(AsyncReadAddress((worker + 32))) == 주소(0)) 그리고 (AsyncReadI32((worker + 72)) != 0))이면
+                AsyncNativehmje_rt_mutex_unlock를 (주소((worker + 16)))로 실행한다.
+                주소(0)를 주소로 반환한다.
+            만약 ((주소(AsyncReadAddress((worker + 96))) != 주소(0)) 그리고 (주소(AsyncReadAddress((worker + 32))) != 주소(0)))이면
+                변수 now는 자연수(AsyncNativehmje_async_db_milliseconds())이고, 자연수이다.
+                변수 held는 주소(AsyncReadAddress((worker + 32)))이고, 주소이다.
+                (주소(held) != 주소(0))일 동안
+                    만약 (((AsyncReadI32((held + 88)) != 0) == 거짓) 그리고 (자연수((자연수(now) - 자연수(AsyncReadU64((held + 80))))) >= 자연수(5000)))이면
+                        AsyncNativehmje_async_plat_warn를 (주소(AsyncReadAddress((worker + 96))), 주소(AsyncReadAddress((worker + 104))))로 실행한다.
+                        AsyncWriteI32를 ((held + 88), 정수32(1))로 실행한다.
+                    held는 주소(AsyncReadAddress((held + 112)))이다.
+                변수 until는 자연수(AsyncNativehmje_async_monotonic_after(자연수(1000)))이고, 자연수이다.
+                AsyncNativehmje_async_condition_wait_until를 (주소((worker + 24)), 주소((worker + 16)), 주소(until의 주소))로 실행한다.
+            아니면
+                AsyncNativehmje_rt_cond_wait를 (주소((worker + 24)), 주소((worker + 16)))로 실행한다.
+        만약 (주소(job) == 주소(0))이면
+            변수 rollback는 자연수 2개의 고정배열이다.
+            상수 rollback_storage는 rollback의 주소이고, 주소이다.
+            AsyncCoredb_write_u64를 (주소(rollback_storage), 자연수(1))로 실행한다.
+            AsyncCoredb_write_u64를 (주소((rollback_storage + 자연수(8) * 1)), 자연수(AsyncReadU64((worker + 136))))로 실행한다.
+            AsyncNativehmje_rt_mutex_unlock를 (주소((worker + 16)))로 실행한다.
+            변수 ignored_length는 자연수(0)이고, 자연수이다.
+            변수 ignored는 자연수(AsyncNativehmje_async_plat_callback(주소(AsyncReadAddress((worker + 56))), 자연수(AsyncReadU64((worker + 64))), 자연수(rollback_storage), 자연수(16), 자연수(ignored_length의 주소)))이고, 자연수이다.
+            변수 rollback_succeeded는 정수32(AsyncBool(((((자연수(ignored) != 자연수(0)) 그리고 (자연수(ignored_length) >= 자연수(16))) 그리고 (자연수(AsyncCoredb_read_u64(주소(자연수(ignored)))) == 자연수(1))) 그리고 (자연수(AsyncCoredb_read_u64(주소((주소(자연수(ignored)) + 자연수(8) * 1)))) != 자연수(0)))))이고, 정수32이다.
+            AsyncNativefree를 (주소(자연수(ignored)))로 실행한다.
+            만약 ((rollback_succeeded != 0) == 거짓)이면
+                변수 close_request는 자연수 2개의 고정배열이다.
+                상수 close_request_storage는 close_request의 주소이고, 주소이다.
+                AsyncCoredb_write_u64를 (주소(close_request_storage), 자연수(1))로 실행한다.
+                AsyncCoredb_write_u64를 (주소((close_request_storage + 자연수(8) * 1)), 자연수(3))로 실행한다.
+                변수 close_length는 자연수(0)이고, 자연수이다.
+                변수 close_result는 자연수(AsyncNativehmje_async_plat_callback(주소(AsyncReadAddress((worker + 56))), 자연수(AsyncReadU64((worker + 64))), 자연수(close_request_storage), 자연수(16), 자연수(close_length의 주소)))이고, 자연수이다.
+                AsyncNativefree를 (주소(자연수(close_result)))로 실행한다.
+            AsyncNativehmje_rt_mutex_lock를 (주소((worker + 16)))로 실행한다.
+            AsyncWriteAddress를 ((worker + 96), 주소(0))로 실행한다.
+            AsyncNativefree를 (주소(AsyncReadAddress((worker + 104))))로 실행한다.
+            AsyncWriteAddress를 ((worker + 104), 주소(0))로 실행한다.
+            AsyncWriteU32를 ((worker + 112), 자연수32(0))로 실행한다.
+            AsyncWriteI32를 ((worker + 88), 정수32(0))로 실행한다.
+            AsyncNativehmje_rt_cond_signal를 (주소((worker + 24)))로 실행한다.
+            AsyncNativehmje_rt_mutex_unlock를 (주소((worker + 16)))로 실행한다.
+            반복을 계속한다.
+        변수 cancelled_before_run는 정수32(AsyncReadI32((job + 48)))이고, 정수32이다.
+        AsyncNativehmje_rt_mutex_unlock를 (주소((worker + 16)))로 실행한다.
+        변수 result_length는 자연수(0)이고, 자연수이다.
+        변수 result_bytes는 자연수(0)이고, 자연수이다.
+        만약 ((cancelled_before_run != 0) == 거짓)이면
+            AsyncTlsSet를 (1, 자연수(worker))로 실행한다.
+            AsyncTlsSet를 (2, 자연수(job))로 실행한다.
+            result_bytes는 자연수(AsyncNativehmje_async_plat_callback(주소(AsyncReadAddress((worker + 56))), 자연수(AsyncReadU64((worker + 64))), 자연수(AsyncReadAddress((job + 0))), 자연수(AsyncReadU64((job + 8))), 자연수(result_length의 주소)))이다.
+            AsyncTlsSet를 (2, 자연수(0))로 실행한다.
+            AsyncTlsSet를 (1, 자연수(0))로 실행한다.
+        AsyncNativefree를 (주소(AsyncReadAddress((job + 0))))로 실행한다.
+        AsyncWriteAddress를 ((job + 0), 주소(0))로 실행한다.
+        AsyncNativehmje_rt_mutex_lock를 (주소((worker + 16)))로 실행한다.
+        만약 ((((((자연수(AsyncReadU64((worker + 120))) != 자연수(0)) 그리고 ((cancelled_before_run != 0) == 거짓)) 그리고 (자연수(result_bytes) != 자연수(0))) 그리고 (자연수(result_length) >= 자연수(16))) 그리고 (자연수(AsyncCoredb_read_u64(주소(자연수(result_bytes)))) == 자연수(1))) 그리고 (자연수(AsyncCoredb_read_u64(주소((주소(자연수(result_bytes)) + 자연수(8) * 1)))) != 자연수(0)))이면
+            만약 ((자연수(AsyncReadU64((job + 72))) == 자연수(AsyncReadU64((worker + 120)))) 그리고 (주소(AsyncReadAddress((job + 64))) != 주소(0)))이면
+                AsyncWriteAddress를 ((worker + 96), 주소(AsyncReadAddress((job + 64))))로 실행한다.
+                AsyncWriteU32를 ((worker + 112), 자연수32((AsyncReadU32((worker + 112)) + 자연수32(1))))로 실행한다.
+                만약 (자연수32(AsyncReadU32((worker + 112))) == 자연수32(1))이면
+                    AsyncNativefree를 (주소(AsyncReadAddress((worker + 104))))로 실행한다.
+                    AsyncWriteAddress를 ((worker + 104), 주소(AsyncReadAddress((job + 96))))로 실행한다.
+                    AsyncWriteAddress를 ((job + 96), 주소(0))로 실행한다.
+                만약 (AsyncReadI32((job + 48)) != 0)이면
+                    AsyncWriteI32를 ((worker + 88), 정수32(1))로 실행한다.
+            아니면
+                만약 ((주소(AsyncReadAddress((job + 64))) == 주소(AsyncReadAddress((worker + 96)))) 그리고 ((자연수(AsyncReadU64((job + 72))) == 자연수(AsyncReadU64((worker + 128)))) 또는 (자연수(AsyncReadU64((job + 72))) == 자연수(AsyncReadU64((worker + 136))))))이면
+                    만약 (자연수32(AsyncReadU32((worker + 112))) > 자연수32(0))이면
+                        AsyncWriteU32를 ((worker + 112), 자연수32((AsyncReadU32((worker + 112)) - 자연수32(1))))로 실행한다.
+                    만약 (자연수32(AsyncReadU32((worker + 112))) == 자연수32(0))이면
+                        AsyncWriteAddress를 ((worker + 96), 주소(0))로 실행한다.
+                        AsyncNativefree를 (주소(AsyncReadAddress((worker + 104))))로 실행한다.
+                        AsyncWriteAddress를 ((worker + 104), 주소(0))로 실행한다.
+                        AsyncWriteI32를 ((worker + 88), 정수32(0))로 실행한다.
+        AsyncWriteAddress를 ((worker + 48), 주소(0))로 실행한다.
+        AsyncNativehmje_rt_cond_signal를 (주소((worker + 24)))로 실행한다.
+        AsyncNativehmje_rt_mutex_unlock를 (주소((worker + 16)))로 실행한다.
+        AsyncNativefree를 (주소(AsyncReadAddress((job + 96))))로 실행한다.
+        변수 result는 주소(AsyncNativemalloc(자연수(16)))이고, 주소이다.
+        만약 (((cancelled_before_run != 0) 또는 (주소(result) == 주소(0))) 또는 ((자연수(result_bytes) == 자연수(0)) 그리고 (자연수(result_length) != 자연수(0))))이면
+            AsyncNativefree를 (주소(자연수(result_bytes)))로 실행한다.
+            AsyncNativefree를 (주소(result))로 실행한다.
+            변수 tmp1는 0이고, 정수32이다.
+            만약 (cancelled_before_run != 0)이면
+                tmp1는 정수32(125)이다.
+            아니면
+                tmp1는 정수32(12)이다.
+            AsyncWriteI32를 ((job + 32), 정수32(tmp1))로 실행한다.
+        아니면
+            AsyncWriteAddress를 ((result + 0), 주소(자연수(result_bytes)))로 실행한다.
+            AsyncWriteU64를 ((result + 8), 자연수(result_length))로 실행한다.
+            AsyncWriteAddress를 ((job + 24), 주소(result))로 실행한다.
+        만약 (자연수(AsyncReadU64((job + 16))) != 자연수(0))이면
+            AsyncCorecomplete_owned_u64를 (자연수(AsyncReadU64((job + 16))), 정수32(AsyncReadI32((job + 32))), 자연수(AsyncReadAddress((job + 24))), 주소(함수 AsyncCoredb_result_free의 주소))로 실행한다.
+            AsyncNativefree를 (주소(job))로 실행한다.
+        아니면
+            AsyncNativehmje_rt_mutex_lock를 (주소((worker + 16)))로 실행한다.
+            AsyncWriteI32를 ((job + 40), 정수32(1))로 실행한다.
+            AsyncNativehmje_rt_cond_signal를 (주소((job + 104)))로 실행한다.
+            AsyncNativehmje_rt_mutex_unlock를 (주소((worker + 16)))로 실행한다.
+    주소(0)를 주소로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoredb_worker_create는 (state: 자연수, callback: 주소)를 받아
+    만약 (주소(callback) == 주소(0))이면
+        자연수(0)를 자연수로 반환한다.
+    변수 worker는 주소(AsyncNativecalloc(자연수(1), 자연수(160)))이고, 주소이다.
+    만약 (주소(worker) == 주소(0))이면
+        자연수(0)를 자연수로 반환한다.
+    AsyncWriteU64를 ((worker + 64), 자연수(state))로 실행한다.
+    AsyncWriteAddress를 ((worker + 56), 주소(callback))로 실행한다.
+    만약 (정수32(AsyncNativehmje_rt_mutex_init(주소((worker + 16)), 주소(0))) != 정수32(0))이면
+        AsyncNativefree를 (주소(worker))로 실행한다.
+        자연수(0)를 자연수로 반환한다.
+    만약 (정수32(AsyncNativehmje_async_condition_init(주소((worker + 24)))) != 정수32(0))이면
+        AsyncNativehmje_rt_mutex_destroy를 (주소((worker + 16)))로 실행한다.
+        AsyncNativefree를 (주소(worker))로 실행한다.
+        자연수(0)를 자연수로 반환한다.
+    만약 (정수32(AsyncNativehmje_rt_create(주소((worker + 8)), 주소(0), 주소(함수 AsyncCoredb_worker_run의 주소), 주소(worker))) != 정수32(0))이면
+        AsyncNativehmje_rt_cond_destroy를 (주소((worker + 24)))로 실행한다.
+        AsyncNativehmje_rt_mutex_destroy를 (주소((worker + 16)))로 실행한다.
+        AsyncNativefree를 (주소(worker))로 실행한다.
+        자연수(0)를 자연수로 반환한다.
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(2)))로 실행한다.
+    변수 tmp1는 hmje_async_db_next_identifier이고, 자연수이다.
+    hmje_async_db_next_identifier는 AsyncNextU64(tmp1)이다.
+    AsyncWriteU64를 ((worker + 0), 자연수(tmp1))로 실행한다.
+    만약 (자연수(hmje_async_db_next_identifier) == 자연수(0))이면
+        AsyncNativeabort를 실행한다.
+    AsyncWriteAddress를 ((worker + 152), 주소(hmje_async_db_workers))로 실행한다.
+    hmje_async_db_workers는 주소(worker)이다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(2)))로 실행한다.
+    자연수(AsyncReadU64((worker + 0)))를 자연수로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoredb_worker_create_transactional는 (state: 자연수, callback: 주소, begin_opcode: 자연수, commit_opcode: 자연수, rollback_opcode: 자연수)를 받아
+    만약 ((((((자연수(begin_opcode) == 자연수(0)) 또는 (자연수(commit_opcode) == 자연수(0))) 또는 (자연수(rollback_opcode) == 자연수(0))) 또는 (자연수(begin_opcode) == 자연수(commit_opcode))) 또는 (자연수(begin_opcode) == 자연수(rollback_opcode))) 또는 (자연수(commit_opcode) == 자연수(rollback_opcode)))이면
+        자연수(0)를 자연수로 반환한다.
+    변수 handle는 자연수(AsyncCoredb_worker_create(자연수(state), 주소(callback)))이고, 자연수이다.
+    만약 (자연수(handle) != 자연수(0))이면
+        AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(2)))로 실행한다.
+        변수 worker는 주소(AsyncCoredb_find_worker_locked(자연수(handle)))이고, 주소이다.
+        AsyncNativehmje_rt_mutex_lock를 (주소((worker + 16)))로 실행한다.
+        AsyncWriteU64를 ((worker + 120), 자연수(begin_opcode))로 실행한다.
+        AsyncWriteU64를 ((worker + 128), 자연수(commit_opcode))로 실행한다.
+        AsyncWriteU64를 ((worker + 136), 자연수(rollback_opcode))로 실행한다.
+        AsyncNativehmje_rt_mutex_unlock를 (주소((worker + 16)))로 실행한다.
+        AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(2)))로 실행한다.
+    자연수(handle)를 자연수로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoredb_worker_enqueue는 (handle: 자연수, request: 자연수, request_length: 자연수, token: 자연수, out_job: 주소, out_worker: 주소)를 받아
+    만약 (((자연수(handle) == 자연수(0)) 또는 ((자연수(request) == 자연수(0)) 그리고 (자연수(request_length) != 자연수(0)))) 또는 (자연수(request_length) > 자연수(18446744073709551615)))이면
+        정수32(22)를 정수32로 반환한다.
+    변수 job는 주소(AsyncNativecalloc(자연수(1), 자연수(120)))이고, 주소이다.
+    만약 (주소(job) == 주소(0))이면
+        정수32(12)를 정수32로 반환한다.
+    만약 (자연수(request_length) != 자연수(0))이면
+        AsyncWriteAddress를 ((job + 0), 주소(AsyncNativemalloc(자연수(request_length))))로 실행한다.
+        만약 (주소(AsyncReadAddress((job + 0))) == 주소(0))이면
+            AsyncNativefree를 (주소(job))로 실행한다.
+            정수32(12)를 정수32로 반환한다.
+        AsyncNativememcpy를 (주소(AsyncReadAddress((job + 0))), 주소(자연수(request)), 자연수(request_length))로 실행한다.
+    AsyncWriteU64를 ((job + 8), 자연수(request_length))로 실행한다.
+    AsyncWriteU64를 ((job + 16), 자연수(token))로 실행한다.
+    변수 tmp1는 주소(0)이고, 주소이다.
+    만약 (주소(AsyncTlsGet(0)) == 주소(0))이면
+        tmp1는 주소(0)이다.
+    아니면
+        tmp1는 주소(AsyncReadAddress((주소(AsyncTlsGet(0)) + 0)))이다.
+    AsyncWriteAddress를 ((job + 64), 주소(tmp1))로 실행한다.
+    AsyncWriteU64를 ((job + 80), 자연수(AsyncNativehmje_async_db_milliseconds()))로 실행한다.
+    만약 ((자연수(token) == 자연수(0)) 그리고 (정수32(AsyncNativehmje_rt_cond_init(주소((job + 104)), 주소(0))) != 정수32(0)))이면
+        AsyncNativefree를 (주소(AsyncReadAddress((job + 0))))로 실행한다.
+        AsyncNativefree를 (주소(AsyncReadAddress((job + 96))))로 실행한다.
+        AsyncNativefree를 (주소(job))로 실행한다.
+        정수32(12)를 정수32로 반환한다.
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(2)))로 실행한다.
+    변수 worker는 주소(AsyncCoredb_find_worker_locked(자연수(handle)))이고, 주소이다.
+    만약 (주소(worker) == 주소(0))이면
+        AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(2)))로 실행한다.
+        만약 (자연수(token) == 자연수(0))이면
+            AsyncNativehmje_rt_cond_destroy를 (주소((job + 104)))로 실행한다.
+        AsyncNativefree를 (주소(AsyncReadAddress((job + 0))))로 실행한다.
+        AsyncNativefree를 (주소(job))로 실행한다.
+        정수32(9)를 정수32로 반환한다.
+    AsyncNativehmje_rt_mutex_lock를 (주소((worker + 16)))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(2)))로 실행한다.
+    만약 (AsyncReadI32((worker + 72)) != 0)이면
+        AsyncNativehmje_rt_mutex_unlock를 (주소((worker + 16)))로 실행한다.
+        만약 (자연수(token) == 자연수(0))이면
+            AsyncNativehmje_rt_cond_destroy를 (주소((job + 104)))로 실행한다.
+        AsyncNativefree를 (주소(AsyncReadAddress((job + 0))))로 실행한다.
+        AsyncNativefree를 (주소(AsyncReadAddress((job + 96))))로 실행한다.
+        AsyncNativefree를 (주소(job))로 실행한다.
+        정수32(125)를 정수32로 반환한다.
+    만약 (((자연수(AsyncReadU64((worker + 120))) != 자연수(0)) 그리고 (자연수(request_length) >= 자연수(16))) 그리고 (자연수(AsyncCoredb_read_u64(주소(AsyncReadAddress((job + 0))))) == 자연수(1)))이면
+        AsyncWriteU64를 ((job + 72), 자연수(AsyncCoredb_read_u64(주소((AsyncReadAddress((job + 0)) + 자연수(8) * 1)))))로 실행한다.
+    만약 (자연수(AsyncReadU64((job + 72))) == 자연수(AsyncReadU64((worker + 120))))이면
+        AsyncWriteAddress를 ((job + 96), 주소(AsyncCoredb_request_location(주소(AsyncReadAddress((job + 0))), 자연수(AsyncReadU64((job + 8))))))로 실행한다.
+    만약 (주소(AsyncReadAddress((worker + 40))) == 주소(0))이면
+        AsyncWriteAddress를 ((worker + 32), 주소(job))로 실행한다.
+    아니면
+        AsyncWriteAddress를 ((AsyncReadAddress((worker + 40)) + 112), 주소(job))로 실행한다.
+    AsyncWriteAddress를 ((worker + 40), 주소(job))로 실행한다.
+    만약 (자연수(token) == 자연수(0))이면
+        AsyncWriteU32를 ((worker + 80), 자연수32((AsyncReadU32((worker + 80)) + 자연수32(1))))로 실행한다.
+    AsyncNativehmje_rt_cond_signal를 (주소((worker + 24)))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소((worker + 16)))로 실행한다.
+    AsyncWriteAddress를 (out_job, 주소(job))로 실행한다.
+    만약 (주소(out_worker) != 주소(0))이면
+        AsyncWriteAddress를 (out_worker, 주소(worker))로 실행한다.
+    정수32(0)를 정수32로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoredb_worker_submit는 (worker: 자연수, request: 자연수, request_length: 자연수, token: 자연수)를 받아
+    만약 (자연수(token) == 자연수(0))이면
+        정수32(22)를 정수32로 반환한다.
+    변수 job는 주소(0)이고, 주소이다.
+    정수32(AsyncCoredb_worker_enqueue(자연수(worker), 자연수(request), 자연수(request_length), 자연수(token), 주소(job의 주소), 주소(0)))를 정수32로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoredb_worker_execute는 (worker: 자연수, request: 자연수, request_length: 자연수, token: 자연수)를 받아
+    변수 status는 정수32(AsyncCoredb_worker_submit(자연수(worker), 자연수(request), 자연수(request_length), 자연수(token)))이고, 정수32이다.
+    만약 (정수32(status) != 정수32(0))이면
+        AsyncCorecomplete_u64를 (자연수(token), 정수32(status), 자연수(0))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCoredb_worker_submit_sync는 (worker: 자연수, request: 자연수, request_length: 자연수, result_address: 자연수)를 받아
+    만약 (자연수(result_address) == 자연수(0))이면
+        정수32(22)를 정수32로 반환한다.
+    AsyncWriteU64를 (주소(자연수(result_address)), 자연수(0))로 실행한다.
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(2)))로 실행한다.
+    변수 target는 주소(AsyncCoredb_find_worker_locked(자연수(worker)))이고, 주소이다.
+    만약 ((주소(target) != 주소(0)) 그리고 (AsyncNativehmje_rt_equal(자연수(AsyncNativehmje_rt_self()), 자연수(AsyncReadU64((target + 8)))) != 0))이면
+        AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(2)))로 실행한다.
+        정수32(35)를 정수32로 반환한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(2)))로 실행한다.
+    변수 job는 주소(0)이고, 주소이다.
+    변수 status는 정수32(AsyncCoredb_worker_enqueue(자연수(worker), 자연수(request), 자연수(request_length), 자연수(0), 주소(job의 주소), 주소(target의 주소)))이고, 정수32이다.
+    만약 (정수32(status) != 정수32(0))이면
+        정수32(status)를 정수32로 반환한다.
+    AsyncNativehmje_rt_mutex_lock를 (주소((target + 16)))로 실행한다.
+    ((AsyncReadI32((job + 40)) != 0) == 거짓)일 동안
+        AsyncNativehmje_rt_cond_wait를 (주소((job + 104)), 주소((target + 16)))로 실행한다.
+    AsyncWriteU32를 ((target + 80), 자연수32((AsyncReadU32((target + 80)) - 자연수32(1))))로 실행한다.
+    AsyncNativehmje_rt_cond_signal를 (주소((target + 24)))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소((target + 16)))로 실행한다.
+    AsyncWriteU64를 (주소(자연수(result_address)), 자연수(AsyncReadAddress((job + 24))))로 실행한다.
+    status는 정수32(AsyncReadI32((job + 32)))이다.
+    AsyncNativehmje_rt_cond_destroy를 (주소((job + 104)))로 실행한다.
+    AsyncNativefree를 (주소(job))로 실행한다.
+    정수32(status)를 정수32로 반환한다.
+
+# registry에서 제거한 다음 마지막 submitter 임계 구역을 배출한다.
+위험 모듈 내부 함수 AsyncCoredb_worker_destroy는 (handle: 자연수)를 받아
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(2)))로 실행한다.
+    변수 worker는 주소(AsyncCoredb_find_worker_locked(자연수(handle)))이고, 주소이다.
+    만약 ((주소(worker) == 주소(0)) 또는 (AsyncNativehmje_rt_equal(자연수(AsyncNativehmje_rt_self()), 자연수(AsyncReadU64((worker + 8)))) != 0))이면
+        AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(2)))로 실행한다.
+        반환한다.
+    AsyncNativehmje_rt_mutex_lock를 (주소((worker + 16)))로 실행한다.
+    만약 (AsyncReadI32((worker + 72)) != 0)이면
+        AsyncNativehmje_rt_mutex_unlock를 (주소((worker + 16)))로 실행한다.
+        AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(2)))로 실행한다.
+        반환한다.
+    AsyncWriteI32를 ((worker + 72), 정수32(1))로 실행한다.
+    AsyncNativehmje_rt_cond_signal를 (주소((worker + 24)))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소((worker + 16)))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(2)))로 실행한다.
+    AsyncNativehmje_rt_join를 (자연수(AsyncReadU64((worker + 8))), 주소(0))로 실행한다.
+    AsyncNativehmje_rt_mutex_lock를 (주소((worker + 16)))로 실행한다.
+    (자연수32(AsyncReadU32((worker + 80))) != 자연수32(0))일 동안
+        AsyncNativehmje_rt_cond_wait를 (주소((worker + 24)), 주소((worker + 16)))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소((worker + 16)))로 실행한다.
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(2)))로 실행한다.
+    변수 link는 주소(hmje_async_db_workers의 주소)이고, 주소이다.
+    ((주소(AsyncReadAddress(link)) != 주소(0)) 그리고 (주소(AsyncReadAddress(link)) != 주소(worker)))일 동안
+        link는 주소((AsyncReadAddress(link) + 152))이다.
+    만약 (주소(AsyncReadAddress(link)) == 주소(worker))이면
+        AsyncWriteAddress를 (link, 주소(AsyncReadAddress((worker + 152))))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(2)))로 실행한다.
+    AsyncNativehmje_rt_mutex_lock를 (주소((worker + 16)))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소((worker + 16)))로 실행한다.
+    AsyncNativehmje_rt_cond_destroy를 (주소((worker + 24)))로 실행한다.
+    AsyncNativehmje_rt_mutex_destroy를 (주소((worker + 16)))로 실행한다.
+    AsyncNativefree를 (주소(AsyncReadAddress((worker + 104))))로 실행한다.
+    AsyncNativefree를 (주소(worker))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCoredb_worker_reap는 (argument: 주소)를 받아
+    변수 close_request는 주소(argument)이고, 주소이다.
+    AsyncCoredb_worker_destroy를 (자연수(AsyncReadU64((close_request + 0))))로 실행한다.
+    AsyncCorecomplete_void를 (자연수(AsyncReadU64((close_request + 8))), 정수32(0))로 실행한다.
+    AsyncNativefree를 (주소(close_request))로 실행한다.
+    주소(0)를 주소로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoredb_worker_destroy_async는 (worker: 자연수, token: 자연수)를 받아
+    변수 close_request는 주소(AsyncNativemalloc(자연수(16)))이고, 주소이다.
+    만약 (주소(close_request) == 주소(0))이면
+        AsyncCorecomplete_void를 (자연수(token), 정수32(12))로 실행한다.
+        반환한다.
+    AsyncWriteU64를 ((close_request + 0), 자연수(worker))로 실행한다.
+    AsyncWriteU64를 ((close_request + 8), 자연수(token))로 실행한다.
+    변수 attributes는 자연수(0)이고, 자연수이다.
+    변수 init_status는 정수32(AsyncNativehmje_rt_attr_init(주소(attributes의 주소)))이고, 정수32이다.
+    변수 status는 정수32(init_status)이고, 정수32이다.
+    만약 (정수32(status) == 정수32(0))이면
+        status는 정수32(AsyncNativehmje_rt_attr_setdetachstate(주소(attributes의 주소), 정수32(1)))이다.
+    변수 thread는 자연수(0)이고, 자연수이다.
+    만약 (정수32(status) == 정수32(0))이면
+        status는 정수32(AsyncNativehmje_rt_create(주소(thread의 주소), 주소(attributes의 주소), 주소(함수 AsyncCoredb_worker_reap의 주소), 주소(close_request)))이다.
+    만약 (정수32(init_status) == 정수32(0))이면
+        AsyncNativehmje_rt_attr_destroy를 (주소(attributes의 주소))로 실행한다.
+    만약 (정수32(status) != 정수32(0))이면
+        AsyncNativefree를 (주소(close_request))로 실행한다.
+        AsyncCorecomplete_void를 (자연수(token), 정수32(AsyncNativehmje_async_plat_error(정수32(status))))로 실행한다.
+        반환한다.
+
+# 정렬된 타이머 큐 하나를 공유한다. 완료·실패 게시 전에 timer 잠금을 푼다.
+위험 모듈 내부 함수 AsyncCoretimer_worker는 (unused: 주소)를 받아
+    참일 동안
+        AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(3)))로 실행한다.
+        (주소(hmje_async_timers) == 주소(0))일 동안
+            AsyncNativehmje_rt_cond_wait를 (주소(hmje_async_timer_condition의 주소), 주소(AsyncLock(3)))로 실행한다.
+        변수 now는 자연수(AsyncNativehmje_async_monotonic_milliseconds())이고, 자연수이다.
+        변수 timer는 주소(hmje_async_timers)이고, 주소이다.
+        만약 (자연수(AsyncReadU64((timer + 0))) > 자연수(now))이면
+            변수 deadline는 자연수(AsyncNativehmje_async_monotonic_after(자연수((자연수(AsyncReadU64((timer + 0))) - 자연수(now)))))이고, 자연수이다.
+            AsyncNativehmje_async_condition_wait_until를 (주소(hmje_async_timer_condition의 주소), 주소(AsyncLock(3)), 주소(deadline의 주소))로 실행한다.
+            AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(3)))로 실행한다.
+            반복을 계속한다.
+        hmje_async_timers는 주소(AsyncReadAddress((timer + 40)))이다.
+        만약 (정수32(AsyncReadI32((timer + 32))) == 정수32(1))이면
+            변수 handle는 주소(AsyncReadAddress((timer + 16)))이고, 주소이다.
+            AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(3)))로 실행한다.
+            AsyncCoredeadline_publish_failure를 (주소(handle), 자연수(AsyncReadU64((timer + 24))))로 실행한다.
+        아니면
+            AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(3)))로 실행한다.
+            AsyncCorecomplete_void를 (자연수(AsyncReadU64((timer + 8))), 정수32(0))로 실행한다.
+        AsyncNativefree를 (주소(timer))로 실행한다.
+    주소(0)를 주소로 반환한다.
+    주소(0)를 주소로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoretimer_start_worker는
+    hmje_async_timer_start_status는 정수32(AsyncNativehmje_async_plat_error(정수32(AsyncNativehmje_async_condition_init(주소(hmje_async_timer_condition의 주소)))))이다.
+    만약 (정수32(hmje_async_timer_start_status) != 정수32(0))이면
+        반환한다.
+    변수 worker는 자연수(0)이고, 자연수이다.
+    변수 error는 정수32(AsyncNativehmje_rt_create(주소(worker의 주소), 주소(0), 주소(함수 AsyncCoretimer_worker의 주소), 주소(0)))이고, 정수32이다.
+    만약 (정수32(error) != 정수32(0))이면
+        hmje_async_timer_start_status는 정수32(AsyncNativehmje_async_plat_error(정수32(error)))이다.
+        반환한다.
+    AsyncNativehmje_rt_detach를 (자연수(worker))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCoretimer_wait는 (delay_milliseconds: 자연수, token: 자연수)를 받아
+    변수 timer는 주소(AsyncNativemalloc(자연수(48)))이고, 주소이다.
+    만약 (주소(timer) == 주소(0))이면
+        AsyncCorecomplete_void를 (자연수(token), 정수32(12))로 실행한다.
+        반환한다.
+    AsyncNativehmje_rt_once를 (주소(AsyncOnce(0)), 주소(함수 AsyncCoretimer_start_worker의 주소))로 실행한다.
+    만약 (정수32(hmje_async_timer_start_status) != 정수32(0))이면
+        변수 status는 정수32(hmje_async_timer_start_status)이고, 정수32이다.
+        AsyncNativefree를 (주소(timer))로 실행한다.
+        AsyncCorecomplete_void를 (자연수(token), 정수32(status))로 실행한다.
+        반환한다.
+    변수 now는 자연수(AsyncNativehmje_async_monotonic_milliseconds())이고, 자연수이다.
+    변수 tmp1는 0이고, 자연수이다.
+    만약 (자연수(delay_milliseconds) > 자연수((자연수(18446744073709551615) - 자연수(now))))이면
+        tmp1는 자연수(18446744073709551615)이다.
+    아니면
+        tmp1는 자연수((자연수(now) + 자연수(delay_milliseconds)))이다.
+    AsyncWriteU64를 ((timer + 0), 자연수(tmp1))로 실행한다.
+    AsyncWriteU64를 ((timer + 8), 자연수(token))로 실행한다.
+    AsyncWriteAddress를 ((timer + 16), 주소(0))로 실행한다.
+    AsyncWriteI32를 ((timer + 32), 정수32(0))로 실행한다.
+    AsyncWriteAddress를 ((timer + 40), 주소(0))로 실행한다.
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(3)))로 실행한다.
+    변수 link는 주소(hmje_async_timers의 주소)이고, 주소이다.
+    ((주소(AsyncReadAddress(link)) != 주소(0)) 그리고 (자연수(AsyncReadU64((AsyncReadAddress(link) + 0))) <= 자연수(AsyncReadU64((timer + 0)))))일 동안
+        link는 주소((AsyncReadAddress(link) + 40))이다.
+    변수 wake_worker는 정수32(AsyncBool((주소(link) == 주소(hmje_async_timers의 주소))))이고, 정수32이다.
+    AsyncWriteAddress를 ((timer + 40), 주소(AsyncReadAddress(link)))로 실행한다.
+    AsyncWriteAddress를 (link, 주소(timer))로 실행한다.
+    만약 (wake_worker != 0)이면
+        AsyncNativehmje_rt_cond_signal를 (주소(hmje_async_timer_condition의 주소))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(3)))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCoredeadline_begin는 (delay_milliseconds: 자연수, handle: 주소)를 받아
+    만약 (주소(handle) == 주소(0))이면
+        AsyncNativeabort를 실행한다.
+    변수 timer는 주소(AsyncNativemalloc(자연수(48)))이고, 주소이다.
+    만약 (주소(timer) == 주소(0))이면
+        AsyncNative__builtin_trap를 실행한다.
+    AsyncNativehmje_rt_once를 (주소(AsyncOnce(0)), 주소(함수 AsyncCoretimer_start_worker의 주소))로 실행한다.
+    만약 (정수32(hmje_async_timer_start_status) != 정수32(0))이면
+        AsyncNativefree를 (주소(timer))로 실행한다.
+        AsyncNativeabort를 실행한다.
+    변수 now는 자연수(AsyncNativehmje_async_monotonic_milliseconds())이고, 자연수이다.
+    변수 tmp1는 0이고, 자연수이다.
+    만약 (자연수(delay_milliseconds) > 자연수((자연수(18446744073709551615) - 자연수(now))))이면
+        tmp1는 자연수(18446744073709551615)이다.
+    아니면
+        tmp1는 자연수((자연수(now) + 자연수(delay_milliseconds)))이다.
+    AsyncWriteU64를 ((timer + 0), 자연수(tmp1))로 실행한다.
+    AsyncWriteAddress를 ((timer + 16), 주소(handle))로 실행한다.
+    AsyncWriteU64를 ((timer + 24), 자연수(AsyncCoredeadline_handle_generation(주소(handle))))로 실행한다.
+    AsyncWriteI32를 ((timer + 32), 정수32(1))로 실행한다.
+    AsyncWriteAddress를 ((timer + 40), 주소(0))로 실행한다.
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(3)))로 실행한다.
+    변수 tmp2는 hmje_async_next_deadline_token이고, 자연수이다.
+    hmje_async_next_deadline_token는 AsyncNextU64(tmp2)이다.
+    AsyncWriteU64를 ((timer + 8), 자연수(tmp2))로 실행한다.
+    만약 (자연수(AsyncReadU64((timer + 8))) == 자연수(0))이면
+        변수 tmp3는 hmje_async_next_deadline_token이고, 자연수이다.
+        hmje_async_next_deadline_token는 자연수(tmp3 + 1)이다.
+        AsyncWriteU64를 ((timer + 8), 자연수(tmp3))로 실행한다.
+    변수 deadline_token는 자연수(AsyncReadU64((timer + 8)))이고, 자연수이다.
+    변수 link는 주소(hmje_async_timers의 주소)이고, 주소이다.
+    ((주소(AsyncReadAddress(link)) != 주소(0)) 그리고 (자연수(AsyncReadU64((AsyncReadAddress(link) + 0))) <= 자연수(AsyncReadU64((timer + 0)))))일 동안
+        link는 주소((AsyncReadAddress(link) + 40))이다.
+    변수 wake_worker는 정수32(AsyncBool((주소(link) == 주소(hmje_async_timers의 주소))))이고, 정수32이다.
+    AsyncWriteAddress를 ((timer + 40), 주소(AsyncReadAddress(link)))로 실행한다.
+    AsyncWriteAddress를 (link, 주소(timer))로 실행한다.
+    만약 (wake_worker != 0)이면
+        AsyncNativehmje_rt_cond_signal를 (주소(hmje_async_timer_condition의 주소))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(3)))로 실행한다.
+    자연수(deadline_token)를 자연수로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoredeadline_end는 (deadline_token: 자연수)를 받아
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(3)))로 실행한다.
+    변수 link는 주소(hmje_async_timers의 주소)이고, 주소이다.
+    (주소(AsyncReadAddress(link)) != 주소(0))일 동안
+        변수 timer는 주소(AsyncReadAddress(link))이고, 주소이다.
+        만약 ((정수32(AsyncReadI32((timer + 32))) == 정수32(1)) 그리고 (자연수(AsyncReadU64((timer + 8))) == 자연수(deadline_token)))이면
+            AsyncWriteAddress를 (link, 주소(AsyncReadAddress((timer + 40))))로 실행한다.
+            AsyncNativefree를 (주소(timer))로 실행한다.
+            AsyncNativehmje_rt_cond_signal를 (주소(hmje_async_timer_condition의 주소))로 실행한다.
+            반복을 종료한다.
+        link는 주소((timer + 40))이다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(3)))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCoredeadline_cancel_for_handle는 (handle: 주소)를 받아
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(3)))로 실행한다.
+    변수 removed는 정수32(0)이고, 정수32이다.
+    변수 link는 주소(hmje_async_timers의 주소)이고, 주소이다.
+    (주소(AsyncReadAddress(link)) != 주소(0))일 동안
+        변수 timer는 주소(AsyncReadAddress(link))이고, 주소이다.
+        만약 ((정수32(AsyncReadI32((timer + 32))) == 정수32(1)) 그리고 (주소(AsyncReadAddress((timer + 16))) == 주소(handle)))이면
+            AsyncWriteAddress를 (link, 주소(AsyncReadAddress((timer + 40))))로 실행한다.
+            AsyncNativefree를 (주소(timer))로 실행한다.
+            removed는 정수32(1)이다.
+            반복을 계속한다.
+        link는 주소((timer + 40))이다.
+    만약 (removed != 0)이면
+        AsyncNativehmje_rt_cond_signal를 (주소(hmje_async_timer_condition의 주소))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(3)))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCorefind_event_locked는 (token: 자연수)를 받아
+    변수 event는 주소(hmje_async_events)이고, 주소이다.
+    ((주소(event) != 주소(0)) 그리고 (자연수(AsyncReadU64((event + 0))) != 자연수(token)))일 동안
+        event는 주소(AsyncReadAddress((event + 48)))이다.
+    주소(event)를 주소로 반환한다.
+
+위험 모듈 내부 함수 AsyncCorefind_handle_locked는 (handle: 주소)를 받아
+    변수 state는 주소(hmje_async_handles)이고, 주소이다.
+    ((주소(state) != 주소(0)) 그리고 (주소(AsyncReadAddress((state + 0))) != 주소(handle)))일 동안
+        state는 주소(AsyncReadAddress((state + 48)))이다.
+    주소(state)를 주소로 반환한다.
+
+# 만료된 타이머는 잊힌 프레임이나 같은 주소의 새 프레임을 실패시키지 않는다.
+위험 모듈 내부 함수 AsyncCoredeadline_handle_generation는 (handle: 주소)를 받아
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 state는 주소(AsyncCorefind_handle_locked(주소(handle)))이고, 주소이다.
+    만약 (주소(state) == 주소(0))이면
+        state는 주소(AsyncNativecalloc(자연수(1), 자연수(56)))이다.
+        만약 (주소(state) == 주소(0))이면
+            AsyncNative__builtin_trap를 실행한다.
+        AsyncWriteAddress를 ((state + 0), 주소(handle))로 실행한다.
+        AsyncWriteAddress를 ((state + 48), 주소(hmje_async_handles))로 실행한다.
+        hmje_async_handles는 주소(state)이다.
+    만약 (자연수(AsyncReadU64((state + 32))) == 자연수(0))이면
+        변수 tmp1는 hmje_async_next_handle_generation이고, 자연수이다.
+        hmje_async_next_handle_generation는 AsyncNextU64(tmp1)이다.
+        AsyncWriteU64를 ((state + 32), 자연수(tmp1))로 실행한다.
+        만약 (자연수(hmje_async_next_handle_generation) == 자연수(0))이면
+            AsyncNativeabort를 실행한다.
+    변수 generation는 자연수(AsyncReadU64((state + 32)))이고, 자연수이다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    자연수(generation)를 자연수로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoredeadline_publish_failure는 (handle: 주소, generation: 자연수)를 받아
+    변수 wake는 정수32(0)이고, 정수32이다.
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 state는 주소(AsyncCorefind_handle_locked(주소(handle)))이고, 주소이다.
+    만약 (((주소(state) != 주소(0)) 그리고 (자연수(AsyncReadU64((state + 32))) == 자연수(generation))) 그리고 (정수(AsyncReadI64((state + 40))) == 정수(0)))이면
+        AsyncWriteI64를 ((state + 40), 정수((정수(0) - 정수(110))))로 실행한다.
+        hmje_async_pending_wakes는 자연수((hmje_async_pending_wakes + 자연수(1)))이다.
+        hmje_async_wake_generation는 AsyncNextU64(hmje_async_wake_generation)이다.
+        AsyncNativehmje_rt_cond_signal를 (주소(AsyncWakeCondition()))로 실행한다.
+        wake는 정수32(1)이다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    만약 (wake != 0)이면
+        AsyncNativehmje_async_host_wake를 실행한다.
+
+위험 모듈 내부 함수 AsyncCorefind_limit_locked는 (identifier: 자연수)를 받아
+    변수 limit는 주소(hmje_async_limits)이고, 주소이다.
+    ((주소(limit) != 주소(0)) 그리고 (자연수(AsyncReadU64((limit + 0))) != 자연수(identifier)))일 동안
+        limit는 주소(AsyncReadAddress((limit + 40)))이다.
+    주소(limit)를 주소로 반환한다.
+
+위험 모듈 내부 함수 AsyncCorenext_nonzero_identifier는 (next: 주소)를 받아
+    변수 tmp1는 AsyncReadU64(next)이고, 자연수이다.
+    AsyncWriteU64를 (next, AsyncNextU64(tmp1))로 실행한다.
+    변수 identifier는 자연수(tmp1)이고, 자연수이다.
+    만약 (자연수(identifier) == 자연수(0))이면
+        변수 tmp2는 AsyncReadU64(next)이고, 자연수이다.
+        AsyncWriteU64를 (next, AsyncNextU64(tmp2))로 실행한다.
+        identifier는 자연수(tmp2)이다.
+    자연수(identifier)를 자연수로 반환한다.
+
+위험 모듈 내부 함수 AsyncCorepermit_create_locked는 (limit: 주소)를 받아
+    변수 permit는 주소(AsyncNativemalloc(자연수(24)))이고, 주소이다.
+    만약 (주소(permit) == 주소(0))이면
+        주소(0)를 주소로 반환한다.
+    AsyncWriteU64를 ((permit + 0), 자연수(AsyncCorenext_nonzero_identifier(주소(hmje_async_next_permit_identifier의 주소))))로 실행한다.
+    AsyncWriteAddress를 ((permit + 8), 주소(limit))로 실행한다.
+    AsyncWriteAddress를 ((permit + 16), 주소(hmje_async_permits))로 실행한다.
+    hmje_async_permits는 주소(permit)이다.
+    AsyncWriteU64를 ((limit + 16), 자연수((AsyncReadU64((limit + 16)) + 자연수(1))))로 실행한다.
+    주소(permit)를 주소로 반환한다.
+
+위험 모듈 내부 함수 AsyncCorepermit_cleanup는 (permit: 자연수)를 받아
+    AsyncCorepermit_release를 (자연수(permit))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCorelimit_create는 (capacity: 자연수)를 받아
+    만약 (자연수(capacity) == 자연수(0))이면
+        자연수(0)를 자연수로 반환한다.
+    변수 limit는 주소(AsyncNativecalloc(자연수(1), 자연수(48)))이고, 주소이다.
+    만약 (주소(limit) == 주소(0))이면
+        자연수(0)를 자연수로 반환한다.
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    AsyncWriteU64를 ((limit + 0), 자연수(AsyncCorenext_nonzero_identifier(주소(hmje_async_next_limit_identifier의 주소))))로 실행한다.
+    AsyncWriteU64를 ((limit + 8), 자연수(capacity))로 실행한다.
+    AsyncWriteAddress를 ((limit + 40), 주소(hmje_async_limits))로 실행한다.
+    hmje_async_limits는 주소(limit)이다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    자연수(AsyncReadU64((limit + 0)))를 자연수로 반환한다.
+
+위험 모듈 내부 함수 AsyncCorelimit_acquire는 (identifier: 자연수, token: 자연수)를 받아
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 limit는 주소(AsyncCorefind_limit_locked(자연수(identifier)))이고, 주소이다.
+    만약 (주소(limit) == 주소(0))이면
+        AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+        AsyncCorecomplete_void를 (자연수(token), 정수32(22))로 실행한다.
+        반환한다.
+    만약 (자연수(AsyncReadU64((limit + 16))) < 자연수(AsyncReadU64((limit + 8))))이면
+        변수 permit는 주소(AsyncCorepermit_create_locked(주소(limit)))이고, 주소이다.
+        AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+        만약 (주소(permit) == 주소(0))이면
+            AsyncCorecomplete_void를 (자연수(token), 정수32(12))로 실행한다.
+            반환한다.
+        AsyncCorecomplete_owned_u64를 (자연수(token), 정수32(0), 자연수(AsyncReadU64((permit + 0))), 주소(함수 AsyncCorepermit_cleanup의 주소))로 실행한다.
+        반환한다.
+    변수 waiter는 주소(AsyncNativemalloc(자연수(16)))이고, 주소이다.
+    만약 (주소(waiter) == 주소(0))이면
+        AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+        AsyncCorecomplete_void를 (자연수(token), 정수32(12))로 실행한다.
+        반환한다.
+    AsyncWriteU64를 ((waiter + 0), 자연수(token))로 실행한다.
+    AsyncWriteAddress를 ((waiter + 8), 주소(0))로 실행한다.
+    만약 (주소(AsyncReadAddress((limit + 32))) == 주소(0))이면
+        AsyncWriteAddress를 ((limit + 24), 주소(waiter))로 실행한다.
+    아니면
+        AsyncWriteAddress를 ((AsyncReadAddress((limit + 32)) + 8), 주소(waiter))로 실행한다.
+    AsyncWriteAddress를 ((limit + 32), 주소(waiter))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCorepermit_release는 (identifier: 자연수)를 받아
+    변수 grant_token는 자연수(0)이고, 자연수이다.
+    변수 grant_identifier는 자연수(0)이고, 자연수이다.
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 permit_link는 주소(hmje_async_permits의 주소)이고, 주소이다.
+    ((주소(AsyncReadAddress(permit_link)) != 주소(0)) 그리고 (자연수(AsyncReadU64((AsyncReadAddress(permit_link) + 0))) != 자연수(identifier)))일 동안
+        permit_link는 주소((AsyncReadAddress(permit_link) + 16))이다.
+    변수 permit는 주소(AsyncReadAddress(permit_link))이고, 주소이다.
+    만약 (((주소(permit) == 주소(0)) 또는 (주소(AsyncReadAddress((permit + 8))) == 주소(0))) 또는 (자연수(AsyncReadU64((AsyncReadAddress((permit + 8)) + 16))) == 자연수(0)))이면
+        AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+        AsyncNativeabort를 실행한다.
+    변수 limit는 주소(AsyncReadAddress((permit + 8)))이고, 주소이다.
+    변수 waiter는 주소(AsyncReadAddress((limit + 24)))이고, 주소이다.
+    만약 (주소(waiter) != 주소(0))이면
+        AsyncWriteAddress를 ((limit + 24), 주소(AsyncReadAddress((waiter + 8))))로 실행한다.
+        만약 (주소(AsyncReadAddress((limit + 24))) == 주소(0))이면
+            AsyncWriteAddress를 ((limit + 32), 주소(0))로 실행한다.
+        AsyncWriteU64를 ((permit + 0), 자연수(AsyncCorenext_nonzero_identifier(주소(hmje_async_next_permit_identifier의 주소))))로 실행한다.
+        grant_token는 자연수(AsyncReadU64((waiter + 0)))이다.
+        grant_identifier는 자연수(AsyncReadU64((permit + 0)))이다.
+        AsyncNativefree를 (주소(waiter))로 실행한다.
+    아니면
+        AsyncWriteAddress를 (permit_link, 주소(AsyncReadAddress((permit + 16))))로 실행한다.
+        AsyncWriteU64를 ((limit + 16), 자연수((AsyncReadU64((limit + 16)) - 자연수(1))))로 실행한다.
+        AsyncNativefree를 (주소(permit))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    만약 (자연수(grant_token) != 자연수(0))이면
+        AsyncCorecomplete_owned_u64를 (자연수(grant_token), 정수32(0), 자연수(grant_identifier), 주소(함수 AsyncCorepermit_cleanup의 주소))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCorelimit_destroy는 (identifier: 자연수)를 받아
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 link는 주소(hmje_async_limits의 주소)이고, 주소이다.
+    ((주소(AsyncReadAddress(link)) != 주소(0)) 그리고 (자연수(AsyncReadU64((AsyncReadAddress(link) + 0))) != 자연수(identifier)))일 동안
+        link는 주소((AsyncReadAddress(link) + 40))이다.
+    변수 limit는 주소(AsyncReadAddress(link))이고, 주소이다.
+    만약 (주소(limit) == 주소(0))이면
+        AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+        정수((정수(0) - 정수(22)))를 정수로 반환한다.
+    만약 ((자연수(AsyncReadU64((limit + 16))) != 자연수(0)) 또는 (주소(AsyncReadAddress((limit + 24))) != 주소(0)))이면
+        AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+        정수((정수(0) - 정수(16)))를 정수로 반환한다.
+    AsyncWriteAddress를 (link, 주소(AsyncReadAddress((limit + 40))))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    AsyncNativefree를 (주소(limit))로 실행한다.
+    정수(0)를 정수로 반환한다.
+
+# 완료와 abandon은 같은 잠금 아래 결정한다. 버려진 owned 결과는 정확히 한 번 정리한다.
+위험 모듈 내부 함수 AsyncCoreevent_create는
+    변수 event는 주소(AsyncNativecalloc(자연수(1), 자연수(56)))이고, 주소이다.
+    만약 (주소(event) == 주소(0))이면
+        AsyncNative__builtin_trap를 실행한다.
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 tmp1는 hmje_async_next_token이고, 자연수이다.
+    hmje_async_next_token는 AsyncNextU64(tmp1)이다.
+    AsyncWriteU64를 ((event + 0), 자연수(tmp1))로 실행한다.
+    만약 (자연수(AsyncReadU64((event + 0))) == 자연수(0))이면
+        변수 tmp2는 hmje_async_next_token이고, 자연수이다.
+        hmje_async_next_token는 AsyncNextU64(tmp2)이다.
+        AsyncWriteU64를 ((event + 0), 자연수(tmp2))로 실행한다.
+    AsyncWriteAddress를 ((event + 48), 주소(hmje_async_events))로 실행한다.
+    hmje_async_events는 주소(event)이다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    자연수(AsyncReadU64((event + 0)))를 자연수로 반환한다.
+
+위험 모듈 내부 함수 AsyncCorecomplete_owned_u64는 (token: 자연수, status: 정수32, value: 자연수, cleanup: 주소)를 받아
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 link는 주소(hmje_async_events의 주소)이고, 주소이다.
+    ((주소(AsyncReadAddress(link)) != 주소(0)) 그리고 (자연수(AsyncReadU64((AsyncReadAddress(link) + 0))) != 자연수(token)))일 동안
+        link는 주소((AsyncReadAddress(link) + 48))이다.
+    변수 event는 주소(AsyncReadAddress(link))이고, 주소이다.
+    만약 ((주소(event) == 주소(0)) 또는 (AsyncReadI32((event + 24)) != 0))이면
+        AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+        AsyncNativeabort를 실행한다.
+    만약 (AsyncReadI32((event + 32)) != 0)이면
+        AsyncWriteAddress를 (link, 주소(AsyncReadAddress((event + 48))))로 실행한다.
+        AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+        만약 (주소(cleanup) != 주소(0))이면
+            AsyncNativehmje_async_plat_cleanup를 (주소(cleanup), 자연수(value))로 실행한다.
+        AsyncNativefree를 (주소(event))로 실행한다.
+        반환한다.
+    AsyncWriteU64를 ((event + 8), 자연수(value))로 실행한다.
+    AsyncWriteI32를 ((event + 16), 정수32(status))로 실행한다.
+    AsyncWriteAddress를 ((event + 40), 주소(cleanup))로 실행한다.
+    AsyncWriteI32를 ((event + 24), 정수32(1))로 실행한다.
+    hmje_async_pending_wakes는 자연수((hmje_async_pending_wakes + 자연수(1)))이다.
+    hmje_async_wake_generation는 AsyncNextU64(hmje_async_wake_generation)이다.
+    AsyncNativehmje_rt_cond_signal를 (주소(AsyncWakeCondition()))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    AsyncNativehmje_async_host_wake를 실행한다.
+
+위험 모듈 내부 함수 AsyncCorecomplete_u64는 (token: 자연수, status: 정수32, value: 자연수)를 받아
+    AsyncCorecomplete_owned_u64를 (자연수(token), 정수32(status), 자연수(value), 주소(0))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCorecomplete_void는 (token: 자연수, status: 정수32)를 받아
+    AsyncCorecomplete_u64를 (자연수(token), 정수32(status), 자연수(0))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCoreevent_is_ready는 (token: 자연수)를 받아
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 event는 주소(AsyncCorefind_event_locked(자연수(token)))이고, 주소이다.
+    변수 ready는 정수32(AsyncBool(((주소(event) != 주소(0)) 그리고 (AsyncReadI32((event + 24)) != 0))))이고, 정수32이다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    정수32(ready)를 정수32로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoreevent_take_u64는 (token: 자연수, value: 주소, status: 주소)를 받아
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 link는 주소(hmje_async_events의 주소)이고, 주소이다.
+    ((주소(AsyncReadAddress(link)) != 주소(0)) 그리고 (자연수(AsyncReadU64((AsyncReadAddress(link) + 0))) != 자연수(token)))일 동안
+        link는 주소((AsyncReadAddress(link) + 48))이다.
+    변수 event는 주소(AsyncReadAddress(link))이고, 주소이다.
+    만약 ((주소(event) == 주소(0)) 또는 ((AsyncReadI32((event + 24)) != 0) == 거짓))이면
+        AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+        정수32(0)를 정수32로 반환한다.
+    AsyncWriteAddress를 (link, 주소(AsyncReadAddress((event + 48))))로 실행한다.
+    만약 (주소(value) != 주소(0))이면
+        AsyncWriteU64를 (value, 자연수(AsyncReadU64((event + 8))))로 실행한다.
+    만약 (주소(status) != 주소(0))이면
+        AsyncWriteI32를 (status, 정수32(AsyncReadI32((event + 16))))로 실행한다.
+    만약 (자연수(hmje_async_pending_wakes) > 자연수(0))이면
+        hmje_async_pending_wakes는 자연수((hmje_async_pending_wakes - 자연수(1)))이다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    AsyncNativefree를 (주소(event))로 실행한다.
+    정수32(1)를 정수32로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoreevent_abandon는 (token: 자연수)를 받아
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 link는 주소(hmje_async_events의 주소)이고, 주소이다.
+    ((주소(AsyncReadAddress(link)) != 주소(0)) 그리고 (자연수(AsyncReadU64((AsyncReadAddress(link) + 0))) != 자연수(token)))일 동안
+        link는 주소((AsyncReadAddress(link) + 48))이다.
+    변수 event는 주소(AsyncReadAddress(link))이고, 주소이다.
+    만약 (주소(event) == 주소(0))이면
+        AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+        정수32(0)를 정수32로 반환한다.
+    만약 (AsyncReadI32((event + 24)) != 0)이면
+        AsyncWriteAddress를 (link, 주소(AsyncReadAddress((event + 48))))로 실행한다.
+        만약 (자연수(hmje_async_pending_wakes) > 자연수(0))이면
+            hmje_async_pending_wakes는 자연수((hmje_async_pending_wakes - 자연수(1)))이다.
+        AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+        만약 (주소(AsyncReadAddress((event + 40))) != 주소(0))이면
+            AsyncNativehmje_async_plat_cleanup를 (주소(AsyncReadAddress((event + 40))), 자연수(AsyncReadU64((event + 8))))로 실행한다.
+        AsyncNativefree를 (주소(event))로 실행한다.
+        정수32(1)를 정수32로 반환한다.
+    AsyncWriteI32를 ((event + 32), 정수32(1))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    정수32(1)를 정수32로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoreevent_is_abandoned는 (token: 자연수)를 받아
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 event는 주소(AsyncCorefind_event_locked(자연수(token)))이고, 주소이다.
+    변수 abandoned는 정수32(AsyncBool(((주소(event) != 주소(0)) 그리고 (AsyncReadI32((event + 32)) != 0))))이고, 정수32이다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    정수32(abandoned)를 정수32로 반환한다.
+
+# blocked·cancelled·shield·failure는 잠금으로 보호한 POD 상태다.
+위험 모듈 내부 함수 AsyncCorehandle_set_blocked는 (handle: 주소, blocked: 정수32)를 받아
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 state는 주소(AsyncCorefind_handle_locked(주소(handle)))이고, 주소이다.
+    만약 (주소(state) == 주소(0))이면
+        state는 주소(AsyncNativecalloc(자연수(1), 자연수(56)))이다.
+        만약 (주소(state) == 주소(0))이면
+            AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+            AsyncNative__builtin_trap를 실행한다.
+        AsyncWriteAddress를 ((state + 0), 주소(handle))로 실행한다.
+        AsyncWriteI32를 ((state + 16), 정수32(0))로 실행한다.
+        AsyncWriteU32를 ((state + 24), 자연수32(0))로 실행한다.
+        AsyncWriteI64를 ((state + 40), 정수(0))로 실행한다.
+        AsyncWriteAddress를 ((state + 48), 주소(hmje_async_handles))로 실행한다.
+        hmje_async_handles는 주소(state)이다.
+    AsyncWriteI32를 ((state + 8), 정수32(AsyncBool((정수32(blocked) != 정수32(0)))))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    만약 (blocked != 0)이면
+        AsyncCoredb_register_child를 (주소(handle))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCorehandle_is_blocked는 (handle: 주소)를 받아
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 state는 주소(AsyncCorefind_handle_locked(주소(handle)))이고, 주소이다.
+    변수 blocked는 정수32(AsyncBool(((주소(state) != 주소(0)) 그리고 (AsyncReadI32((state + 8)) != 0))))이고, 정수32이다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    정수32(blocked)를 정수32로 반환한다.
+
+위험 모듈 내부 함수 AsyncCorehandle_request_cancel는 (handle: 주소)를 받아
+    만약 (주소(handle) == 주소(0))이면
+        반환한다.
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 state는 주소(AsyncCorefind_handle_locked(주소(handle)))이고, 주소이다.
+    만약 (주소(state) == 주소(0))이면
+        state는 주소(AsyncNativecalloc(자연수(1), 자연수(56)))이다.
+        만약 (주소(state) == 주소(0))이면
+            AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+            AsyncNative__builtin_trap를 실행한다.
+        AsyncWriteAddress를 ((state + 0), 주소(handle))로 실행한다.
+        AsyncWriteAddress를 ((state + 48), 주소(hmje_async_handles))로 실행한다.
+        hmje_async_handles는 주소(state)이다.
+    만약 ((AsyncReadI32((state + 16)) != 0) == 거짓)이면
+        AsyncWriteI32를 ((state + 16), 정수32(1))로 실행한다.
+        hmje_async_pending_wakes는 자연수((hmje_async_pending_wakes + 자연수(1)))이다.
+        hmje_async_wake_generation는 AsyncNextU64(hmje_async_wake_generation)이다.
+        AsyncNativehmje_rt_cond_signal를 (주소(AsyncWakeCondition()))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    AsyncCoredb_cancel_owner를 (주소(handle), 정수32(1))로 실행한다.
+    AsyncNativehmje_async_host_wake를 실행한다.
+
+위험 모듈 내부 함수 AsyncCorehandle_request_cancel_address는 (handle_address: 자연수)를 받아
+    AsyncCorehandle_request_cancel를 (주소(자연수(handle_address)))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCorehandle_is_cancelled는 (handle: 주소)를 받아
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 state는 주소(AsyncCorefind_handle_locked(주소(handle)))이고, 주소이다.
+    변수 cancelled는 정수32(AsyncBool((((주소(state) != 주소(0)) 그리고 (AsyncReadI32((state + 16)) != 0)) 그리고 (자연수32(AsyncReadU32((state + 24))) == 자연수32(0)))))이고, 정수32이다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    정수32(cancelled)를 정수32로 반환한다.
+
+위험 모듈 내부 함수 AsyncCorecancellation_shield_enter는 (handle: 주소)를 받아
+    만약 (주소(handle) == 주소(0))이면
+        AsyncNativeabort를 실행한다.
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 state는 주소(AsyncCorefind_handle_locked(주소(handle)))이고, 주소이다.
+    만약 (주소(state) == 주소(0))이면
+        state는 주소(AsyncNativecalloc(자연수(1), 자연수(56)))이다.
+        만약 (주소(state) == 주소(0))이면
+            AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+            AsyncNative__builtin_trap를 실행한다.
+        AsyncWriteAddress를 ((state + 0), 주소(handle))로 실행한다.
+        AsyncWriteAddress를 ((state + 48), 주소(hmje_async_handles))로 실행한다.
+        hmje_async_handles는 주소(state)이다.
+    만약 (자연수(AsyncReadU32((state + 24))) == 자연수(4294967295))이면
+        AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+        AsyncNativeabort를 실행한다.
+    AsyncWriteU32를 ((state + 24), 자연수32((AsyncReadU32((state + 24)) + 자연수32(1))))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCorecancellation_shield_exit는 (handle: 주소)를 받아
+    만약 (주소(handle) == 주소(0))이면
+        AsyncNativeabort를 실행한다.
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 state는 주소(AsyncCorefind_handle_locked(주소(handle)))이고, 주소이다.
+    만약 ((주소(state) == 주소(0)) 또는 (자연수32(AsyncReadU32((state + 24))) == 자연수32(0)))이면
+        AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+        AsyncNativeabort를 실행한다.
+    AsyncWriteU32를 ((state + 24), 자연수32((AsyncReadU32((state + 24)) - 자연수32(1))))로 실행한다.
+    만약 ((자연수32(AsyncReadU32((state + 24))) == 자연수32(0)) 그리고 (AsyncReadI32((state + 16)) != 0))이면
+        hmje_async_pending_wakes는 자연수((hmje_async_pending_wakes + 자연수(1)))이다.
+        hmje_async_wake_generation는 AsyncNextU64(hmje_async_wake_generation)이다.
+        AsyncNativehmje_rt_cond_signal를 (주소(AsyncWakeCondition()))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    AsyncNativehmje_async_host_wake를 실행한다.
+
+위험 모듈 내부 함수 AsyncCorehandle_set_failure는 (handle: 주소, status: 정수)를 받아
+    변수 statusCopy는 status이고, 정수이다.
+    만약 ((주소(handle) == 주소(0)) 또는 (정수(statusCopy) == 정수(0)))이면
+        반환한다.
+    만약 (정수(statusCopy) > 정수(0))이면
+        statusCopy는 정수((정수(0) - 정수(statusCopy)))이다.
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 state는 주소(AsyncCorefind_handle_locked(주소(handle)))이고, 주소이다.
+    만약 (주소(state) == 주소(0))이면
+        state는 주소(AsyncNativecalloc(자연수(1), 자연수(56)))이다.
+        만약 (주소(state) == 주소(0))이면
+            AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+            AsyncNative__builtin_trap를 실행한다.
+        AsyncWriteAddress를 ((state + 0), 주소(handle))로 실행한다.
+        AsyncWriteAddress를 ((state + 48), 주소(hmje_async_handles))로 실행한다.
+        hmje_async_handles는 주소(state)이다.
+    만약 (정수(AsyncReadI64((state + 40))) == 정수(0))이면
+        AsyncWriteI64를 ((state + 40), 정수(statusCopy))로 실행한다.
+        hmje_async_pending_wakes는 자연수((hmje_async_pending_wakes + 자연수(1)))이다.
+        hmje_async_wake_generation는 AsyncNextU64(hmje_async_wake_generation)이다.
+        AsyncNativehmje_rt_cond_signal를 (주소(AsyncWakeCondition()))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    AsyncNativehmje_async_host_wake를 실행한다.
+
+위험 모듈 내부 함수 AsyncCorehandle_failure는 (handle: 주소)를 받아
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 state는 주소(AsyncCorefind_handle_locked(주소(handle)))이고, 주소이다.
+    변수 tmp1는 0이고, 정수이다.
+    만약 (주소(state) != 주소(0))이면
+        tmp1는 정수(AsyncReadI64((state + 40)))이다.
+    아니면
+        tmp1는 정수(0)이다.
+    변수 failure는 정수(tmp1)이고, 정수이다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    정수(failure)를 정수로 반환한다.
+
+위험 모듈 내부 함수 AsyncCorehandle_take_failure는 (handle: 주소)를 받아
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 state는 주소(AsyncCorefind_handle_locked(주소(handle)))이고, 주소이다.
+    변수 tmp1는 0이고, 정수이다.
+    만약 (주소(state) != 주소(0))이면
+        tmp1는 정수(AsyncReadI64((state + 40)))이다.
+    아니면
+        tmp1는 정수(0)이다.
+    변수 failure는 정수(tmp1)이고, 정수이다.
+    만약 (주소(state) != 주소(0))이면
+        AsyncWriteI64를 ((state + 40), 정수(0))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    정수(failure)를 정수로 반환한다.
+
+위험 모듈 내부 함수 AsyncCorehandle_forget는 (handle: 주소)를 받아
+    AsyncCoredb_cancel_owner를 (주소(handle), 정수32(0))로 실행한다.
+    AsyncCoredb_forget_child를 (주소(handle))로 실행한다.
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 link는 주소(hmje_async_handles의 주소)이고, 주소이다.
+    ((주소(AsyncReadAddress(link)) != 주소(0)) 그리고 (주소(AsyncReadAddress((AsyncReadAddress(link) + 0))) != 주소(handle)))일 동안
+        link는 주소((AsyncReadAddress(link) + 48))이다.
+    변수 state는 주소(AsyncReadAddress(link))이고, 주소이다.
+    만약 (주소(state) != 주소(0))이면
+        AsyncWriteAddress를 (link, 주소(AsyncReadAddress((state + 48))))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    AsyncNativefree를 (주소(state))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCorehandle_poll_once는 (handle: 주소)를 받아
+    정수32(AsyncNativehmje_async_plat_poll(주소(handle)))를 정수32로 반환한다.
+
+위험 모듈 내부 함수 AsyncCorehandle_destroy는 (handle: 주소)를 받아
+    만약 (주소(handle) == 주소(0))이면
+        반환한다.
+    변수 frame는 주소(handle)이고, 주소이다.
+    변수 destroy는 주소(AsyncReadAddress((frame + 8)))이고, 주소이다.
+    AsyncCorehandle_forget를 (주소(handle))로 실행한다.
+    만약 (주소(destroy) != 주소(0))이면
+        AsyncNativehmje_async_plat_entry를 (주소(destroy), 주소(handle))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCoreunstructured_release_node는 (node: 주소)를 받아
+    AsyncCorehandle_destroy를 (주소(AsyncReadAddress((node + 0))))로 실행한다.
+    만약 ((주소(AsyncReadAddress((node + 16))) != 주소(0)) 그리고 (자연수(AsyncReadU64((node + 8))) != 자연수(0)))이면
+        AsyncNativehmje_async_plat_cleanup를 (주소(AsyncReadAddress((node + 16))), 자연수(AsyncReadU64((node + 8))))로 실행한다.
+    AsyncNativefree를 (주소(node))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCoreunstructured_shutdown는
+    변수 node는 주소(hmje_async_unstructured_head)이고, 주소이다.
+    hmje_async_unstructured_head는 주소(0)이다.
+    hmje_async_unstructured_tail는 주소(0)이다.
+    (주소(node) != 주소(0))일 동안
+        변수 next는 주소(AsyncReadAddress((node + 24)))이고, 주소이다.
+        AsyncCorehandle_request_cancel를 (주소(AsyncReadAddress((node + 0))))로 실행한다.
+        AsyncCoreunstructured_release_node를 (주소(node))로 실행한다.
+        node는 주소(next)이다.
+
+# 비구조 작업은 첫 suspension까지 즉시 시작한 뒤 실행기 큐에 게시한다.
+위험 모듈 내부 함수 AsyncCoreunstructured_add는 (handle: 주소, closure_context: 자연수, closure_release_address: 자연수)를 받아
+    만약 (주소(handle) == 주소(0))이면
+        AsyncNativeabort를 실행한다.
+    변수 node는 주소(AsyncNativecalloc(자연수(1), 자연수(32)))이고, 주소이다.
+    만약 (주소(node) == 주소(0))이면
+        AsyncNative__builtin_trap를 실행한다.
+    AsyncWriteAddress를 ((node + 0), 주소(handle))로 실행한다.
+    AsyncWriteU64를 ((node + 8), 자연수(closure_context))로 실행한다.
+    AsyncWriteAddress를 ((node + 16), 주소(자연수(closure_release_address)))로 실행한다.
+    만약 (AsyncCorehandle_poll_once(주소(handle)) != 0)이면
+        AsyncCoreunstructured_release_node를 (주소(node))로 실행한다.
+        반환한다.
+    만약 ((hmje_async_unstructured_atexit_registered != 0) == 거짓)이면
+        만약 (정수32(AsyncNativeatexit(주소(함수 AsyncCoreunstructured_shutdown의 주소))) != 정수32(0))이면
+            AsyncNativeabort를 실행한다.
+        hmje_async_unstructured_atexit_registered는 정수32(1)이다.
+    만약 (주소(hmje_async_unstructured_tail) == 주소(0))이면
+        hmje_async_unstructured_head는 주소(node)이다.
+    아니면
+        AsyncWriteAddress를 ((hmje_async_unstructured_tail + 24), 주소(node))로 실행한다.
+    hmje_async_unstructured_tail는 주소(node)이다.
+
+위험 모듈 내부 함수 AsyncCoreunstructured_poll는
+    변수 all_blocked는 정수32(1)이고, 정수32이다.
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    hmje_async_wake_generation_seen는 자연수(hmje_async_wake_generation)이다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 link는 주소(hmje_async_unstructured_head의 주소)이고, 주소이다.
+    (주소(AsyncReadAddress(link)) != 주소(0))일 동안
+        변수 node는 주소(AsyncReadAddress(link))이고, 주소이다.
+        만약 ((AsyncCorehandle_poll_once(주소(AsyncReadAddress((node + 0)))) != 0) == 거짓)이면
+            만약 ((AsyncCorehandle_is_blocked(주소(AsyncReadAddress((node + 0)))) != 0) == 거짓)이면
+                all_blocked는 정수32(0)이다.
+            link는 주소((node + 24))이다.
+            반복을 계속한다.
+        AsyncWriteAddress를 (link, 주소(AsyncReadAddress((node + 24))))로 실행한다.
+        AsyncCoreunstructured_release_node를 (주소(node))로 실행한다.
+    hmje_async_unstructured_tail는 주소(0)이다.
+    변수 node는 주소(hmje_async_unstructured_head)이고, 주소이다.
+    (주소(node) != 주소(0))일 동안
+        hmje_async_unstructured_tail는 주소(node)이다.
+        node는 주소(AsyncReadAddress((node + 24)))이다.
+    만약 (주소(hmje_async_unstructured_head) == 주소(0))이면
+        정수32(2)를 정수32로 반환한다.
+    변수 tmp1는 0이고, 정수32이다.
+    만약 (all_blocked != 0)이면
+        tmp1는 정수32(1)이다.
+    아니면
+        tmp1는 정수32(0)이다.
+    정수32(tmp1)를 정수32로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoreunstructured_tick는
+    AsyncCoreunstructured_poll를 실행한다.
+
+위험 모듈 내부 함수 AsyncCoregroup_create는
+    변수 group는 주소(AsyncNativecalloc(자연수(1), 자연수(32)))이고, 주소이다.
+    만약 (주소(group) == 주소(0))이면
+        AsyncNative__builtin_trap를 실행한다.
+    주소(group)를 주소로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoregroup_add는 (opaque_group: 주소, handle: 주소)를 받아
+    변수 group는 주소(opaque_group)이고, 주소이다.
+    만약 ((주소(group) == 주소(0)) 또는 (주소(handle) == 주소(0)))이면
+        AsyncNativeabort를 실행한다.
+    변수 node는 주소(AsyncNativemalloc(자연수(16)))이고, 주소이다.
+    만약 (주소(node) == 주소(0))이면
+        AsyncNative__builtin_trap를 실행한다.
+    AsyncWriteAddress를 ((node + 0), 주소(handle))로 실행한다.
+    AsyncWriteAddress를 ((node + 8), 주소(0))로 실행한다.
+    만약 (주소(AsyncReadAddress((group + 8))) == 주소(0))이면
+        AsyncWriteAddress를 ((group + 0), 주소(node))로 실행한다.
+    아니면
+        AsyncWriteAddress를 ((AsyncReadAddress((group + 8)) + 8), 주소(node))로 실행한다.
+    AsyncWriteAddress를 ((group + 8), 주소(node))로 실행한다.
+
+# 자식이 처리 중인 실패는 취소로 바꾸지 않는다. 완료된 첫 실패만 형제에게 전파한다.
+위험 모듈 내부 함수 AsyncCoregroup_poll는 (opaque_group: 주소, parent_handle: 주소)를 받아
+    변수 group는 주소(opaque_group)이고, 주소이다.
+    만약 (주소(group) == 주소(0))이면
+        AsyncNativeabort를 실행한다.
+    변수 parent_cancelled는 정수32(AsyncBool(((주소(parent_handle) != 주소(0)) 그리고 (AsyncCorehandle_is_cancelled(주소(parent_handle)) != 0))))이고, 정수32이다.
+    변수 parent_failed는 정수32(AsyncBool(((주소(parent_handle) != 주소(0)) 그리고 (정수(AsyncCorehandle_failure(주소(parent_handle))) != 정수(0)))))이고, 정수32이다.
+    변수 node는 주소(AsyncReadAddress((group + 0)))이고, 주소이다.
+    (주소(node) != 주소(0))일 동안
+        만약 (((parent_cancelled != 0) 또는 (parent_failed != 0)) 또는 (정수(AsyncReadI64((group + 16))) != 정수(0)))이면
+            AsyncCorehandle_request_cancel를 (주소(AsyncReadAddress((node + 0))))로 실행한다.
+        node는 주소(AsyncReadAddress((node + 8)))이다.
+    변수 all_blocked는 정수32(1)이고, 정수32이다.
+    변수 link는 주소((group + 0))이고, 주소이다.
+    (주소(AsyncReadAddress(link)) != 주소(0))일 동안
+        변수 node는 주소(AsyncReadAddress(link))이고, 주소이다.
+        만약 ((AsyncCorehandle_poll_once(주소(AsyncReadAddress((node + 0)))) != 0) == 거짓)이면
+            만약 ((AsyncCorehandle_is_blocked(주소(AsyncReadAddress((node + 0)))) != 0) == 거짓)이면
+                all_blocked는 정수32(0)이다.
+            link는 주소((node + 8))이다.
+            반복을 계속한다.
+        변수 failure는 정수(AsyncCorehandle_failure(주소(AsyncReadAddress((node + 0)))))이고, 정수이다.
+        만약 ((정수(AsyncReadI64((group + 16))) == 정수(0)) 그리고 (정수(failure) != 정수(0)))이면
+            AsyncWriteI64를 ((group + 16), 정수(failure))로 실행한다.
+        만약 (AsyncCorehandle_is_cancelled(주소(AsyncReadAddress((node + 0)))) != 0)이면
+            AsyncWriteI32를 ((group + 24), 정수32(1))로 실행한다.
+        AsyncWriteAddress를 (link, 주소(AsyncReadAddress((node + 8))))로 실행한다.
+        AsyncCorehandle_destroy를 (주소(AsyncReadAddress((node + 0))))로 실행한다.
+        AsyncNativefree를 (주소(node))로 실행한다.
+    AsyncWriteAddress를 ((group + 8), 주소(0))로 실행한다.
+    변수 node는 주소(AsyncReadAddress((group + 0)))이고, 주소이다.
+    (주소(node) != 주소(0))일 동안
+        AsyncWriteAddress를 ((group + 8), 주소(node))로 실행한다.
+        node는 주소(AsyncReadAddress((node + 8)))이다.
+    만약 ((주소(AsyncReadAddress((group + 0))) != 주소(0)) 그리고 (정수(AsyncReadI64((group + 16))) != 정수(0)))이면
+        변수 node는 주소(AsyncReadAddress((group + 0)))이고, 주소이다.
+        (주소(node) != 주소(0))일 동안
+            AsyncCorehandle_request_cancel를 (주소(AsyncReadAddress((node + 0))))로 실행한다.
+            node는 주소(AsyncReadAddress((node + 8)))이다.
+    만약 (주소(AsyncReadAddress((group + 0))) == 주소(0))이면
+        정수32(2)를 정수32로 반환한다.
+    변수 tmp1는 0이고, 정수32이다.
+    만약 (all_blocked != 0)이면
+        tmp1는 정수32(1)이다.
+    아니면
+        tmp1는 정수32(0)이다.
+    정수32(tmp1)를 정수32로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoregroup_finish는 (opaque_group: 주소, parent_handle: 주소)를 받아
+    변수 group는 주소(opaque_group)이고, 주소이다.
+    만약 (주소(group) == 주소(0))이면
+        AsyncNativeabort를 실행한다.
+    변수 first_failure는 정수(AsyncReadI64((group + 16)))이고, 정수이다.
+    변수 any_cancelled는 정수32(AsyncReadI32((group + 24)))이고, 정수32이다.
+    변수 node는 주소(AsyncReadAddress((group + 0)))이고, 주소이다.
+    (주소(node) != 주소(0))일 동안
+        변수 next는 주소(AsyncReadAddress((node + 8)))이고, 주소이다.
+        변수 failure는 정수(AsyncCorehandle_failure(주소(AsyncReadAddress((node + 0)))))이고, 정수이다.
+        만약 ((정수(first_failure) == 정수(0)) 그리고 (정수(failure) != 정수(0)))이면
+            first_failure는 정수(failure)이다.
+        만약 (AsyncCorehandle_is_cancelled(주소(AsyncReadAddress((node + 0)))) != 0)이면
+            any_cancelled는 정수32(1)이다.
+        AsyncCorehandle_destroy를 (주소(AsyncReadAddress((node + 0))))로 실행한다.
+        AsyncNativefree를 (주소(node))로 실행한다.
+        node는 주소(next)이다.
+    AsyncNativefree를 (주소(group))로 실행한다.
+    만약 (주소(parent_handle) != 주소(0))이면
+        만약 (정수(first_failure) != 정수(0))이면
+            AsyncCorehandle_set_failure를 (주소(parent_handle), 정수(first_failure))로 실행한다.
+        아니면
+            만약 ((any_cancelled != 0) 그리고 (정수(AsyncCorehandle_failure(주소(parent_handle))) == 정수(0)))이면
+                AsyncCorehandle_request_cancel를 (주소(parent_handle))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCoredebug_quantum_initialize는
+    변수 value는 주소(AsyncNativegetenv(주소(문자열주소("HMJE_ASYNC_DEBUG_WAKE_QUANTUM_MS"))))이고, 주소이다.
+    만약 (주소(value) != 주소(0))이면
+        변수 parsed는 자연수(0)이고, 자연수이다.
+        변수 at는 주소(value)이고, 주소이다.
+        ((자연수8(AsyncReadU8(at)) >= 자연수8(48)) 그리고 (자연수8(AsyncReadU8(at)) <= 자연수8(57)))일 동안
+            parsed는 자연수((자연수((자연수(parsed) * 자연수(10))) + 자연수((자연수8(AsyncReadU8(at)) - 자연수8(48)))))이다.
+            변수 tmp1는 at이고, 주소이다.
+            at는 주소(tmp1 + 주소(1))이다.
+        hmje_async_debug_quantum_ms는 자연수(parsed)이다.
+
+# 마지막 poll 이후의 wake generation을 기억해 16ms 프레임 대기를 조기에 끝낸다.
+위험 모듈 내부 함수 AsyncCorewait_for_wake는
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    (자연수(hmje_async_pending_wakes) == 자연수(0))일 동안
+        hmje_async_blocking_wait_count는 자연수((hmje_async_blocking_wait_count + 자연수(1)))이다.
+        AsyncNativehmje_rt_cond_wait를 (주소(AsyncWakeCondition()), 주소(AsyncLock(0)))로 실행한다.
+    hmje_async_pending_wakes는 자연수((hmje_async_pending_wakes - 자연수(1)))이다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    AsyncNativehmje_rt_once를 (주소(AsyncOnce(1)), 주소(함수 AsyncCoredebug_quantum_initialize의 주소))로 실행한다.
+    만약 (자연수(hmje_async_debug_quantum_ms) != 자연수(0))이면
+        변수 now는 자연수(AsyncNativehmje_async_monotonic_milliseconds())이고, 자연수이다.
+        변수 next는 자연수((자연수((자연수((자연수(now) / 자연수(hmje_async_debug_quantum_ms))) + 자연수(1))) * 자연수(hmje_async_debug_quantum_ms)))이고, 자연수이다.
+        AsyncNativehmje_rt_sleep_ms를 (자연수((자연수(next) - 자연수(now))))로 실행한다.
+
+위험 모듈 내부 함수 AsyncCorenotify_frame는
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    hmje_async_frame_generation는 AsyncNextU64(hmje_async_frame_generation)이다.
+    AsyncNativehmje_rt_cond_broadcast를 (주소(AsyncWakeCondition()))로 실행한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    AsyncNativehmje_async_host_wake를 실행한다.
+
+# 창 실행기는 공유 seen 값을 소비하지 않고 자기 대기의 시작 세대를 보관한다.
+위험 모듈 내부 함수 AsyncCorewake_generation_snapshot는
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    상수 값은 hmje_async_wake_generation이고, 자연수이다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    값을 자연수로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoresleep_flags_locked는
+    변수 flags는 정수32(0)이고, 정수32이다.
+    만약 (자연수(hmje_async_wake_generation) != 자연수(hmje_async_wake_generation_seen))이면
+        hmje_async_wake_generation_seen는 자연수(hmje_async_wake_generation)이다.
+        flags는 정수32((flags | 정수32(1)))이다.
+    만약 (자연수(hmje_async_frame_generation) != 자연수(hmje_async_frame_generation_seen))이면
+        hmje_async_frame_generation_seen는 자연수(hmje_async_frame_generation)이다.
+        flags는 정수32((flags | 정수32(2)))이다.
+    정수32(flags)를 정수32로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoresleep_until_wake_ms는 (timeout_ms: 자연수)를 받아
+    # 워커의 동기 대기는 실행기 깨움을 소비하지 않는다. UI 타이머 때문에
+    # DB 콜백의 요청한 대기가 짧아지거나 실행기의 wake가 사라지면 안 된다.
+    만약 AsyncTlsGet(1) != 0이면
+        AsyncNativehmje_rt_sleep_ms를 (timeout_ms)로 실행한다.
+        0을 정수32로 반환한다.
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 pending는 정수32(AsyncCoresleep_flags_locked())이고, 정수32이다.
+    만약 (정수32(pending) != 정수32(0))이면
+        AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+        정수32(pending)를 정수32로 반환한다.
+    만약 (자연수(timeout_ms) == 자연수(0))이면
+        AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+        정수32(0)를 정수32로 반환한다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 host_wake는 정수32(AsyncNativehmje_async_host_wait_ms(자연수(timeout_ms)))이고, 정수32이다.
+    만약 (정수32(host_wake) >= 정수32(0))이면
+        AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+        변수 flags는 정수32(AsyncCoresleep_flags_locked())이고, 정수32이다.
+        AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+        정수32((정수32((정수32(flags) | 정수32(host_wake))) | 정수32(8)))를 정수32로 반환한다.
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 deadline는 자연수(AsyncNativehmje_async_monotonic_after(자연수(timeout_ms)))이고, 자연수이다.
+    ((자연수(hmje_async_wake_generation) == 자연수(hmje_async_wake_generation_seen)) 그리고 (자연수(hmje_async_frame_generation) == 자연수(hmje_async_frame_generation_seen)))일 동안
+        변수 status는 정수32(AsyncNativehmje_async_condition_wait_until(주소(AsyncWakeCondition()), 주소(AsyncLock(0)), 주소(deadline의 주소)))이고, 정수32이다.
+        만약 (정수32(status) == 정수32(110))이면
+            반복을 종료한다.
+    변수 woke는 정수32(AsyncCoresleep_flags_locked())이고, 정수32이다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    정수32(woke)를 정수32로 반환한다.
+
+위험 모듈 내부 함수 AsyncCoredebug_blocking_wait_count는
+    AsyncNativehmje_rt_mutex_lock를 (주소(AsyncLock(0)))로 실행한다.
+    변수 count는 자연수(hmje_async_blocking_wait_count)이고, 자연수이다.
+    AsyncNativehmje_rt_mutex_unlock를 (주소(AsyncLock(0)))로 실행한다.
+    자연수(count)를 자연수로 반환한다.
+
+모듈 내부 함수 AsyncNextU64는 (v: 자연수)를 받아
+    만약 v == 메모리자연수64최대이면
+        0을 자연수로 반환한다.
+    (v + 1)을 자연수로 반환한다.

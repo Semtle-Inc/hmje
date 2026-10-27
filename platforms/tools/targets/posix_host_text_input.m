@@ -38,7 +38,9 @@
  * (insertText: → 코드포인트 분해 → 큐잉 → SYS_INPUT_POLL)를 그대로 검증한다.
  */
 
+#include "hmje_platform_test.h"
 #import <Cocoa/Cocoa.h>
+extern void hmje_posix_window_close_shortcut(NSWindow *, BOOL) __attribute__((weak_import));
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -124,11 +126,18 @@ static HmjeTextInputState *text_state(void) {
  * discardMarkedText with its own commit. That text was already queued. */
 static int g_ending_composition = 0;
 
-static void push_edit_command(u64 command) {
+static u64 modifier_bits(NSEventModifierFlags flags);
+
+static void push_edit_command_key(u64 command, u64 key, NSEventModifierFlags flags) {
     if (g_secure_text_input && (command == HMJE_EDIT_COPY || command == HMJE_EDIT_CUT))
         return;
     hmje_posix_input_push_event((HMJE_INPUT_KIND_EDIT_COMMAND << HMJE_INPUT_KIND_SHIFT)
-                                | (command & 255ULL));
+                                | (command & 255ULL) | ((key & 255ULL) << 32)
+                                | modifier_bits(flags) | (1ULL << 23));
+}
+
+static void push_edit_command(u64 command) {
+    push_edit_command_key(command, 0, 0);
 }
 
 static u64 modifier_bits(NSEventModifierFlags flags) {
@@ -149,9 +158,13 @@ static u64 modifier_bits(NSEventModifierFlags flags) {
     return bits;
 }
 
+u64 hmje_posix_text_input_modifiers(u64 flags) {
+    return modifier_bits((NSEventModifierFlags)flags) | (1ULL << 23);
+}
+
 static void push_key_event(unsigned short keyCode, BOOL pressed, NSEventModifierFlags flags, BOOL compositionReturn) {
     keyCode = hmje_posix_normalize_key_code(keyCode);
-    u64 event = (u64)(keyCode & 0xFF);
+    u64 event = (u64)(keyCode & 0xFF) | (1ULL << 22) | (1ULL << 23);
     if (pressed) {
         event |= HMJE_INPUT_PRESSED_FLAG;
     }
@@ -423,8 +436,10 @@ static void push_composition_clear(void) {
 
 /* ---- posix_host_window.m가 부르는 2개 함수 --------------------------------- */
 
+#if defined(HMJE_PLATFORM_TEST_BUILD) && HMJE_PLATFORM_TEST_BUILD
 static BOOL g_synth_text_delivered = NO;
 static u64 g_synth_text_poll_count = 0;
+#endif
 static u64 g_ime_suppressed_keyups[4] = {0, 0, 0, 0};
 
 /* Finish the IME composition from the host side. commit=YES queues the marked
@@ -474,7 +489,7 @@ i64 hmje_posix_text_input_control2(i64 version, i64 client, i64 flags) {
             g_caret_rect = rect;
             g_caret_rect_valid = YES;
             if (g_text_view != nil) [[g_text_view inputContext] invalidateCharacterCoordinates];
-            if (getenv("HMJE_POSIX_SELFTEST_POINTER") != NULL)
+            if (hmje_test_getenv("HMJE_POSIX_SELFTEST_POINTER") != NULL)
                 fprintf(stderr, "posix-host-text-input: caret-rect %.0f,%.0f %.0fx%.0f\n",
                         rect.origin.x, rect.origin.y, rect.size.width, rect.size.height);
         }
@@ -508,11 +523,12 @@ static BOOL take_suppressed_keyup(unsigned short keyCode) {
     return found;
 }
 
+#if defined(HMJE_PLATFORM_TEST_BUILD) && HMJE_PLATFORM_TEST_BUILD
 static void synth_text_debug(void) {
     if (g_synth_text_delivered) {
         return;
     }
-    const char *synth = getenv("HMJE_POSIX_SYNTH_TEXT");
+    const char *synth = hmje_test_getenv("HMJE_POSIX_SYNTH_TEXT");
     if (synth == NULL || synth[0] == '\0' || g_text_view == nil) {
         return;
     }
@@ -527,7 +543,7 @@ static void synth_text_debug(void) {
 /* 포인터 셀프테스트가 텍스트입력을 먼저 포커스한 뒤 확정 문자를 넣을 수 있게
  * 입력 poll 횟수로 지연한다. 환경변수가 없으면 기존처럼 attach 즉시 넣는다. */
 void hmje_posix_text_input_selftest_tick(void) {
-    const char *at = getenv("HMJE_POSIX_SYNTH_TEXT_AT");
+    const char *at = hmje_test_getenv("HMJE_POSIX_SYNTH_TEXT_AT");
     if (at == NULL || at[0] == '\0' || g_synth_text_delivered) {
         return;
     }
@@ -544,10 +560,16 @@ void hmje_posix_text_input_selftest_tick(void) {
  *                   <code> is the macOS virtual keyCode, <mods> any of
  *                   c(ommand) s(hift) o(ption) t(control). Shortcut letters
  *                   carry no characters, as under a non-Latin input source.
+ *   nativekey:<code>  the selected real IME, using the live harness key format.
  * Returns 1 when the action was one of these. */
 static char shortcut_letter(NSEvent *event);
 
 int hmje_posix_text_input_selftest_action(const char *action) {
+    if (action != NULL && strcmp(action, "nativeactivate") == 0) {
+        [[NSApp mainWindow] makeKeyAndOrderFront:nil];
+        [NSApp activateIgnoringOtherApps:YES];
+        return 1;
+    }
     if (g_text_view == nil || action == NULL) return 0;
     if (strncmp(action, "ime:", 4) == 0 || strncmp(action, "commit:", 7) == 0) {
         BOOL commit = action[0] == 'c';
@@ -558,6 +580,20 @@ int hmje_posix_text_input_selftest_action(const char *action) {
         } else {
             [g_text_view setMarkedText:text selectedRange:NSMakeRange([text length], 0)
                       replacementRange:NSMakeRange(NSNotFound, 0)];
+        }
+        return 1;
+    }
+    /* Like the live IME harness: a raw native key goes through this process's
+     * NSTextInputContext, without Unicode overrides or global event posting. */
+    unsigned int native_code = 0;
+    if (sscanf(action, "nativekey:%u", &native_code) == 1 && native_code < 128) {
+        for (int down = 1; down >= 0; down--) {
+            CGEventRef cg = CGEventCreateKeyboardEvent(NULL, (CGKeyCode)native_code, down);
+            if (cg == NULL) return 1;
+            CGEventSetFlags(cg, 0);
+            NSEvent *event = [NSEvent eventWithCGEvent:cg];
+            CFRelease(cg);
+            (void)hmje_posix_text_input_handle_event(event);
         }
         return 1;
     }
@@ -581,7 +617,33 @@ int hmje_posix_text_input_selftest_action(const char *action) {
             case 124: characters = [NSString stringWithFormat:@"%C", (unichar)NSRightArrowFunctionKey]; break;
             case 125: characters = [NSString stringWithFormat:@"%C", (unichar)NSDownArrowFunctionKey]; break;
             case 126: characters = [NSString stringWithFormat:@"%C", (unichar)NSUpArrowFunctionKey]; break;
+            case 122: characters = [NSString stringWithFormat:@"%C", (unichar)NSF1FunctionKey]; break;
             case 120: characters = [NSString stringWithFormat:@"%C", (unichar)NSF2FunctionKey]; break;
+            case 99: characters = [NSString stringWithFormat:@"%C", (unichar)NSF3FunctionKey]; break;
+            case 118: characters = [NSString stringWithFormat:@"%C", (unichar)NSF4FunctionKey]; break;
+            case 96: characters = [NSString stringWithFormat:@"%C", (unichar)NSF5FunctionKey]; break;
+            case 97: characters = [NSString stringWithFormat:@"%C", (unichar)NSF6FunctionKey]; break;
+            case 98: characters = [NSString stringWithFormat:@"%C", (unichar)NSF7FunctionKey]; break;
+            case 100: characters = [NSString stringWithFormat:@"%C", (unichar)NSF8FunctionKey]; break;
+            case 101: characters = [NSString stringWithFormat:@"%C", (unichar)NSF9FunctionKey]; break;
+            case 109: characters = [NSString stringWithFormat:@"%C", (unichar)NSF10FunctionKey]; break;
+            case 103: characters = [NSString stringWithFormat:@"%C", (unichar)NSF11FunctionKey]; break;
+            case 111: characters = [NSString stringWithFormat:@"%C", (unichar)NSF12FunctionKey]; break;
+            case 105: characters = [NSString stringWithFormat:@"%C", (unichar)NSF13FunctionKey]; break;
+            case 107: characters = [NSString stringWithFormat:@"%C", (unichar)NSF14FunctionKey]; break;
+            case 113: characters = [NSString stringWithFormat:@"%C", (unichar)NSF15FunctionKey]; break;
+            case 106: characters = [NSString stringWithFormat:@"%C", (unichar)NSF16FunctionKey]; break;
+            case 64: characters = [NSString stringWithFormat:@"%C", (unichar)NSF17FunctionKey]; break;
+            case 79: characters = [NSString stringWithFormat:@"%C", (unichar)NSF18FunctionKey]; break;
+            case 80: characters = [NSString stringWithFormat:@"%C", (unichar)NSF19FunctionKey]; break;
+            case 90: characters = [NSString stringWithFormat:@"%C", (unichar)NSF20FunctionKey]; break;
+            case 115: characters = [NSString stringWithFormat:@"%C", (unichar)NSHomeFunctionKey]; break;
+            case 119: characters = [NSString stringWithFormat:@"%C", (unichar)NSEndFunctionKey]; break;
+            case 116: characters = [NSString stringWithFormat:@"%C", (unichar)NSPageUpFunctionKey]; break;
+            case 121: characters = [NSString stringWithFormat:@"%C", (unichar)NSPageDownFunctionKey]; break;
+            case 117: characters = [NSString stringWithFormat:@"%C", (unichar)NSDeleteFunctionKey]; break;
+            case 114: characters = [NSString stringWithFormat:@"%C", (unichar)NSHelpFunctionKey]; break;
+            case 71: characters = [NSString stringWithFormat:@"%C", (unichar)NSClearLineFunctionKey]; break;
             default: break;
         }
     }
@@ -600,13 +662,22 @@ int hmje_posix_text_input_selftest_action(const char *action) {
             /* 합성 키는 앱이 활성이 아니어도(터미널에서 돌린 시험) 같은 결과가
              * 나야 한다. 메뉴 action의 대상(키 창)을 직접 부른다. */
             char letter = shortcut_letter(unhandled);
-            if (letter == 'w') [window performClose:nil];      /* 창 메뉴 "창 닫기" */
+            if (letter == 'w') {
+                if (hmje_posix_window_close_shortcut) hmje_posix_window_close_shortcut(window, (flags & NSEventModifierFlagShift) != 0);
+                else [window performClose:nil];
+            }      /* 창 메뉴 "창 닫기" */
             else if (letter == 'q') [NSApp terminate:nil];     /* 앱 메뉴 "종료" */
             else (void)[[NSApp mainMenu] performKeyEquivalent:unhandled];
         }
     }
     return 1;
 }
+
+#else
+static void synth_text_debug(void) {}
+void hmje_posix_text_input_selftest_tick(void) {}
+int hmje_posix_text_input_selftest_action(const char *action) { (void)action; return 0; }
+#endif
 
 /* posix_host_window.m이 창을 만들 때 그 창을 지금 창으로 두고 부른다. */
 void hmje_posix_text_input_attach(NSWindow *window) {
@@ -620,7 +691,7 @@ void hmje_posix_text_input_attach(NSWindow *window) {
         [[window contentView] addSubview:view];
         [window makeFirstResponder:view];
         g_text_view = view;
-        if (getenv("HMJE_POSIX_SYNTH_TEXT_AT") == NULL) {
+        if (hmje_test_getenv("HMJE_POSIX_SYNTH_TEXT_AT") == NULL) {
             synth_text_debug();
         }
     }
@@ -683,7 +754,7 @@ NSEvent *hmje_posix_text_input_handle_event(NSEvent *event) {
         if (command != 0) {
             /* A shortcut ends the syllable the same way a click does. */
             end_composition(YES);
-            push_edit_command(command);
+            push_edit_command_key(command, hmje_posix_normalize_key_code([event keyCode]), flags);
             return nil;
         }
         /* App/window lifecycle belongs to the standard AppKit menus. Do not
@@ -693,12 +764,16 @@ NSEvent *hmje_posix_text_input_handle_event(NSEvent *event) {
     }
     BOOL compositionReturn = NO;
     BOOL shortcut = (flags & (NSEventModifierFlagCommand | NSEventModifierFlagControl)) != 0;
-    if (shortcut) {
-        /* Cmd+S and friends go to HMJE as keys; commit the syllable first so
+    /* Keypad digits share set-1 scan aliases, but remain text input. */
+    BOOL navigation = [event keyCode] >= 115 && g_text_view != nil && [g_text_view hasMarkedText] &&
+        hmje_ime_navigation_key(hmje_posix_normalize_key_code([event keyCode]), modifier_bits(flags), 1);
+    if (shortcut || navigation) {
+        /* Semantic movement and shortcuts share the commit-before-key boundary.
+         * Cmd+S and friends go to HMJE as keys; commit the syllable first so
          * a save sees it. */
         end_composition(YES);
     }
-    if (!shortcut && g_text_view != nil) {
+    if (!shortcut && !navigation && g_text_view != nil) {
         ensure_first_responder();
         /* IME(현재 입력 소스)로 라우팅 — 한글이면 조합, 확정 시 insertText:가 불려
          * KIND_TEXT가 이 keyDown의 KIND_KEY보다 먼저 큐잉된다. */

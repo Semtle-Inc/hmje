@@ -48,6 +48,9 @@ HmjeGraphics의 그라데이션방향_세로와, 그라데이션방향_가로와
 "ui_accessibility.hmje"를 가져온다.
 "ui_design_tree.hmje"를 가져온다.
 "ui_transform_gesture.hmje"를 가져온다.
+"ui_trackpad_gesture.hmje"를 가져온다.
 "ui_app_event.hmje"를 가져온다.
 "ui_app_loop.hmje"를 가져온다.
 "ui_block_rules.hmje"를 가져온다.
+
+"ui_app_lifetime.hmje"를 가져온다.

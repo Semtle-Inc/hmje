@@ -82,3 +82,7 @@ i64 hmje_windows_app_open_url(i64 operation, i64 address, i64 capacity) {
     (void)operation; (void)address; (void)capacity;
     return HMJE_WINDOWS_ENOSYS;
 }
+
+i64 hmje_windows_ui_accessibility(i64 op, i64 address, i64 length) {
+    (void)op; (void)address; (void)length; return HMJE_WINDOWS_ENOSYS;
+}

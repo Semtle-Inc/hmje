@@ -5,11 +5,13 @@
  * lose their active bit. A quit preserves active bits for the next launch. */
 #ifndef HMJE_WINDOW_PERSIST_H
 #define HMJE_WINDOW_PERSIST_H
+#include "host_policy_symbols.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
 #include <errno.h>
+#include <stddef.h>
 #ifdef _WIN32
 #include <windows.h>
 #else
@@ -29,9 +31,22 @@ typedef struct hmje_persist_record {
     int32_t x, y, width, height;
     uint32_t has_frame, active;
 } hmje_persist_record;
-static hmje_persist_record hmje_persist_records[HMJE_PERSIST_MAX_RECORDS];
-static uint32_t hmje_persist_count;
-static int hmje_persist_loaded;
+/* POD ABI storage; HMJE owns every record transition and file-format decision. */
+typedef struct hmje_persist_model {
+    uint32_t count;
+    int32_t loaded;
+    hmje_persist_record records[HMJE_PERSIST_MAX_RECORDS];
+} hmje_persist_model;
+_Static_assert(sizeof(hmje_persist_record) == 56 && offsetof(hmje_persist_record, key_len) == 24,
+               "window state record ABI");
+_Static_assert(sizeof(hmje_persist_model) == 14344 && offsetof(hmje_persist_model, records) == 8,
+               "window state model ABI");
+static hmje_persist_model hmje_persist_model_storage;
+/* Native migration harnesses can still select the loaded/path boundary. */
+#define hmje_persist_records (hmje_persist_model_storage.records)
+#define hmje_persist_count (hmje_persist_model_storage.count)
+#define hmje_persist_loaded (hmje_persist_model_storage.loaded)
+#define HMJE_PERSIST_MODEL ((uintptr_t)&hmje_persist_model_storage)
 /* Generated from the project manifest by the product linker. */
 #ifdef _WIN32
 extern const unsigned char hmje_window_app_identity[];
@@ -50,24 +65,16 @@ static char hmje_persist_path[4096];
 #endif
 
 static uint64_t hmje_persist_hash(const void *data, size_t length) {
-    const unsigned char *bytes = (const unsigned char *)data;
-    uint64_t hash = UINT64_C(14695981039346656037);
-    for (size_t i = 0; i < length; ++i) { hash ^= bytes[i]; hash *= UINT64_C(1099511628211); }
-    return hash;
+    return hmje_policy_persist_hash((uintptr_t)data, length);
 }
 static int hmje_persist_component(const char *name) {
-    if (!name || !*name || !strcmp(name, ".") || !strcmp(name, "..")) return 0;
-    for (const unsigned char *p = (const unsigned char *)name; *p; ++p)
-        if (*p == '/' || *p == '\\' || *p < 32
+    return hmje_policy_persist_component((uintptr_t)name,
 #ifdef _WIN32
-            || strchr("<>:\"|?*", *p) != NULL
+        1
+#else
+        0
 #endif
-        ) return 0;
-#ifdef _WIN32
-    size_t length = strlen(name);
-    if (name[length - 1] == '.' || name[length - 1] == ' ') return 0;
-#endif
-    return 1;
+    );
 }
 static FILE *hmje_persist_open(const char *mode, int temporary);
 #ifdef _WIN32
@@ -109,16 +116,15 @@ static void hmje_persist_migrate(
     FILE *existing = fopen(hmje_persist_path, "rb");
     FILE *old = fopen(old_path, "rb");
 #endif
-    if (existing) { fclose(existing); if (old) fclose(old); return; }
-    if (!old) return;
+    if (!hmje_policy_persist_shouldmigrate((uintptr_t)existing, (uintptr_t)old)) {
+        if (existing) fclose(existing);
+        if (old) fclose(old);
+        return;
+    }
     FILE *dest = hmje_persist_open("wb", 1);
     if (!dest) { fclose(old); return; }
     unsigned char buffer[8192];
-    size_t n;
-    int ok = 1;
-    while ((n = fread(buffer, 1, sizeof(buffer), old)) != 0)
-        if (fwrite(buffer, 1, n, dest) != n) { ok = 0; break; }
-    if (ferror(old)) ok = 0;
+    int ok = hmje_policy_persist_migratecopy((uintptr_t)old, (uintptr_t)dest, (uintptr_t)buffer);
     fclose(old);
     if (fclose(dest) != 0) ok = 0;
 #ifdef _WIN32
@@ -145,20 +151,11 @@ static FILE *hmje_persist_open(const char *mode, int temporary) {
 #endif
 }
 static void hmje_persist_save(void) {
-    if (!hmje_persist_loaded || !hmje_persist_path[0]) return;
+    if (!hmje_policy_persist_loaded(HMJE_PERSIST_MODEL) || !hmje_persist_path[0]) return;
     FILE *file = hmje_persist_open("wb", 1);
     if (!file) return;
-    const uint32_t header[3] = {UINT32_C(0x484d574e), 1, hmje_persist_count};
-    int ok = fwrite(header, sizeof(header), 1, file) == 1;
-    for (uint32_t i = 0; ok && i < hmje_persist_count; ++i) {
-        hmje_persist_record *record = &hmje_persist_records[i];
-        int32_t info[8] = {(int32_t)record->key_len, (int32_t)record->payload_len,
-                           record->x, record->y, record->width, record->height,
-                           (int32_t)record->has_frame, (int32_t)record->active};
-        ok = fwrite(info, sizeof(info), 1, file) == 1 &&
-             fwrite(record->key, 1, record->key_len, file) == record->key_len &&
-             fwrite(record->payload, 1, record->payload_len, file) == record->payload_len;
-    }
+    uint64_t scratch[4];
+    int ok = hmje_policy_persist_write(HMJE_PERSIST_MODEL, (uintptr_t)file, (uintptr_t)scratch);
     ok = fclose(file) == 0 && ok;
     if (!ok) return;
 #ifdef _WIN32
@@ -170,8 +167,7 @@ static void hmje_persist_save(void) {
 #endif
 }
 static void hmje_persist_init(void) {
-    if (hmje_persist_loaded) return;
-    hmje_persist_loaded = 1;
+    if (!hmje_policy_persist_begin(HMJE_PERSIST_MODEL)) return;
 #ifdef _WIN32
     wchar_t executable[32768], directory[32768], old_path[32768], identity[1024];
     DWORD exe_length = GetModuleFileNameW(NULL, executable, 32768);
@@ -226,98 +222,40 @@ static void hmje_persist_init(void) {
     hmje_persist_migrate(old_path);
     FILE *file = hmje_persist_open("rb", 0);
     if (!file) return;
-    uint32_t header[3];
-    if (fread(header, sizeof(header), 1, file) != 1 || header[0] != UINT32_C(0x484d574e) ||
-        header[1] != 1 || header[2] > HMJE_PERSIST_MAX_RECORDS) { fclose(file); return; }
-    for (uint32_t i = 0; i < header[2]; ++i) {
-        int32_t info[8];
-        if (fread(info, sizeof(info), 1, file) != 1 || info[0] <= 0 ||
-            info[0] > HMJE_PERSIST_MAX_TEXT || info[1] < 0 || info[1] > HMJE_PERSIST_MAX_TEXT) break;
-        char *key = (char *)malloc((size_t)info[0] + 1);
-        char *payload = (char *)malloc((size_t)info[1] + 1);
-        if (!key || !payload || fread(key, 1, (size_t)info[0], file) != (size_t)info[0] ||
-            fread(payload, 1, (size_t)info[1], file) != (size_t)info[1]) {
-            free(key); free(payload); break;
-        }
-        key[info[0]] = 0; payload[info[1]] = 0;
-        hmje_persist_record *record = &hmje_persist_records[hmje_persist_count++];
-        record->key = key; record->payload = payload;
-        record->key_len = (uint32_t)info[0]; record->payload_len = (uint32_t)info[1];
-        record->x = info[2]; record->y = info[3]; record->width = info[4]; record->height = info[5];
-        record->has_frame = info[6] != 0; record->active = info[7] != 0;
-    }
+    uint64_t scratch[4];
+    hmje_policy_persist_read(HMJE_PERSIST_MODEL, (uintptr_t)file, (uintptr_t)scratch);
     fclose(file);
-}
-static hmje_persist_record *hmje_persist_find(const char *key, size_t length) {
-    hmje_persist_init();
-    for (uint32_t i = 0; i < hmje_persist_count; ++i) {
-        hmje_persist_record *record = &hmje_persist_records[i];
-        if (record->key_len == length && memcmp(record->key, key, length) == 0) return record;
-    }
-    return NULL;
 }
 static hmje_persist_record *hmje_persist_bind(uint64_t runtime_id, const char *key, size_t key_len,
                                                const char *payload, size_t payload_len, int active) {
-    if (!key || !key_len || key_len > HMJE_PERSIST_MAX_TEXT || payload_len > HMJE_PERSIST_MAX_TEXT ||
-        (!payload && payload_len)) return NULL;
-    hmje_persist_record *record = hmje_persist_find(key, key_len);
-    if (!record) {
-        if (hmje_persist_count == HMJE_PERSIST_MAX_RECORDS) return NULL;
-        record = &hmje_persist_records[hmje_persist_count++];
-        record->key = (char *)malloc(key_len + 1);
-        if (!record->key) { --hmje_persist_count; return NULL; }
-        memcpy(record->key, key, key_len); record->key[key_len] = 0;
-        record->key_len = (uint32_t)key_len;
-    }
-    char *copy = (char *)malloc(payload_len + 1);
-    if (!copy) return NULL;
-    if (payload_len) memcpy(copy, payload, payload_len);
-    copy[payload_len] = 0;
-    free(record->payload); record->payload = copy;
-    record->payload_len = (uint32_t)payload_len;
-    record->runtime_id = runtime_id;
-    record->active = active != 0;
-    hmje_persist_save();
+    uint64_t input[5] = {(uintptr_t)key, key_len, (uintptr_t)payload, payload_len, (uint64_t)(int64_t)active};
+    if (!hmje_policy_persist_bindvalid((uintptr_t)input)) return NULL;
+    hmje_persist_init();
+    hmje_persist_record *record = (hmje_persist_record *)(uintptr_t)
+        hmje_policy_persist_bind(HMJE_PERSIST_MODEL, runtime_id, (uintptr_t)input);
+    if (record) hmje_persist_save();
     return record;
 }
 static hmje_persist_record *hmje_persist_runtime(uint64_t id) {
     hmje_persist_init();
-    for (uint32_t i = 0; i < hmje_persist_count; ++i)
-        if (hmje_persist_records[i].runtime_id == id && id) return &hmje_persist_records[i];
-    return NULL;
+    return (hmje_persist_record *)(uintptr_t)hmje_policy_persist_runtime(HMJE_PERSIST_MODEL, id);
 }
 static void hmje_persist_close(uint64_t id, int quitting) {
     hmje_persist_record *record = hmje_persist_runtime(id);
-    if (!record) return;
-    record->runtime_id = 0;
-    if (!quitting) record->active = 0;
-    hmje_persist_save();
+    if (hmje_policy_persist_close((uintptr_t)record, (uint64_t)(int64_t)quitting)) hmje_persist_save();
 }
 static void hmje_persist_frame(uint64_t id, int x, int y, int width, int height) {
     hmje_persist_record *record = hmje_persist_runtime(id);
     if (getenv("HMJE_WINDOW_PERSIST_DEBUG"))
         fprintf(stderr, "window-persist: frame id=%llu bound=%d %d,%d %dx%d\n",
                 (unsigned long long)id, record != NULL, x, y, width, height);
-    if (!record || width < 1 || height < 1) return;
-    if (record->has_frame && record->x == x && record->y == y &&
-        record->width == width && record->height == height) return;
-    record->x = x; record->y = y; record->width = width; record->height = height;
-    record->has_frame = 1;
-    hmje_persist_save();
+    if (hmje_policy_persist_frame((uintptr_t)record, x, y, width, height)) hmje_persist_save();
 }
 /* Returns the Nth active payload for a screen prefix, or -1. */
 static int64_t hmje_persist_restore(const char *prefix, size_t prefix_len, uint32_t index,
                                     char *buffer, size_t capacity) {
     hmje_persist_init();
-    for (uint32_t i = 0; i < hmje_persist_count; ++i) {
-        hmje_persist_record *record = &hmje_persist_records[i];
-        if (!record->active || record->payload_len == 0 || record->key_len < prefix_len ||
-            memcmp(record->key, prefix, prefix_len) != 0) continue;
-        if (index--) continue;
-        if (capacity < record->payload_len) return -(int64_t)record->payload_len;
-        memcpy(buffer, record->payload, record->payload_len);
-        return (int64_t)record->payload_len;
-    }
-    return -1;
+    uint64_t input[5] = {(uintptr_t)prefix, prefix_len, index, (uintptr_t)buffer, capacity};
+    return hmje_policy_persist_restore(HMJE_PERSIST_MODEL, (uintptr_t)input);
 }
 #endif

@@ -13,7 +13,7 @@
 # APK 전용 도구는 android-apk에서만 요구한다(첫 인자가 apk일 때).
 
 hmje_android_fail() {
-    echo "error: $1" >&2
+    echo "오류: $1" >&2
     exit 2
 }
 
@@ -50,7 +50,7 @@ hmje_android_resolve() {
     case "$_min" in
         ''|*[!0-9]*) hmje_android_fail "올바르지 않은 Android minSdk입니다: $_min" ;;
     esac
-    [ "$_min" -ge 21 ] || hmje_android_fail "Android arm64 타깃은 minSdk 21 이상이 필요합니다: $_min"
+    [ "$_min" -ge 21 ] || hmje_android_fail "Android 64비트 타깃은 minSdk 21 이상이 필요합니다: $_min"
     HMJE_ANDROID_MIN_SDK=$_min
     HMJE_ANDROID_TARGET_SDK=${HMJE_ANDROID_TARGET_SDK:-$_min}
     case "$HMJE_ANDROID_TARGET_SDK" in
@@ -64,8 +64,8 @@ hmje_android_resolve() {
     case "${HMJE_ANDROID_SIGNING:-debug}" in
         debug) ;;
         release)
-            [ -n "${HMJE_ANDROID_KEYSTORE:-}" ] && [ -n "${HMJE_ANDROID_KEY_ALIAS:-}" ] && [ -n "${HMJE_ANDROID_KEYSTORE_PASSWORD:-}" ] || hmje_android_fail "release signing needs HMJE_ANDROID_KEYSTORE, HMJE_ANDROID_KEY_ALIAS and HMJE_ANDROID_KEYSTORE_PASSWORD" ;;
-        *) hmje_android_fail "HMJE_ANDROID_SIGNING must be debug or release" ;;
+            [ -n "${HMJE_ANDROID_KEYSTORE:-}" ] && [ -n "${HMJE_ANDROID_KEY_ALIAS:-}" ] && [ -n "${HMJE_ANDROID_KEYSTORE_PASSWORD:-}" ] || hmje_android_fail "릴리스 서명에는 HMJE_ANDROID_KEYSTORE, HMJE_ANDROID_KEY_ALIAS, HMJE_ANDROID_KEYSTORE_PASSWORD가 필요합니다" ;;
+        *) hmje_android_fail "HMJE_ANDROID_SIGNING은 debug 또는 release여야 합니다" ;;
     esac
     export HMJE_ANDROID_TARGET_SDK HMJE_ANDROID_VERSION_CODE
 
@@ -109,7 +109,7 @@ hmje_android_resolve() {
     esac
 
     _prebuilt=$_ndk/toolchains/llvm/prebuilt/$_tag
-    HMJE_ANDROID_CLANG=$_prebuilt/bin/aarch64-linux-android$_min-clang
+    HMJE_ANDROID_CLANG=$_prebuilt/bin/${HMJE_ANDROID_ARCH:-aarch64}-linux-android$_min-clang
     [ -x "$HMJE_ANDROID_CLANG" ] || hmje_android_fail "NDK clang 래퍼가 없습니다: $HMJE_ANDROID_CLANG"
     HMJE_ANDROID_SYSROOT_INCLUDE=$_prebuilt/sysroot/usr/include
 

@@ -118,16 +118,16 @@
     hmje_arch_syscall1(SYS_EXIT, 코드)를 정수로 반환한다.
 
 공개 함수 현재밀리초는
-    hmje_arch_syscall0(SYS_TIME_MS)를 정수로 반환한다.
+    플랫폼단조시간(1000)를 정수로 반환한다.
 
 공개 함수 대기밀리초는 (밀리초: 자연수)를 받아
     hmje_arch_syscall1(SYS_SLEEP_MS, 밀리초)를 정수로 반환한다.
 
 공개 함수 현재마이크로초는
-    hmje_arch_syscall0(SYS_TIME_US)를 정수로 반환한다.
+    플랫폼단조시간(1000000)를 정수로 반환한다.
 
 공개 함수 현재유닉스초는
-    hmje_arch_syscall0(SYS_WALL_TIME_S)를 정수로 반환한다.
+    플랫폼벽시간(1)를 정수로 반환한다.
 
 공개 함수 대기마이크로초는 (마이크로초: 자연수)를 받아
     hmje_arch_syscall1(SYS_SLEEP_US, 마이크로초)를 정수로 반환한다.

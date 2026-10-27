@@ -119,6 +119,11 @@
 함수 AST파서쓰기분기은 (값: AST파서분기)를 받아
     JSON배열값([AST파서쓰기노드(값.값_condition), AST파서쓰기배열문장줄(값.값_body)])을 JSON값으로 반환한다.
 
+함수 AST파서쓰기선택배열노드은 (값: AST파서노드의 배열?)를 받아
+    만약 값이 있으면
+        AST파서쓰기배열노드(값!)을 JSON값으로 반환한다.
+    JSON널()을 JSON값으로 반환한다.
+
 함수 AST파서쓰기선택배열문장줄은 (값: AST파서문장줄의 배열?)를 받아
     만약 값이 있으면
         AST파서쓰기배열문장줄(값!)을 JSON값으로 반환한다.
@@ -283,7 +288,7 @@
             값들에 AST파서쓰기선택배열문장경고(값_sentence_warnings)를 추가한다.
     JSON객체값(["kind", "fields"], [JSON문자열값("BlockModifierDef"), JSON객체값(키순서, 값들)])을 JSON값으로 반환한다.
 
-함수 AST파서쓰기자료BlockModifierParam은 (키순서: 문자열의 배열, 값_name: 문자열, 값_type_name: 문자열, 값_default: AST파서노드?, 값_sentence_warnings: AST파서문장경고의 배열?)를 받아
+함수 AST파서쓰기자료BlockModifierParam은 (키순서: 문자열의 배열, 값_name: 문자열, 값_type_name: 문자열, 값_default: AST파서노드?, 값_renamed_from: 문자열?, 값_event_value_parameter: 문자열?, 값_event_connector: 문자열?, 값_sentence_warnings: AST파서문장경고의 배열?)를 받아
     변수 값들은 []이고, JSON값의 배열이다.
     키순서에서 각 키마다
         만약 키 == "name"이면
@@ -292,6 +297,12 @@
             값들에 AST파서쓰기문자열(값_type_name)를 추가한다.
         만약 키 == "default"이면
             값들에 AST파서쓰기선택노드(값_default)를 추가한다.
+        만약 키 == "renamed_from"이면
+            값들에 AST파서쓰기선택문자열(값_renamed_from)를 추가한다.
+        만약 키 == "event_value_parameter"이면
+            값들에 AST파서쓰기선택문자열(값_event_value_parameter)를 추가한다.
+        만약 키 == "event_connector"이면
+            값들에 AST파서쓰기선택문자열(값_event_connector)를 추가한다.
         만약 키 == "sentence_warnings"이면
             값들에 AST파서쓰기선택배열문장경고(값_sentence_warnings)를 추가한다.
     JSON객체값(["kind", "fields"], [JSON문자열값("BlockModifierParam"), JSON객체값(키순서, 값들)])을 JSON값으로 반환한다.
@@ -334,8 +345,8 @@
         AST파서쓰기자료BlockInheritedDecl(키순서, 값_name, 값_type_name, 값_sentence_warnings)를 JSON값으로 반환한다.
     BlockModifierDef(키순서, 값_phrase, 값_params, 값_body, 값_sentence_warnings)인 경우
         AST파서쓰기자료BlockModifierDef(키순서, 값_phrase, 값_params, 값_body, 값_sentence_warnings)를 JSON값으로 반환한다.
-    BlockModifierParam(키순서, 값_name, 값_type_name, 값_default, 값_sentence_warnings)인 경우
-        AST파서쓰기자료BlockModifierParam(키순서, 값_name, 값_type_name, 값_default, 값_sentence_warnings)를 JSON값으로 반환한다.
+    BlockModifierParam(키순서, 값_name, 값_type_name, 값_default, 값_renamed_from, 값_event_value_parameter, 값_event_connector, 값_sentence_warnings)인 경우
+        AST파서쓰기자료BlockModifierParam(키순서, 값_name, 값_type_name, 값_default, 값_renamed_from, 값_event_value_parameter, 값_event_connector, 값_sentence_warnings)를 JSON값으로 반환한다.
     BoolExprCondition(키순서, 값_expr, 값_sentence_warnings)인 경우
         AST파서쓰기자료BoolExprCondition(키순서, 값_expr, 값_sentence_warnings)를 JSON값으로 반환한다.
     BoolLiteral(키순서, 값_value, 값_sentence_warnings)인 경우
@@ -953,7 +964,7 @@
             값들에 AST파서쓰기선택배열문장경고(값_sentence_warnings)를 추가한다.
     JSON객체값(["kind", "fields"], [JSON문자열값("FunctionAddressExpr"), JSON객체값(키순서, 값들)])을 JSON값으로 반환한다.
 
-함수 AST파서쓰기자료FunctionDef은 (키순서: 문자열의 배열, 값_name: 문자열, 값_params: AST파서노드의 배열, 값_body: AST파서문장줄의 배열, 값_return_type: 문자열?, 값_external_name: 문자열?, 값_unsafe: 참거짓, 값_can_fail: 참거짓, 값_type_params: 문자열의 배열, 값_type_constraints: AST파서타입제약의 배열, 값_visibility: AST파서열거원문, 값_compiler_generated: 참거짓, 값_is_async: 참거짓, 값_opaque_trait_name: 문자열?, 값_error_type: 문자열?, 값_source_path: 문자열?, 값_nominal_owner: 문자열?, 값_nominal_key: 문자열?, 값_sentence_warnings: AST파서문장경고의 배열?)를 받아
+함수 AST파서쓰기자료FunctionDef은 (키순서: 문자열의 배열, 값_name: 문자열, 값_params: AST파서노드의 배열, 값_body: AST파서문장줄의 배열, 값_return_type: 문자열?, 값_external_name: 문자열?, 값_unsafe: 참거짓, 값_can_fail: 참거짓, 값_type_params: 문자열의 배열, 값_type_constraints: AST파서타입제약의 배열, 값_visibility: AST파서열거원문, 값_compiler_generated: 참거짓, 값_is_async: 참거짓, 값_opaque_trait_name: 문자열?, 값_error_type: 문자열?, 값_source_path: 문자열?, 값_nominal_owner: 문자열?, 값_nominal_key: 문자열?, 값_exported_name: 문자열?, 값_exported_thread: 문자열?, 값_function_modifiers: 문자열?, 값_sentence_warnings: AST파서문장경고의 배열?)를 받아
     변수 값들은 []이고, JSON값의 배열이다.
     키순서에서 각 키마다
         만약 키 == "name"이면
@@ -990,11 +1001,17 @@
             값들에 AST파서쓰기선택문자열(값_nominal_owner)를 추가한다.
         만약 키 == "nominal_key"이면
             값들에 AST파서쓰기선택문자열(값_nominal_key)를 추가한다.
+        만약 키 == "exported_name"이면
+            값들에 AST파서쓰기선택문자열(값_exported_name)를 추가한다.
+        만약 키 == "exported_thread"이면
+            값들에 AST파서쓰기선택문자열(값_exported_thread)를 추가한다.
+        만약 키 == "function_modifiers"이면
+            값들에 AST파서쓰기선택문자열(값_function_modifiers)를 추가한다.
         만약 키 == "sentence_warnings"이면
             값들에 AST파서쓰기선택배열문장경고(값_sentence_warnings)를 추가한다.
     JSON객체값(["kind", "fields"], [JSON문자열값("FunctionDef"), JSON객체값(키순서, 값들)])을 JSON값으로 반환한다.
 
-함수 AST파서쓰기자료FunctionModifierDef은 (키순서: 문자열의 배열, 값_phrase: 문자열, 값_params: AST파서노드의 배열, 값_setup: AST파서문장줄의 배열, 값_finish: AST파서문장줄의 배열, 값_type_params: 문자열의 배열, 값_type_constraints: AST파서타입제약의 배열, 값_sentence_warnings: AST파서문장경고의 배열?)를 받아
+함수 AST파서쓰기자료FunctionModifierDef은 (키순서: 문자열의 배열, 값_phrase: 문자열, 값_params: AST파서노드의 배열, 값_setup: AST파서문장줄의 배열, 값_finish: AST파서문장줄의 배열, 값_type_params: 문자열의 배열, 값_type_constraints: AST파서타입제약의 배열, 값_conjugation: 문자열?, 값_fail: AST파서문장줄의 배열?, 값_sentence_warnings: AST파서문장경고의 배열?)를 받아
     변수 값들은 []이고, JSON값의 배열이다.
     키순서에서 각 키마다
         만약 키 == "phrase"이면
@@ -1009,6 +1026,10 @@
             값들에 AST파서쓰기배열문자열(값_type_params)를 추가한다.
         만약 키 == "type_constraints"이면
             값들에 AST파서쓰기배열타입제약(값_type_constraints)를 추가한다.
+        만약 키 == "conjugation"이면
+            값들에 AST파서쓰기선택문자열(값_conjugation)를 추가한다.
+        만약 키 == "fail"이면
+            값들에 AST파서쓰기선택배열문장줄(값_fail)를 추가한다.
         만약 키 == "sentence_warnings"이면
             값들에 AST파서쓰기선택배열문장경고(값_sentence_warnings)를 추가한다.
     JSON객체값(["kind", "fields"], [JSON문자열값("FunctionModifierDef"), JSON객체값(키순서, 값들)])을 JSON값으로 반환한다.
@@ -1134,10 +1155,10 @@
         AST파서쓰기자료Forget(키순서, 값_name, 값_sentence_warnings)를 JSON값으로 반환한다.
     FunctionAddressExpr(키순서, 값_name, 값_entry_param_types, 값_sentence_warnings)인 경우
         AST파서쓰기자료FunctionAddressExpr(키순서, 값_name, 값_entry_param_types, 값_sentence_warnings)를 JSON값으로 반환한다.
-    FunctionDef(키순서, 값_name, 값_params, 값_body, 값_return_type, 값_external_name, 값_unsafe, 값_can_fail, 값_type_params, 값_type_constraints, 값_visibility, 값_compiler_generated, 값_is_async, 값_opaque_trait_name, 값_error_type, 값_source_path, 값_nominal_owner, 값_nominal_key, 값_sentence_warnings)인 경우
-        AST파서쓰기자료FunctionDef(키순서, 값_name, 값_params, 값_body, 값_return_type, 값_external_name, 값_unsafe, 값_can_fail, 값_type_params, 값_type_constraints, 값_visibility, 값_compiler_generated, 값_is_async, 값_opaque_trait_name, 값_error_type, 값_source_path, 값_nominal_owner, 값_nominal_key, 값_sentence_warnings)를 JSON값으로 반환한다.
-    FunctionModifierDef(키순서, 값_phrase, 값_params, 값_setup, 값_finish, 값_type_params, 값_type_constraints, 값_sentence_warnings)인 경우
-        AST파서쓰기자료FunctionModifierDef(키순서, 값_phrase, 값_params, 값_setup, 값_finish, 값_type_params, 값_type_constraints, 값_sentence_warnings)를 JSON값으로 반환한다.
+    FunctionDef(키순서, 값_name, 값_params, 값_body, 값_return_type, 값_external_name, 값_unsafe, 값_can_fail, 값_type_params, 값_type_constraints, 값_visibility, 값_compiler_generated, 값_is_async, 값_opaque_trait_name, 값_error_type, 값_source_path, 값_nominal_owner, 값_nominal_key, 값_exported_name, 값_exported_thread, 값_function_modifiers, 값_sentence_warnings)인 경우
+        AST파서쓰기자료FunctionDef(키순서, 값_name, 값_params, 값_body, 값_return_type, 값_external_name, 값_unsafe, 값_can_fail, 값_type_params, 값_type_constraints, 값_visibility, 값_compiler_generated, 값_is_async, 값_opaque_trait_name, 값_error_type, 값_source_path, 값_nominal_owner, 값_nominal_key, 값_exported_name, 값_exported_thread, 값_function_modifiers, 값_sentence_warnings)를 JSON값으로 반환한다.
+    FunctionModifierDef(키순서, 값_phrase, 값_params, 값_setup, 값_finish, 값_type_params, 값_type_constraints, 값_conjugation, 값_fail, 값_sentence_warnings)인 경우
+        AST파서쓰기자료FunctionModifierDef(키순서, 값_phrase, 값_params, 값_setup, 값_finish, 값_type_params, 값_type_constraints, 값_conjugation, 값_fail, 값_sentence_warnings)를 JSON값으로 반환한다.
     FunctionValueDefine(키순서, 값_mutable, 값_name, 값_function_name, 값_params, 값_return_type, 값_body, 값_compiler_generated, 값_is_async, 값_sentence_warnings)인 경우
         AST파서쓰기자료FunctionValueDefine(키순서, 값_mutable, 값_name, 값_function_name, 값_params, 값_return_type, 값_body, 값_compiler_generated, 값_is_async, 값_sentence_warnings)를 JSON값으로 반환한다.
     GlobalDefine(키순서, 값_mutable, 값_name, 값_type_name, 값_expr, 값_section, 값_alignment, 값_visibility, 값_sentence_warnings)인 경우
@@ -1590,7 +1611,7 @@
             값들에 AST파서쓰기선택배열문장경고(값_sentence_warnings)를 추가한다.
     JSON객체값(["kind", "fields"], [JSON문자열값("SourceLine"), JSON객체값(키순서, 값들)])을 JSON값으로 반환한다.
 
-함수 AST파서쓰기자료StorageModifierDef은 (키순서: 문자열의 배열, 값_phrase: 문자열, 값_params: AST파서노드의 배열, 값_setup: AST파서문장줄의 배열, 값_read: AST파서문장줄의 배열, 값_write: AST파서문장줄의 배열, 값_write_params: AST파서노드의 배열, 값_finish: AST파서문장줄의 배열, 값_type_params: 문자열의 배열, 값_type_constraints: AST파서타입제약의 배열, 값_sentence_warnings: AST파서문장경고의 배열?)를 받아
+함수 AST파서쓰기자료StorageModifierDef은 (키순서: 문자열의 배열, 값_phrase: 문자열, 값_params: AST파서노드의 배열, 값_setup: AST파서문장줄의 배열, 값_read: AST파서문장줄의 배열, 값_write: AST파서문장줄의 배열, 값_write_params: AST파서노드의 배열, 값_finish: AST파서문장줄의 배열, 값_type_params: 문자열의 배열, 값_type_constraints: AST파서타입제약의 배열, 값_animate: AST파서문장줄의 배열?, 값_animate_params: AST파서노드의 배열?, 값_sentence_warnings: AST파서문장경고의 배열?)를 받아
     변수 값들은 []이고, JSON값의 배열이다.
     키순서에서 각 키마다
         만약 키 == "phrase"이면
@@ -1611,6 +1632,10 @@
             값들에 AST파서쓰기배열문자열(값_type_params)를 추가한다.
         만약 키 == "type_constraints"이면
             값들에 AST파서쓰기배열타입제약(값_type_constraints)를 추가한다.
+        만약 키 == "animate"이면
+            값들에 AST파서쓰기선택배열문장줄(값_animate)를 추가한다.
+        만약 키 == "animate_params"이면
+            값들에 AST파서쓰기선택배열노드(값_animate_params)를 추가한다.
         만약 키 == "sentence_warnings"이면
             값들에 AST파서쓰기선택배열문장경고(값_sentence_warnings)를 추가한다.
     JSON객체값(["kind", "fields"], [JSON문자열값("StorageModifierDef"), JSON객체값(키순서, 값들)])을 JSON값으로 반환한다.
@@ -1656,7 +1681,7 @@
             값들에 AST파서쓰기선택배열문장경고(값_sentence_warnings)를 추가한다.
     JSON객체값(["kind", "fields"], [JSON문자열값("StringLiteral"), JSON객체값(키순서, 값들)])을 JSON값으로 반환한다.
 
-함수 AST파서쓰기자료StructDef은 (키순서: 문자열의 배열, 값_name: 문자열, 값_fields: AST파서문자지도, 값_packed: 참거짓, 값_endian: 문자열?, 값_type_params: 문자열의 배열, 값_type_constraints: AST파서타입제약의 배열, 값_visibility: AST파서열거원문, 값_field_metadata: AST파서노드의 배열, 값_initializers: AST파서노드의 배열, 값_member_functions: AST파서문장줄의 배열, 값_compiler_generated: 참거짓, 값_compiler_generated_fields: 문자열의 배열, 값_sentence_warnings: AST파서문장경고의 배열?)를 받아
+함수 AST파서쓰기자료StructDef은 (키순서: 문자열의 배열, 값_name: 문자열, 값_fields: AST파서문자지도, 값_packed: 참거짓, 값_endian: 문자열?, 값_type_params: 문자열의 배열, 값_type_constraints: AST파서타입제약의 배열, 값_visibility: AST파서열거원문, 값_field_metadata: AST파서노드의 배열, 값_initializers: AST파서노드의 배열, 값_member_functions: AST파서문장줄의 배열, 값_compiler_generated: 참거짓, 값_compiler_generated_fields: 문자열의 배열, 값_sentence_warnings: AST파서문장경고의 배열?, 값_modifier_words: 문자열의 배열?)를 받아
     변수 값들은 []이고, JSON값의 배열이다.
     키순서에서 각 키마다
         만약 키 == "name"이면
@@ -1685,6 +1710,8 @@
             값들에 AST파서쓰기배열문자열(값_compiler_generated_fields)를 추가한다.
         만약 키 == "sentence_warnings"이면
             값들에 AST파서쓰기선택배열문장경고(값_sentence_warnings)를 추가한다.
+        만약 키 == "modifier_words"이면
+            값들에 AST파서쓰기선택배열문자열(값_modifier_words)를 추가한다.
     JSON객체값(["kind", "fields"], [JSON문자열값("StructDef"), JSON객체값(키순서, 값들)])을 JSON값으로 반환한다.
 
 함수 AST파서쓰기자료StructFieldMetadata은 (키순서: 문자열의 배열, 값_name: 문자열, 값_type_name: 문자열, 값_visibility: AST파서열거원문, 값_mutability: 문자열, 값_line: AST파서정수원문, 값_modifier_words: 문자열의 배열?, 값_sentence_warnings: AST파서문장경고의 배열?)를 받아
@@ -1746,16 +1773,16 @@
         AST파서쓰기자료SortDefine(키순서, 값_mutable, 값_name, 값_array, 값_left_name, 값_right_name, 값_condition, 값_item_name, 값_key_expr, 값_descending, 값_sentence_warnings)를 JSON값으로 반환한다.
     SourceLine(키순서, 값_line_no, 값_indent, 값_text, 값_sentence_warnings)인 경우
         AST파서쓰기자료SourceLine(키순서, 값_line_no, 값_indent, 값_text, 값_sentence_warnings)를 JSON값으로 반환한다.
-    StorageModifierDef(키순서, 값_phrase, 값_params, 값_setup, 값_read, 값_write, 값_write_params, 값_finish, 값_type_params, 값_type_constraints, 값_sentence_warnings)인 경우
-        AST파서쓰기자료StorageModifierDef(키순서, 값_phrase, 값_params, 값_setup, 값_read, 값_write, 값_write_params, 값_finish, 값_type_params, 값_type_constraints, 값_sentence_warnings)를 JSON값으로 반환한다.
+    StorageModifierDef(키순서, 값_phrase, 값_params, 값_setup, 값_read, 값_write, 값_write_params, 값_finish, 값_type_params, 값_type_constraints, 값_animate, 값_animate_params, 값_sentence_warnings)인 경우
+        AST파서쓰기자료StorageModifierDef(키순서, 값_phrase, 값_params, 값_setup, 값_read, 값_write, 값_write_params, 값_finish, 값_type_params, 값_type_constraints, 값_animate, 값_animate_params, 값_sentence_warnings)를 JSON값으로 반환한다.
     StoredBody(키순서, 값_table, 값_line, 값_unique_sets, 값_sentence_warnings)인 경우
         AST파서쓰기자료StoredBody(키순서, 값_table, 값_line, 값_unique_sets, 값_sentence_warnings)를 JSON값으로 반환한다.
     StoredField(키순서, 값_column, 값_primary_key, 값_unique, 값_auto, 값_db_default, 값_default_case, 값_sentence_warnings)인 경우
         AST파서쓰기자료StoredField(키순서, 값_column, 값_primary_key, 값_unique, 값_auto, 값_db_default, 값_default_case, 값_sentence_warnings)를 JSON값으로 반환한다.
     StringLiteral(키순서, 값_value, 값_sentence_warnings)인 경우
         AST파서쓰기자료StringLiteral(키순서, 값_value, 값_sentence_warnings)를 JSON값으로 반환한다.
-    StructDef(키순서, 값_name, 값_fields, 값_packed, 값_endian, 값_type_params, 값_type_constraints, 값_visibility, 값_field_metadata, 값_initializers, 값_member_functions, 값_compiler_generated, 값_compiler_generated_fields, 값_sentence_warnings)인 경우
-        AST파서쓰기자료StructDef(키순서, 값_name, 값_fields, 값_packed, 값_endian, 값_type_params, 값_type_constraints, 값_visibility, 값_field_metadata, 값_initializers, 값_member_functions, 값_compiler_generated, 값_compiler_generated_fields, 값_sentence_warnings)를 JSON값으로 반환한다.
+    StructDef(키순서, 값_name, 값_fields, 값_packed, 값_endian, 값_type_params, 값_type_constraints, 값_visibility, 값_field_metadata, 값_initializers, 값_member_functions, 값_compiler_generated, 값_compiler_generated_fields, 값_sentence_warnings, 값_modifier_words)인 경우
+        AST파서쓰기자료StructDef(키순서, 값_name, 값_fields, 값_packed, 값_endian, 값_type_params, 값_type_constraints, 값_visibility, 값_field_metadata, 값_initializers, 값_member_functions, 값_compiler_generated, 값_compiler_generated_fields, 값_sentence_warnings, 값_modifier_words)를 JSON값으로 반환한다.
     StructFieldMetadata(키순서, 값_name, 값_type_name, 값_visibility, 값_mutability, 값_line, 값_modifier_words, 값_sentence_warnings)인 경우
         AST파서쓰기자료StructFieldMetadata(키순서, 값_name, 값_type_name, 값_visibility, 값_mutability, 값_line, 값_modifier_words, 값_sentence_warnings)를 JSON값으로 반환한다.
     StructInitExpr(키순서, 값_name, 값_fields, 값_unsafe, 값_base, 값_compiler_generated, 값_module_qualifier, 값_sentence_warnings)인 경우
@@ -2018,6 +2045,15 @@
             값들에 AST파서쓰기선택배열문장경고(값_sentence_warnings)를 추가한다.
     JSON객체값(["kind", "fields"], [JSON문자열값("TryExpr"), JSON객체값(키순서, 값들)])을 JSON값으로 반환한다.
 
+함수 AST파서쓰기자료TypeSizeExpr은 (키순서: 문자열의 배열, 값_type_name: 문자열, 값_sentence_warnings: AST파서문장경고의 배열?)를 받아
+    변수 값들은 []이고, JSON값의 배열이다.
+    키순서에서 각 키마다
+        만약 키 == "type_name"이면
+            값들에 AST파서쓰기문자열(값_type_name)를 추가한다.
+        만약 키 == "sentence_warnings"이면
+            값들에 AST파서쓰기선택배열문장경고(값_sentence_warnings)를 추가한다.
+    JSON객체값(["kind", "fields"], [JSON문자열값("TypeSizeExpr"), JSON객체값(키순서, 값들)])을 JSON값으로 반환한다.
+
 함수 AST파서쓰기자료UnaryExpr은 (키순서: 문자열의 배열, 값_op: 문자열, 값_operand: AST파서노드, 값_sentence_warnings: AST파서문장경고의 배열?, 값_표현식위치: AST파서표현식위치?)를 받아
     변수 값들은 []이고, JSON값의 배열이다.
     키순서에서 각 키마다
@@ -2084,6 +2120,8 @@
         AST파서쓰기자료TryBlock(키순서, 값_body, 값_failure_body, 값_finally_body, 값_sentence_warnings)를 JSON값으로 반환한다.
     TryExpr(키순서, 값_expr, 값_sentence_warnings)인 경우
         AST파서쓰기자료TryExpr(키순서, 값_expr, 값_sentence_warnings)를 JSON값으로 반환한다.
+    TypeSizeExpr(키순서, 값_type_name, 값_sentence_warnings)인 경우
+        AST파서쓰기자료TypeSizeExpr(키순서, 값_type_name, 값_sentence_warnings)를 JSON값으로 반환한다.
     UnaryExpr(키순서, 값_op, 값_operand, 값_sentence_warnings, 값_표현식위치)인 경우
         AST파서쓰기자료UnaryExpr(키순서, 값_op, 값_operand, 값_sentence_warnings, 값_표현식위치)를 JSON값으로 반환한다.
     UnsafeBlock(키순서, 값_body, 값_sentence_warnings)인 경우

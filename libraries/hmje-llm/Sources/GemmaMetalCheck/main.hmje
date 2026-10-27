@@ -207,6 +207,17 @@ HmjeSem을 가져온다.
 
     셈Metal저장소닫기를 (작업저장소)로 실행한다.
 
+    # 가벼운 검사는 실제 가중치 투영과 임베딩만 확인한다.
+    상수 가벼운검사는 환경변수("HMJE_LLM_LIGHT_CHECK")이고, 문자열?이다.
+    만약 가벼운검사가 있으면
+        셈Metal저장소닫기를 (저장소)로 실행한다.
+        만약 전체성공이면
+            출력을 ("PASS real-weight CPU/Metal light integration")로 실행한다.
+        아니면
+            출력을 ("FAIL real-weight CPU/Metal light integration")로 실행한다.
+            종료를 (자연수(1))로 실행한다.
+        반환한다.
+
     # ---- 3. 그래프 forward 대 CPU forward ----
     # 모델 저장소(저장소)는 아직 살아 있어야 한다 — 그래프 마디가 가중치 주소를
     # 들고 있으므로 여기서 닫으면 use-after-free다.

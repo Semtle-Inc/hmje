@@ -115,7 +115,7 @@ static void open_url_registry_set(const wchar_t *subkey, const wchar_t *name, co
     LSTATUS status = g_open_url_reg_set(HKEY_CURRENT_USER, subkey, name, REG_SZ, value,
                                         (DWORD)((wcslen(value) + 1) * sizeof(wchar_t)));
     if (status != ERROR_SUCCESS)
-        fprintf(stderr, "windows-window: URL scheme registration failed (%ld)\n", (long)status);
+        fprintf(stderr, "windows-window: URL 스킴 등록 실패 (%ld)\n", (long)status);
 }
 
 static void open_url_register_scheme(const wchar_t *scheme, const wchar_t *executable) {

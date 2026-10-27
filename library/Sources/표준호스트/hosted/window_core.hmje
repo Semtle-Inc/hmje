@@ -1,0 +1,321 @@
+# 창 코루틴 장부. caller의 0인 104B 문맥이며 OS 객체나 소유 전역을 갖지 않는다.
+# ops/head/tail/cursor/current/count/poll/destroy/complete/rootWindow/parked/wake/
+# ownCompletions: u64 13칸. wake callback은 complete의 1회 증가도 포함한 세대다.
+# record: next/window/frame/token/state/deadline/asyncSeen/vsyncSeen/reserved/started.
+# state 0=poll 중, 1=준비, 2=대기, 3=끝내는 중. record도 80B이다.
+# ops[0..23]은 기존 원시 연산, 뒤는 start/select/pump/clock/input/vsync/async/
+# flags/block/release/consumeReopen이다. flags는 quit:1, reopen:2, keep지원:4, OS깨움:8,
+# policy:8비트 뒤다. Windows/Linux의 기존 RUN은 마지막 창에서 끝난다.
+# 주소 호출만 생성 LLVM의 최소 scalar FFI가 맡고 선택·검증·상태는 이 모듈이 맡는다.
+위험 모듈 내부 함수 HostPolicyWindowCoreCall는 (함수주소: 주소, 가: 정수, 나: 정수)를 받아 정수로 반환하며 외부에서 "hmje_window_callback2"라는 이름으로 구현된다.
+
+위험 모듈 내부 함수 HostPolicyWindowCoreNative는 (문맥: 주소, 번호: 자연수, 가: 정수, 나: 정수)를 받아
+    상수 표는 문맥에서 주소 값이고, 주소이다.
+    HostPolicyWindowCoreCall(표 + 번호 * 8에서 주소 값, 가, 나)를 정수로 반환한다.
+
+위험 모듈 내부 함수 HostPolicyWindowCoreInit는 (문맥: 주소, 표: 주소)를 받아
+    만약 문맥 == 주소(0) 또는 표 == 주소(0)이면
+        정수(-22)를 정수로 반환한다.
+    만약 문맥에서 주소 값 == 주소(0)이면
+        문맥에서 주소 값은 표이다.
+    정수(0)를 정수로 반환한다.
+
+위험 모듈 내부 함수 HostPolicyWindowCoreConfigure는 (문맥: 주소, 설명: 주소)를 받아
+    만약 설명 == 주소(0)이면
+        정수(0)를 정수로 반환한다.
+    만약 설명에서 자연수 값 != 자연수(0x484d5743) 또는 설명 + 8에서 자연수 값 != 자연수(1)이면
+        정수(-22)를 정수로 반환한다.
+    상수 깨움은 설명 + 40에서 주소 값이고, 주소이다.
+    만약 깨움 == 주소(0)이면
+        정수(-22)를 정수로 반환한다.
+    만약 문맥 + 40에서 자연수 값 != 0 그리고 문맥 + 88에서 주소 값 != 깨움이면
+        정수(-16)를 정수로 반환한다.
+    변수 번호는 0이고, 자연수이다.
+    번호 < 3일 동안
+        상수 값은 설명 + 16 + 번호 * 8에서 주소 값이고, 주소이다.
+        만약 값 == 주소(0)이면
+            정수(-22)를 정수로 반환한다.
+        만약 문맥 + 40에서 자연수 값 != 0 그리고 문맥 + 48 + 번호 * 8에서 주소 값 != 값이면
+            정수(-16)를 정수로 반환한다.
+        번호는 번호 + 1이다.
+    번호는 0이다.
+    번호 < 3일 동안
+        문맥 + 48 + 번호 * 8에서 주소 값은 설명 + 16 + 번호 * 8에서 주소 값이다.
+        번호는 번호 + 1이다.
+    문맥 + 88에서 주소 값은 깨움이다.
+    정수(0)를 정수로 반환한다.
+
+위험 모듈 내부 함수 HostPolicyWindowCoreConfigured는 (문맥: 주소)를 받아
+    만약 문맥 + 48에서 주소 값 == 주소(0)이면
+        정수(0)를 정수로 반환한다.
+    정수(1)를 정수로 반환한다.
+
+위험 모듈 내부 함수 HostPolicyWindowCoreIsChild는 (문맥: 주소)를 받아
+    만약 문맥 + 32에서 주소 값 == 주소(0)이면
+        정수(0)를 정수로 반환한다.
+    정수(1)를 정수로 반환한다.
+
+위험 모듈 내부 함수 HostPolicyWindowCoreParked는 (문맥: 주소)를 받아
+    정수(문맥 + 80에서 자연수 값)를 정수로 반환한다.
+
+위험 모듈 내부 함수 HostPolicyWindowCoreBindRoot는 (문맥: 주소, 창: 자연수)를 받아
+    만약 HostPolicyWindowCoreIsChild(문맥) == 0이면
+        문맥 + 72에서 자연수 값은 창이다.
+    정수(0)를 정수로 반환한다.
+
+위험 모듈 내부 함수 HostPolicyWindowCoreSelect는 (문맥: 주소, 레코드: 주소)를 받아
+    문맥 + 32에서 주소 값은 레코드이다.
+    변수 창은 문맥 + 72에서 자연수 값이고, 자연수이다.
+    만약 레코드 != 주소(0)이면
+        창은 레코드 + 8에서 자연수 값이다.
+    HostPolicyWindowCoreNative(문맥, 25, 정수(창), 정수(0))를 정수로 반환한다.
+
+위험 모듈 내부 함수 HostPolicyWindowCoreComplete는 (문맥: 주소, 토큰: 자연수, 값: 정수)를 받아
+    만약 토큰 != 0이면
+        상수 끝은 HostPolicyWindowCoreCall(문맥 + 64에서 주소 값, 정수(토큰), 값)이고, 정수이다.
+        상수 지난값은 문맥 + 96에서 자연수 값이고, 자연수이다.
+        만약 지난값 == 자연수(18446744073709551615)이면
+            문맥 + 96에서 자연수 값은 0이다.
+        아니면
+            문맥 + 96에서 자연수 값은 지난값 + 1이다.
+
+위험 모듈 내부 함수 HostPolicyWindowCoreWake는 (문맥: 주소)를 받아
+    상수 읽기는 문맥 + 88에서 주소 값이고, 주소이다.
+    만약 읽기 != 주소(0)이면
+        상수 전체는 자연수(HostPolicyWindowCoreCall(읽기, 정수(0), 정수(0)))이고, 자연수이다.
+        상수 자체는 문맥 + 96에서 자연수 값이고, 자연수이다.
+        # 이 실행기가 곧 poll할 창 토큰의 완료는 다른 창을 새로 깨우지 않는다.
+        # 외부 worker의 동시 완료는 전체에만 더해져 빠지지 않는다.
+        만약 전체 >= 자체이면
+            전체 - 자체를 자연수로 반환한다.
+        자연수(18446744073709551615) - 자체 + 전체 + 1을 자연수로 반환한다.
+    자연수(HostPolicyWindowCoreNative(문맥, 30, 정수(0), 정수(0)))를 자연수로 반환한다.
+
+# frame을 poll한 C 스택이 돌아온 뒤에만 호출한다. 파괴 중에도 그 창의 OS 문맥을
+# 유지한다(미완료 frame의 owner 정리가 OS 자원을 해제할 수 있다).
+위험 모듈 내부 함수 HostPolicyWindowCoreRetire는 (문맥: 주소, 레코드: 주소, 이전: 주소)를 받아
+    상수 창은 레코드 + 8에서 자연수 값이고, 자연수이다.
+    상수 닫기는 HostPolicyWindowCoreNative(문맥, 2, 정수(창), 정수(0))이고, 정수이다.
+    HostPolicyWindowCoreComplete를 (문맥, 레코드 + 24에서 자연수 값, 정수(-125))로 실행한다.
+    상수 프레임은 레코드 + 16에서 주소 값이고, 주소이다.
+    만약 프레임 != 주소(0)이면
+        상수 파괴는 HostPolicyWindowCoreCall(문맥 + 56에서 주소 값, 정수(자연수(프레임)), 정수(0))이고, 정수이다.
+    상수 복귀는 HostPolicyWindowCoreSelect(문맥, 이전)이고, 정수이다.
+    상수 해제는 HostPolicyWindowCoreNative(문맥, 33, 정수(창), 정수(0))이고, 정수이다.
+    변수 앞은 주소(0)이고, 주소이다.
+    변수 현재는 문맥 + 8에서 주소 값이고, 주소이다.
+    현재 != 주소(0) 그리고 현재 != 레코드일 동안
+        앞은 현재이다.
+        현재는 현재에서 주소 값이다.
+    상수 다음은 레코드에서 주소 값이고, 주소이다.
+    만약 앞 == 주소(0)이면
+        문맥 + 8에서 주소 값은 다음이다.
+    아니면
+        앞에서 주소 값은 다음이다.
+    만약 문맥 + 16에서 주소 값 == 레코드이면
+        문맥 + 16에서 주소 값은 앞이다.
+    만약 문맥 + 24에서 주소 값 == 레코드이면
+        문맥 + 24에서 주소 값은 다음이다.
+    문맥 + 40에서 자연수 값은 (문맥 + 40에서 자연수 값) - 1이다.
+    HostPolicyPersistRelease를 (레코드)로 실행한다.
+
+위험 모듈 내부 함수 HostPolicyWindowCoreValidateOpen는 (문맥: 주소, 설명: 주소, 길이: 자연수)를 받아
+    만약 설명 == 주소(0) 또는 길이 < 80이면
+        정수(-22)를 정수로 반환한다.
+    만약 설명 + 56에서 주소 값 == 주소(0)이면
+        정수(-22)를 정수로 반환한다.
+    만약 (설명 + 72에서 자연수 값 & 자연수(2)) == 0 또는 HostPolicyWindowCoreConfigured(문맥) == 0이면
+        정수(-38)를 정수로 반환한다.
+    정수(0)를 정수로 반환한다.
+
+# native가 만든 창의 소유권을 받는다. 실패도 여기서 닫고 해제하므로 caller는
+# 같은 OS 창을 다시 해제하지 않는다. 첫 poll에서 STARTED를 만나야 OPEN이 성공한다.
+위험 모듈 내부 함수 HostPolicyWindowCoreOpen는 (문맥: 주소, 창: 자연수, 설명: 주소)를 받아
+    상수 이전은 문맥 + 32에서 주소 값이고, 주소이다.
+    상수 레코드는 HostPolicyPersistAllocate(자연수(80))이고, 주소이다.
+    만약 레코드 == 주소(0)이면
+        상수 닫기는 HostPolicyWindowCoreNative(문맥, 2, 정수(창), 정수(0))이고, 정수이다.
+        상수 해제는 HostPolicyWindowCoreNative(문맥, 33, 정수(창), 정수(0))이고, 정수이다.
+        정수(-12)를 정수로 반환한다.
+    HostPolicyPersistZero를 (레코드, 정수32(0), 자연수(80))로 실행한다.
+    레코드 + 8에서 자연수 값은 창이다.
+    상수 꼬리는 문맥 + 16에서 주소 값이고, 주소이다.
+    만약 꼬리 == 주소(0)이면
+        문맥 + 8에서 주소 값은 레코드이다.
+    아니면
+        꼬리에서 주소 값은 레코드이다.
+    문맥 + 16에서 주소 값은 레코드이다.
+    문맥 + 40에서 자연수 값은 (문맥 + 40에서 자연수 값) + 1이다.
+    상수 선택은 HostPolicyWindowCoreSelect(문맥, 레코드)이고, 정수이다.
+    상수 프레임은 주소(자연수(HostPolicyWindowCoreNative(문맥, 24, 정수(설명 + 56에서 자연수 값), 정수(설명 + 64에서 자연수 값))))이고, 주소이다.
+    레코드 + 16에서 주소 값은 프레임이다.
+    만약 프레임 == 주소(0)이면
+        HostPolicyWindowCoreRetire를 (문맥, 레코드, 이전)로 실행한다.
+        정수(-12)를 정수로 반환한다.
+    상수 끝은 HostPolicyWindowCoreCall(문맥 + 48에서 주소 값, 정수(자연수(프레임)), 정수(0))이고, 정수이다.
+    만약 끝 != 0 또는 레코드 + 72에서 자연수 값 == 0이면
+        HostPolicyWindowCoreRetire를 (문맥, 레코드, 이전)로 실행한다.
+        정수(-22)를 정수로 반환한다.
+    상수 복귀는 HostPolicyWindowCoreSelect(문맥, 이전)이고, 정수이다.
+    정수(창)를 정수로 반환한다.
+
+위험 모듈 내부 함수 HostPolicyWindowCoreOutcome는 (문맥: 주소, 창: 자연수, 주사: 자연수)를 받아
+    변수 결과는 정수(8)이고, 정수이다.
+    만약 HostPolicyWindowCoreNative(문맥, 28, 정수(창), 정수(0)) != 0이면
+        결과는 결과 | 정수(4)이다.
+    만약 자연수(HostPolicyWindowCoreNative(문맥, 29, 정수(창), 정수(0))) != 주사이면
+        결과는 결과 | 정수(2)이다.
+    결과를 정수로 반환한다.
+
+위험 모듈 내부 함수 HostPolicyWindowCoreReady는 (문맥: 주소, 레코드: 주소, 지금: 자연수)를 받아
+    상수 상태는 레코드 + 32에서 자연수 값이고, 자연수이다.
+    만약 상태 != 2이면
+        참을 참거짓으로 반환한다.
+    만약 지금 >= 레코드 + 40에서 자연수 값이면
+        참을 참거짓으로 반환한다.
+    상수 창은 레코드 + 8에서 자연수 값이고, 자연수이다.
+    만약 HostPolicyWindowCoreNative(문맥, 15, 정수(창), 정수(0)) == 0이면
+        참을 참거짓으로 반환한다.
+    만약 HostPolicyWindowCoreNative(문맥, 28, 정수(창), 정수(0)) != 0이면
+        참을 참거짓으로 반환한다.
+    만약 자연수(HostPolicyWindowCoreNative(문맥, 29, 정수(창), 정수(0))) != 레코드 + 56에서 자연수 값이면
+        참을 참거짓으로 반환한다.
+    상수 지난깨움은 레코드 + 48에서 자연수 값이고, 자연수이다.
+    (HostPolicyWindowCoreWake(문맥) != 지난깨움)을 참거짓으로 반환한다.
+
+# 시작 시의 개수만큼만 방문한다. callback이 새 창을 열거나 끝내도 한 창의
+# 계속 준비되는 0ms 대기가 다른 창을 독점하지 않는다.
+위험 모듈 내부 함수 HostPolicyWindowCoreTick는 (문맥: 주소)를 받아
+    상수 예산은 문맥 + 40에서 자연수 값이고, 자연수이다.
+    변수 번은 0이고, 자연수이다.
+    번 < 예산 그리고 문맥 + 8에서 주소 값 != 주소(0)일 동안
+        변수 레코드는 문맥 + 24에서 주소 값이고, 주소이다.
+        만약 레코드 == 주소(0)이면
+            레코드는 문맥 + 8에서 주소 값이다.
+        문맥 + 24에서 주소 값은 레코드에서 주소 값이다.
+        상수 이전은 문맥 + 32에서 주소 값이고, 주소이다.
+        상수 지금은 자연수(HostPolicyWindowCoreNative(문맥, 27, 정수(0), 정수(0)))이고, 자연수이다.
+        만약 레코드 != 이전 그리고 HostPolicyWindowCoreReady(문맥, 레코드, 지금)이면
+            상수 선택은 HostPolicyWindowCoreSelect(문맥, 레코드)이고, 정수이다.
+            변수 값은 정수(0)이고, 정수이다.
+            만약 레코드 + 32에서 자연수 값 == 2이면
+                값은 HostPolicyWindowCoreOutcome(문맥, 레코드 + 8에서 자연수 값, 레코드 + 56에서 자연수 값)이다.
+            HostPolicyWindowCoreComplete를 (문맥, 레코드 + 24에서 자연수 값, 값)로 실행한다.
+            레코드 + 24에서 자연수 값은 0이다.
+            레코드 + 32에서 자연수 값은 0이다.
+            상수 끝은 HostPolicyWindowCoreCall(문맥 + 48에서 주소 값, 정수(레코드 + 16에서 자연수 값), 정수(0))이고, 정수이다.
+            만약 끝 != 0이면
+                HostPolicyWindowCoreRetire를 (문맥, 레코드, 이전)로 실행한다.
+            아니면
+                만약 레코드 + 32에서 자연수 값 == 0이면
+                    레코드 + 32에서 자연수 값은 1이다.
+                상수 복귀는 HostPolicyWindowCoreSelect(문맥, 이전)이고, 정수이다.
+        번은 번 + 1이다.
+    정수(0)를 정수로 반환한다.
+
+위험 모듈 내부 함수 HostPolicyWindowCoreDeadline는 (지금: 자연수, 밀리초: 자연수)를 받아
+    만약 밀리초 > 자연수(18446744073709551615) - 지금이면
+        자연수(18446744073709551615)를 자연수로 반환한다.
+    지금 + 밀리초를 자연수로 반환한다.
+
+위험 모듈 내부 함수 HostPolicyWindowCoreBlock는 (문맥: 주소, 한계: 자연수)를 받아
+    상수 지금은 자연수(HostPolicyWindowCoreNative(문맥, 27, 정수(0), 정수(0)))이고, 자연수이다.
+    변수 다음은 한계이고, 자연수이다.
+    변수 레코드는 문맥 + 8에서 주소 값이고, 주소이다.
+    레코드 != 주소(0)일 동안
+        만약 레코드 + 32에서 자연수 값 == 2이면
+            만약 레코드 + 40에서 자연수 값 < 다음이면
+                다음은 레코드 + 40에서 자연수 값이다.
+        아니면
+            다음은 지금이다.
+        레코드는 레코드에서 주소 값이다.
+    변수 대기는 자연수(1)이고, 자연수이다.
+    만약 다음 > 지금이면
+        대기는 다음 - 지금이다.
+    만약 대기 > 250이면
+        대기는 250이다.
+    # OS 대기가 worker 완료로 깨지 않는 호스트도 완료를 늦게 처리하지 않는다.
+    상수 능력은 자연수(HostPolicyWindowCoreNative(문맥, 31, 정수(0), 정수(0)))이고, 자연수이다.
+    만약 (능력 & 자연수(8)) == 0 그리고 대기 > 10이면
+        대기는 10이다.
+    상수 잤음은 HostPolicyWindowCoreNative(문맥, 32, 정수(대기), 정수(0))이고, 정수이다.
+
+위험 모듈 내부 함수 HostPolicyWindowCoreRootWait는 (문맥: 주소, 밀리초: 자연수)를 받아
+    상수 창은 문맥 + 72에서 자연수 값이고, 자연수이다.
+    상수 지금은 자연수(HostPolicyWindowCoreNative(문맥, 27, 정수(0), 정수(0)))이고, 자연수이다.
+    상수 기한은 HostPolicyWindowCoreDeadline(지금, 밀리초)이고, 자연수이다.
+    상수 깨움은 HostPolicyWindowCoreWake(문맥)이고, 자연수이다.
+    상수 주사는 자연수(HostPolicyWindowCoreNative(문맥, 29, 정수(창), 정수(0)))이고, 자연수이다.
+    참일 동안
+        상수 펌프는 HostPolicyWindowCoreNative(문맥, 26, 정수(0), 정수(0))이고, 정수이다.
+        상수 돌림은 HostPolicyWindowCoreTick(문맥)이고, 정수이다.
+        상수 결과는 HostPolicyWindowCoreOutcome(문맥, 창, 주사)이고, 정수이다.
+        만약 (결과 & 정수(6)) != 0 또는 자연수(HostPolicyWindowCoreNative(문맥, 27, 정수(0), 정수(0))) >= 기한이면
+            결과를 정수로 반환한다.
+        만약 창 != 0 그리고 HostPolicyWindowCoreNative(문맥, 15, 정수(창), 정수(0)) == 0이면
+            결과를 정수로 반환한다.
+        만약 HostPolicyWindowCoreWake(문맥) != 깨움이면
+            결과를 정수로 반환한다.
+        HostPolicyWindowCoreBlock를 (문맥, 기한)로 실행한다.
+    정수(8)를 정수로 반환한다.
+
+위험 모듈 내부 함수 HostPolicyWindowCoreAwait는 (문맥: 주소, 종류: 자연수, 밀리초: 자연수, 토큰: 자연수)를 받아
+    만약 토큰 != 0 그리고 HostPolicyWindowCoreConfigured(문맥) == 0이면
+        정수(-38)를 정수로 반환한다.
+    만약 종류 != 11 그리고 종류 != 12이면
+        정수(-22)를 정수로 반환한다.
+    상수 레코드는 문맥 + 32에서 주소 값이고, 주소이다.
+    만약 레코드 == 주소(0)이면
+        만약 종류 == 12이면
+            정수(-22)를 정수로 반환한다.
+        상수 결과는 HostPolicyWindowCoreRootWait(문맥, 밀리초)이고, 정수이다.
+        만약 토큰 == 0이면
+            결과를 정수로 반환한다.
+        HostPolicyWindowCoreComplete를 (문맥, 토큰, 결과)로 실행한다.
+        정수(0)를 정수로 반환한다.
+    레코드 + 24에서 자연수 값은 토큰이다.
+    만약 종류 == 12이면
+        레코드 + 72에서 자연수 값은 1이다.
+        레코드 + 32에서 자연수 값은 1이다.
+    아니면
+        상수 지금은 자연수(HostPolicyWindowCoreNative(문맥, 27, 정수(0), 정수(0)))이고, 자연수이다.
+        레코드 + 32에서 자연수 값은 2이다.
+        레코드 + 40에서 자연수 값은 HostPolicyWindowCoreDeadline(지금, 밀리초)이다.
+        레코드 + 48에서 자연수 값은 HostPolicyWindowCoreWake(문맥)이다.
+        레코드 + 56에서 자연수 값은 자연수(HostPolicyWindowCoreNative(문맥, 29, 정수(레코드 + 8에서 자연수 값), 정수(0)))이다.
+    정수(0)를 정수로 반환한다.
+
+위험 모듈 내부 함수 HostPolicyWindowCoreRun는 (문맥: 주소)를 받아
+    만약 HostPolicyWindowCoreIsChild(문맥) != 0이면
+        정수(-22)를 정수로 반환한다.
+    문맥 + 80에서 자연수 값은 1이다.
+    참일 동안
+        상수 펌프는 HostPolicyWindowCoreNative(문맥, 26, 정수(0), 정수(0))이고, 정수이다.
+        상수 돌림은 HostPolicyWindowCoreTick(문맥)이고, 정수이다.
+        만약 문맥 + 40에서 자연수 값 == 0 그리고 HostPolicyWindowCoreNative(문맥, 5, 정수(0), 정수(0)) == 0이면
+            상수 상태는 자연수(HostPolicyWindowCoreNative(문맥, 31, 정수(0), 정수(0)))이고, 자연수이다.
+            만약 (상태 & 자연수(1)) != 0 또는 (상태 >> 8) == 1 또는 (상태 & 자연수(4)) == 0이면
+                문맥 + 80에서 자연수 값은 0이다.
+                정수(0)를 정수로 반환한다.
+            만약 (상태 & 자연수(2)) != 0이면
+                상수 소비는 HostPolicyWindowCoreNative(문맥, 34, 정수(0), 정수(0))이고, 정수이다.
+                문맥 + 80에서 자연수 값은 0이다.
+                정수(1)를 정수로 반환한다.
+        상수 지금은 자연수(HostPolicyWindowCoreNative(문맥, 27, 정수(0), 정수(0)))이고, 자연수이다.
+        HostPolicyWindowCoreBlock를 (문맥, HostPolicyWindowCoreDeadline(지금, 자연수(250)))로 실행한다.
+    문맥 + 80에서 자연수 값은 0이다.
+    정수(0)를 정수로 반환한다.
+
+위험 모듈 내부 함수 HostPolicyWindowCoreFinish는 (문맥: 주소)를 받아
+    상수 레코드는 문맥 + 32에서 주소 값이고, 주소이다.
+    만약 레코드 != 주소(0)이면
+        상수 닫기는 HostPolicyWindowCoreNative(문맥, 2, 정수(레코드 + 8에서 자연수 값), 정수(0))이고, 정수이다.
+        레코드 + 32에서 자연수 값은 3이다.
+        정수(0)를 정수로 반환한다.
+    상수 창은 문맥 + 72에서 자연수 값이고, 자연수이다.
+    만약 창 != 0이면
+        상수 닫기는 HostPolicyWindowCoreNative(문맥, 2, 정수(창), 정수(0))이고, 정수이다.
+        상수 해제는 HostPolicyWindowCoreNative(문맥, 33, 정수(창), 정수(0))이고, 정수이다.
+        문맥 + 72에서 자연수 값은 0이다.
+        상수 선택은 HostPolicyWindowCoreSelect(문맥, 주소(0))이고, 정수이다.
+    HostPolicyWindowCoreRun(문맥)를 정수로 반환한다.

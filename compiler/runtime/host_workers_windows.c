@@ -6,6 +6,7 @@
 #include <process.h>
 #include <stdint.h>
 #include <stddef.h>
+#include <stdlib.h>
 #include "host_files.h"
 #include "host_process.h"
 
@@ -99,6 +100,30 @@ int64_t hmje_compiler_run_callbacks(uint64_t jobs, uint64_t count, uint64_t resu
 uint64_t hmje_compiler_cpu_count(void) {
     DWORD cpus = GetActiveProcessorCount(ALL_PROCESSOR_GROUPS);
     return cpus < 1 ? 1 : cpus;
+}
+
+uint64_t hmje_compiler_physical_cpu_count(void) {
+    DWORD bytes = 0;
+    GetLogicalProcessorInformationEx(RelationProcessorCore, NULL, &bytes);
+    if (!bytes) return 1;
+    SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX *info = malloc(bytes);
+    if (!info) return 1;
+    uint64_t count = 0;
+    BYTE best = 0;
+    if (GetLogicalProcessorInformationEx(RelationProcessorCore, info, &bytes)) {
+        for (DWORD offset = 0; offset < bytes;) {
+            SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX *core = (void *)((char *)info + offset);
+            if (!core->Size || core->Size > bytes - offset) break;
+            if (core->Relationship == RelationProcessorCore) {
+                BYTE efficiency = core->Processor.EfficiencyClass;
+                if (efficiency > best) { best = efficiency; count = 0; }
+                if (efficiency == best) ++count;
+            }
+            offset += core->Size;
+        }
+    }
+    free(info);
+    return count ? count : 1;
 }
 
 uint64_t hmje_compiler_available_memory(void) {

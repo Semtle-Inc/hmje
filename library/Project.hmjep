@@ -16,53 +16,58 @@
             "Sources/표준호스트/common"과,
             "Sources/표준호스트/process"와,
             "Sources/표준호스트/posix"와,
+            "Sources/표준호스트/hosted"와,
             "Sources/표준호스트/darwin"와,
-            "Sources/표준호스트/nfc"와,
             "Sources/표준호스트/resource"이고,
         제외 원본 파일은
             "resource_embedded.hmje"와,
-            "string_nfc_embedded.hmje"이다.
+            "platform_primitives_embedded.hmje"와,
+            "platform_socket_embedded.hmje"이다.
     iOS 설정의
         원본 경로는
             "Sources/표준호스트/common"과,
             "Sources/표준호스트/posix"와,
+            "Sources/표준호스트/hosted"와,
             "Sources/표준호스트/darwin"와,
-            "Sources/표준호스트/nfc"와,
             "Sources/표준호스트/resource"이고,
         제외 원본 파일은
             "resource_embedded.hmje"와,
-            "string_nfc_embedded.hmje"이다.
+            "platform_primitives_embedded.hmje"와,
+            "platform_socket_embedded.hmje"이다.
     Linux 설정의
         원본 경로는
             "Sources/표준호스트/common"과,
             "Sources/표준호스트/process"와,
             "Sources/표준호스트/posix"와,
+            "Sources/표준호스트/hosted"와,
             "Sources/표준호스트/linux"와,
-            "Sources/표준호스트/nfc"와,
             "Sources/표준호스트/resource"이고,
         제외 원본 파일은
             "resource_embedded.hmje"와,
-            "string_nfc_embedded.hmje"이다.
+            "platform_primitives_embedded.hmje"와,
+            "platform_socket_embedded.hmje"이다.
     Android 설정의
         원본 경로는
             "Sources/표준호스트/common"과,
             "Sources/표준호스트/posix"와,
+            "Sources/표준호스트/hosted"와,
             "Sources/표준호스트/android"와,
-            "Sources/표준호스트/nfc"와,
             "Sources/표준호스트/resource"이고,
         제외 원본 파일은
             "resource_embedded.hmje"와,
-            "string_nfc_embedded.hmje"이다.
+            "platform_primitives_embedded.hmje"와,
+            "platform_socket_embedded.hmje"이다.
     Windows 설정의
         원본 경로는
             "Sources/표준호스트/common"과,
             "Sources/표준호스트/process"와,
             "Sources/표준호스트/windows"와,
-            "Sources/표준호스트/nfc"와,
+            "Sources/표준호스트/hosted"와,
             "Sources/표준호스트/resource"이고,
         제외 원본 파일은
             "resource_embedded.hmje"와,
-            "string_nfc_embedded.hmje"이다.
+            "platform_primitives_embedded.hmje"와,
+            "platform_socket_embedded.hmje"이다.
     semtleOS 설정의
         원본 경로는
             "Sources/표준호스트/common"과,
@@ -175,3 +180,26 @@
 
 라이브러리 Backend의
     내보내는 모듈은 Backend이다.
+
+# 제품 조정기가 역할별로 읽는 호스트 구현. ABI별 플래그·링크 방식은 조정기가 소유하고,
+# 파일 선택은 라이브러리가 소유한다. 단일 파일 빌드도 같은 선언을 읽는다.
+외부 구현 HostedSyscall의
+    원본 경로는 "../platforms/tools/targets"이고,
+    원본 파일은 "posix_host_shim.c"이다.
+외부 구현 HostedAsync의
+    원본 경로는 "../platforms/tools/targets"이고,
+    원본 파일은 "async_host_runtime.c"이다.
+외부 구현 HostedDarwinWindow의
+    원본 경로는 "../platforms/tools/targets"이고,
+    원본 파일은
+        "posix_host_window.m"와,
+        "posix_host_text_input.m"이다.
+외부 구현 HostedLinuxWindow의
+    원본 경로는 "../platforms/tools/targets"이고,
+    원본 파일은 "posix_host_x11.c"이다.
+외부 구현 HostedHeadless의
+    원본 경로는 "../platforms/tools/targets"이고,
+    원본 파일은 "posix_host_headless.c"이다.
+외부 구현 HostedDarwinUUID의
+    원본 경로는 "../platforms/tools/targets"이고,
+    원본 파일은 "macho_uuid_normalize.c"이다.

@@ -483,7 +483,7 @@ static void legacy_composition_push(NSString *string, NSUInteger caretUTF16) {
 }
 
 static void legacy_key_push(u64 scanCode, BOOL pressed) {
-    u64 event = (HMJE_INPUT_KIND_KEY << HMJE_INPUT_KIND_SHIFT) | (scanCode & 255ULL);
+    u64 event = (HMJE_INPUT_KIND_KEY << HMJE_INPUT_KIND_SHIFT) | (scanCode & 255ULL) | (1ULL << 22) | (1ULL << 23);
     if (pressed) event |= HMJE_INPUT_PRESSED_FLAG;
     legacy_input_push(event);
 }
@@ -507,8 +507,8 @@ static void legacy_key_push(u64 scanCode, BOOL pressed) {
         UIKey *key = press.key;
         if (key != nil && key.keyCode == UIKeyboardHIDUsageKeyboardReturnOrEnter &&
             (key.modifierFlags & UIKeyModifierShift) && !self.composing && self.markedTextRange == nil) {
-            legacy_input_push(251ULL | 256ULL | (1ULL << 16));
-            legacy_input_push(251ULL | (1ULL << 16));
+            legacy_input_push(28ULL | (1ULL << 22) | (1ULL << 23) | 256ULL | (1ULL << 16));
+            legacy_input_push(28ULL | (1ULL << 22) | (1ULL << 23) | (1ULL << 16));
             return;
         }
     }
@@ -630,8 +630,8 @@ static void legacy_key_push(u64 scanCode, BOOL pressed) {
         graphemeCount += 1;
     }];
     for (NSUInteger index = 0; index < graphemeCount; index++) {
-        legacy_key_push(51ULL, YES);
-        legacy_key_push(51ULL, NO);
+        legacy_key_push(14ULL, YES);
+        legacy_key_push(14ULL, NO);
     }
     legacy_text_push_string([after substringFromIndex:prefix]);
     self.lastCommittedText = [after copy];
@@ -645,12 +645,12 @@ static void legacy_key_push(u64 scanCode, BOOL pressed) {
         if (self.composing || textView.markedTextRange != nil) {
             [textView unmarkText];
             [self textViewDidChange:textView];
-            legacy_input_push(251ULL | 256ULL | (1ULL << 21));
-            legacy_key_push(251ULL, NO);
+            legacy_input_push(28ULL | (1ULL << 22) | (1ULL << 23) | 256ULL | (1ULL << 21));
+            legacy_key_push(28ULL, NO);
             return NO;
         }
-        legacy_key_push(251ULL, YES);
-        legacy_key_push(251ULL, NO);
+        legacy_key_push(28ULL, YES);
+        legacy_key_push(28ULL, NO);
         return NO;
     }
     /* Do not forward replacementText here. During Korean composition UIKit
@@ -697,8 +697,8 @@ static void legacy_key_push(u64 scanCode, BOOL pressed) {
     /* 프록시는 포커스를 얻을 때 빈 문서에서 시작한다. HMJE 필드에 기존 값이
      * 있어도 빈 프록시의 backspace를 잃지 않도록 명시적으로 전달한다. */
     if (self.text.length == 0) {
-        legacy_key_push(51ULL, YES);
-        legacy_key_push(51ULL, NO);
+        legacy_key_push(14ULL, YES);
+        legacy_key_push(14ULL, NO);
         return;
     }
     [super deleteBackward];
@@ -756,6 +756,8 @@ static void legacy_primary_emit(void *context, uint32_t event, uint64_t x, uint6
  * 미리 바꿔놓는다(lower_llvm.py는 안 건드림) — 그래서 이 프로세스의 진짜 main()과
  * 심볼이 충돌하지 않는다. */
 extern int hmje_app_main(void);
+/* G6 UI identity is optional compiler-generated HMJE runtime policy. */
+void (*__hmje_external_ui_start)(void);
 
 /* ---- 표면 재구성: scene 연결 시점의 screen.bounds 스냅샷은 기기 회전·실기기
  * 세로/가로 불일치에서 실제 뷰 크기와 어긋난다(터치는 뷰 좌표 × 배율, 프레임버퍼는
@@ -1566,6 +1568,7 @@ i64 hmje_posix_text_input_control2(i64 version, i64 client, i64 flags) {
 }
 
 i64 hmje_posix_ui_clipboard(i64 operation, i64 address, i64 length) {
+    if (operation == 2) return 3;
     __block i64 result = -22;
     void (^apply)(void) = ^{
         UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
@@ -1652,6 +1655,7 @@ i64 hmje_posix_open_resource_file(const char *name, size_t name_len) {
 
 static void *hmje_thread_entry(void *arg) {
     (void)arg;
+    if (__hmje_external_ui_start) __hmje_external_ui_start();
     hmje_app_main();
     return NULL;
 }
@@ -1691,14 +1695,14 @@ int main(int argc, char *argv[]) {
     pthread_attr_t attr;
     int status = pthread_attr_init(&attr);
     if (status != 0) {
-        fprintf(stderr, "HMJE app thread attributes failed: %s (%d)\n", strerror(status), status);
+        fprintf(stderr, "앱 스레드 속성을 설정하지 못했습니다: %s (%d)\n", strerror(status), status);
         return EXIT_FAILURE;
     }
     status = pthread_attr_set_qos_class_np(&attr, QOS_CLASS_USER_INTERACTIVE, 0);
     if (status == 0) status = pthread_create(&thread, &attr, hmje_thread_entry, NULL);
     pthread_attr_destroy(&attr);
     if (status != 0) {
-        fprintf(stderr, "HMJE app thread creation failed: %s (%d)\n", strerror(status), status);
+        fprintf(stderr, "앱 스레드를 만들지 못했습니다: %s (%d)\n", strerror(status), status);
         return EXIT_FAILURE;
     }
     pthread_detach(thread);
@@ -1740,4 +1744,11 @@ i64 hmje_posix_ui_window(i64 operation, i64 argument1, i64 argument2) {
     if ([NSThread isMainThread]) readState();
     else dispatch_sync(dispatch_get_main_queue(), readState);
     return result;
+}
+
+/* Gesture record v1: this backend does not yet publish neutral gestures. */
+int64_t hmje_plat_gesture_supported(void) { return 0; }
+int64_t hmje_plat_gesture_poll(void *out, uint64_t length) {
+    (void)out; (void)length;
+    return -38;
 }

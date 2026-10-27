@@ -1,3 +1,4 @@
+# library/contract/계약표.tsv에서 생성. 직접 수정하지 않는다.
 # 운영체제 서비스의 공개 계약 상수: 입력 이벤트, 편집 명령, 프레임버퍼, GPU 명령·장치,
 # 객체 저장소·관계, provenance, 부트 모듈, 오디오 입력, 스케줄러 진단. 커널(semtleOS)과
 # hosted shim이 같은 값을 구현한다. 자유 실행 커널 대상은 컴파일러가 이 파일을 직접 싣는다.
@@ -154,6 +155,8 @@
 공개 전역 상수 FRAMEBUFFER_FORMAT_XBGR8888는 2이고, 자연수이다.
 공개 전역 상수 FRAMEBUFFER_FLAG_PRESENT는 1이고, 자연수이다.
 공개 전역 상수 INPUT_EVENT_SCANCODE_MASK는 255이고, 자연수이다.
+공개 전역 상수 INPUT_EVENT_KEY_NATIVE_TEXT_FLAG는 4194304이고, 자연수이다.
+공개 전역 상수 INPUT_EVENT_KEY_MOD_PRIMARY_KNOWN_FLAG는 8388608이고, 자연수이다.
 공개 전역 상수 INPUT_EVENT_PRESSED_FLAG는 256이고, 자연수이다.
 공개 전역 상수 INPUT_EVENT_KIND_SHIFT는 56이고, 자연수이다.
 공개 전역 상수 INPUT_EVENT_KIND_MASK는 255이고, 자연수이다.
@@ -255,9 +258,9 @@
 # SYS_UI_WINDOW의 a1 연산.
 # QUERY: 창 기능 비트(WINDOW_CAPABILITY_*). 창이 없는 플랫폼은 -38.
 공개 전역 상수 UI_WINDOW_OP_QUERY는 0이고, 자연수이다.
-# OPEN(a2=설명 주소, a3=설명 길이): 새 창과 그 창의 흐름을 만든다. 흐름은 설명의
-# 진입 함수(주소를 받아 주소를 반환하는 C 호출 규약 함수)를 인자와 함께 곧장
-# 부르고, 진입 함수가 STARTED를 부르면 OPEN이 돌아온다. 반환: 창 ID(>0) 또는 음수 errno.
+# OPEN(a2=설명 주소, a3=설명 길이): 새 창과 코루틴 프레임을 만든다. QUERY로
+# 실행기 callback을 등록하고 WINDOW_FLAG_COROUTINE을 지정해야 한다. 진입 factory를
+# 부르고 첫 poll에서 STARTED에 도달해야 성공한다. 반환: 창 ID(>0) 또는 음수 errno.
 공개 전역 상수 UI_WINDOW_OP_OPEN은 1이고, 자연수이다.
 # CLOSE(a2=창 ID, 0이면 현재 창): 창을 바로 숨기고 그 창 큐에 EVENT_CLOSE를 넣는다.
 공개 전역 상수 UI_WINDOW_OP_CLOSE는 2이고, 자연수이다.
@@ -269,8 +272,9 @@
 공개 전역 상수 UI_WINDOW_OP_COUNT는 5이고, 자연수이다.
 # ACTIVATE(a2=창 ID): 창을 앞으로 가져와 키 창으로 만든다.
 공개 전역 상수 UI_WINDOW_OP_ACTIVATE는 6이고, 자연수이다.
-# FINISH: 현재 창의 루프가 끝났다. 네이티브 창을 없앤다. 새 흐름이면 돌아오지 않는다.
-# 주 흐름이면 다른 창이 모두 닫힐 때까지 다른 흐름을 돌리다가 RUN과 같은 결과를 낸다.
+# FINISH: 현재 창의 루프가 끝났다. 자식은 돌아와 정상적으로 프레임을 끝내야 한다.
+# 코어는 완료 poll 뒤 frame과 네이티브 자원을 해제한다. 주 흐름은 남은 창을 돌리고
+# RUN과 같은 결과를 낸다.
 공개 전역 상수 UI_WINDOW_OP_FINISH는 7이고, 자연수이다.
 # RUN: 주 흐름에서 창 흐름들을 돌린다. 창이 모두 닫히면 정책·종료 요청에 따라
 # WINDOW_RUN_QUIT을, 계속 실행 정책에서 Dock 다시 열기가 오면 WINDOW_RUN_REOPEN을 낸다.
@@ -279,14 +283,13 @@
 공개 전역 상수 UI_WINDOW_OP_QUIT_CANCEL은 9이고, 자연수이다.
 # QUIT: 앱 종료를 요청한다(⌘Q와 같다). 모든 창에 QUIT_FLAG 닫기 요청이 간다.
 공개 전역 상수 UI_WINDOW_OP_QUIT는 10이고, 자연수이다.
-# WAIT(a2=밀리초): SYS_SLEEP_MS와 같은 깨움 비트를 돌려주는 유휴 대기. 기다리는 동안
-# 다른 창의 흐름이 돌 수 있는 유일한 대기다(SYS_SLEEP_MS는 흐름을 바꾸지 않는다 —
-# 앱 코드의 막는 대기가 다른 창의 프레임을 끼워 넣지 않게). 호출자는 창마다 따로인
-# 전역 상태를 앞뒤로 저장·복원한다(HmjeUI ui_window_context.hmje).
+# WAIT(a2=밀리초, a3=비동기 완료 토큰): 자식은 토큰과 기한을 등록하고 코루틴을
+# 중단한다. 주 흐름은 OS 사건과 준비된 창을 돌린다. 완료 값은 SYS_SLEEP_MS의 깨움
+# 비트와 같다. SYS_SLEEP_MS는 창을 재개하지 않는다. 창별 전역 상태는 호출자가
+# 앞뒤로 저장·복원한다(HmjeUI ui_window_context.hmje).
 공개 전역 상수 UI_WINDOW_OP_WAIT는 11이고, 자연수이다.
-# STARTED: 새 흐름이 OPEN에서 받은 진입 값을 자기 스택으로 옮겼다. OPEN은 새 흐름으로
-# 곧장 넘어가 진입 함수를 부르고, 새 흐름이 STARTED를 부르면 여는 쪽의 OPEN이 돌아온다.
-# 그 뒤 새 흐름은 여는 쪽이 다음에 기다릴 때 이어서 돈다.
+# STARTED(a3=비동기 완료 토큰): OPEN의 진입 값을 프레임에 보관한 뒤 토큰을 등록하고
+# 중단한다. OPEN이 돌아온 뒤 다음 코어 방문에서 완료되어 새 창이 이어서 돈다.
 공개 전역 상수 UI_WINDOW_OP_STARTED는 12이고, 자연수이다.
 # SET_TITLE(a2=창 ID, a3=문자열 주소·길이 자연수64 두 칸의 주소).
 공개 전역 상수 UI_WINDOW_OP_SET_TITLE은 13이고, 자연수이다.
@@ -305,6 +308,7 @@
 공개 전역 상수 UI_WINDOW_OP_WINDOW_STATE는 21이고, 자연수이다.
 
 공개 전역 상수 WINDOW_CAPABILITY_MULTIPLE은 1이고, 자연수이다.
+공개 전역 상수 WINDOW_CAPABILITY_COROUTINES는 32이고, 자연수이다.
 공개 전역 상수 WINDOW_CAPABILITY_KEEP_RUNNING_DEFAULT는 2이고, 자연수이다.
 # QUERY 결과의 상태 비트: 앱 종료(⌘Q·UI_WINDOW_OP_QUIT)가 진행 중이다.
 공개 전역 상수 WINDOW_STATE_QUITTING은 4이고, 자연수이다.
@@ -320,6 +324,14 @@
 # X·Y는 플래그 WINDOW_FLAG_POSITION이 있을 때만 쓴다(없으면 플랫폼이 정한다).
 공개 전역 상수 WINDOW_DESCRIPTOR_SIZE는 80이고, 자연수이다.
 공개 전역 상수 WINDOW_FLAG_POSITION은 1이고, 자연수이다.
+# 새 OPEN 진입은 주소 하나를 받아 LLVM coroutine frame을 만드는 함수다.
+# QUERY의 b에 magic/version/poll/destroy/complete/wake의 u64 6칸을 먼저 등록한다.
+# 네 callback은 (정수,정수)->정수 C ABI이며 poll/destroy의 첫 인자는 frame,
+# complete는 token과 결과(음수이면 실패 코드)다. 주소는 호스트 문맥으로 복사한다.
+공개 전역 상수 WINDOW_FLAG_COROUTINE은 2이고, 자연수이다.
+공개 전역 상수 WINDOW_COROUTINE_RUNTIME_MAGIC은 0x484d5743이고, 자연수이다.
+공개 전역 상수 WINDOW_COROUTINE_RUNTIME_VERSION은 1이고, 자연수이다.
+공개 전역 상수 WINDOW_COROUTINE_RUNTIME_SIZE는 48이고, 자연수이다.
 
 공개 전역 상수 BOOT_MODULE_STAT_SIZE는 16이고, 자연수이다.
 공개 전역 상수 BOOT_MODULE_STAT_ADDRESS_OFFSET는 0이고, 자연수이다.
@@ -609,3 +621,72 @@
 # 커널 진단 서비스(진단.hmje)의 인자.
 공개 전역 상수 DEBUG_USER_COPY_TO는 1이고, 자연수이다.
 공개 전역 상수 DEBUG_USER_COPY_FROM는 2이고, 자연수이다.
+
+공개 전역 상수 UI_WINDOW_OP_APP_NAP_BEGIN은 19이고, 자연수이다.
+공개 전역 상수 UI_WINDOW_OP_APP_NAP_END는 20이고, 자연수이다.
+
+공개 전역 상수 HMJE_GESTURE_RECORD_SIZE는 128이고, 자연수이다.
+
+공개 전역 상수 HMJE_GESTURE_RECORD_VERSION는 1이고, 자연수이다.
+
+공개 전역 상수 HMJE_GESTURE_MAGNIFY는 1이고, 자연수이다.
+
+공개 전역 상수 HMJE_GESTURE_ROTATE는 2이고, 자연수이다.
+
+공개 전역 상수 HMJE_GESTURE_PAN는 3이고, 자연수이다.
+
+공개 전역 상수 HMJE_GESTURE_SMART_ZOOM는 4이고, 자연수이다.
+
+공개 전역 상수 HMJE_GESTURE_SWIPE는 5이고, 자연수이다.
+
+공개 전역 상수 HMJE_GESTURE_PRESSURE는 6이고, 자연수이다.
+
+공개 전역 상수 HMJE_GESTURE_BEGAN는 1이고, 자연수이다.
+
+공개 전역 상수 HMJE_GESTURE_CHANGED는 2이고, 자연수이다.
+
+공개 전역 상수 HMJE_GESTURE_ENDED는 4이고, 자연수이다.
+
+공개 전역 상수 HMJE_GESTURE_CANCELLED는 8이고, 자연수이다.
+
+공개 전역 상수 HMJE_GESTURE_MAY_BEGIN는 16이고, 자연수이다.
+
+공개 전역 상수 HMJE_GESTURE_STATIONARY는 32이고, 자연수이다.
+
+공개 전역 상수 HMJE_GESTURE_PRECISE는 1이고, 자연수이다.
+
+공개 전역 상수 HMJE_GESTURE_INVERTED는 2이고, 자연수이다.
+
+공개 전역 상수 HMJE_GESTURE_CAPABILITIES는 63이고, 자연수이다.
+
+공개 전역 상수 WINDOW_CONTRACT_VERSION는 2이고, 자연수이다.
+
+공개 전역 상수 UI_WINDOW_OP_CONTRACT_VERSION는 22이고, 자연수이다.
+
+공개 전역 상수 UI_WINDOW_OP_CLOSE_REASON는 23이고, 자연수이다.
+
+공개 전역 상수 WINDOW_CAPABILITY_CLOSE_REASON는 16이고, 자연수이다.
+
+공개 전역 상수 WINDOW_QUERY_CLOSE_REASON_EVENTS는 2이고, 자연수이다.
+
+공개 전역 상수 INPUT_WINDOW_CLOSE_REASON_SHIFT는 16이고, 자연수이다.
+
+공개 전역 상수 INPUT_WINDOW_CLOSE_REASON_MASK는 7이고, 자연수이다.
+
+공개 전역 상수 WINDOW_CLOSE_REASON_UNKNOWN는 0이고, 자연수이다.
+
+공개 전역 상수 WINDOW_CLOSE_REASON_KEY는 1이고, 자연수이다.
+
+공개 전역 상수 WINDOW_CLOSE_REASON_BUTTON는 2이고, 자연수이다.
+
+공개 전역 상수 WINDOW_CLOSE_REASON_QUIT는 3이고, 자연수이다.
+
+공개 전역 상수 WINDOW_CLOSE_REASON_WINDOW는 4이고, 자연수이다.
+
+공개 전역 상수 INPUT_EDIT_KEY_SHIFT는 32이고, 자연수이다.
+
+공개 전역 상수 INPUT_EDIT_KEY_MASK는 255이고, 자연수이다.
+
+공개 전역 상수 FRAMEBUFFER_INFO_SCALE_FIXED_OFFSET는 88이고, 자연수이다.
+
+공개 전역 상수 FRAMEBUFFER_INFO_SIZE_V4는 96이고, 자연수이다.

@@ -67,6 +67,8 @@ typedef unsigned long long u64;
 /* hmje가 방출한 진입점. tools/targets/android.py가 LLVM IR 텍스트에서 @main →
  * @hmje_app_main 으로 링크 전에 미리 바꿔둔다(lower_llvm.py는 안 건드림). */
 extern int hmje_app_main(void);
+/* G6 UI identity is optional compiler-generated HMJE runtime policy. */
+void (*__hmje_external_ui_start)(void);
 
 /* The render thread owns g_window. Java publishes an independently retained
  * window and only surfaceChanged marks it ready for drawing. */
@@ -156,7 +158,7 @@ static void legacy_text_push_codepoint(u64 codepoint) {
 }
 
 static void legacy_key_push(u64 scan_code, int pressed) {
-    u64 event = (HMJE_INPUT_KIND_KEY << HMJE_INPUT_KIND_SHIFT) | (scan_code & 0x000f00ffULL);
+    u64 event = (HMJE_INPUT_KIND_KEY << HMJE_INPUT_KIND_SHIFT) | (scan_code & 0x003f00ffULL) | (1ULL << 22) | (1ULL << 23);
     if (pressed) event |= HMJE_INPUT_PRESSED_FLAG;
     legacy_input_push(event);
 }
@@ -811,6 +813,7 @@ i64 hmje_android_audio_permission_bridge(i64 action) {
 static void *hmje_thread_entry(void *arg) {
     (void)arg;
     LOGI("hmje thread starting hmje_app_main()");
+    if (__hmje_external_ui_start) __hmje_external_ui_start();
     hmje_app_main();
     return NULL;
 }
@@ -1285,3 +1288,9 @@ i64 hmje_android_system_theme(void) {
     if (attached) (*g_java_vm)->DetachCurrentThread(g_java_vm);
     return result;
 }
+
+#include "android_clipboard.inc"
+
+#include "android_app_url.inc"
+
+int32_t hmje_android_process_is_app(void) { return 1; }

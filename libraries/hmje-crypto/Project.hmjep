@@ -33,8 +33,9 @@
         원본 파일은
             "kdf.c"와,
             "crypto_common.c"와,
-            "crypto_unsupported.c"와,
-            "random_linux.c"이다.
+            "crypto_linux.c"와,
+            "random_linux.c"이고,
+        시스템 라이브러리는 crypto이다.
     Windows 설정의
         원본 파일은
             "kdf.c"와,

@@ -24,6 +24,15 @@ typedef struct {
 } hmje_glyph_cache;
 typedef void (*hmje_glyph_cache_release)(unsigned slot);
 
+#ifdef HMJE_GLYPH_CACHE_HMJE
+#include "gpu_encoder_policy.h"
+#define hmje_glyph_cache_drop(c,s,r) hmje_policy_gpu_drop((uint64_t)(uintptr_t)(c), (s), (uint64_t)(uintptr_t)(r))
+#define hmje_glyph_cache_clear(c,r) hmje_policy_gpu_clear((uint64_t)(uintptr_t)(c), (uint64_t)(uintptr_t)(r))
+#define hmje_glyph_cache_get(c,p,w,h,b,r) hmje_policy_gpu_get((uint64_t)(uintptr_t)(c), (uint64_t)(uintptr_t)(p), (w), (h), (b), (uint64_t)(uintptr_t)(r))
+_Static_assert(sizeof(hmje_glyph_cache_entry) == 40, "HMJE glyph entry ABI");
+_Static_assert(offsetof(hmje_glyph_cache, clock) == 40960, "HMJE glyph clock ABI");
+_Static_assert(offsetof(hmje_glyph_cache, bytes) == 40968, "HMJE glyph bytes ABI");
+#else
 static inline void hmje_glyph_cache_drop(hmje_glyph_cache *cache, unsigned slot,
                                   hmje_glyph_cache_release release) {
     hmje_glyph_cache_entry *entry = &cache->entries[slot];
@@ -113,4 +122,5 @@ static inline int hmje_glyph_cache_get(hmje_glyph_cache *cache,
     cache->bytes += length;
     return (int)victim;
 }
+#endif
 #endif

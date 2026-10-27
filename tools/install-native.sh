@@ -62,7 +62,10 @@ else
 fi
 # Internal DB sources are maintained in-tree but only the internal profile ships them.
 if grep -q '^# profile	public$' "$STAGING/platform-libraries/index.tsv"; then
-    rm -rf "$STAGING/library/Internal"
+    rm -rf "$STAGING/library/Internal" "$STAGING/platforms/tests"
+    # 공개용 소스는 내보내기 정책에서 준비하고, 설치 시에는 완성된 payload를 검사한다.
+    cp "$ROOT/SQLITE-NOTICE.txt" "$STAGING/"
+
 fi
 cp "$ROOT/platform-libraries.lock" "$STAGING/"
 # An internal install (index.tsv `# profile internal`) also records the private lock; a
@@ -71,6 +74,9 @@ if grep -q '^# profile	internal$' "$STAGING/platform-libraries/index.tsv" && [ -
     cp "$ROOT/platform-libraries.internal.lock" "$STAGING/"
 fi
 # Installed library sources are reference material, not a place to edit.
+if grep -q '^# profile	public$' "$STAGING/platform-libraries/index.tsv"; then
+    sh "$ROOT/tools/prepare-public-payload.sh" "$STAGING"
+fi
 find "$STAGING/platform-libraries" -type f -exec chmod a-w {} +
 cp "$ROOT/compiler/runtime/host_app.c" "$ROOT/compiler/runtime/host_app_windows.c" \
    "$ROOT/compiler/runtime/host_scratch_os.c" "$ROOT/compiler/runtime/host_directory_windows.c" \
@@ -85,6 +91,7 @@ cp "$ROOT/compiler/runtime/host_paths.h" "$ROOT/compiler/runtime/host_paths_wind
    "$ROOT/compiler/runtime/windows_host_path.h" \
    "$STAGING/compiler/runtime/"
 cp "$ROOT/compiler/Sources/준비/기본동적배열.hmje" "$STAGING/compiler/Sources/준비/"
+cp "$ROOT/compiler/global-state-registry.json" "$STAGING/compiler/"
 if [ -f "$ROOT/SOURCE-REVISION" ]; then
     cp "$ROOT/SOURCE-REVISION" "$STAGING/"
 elif [ -f "$NATIVE/SOURCE-REVISION" ]; then
@@ -98,6 +105,9 @@ if command -v shasum >/dev/null 2>&1; then
     (cd "$STAGING/libexec/bin" && shasum -a 256 ./*) > "$STAGING/NATIVE-SHA256"
 else
     (cd "$STAGING/libexec/bin" && sha256sum ./*) > "$STAGING/NATIVE-SHA256"
+fi
+if grep -q '^# profile	public$' "$STAGING/platform-libraries/index.tsv"; then
+    sh "$ROOT/tools/public-package-gate.sh" "$STAGING"
 fi
 mv "$STAGING" "$PAYLOAD"
 STAGING=

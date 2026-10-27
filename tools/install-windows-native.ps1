@@ -1,4 +1,4 @@
-param(
+﻿param(
     # Versioned installation prefix. Default: %LOCALAPPDATA%\hmje\toolchains\<source revision>.
     [string]$Prefix,
     [Parameter(Mandatory = $true)][string]$NativeBinDirectory,
@@ -13,17 +13,20 @@ $ErrorActionPreference = 'Stop'
 # Windows PowerShell 5.1 cmdlets stop at MAX_PATH (260) unless the machine enables long
 # paths; vendored platform libraries go deeper (Android maven trees) under a long
 # %LOCALAPPDATA%. robocopy and `rd \\?\` handle long paths without that setting.
-function CopyTree([string]$From, [string]$To) {
+function CopyTree([string]$From, [string]$To, [string[]]$ExcludeDirectories = @()) {
     $From = $From.Replace('/', '\'); $To = $To.Replace('/', '\')
-    & robocopy.exe $From $To /E /COPY:DAT /DCOPY:T /R:1 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null
-    if ($LASTEXITCODE -ge 8) { throw "copy failed ($LASTEXITCODE): $From -> $To" }
+    $robocopyArguments = @($From, $To, '/E', '/COPY:DAT', '/DCOPY:T', '/R:1', '/W:1', '/NFL', '/NDL', '/NJH', '/NJS', '/NP')
+    # 경로 길이를 줄이려고 설치본에 필요 없는 폴더(시험 등)는 이름으로 뺀다.
+    if ($ExcludeDirectories.Count) { $robocopyArguments += @('/XD') + $ExcludeDirectories }
+    & robocopy.exe @robocopyArguments | Out-Null
+    if ($LASTEXITCODE -ge 8) { throw "복사에 실패했습니다($LASTEXITCODE): $From -> $To" }
     $global:LASTEXITCODE = 0
 }
 function RemoveTree([string]$Path) {
     $Path = [IO.Path]::GetFullPath($Path).Replace('/', '\')
     if (Test-Path -LiteralPath $Path) {
         & cmd.exe /d /c "attrib -r `"\\?\$Path\*`" /s /d >nul 2>&1 & rd /s /q `"\\?\$Path`""
-        if (Test-Path -LiteralPath $Path) { throw "could not remove $Path" }
+        if (Test-Path -LiteralPath $Path) { throw "폴더를 지우지 못했습니다: $Path" }
     }
 }
 $source = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
@@ -32,23 +35,28 @@ $required = @('frontend.exe', 'backend.exe', 'product-coordinator.exe',
               'project-coordinator.exe', 'hmjec.exe')
 foreach ($file in $required) {
     if (!(Test-Path -LiteralPath (Join-Path $native $file) -PathType Leaf)) {
-        throw "Missing native binary: $file"
+        throw "네이티브 실행 파일이 없습니다: $file"
     }
 }
 $revisionFile = Join-Path $source 'SOURCE-REVISION'
 $revisionText = if (Test-Path -LiteralPath $revisionFile) {
     (Get-Content -LiteralPath $revisionFile -TotalCount 1).Trim()
 } else {
-    $described = & git -C $source describe --always --dirty 2>$null
+    # git이 없거나 저장소가 아니면(공유 폴더의 워크트리 등) 'source'로 둔다. Windows PowerShell 5.1은
+    # $ErrorActionPreference='Stop'에서 네이티브 stderr를 2>$null로 돌려도 종료 오류로 올리므로 잠시 푼다.
+    $described = $null
+    $savedPreference = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try { $described = & git -C $source describe --always --dirty 2>$null } catch { $described = $null } finally { $ErrorActionPreference = $savedPreference }
     if ($LASTEXITCODE -eq 0 -and $described) { "$described".Trim() } else { 'source' }
 }
 if (!$Prefix) {
-    if (!$env:LOCALAPPDATA) { throw 'LOCALAPPDATA is not set; pass -Prefix' }
+    if (!$env:LOCALAPPDATA) { throw 'LOCALAPPDATA 환경변수가 없습니다. -Prefix로 설치 위치를 지정하세요' }
     $Prefix = Join-Path $env:LOCALAPPDATA "hmje\toolchains\$revisionText"
 }
 $prefixPath = [IO.Path]::GetFullPath($Prefix)
 $parent = Split-Path -Parent $prefixPath
-if (!$parent -or $parent -eq $prefixPath) { throw 'Choose a non-root installation prefix' }
+if (!$parent -or $parent -eq $prefixPath) { throw '루트가 아닌 설치 위치(-Prefix)를 고르세요' }
 $activate = Join-Path $source 'tools/windows/hmje-activate.ps1'
 if (Test-Path -LiteralPath $prefixPath) {
     # Re-running the same install (same native binaries) only re-activates it.
@@ -60,8 +68,8 @@ if (Test-Path -LiteralPath $prefixPath) {
         }
         $same = ((Get-Content -LiteralPath $existing) -join "`n") -eq ($expected -join "`n")
     }
-    if (!$same) { throw "Installation destination already exists with different binaries: $prefixPath" }
-    Write-Output "Already installed: $prefixPath"
+    if (!$same) { throw "설치 위치에 이미 다른 실행 파일의 설치본이 있습니다: $prefixPath" }
+    Write-Output "이미 설치돼 있습니다: $prefixPath"
     if (!$NoActivate) {
         & (Join-Path $prefixPath 'lib/hmje/bin/hmje-activate.ps1') -Prefix $prefixPath -NoPath:$NoPath
     }
@@ -79,6 +87,8 @@ try {
     New-Item -ItemType Directory -Force -Path (Join-Path $payload 'compiler/Sources') | Out-Null
     Copy-Item -LiteralPath (Join-Path $source 'bin/hmjec.ps1') -Destination (Join-Path $payload 'bin/hmjec.ps1')
     Copy-Item -LiteralPath (Join-Path $source 'bin/hmje-cache.ps1') -Destination (Join-Path $payload 'bin/hmje-cache.ps1')
+    # clang·MSVC·Windows SDK 사전 점검(hmjec.ps1과 설치 스크립트가 함께 쓴다).
+    Copy-Item -LiteralPath (Join-Path $source 'bin/hmje-prereq.ps1') -Destination (Join-Path $payload 'bin/hmje-prereq.ps1')
     Copy-Item -LiteralPath $activate -Destination (Join-Path $payload 'bin/hmje-activate.ps1')
     foreach ($file in $required) {
         $destination = if ($file -eq 'hmjec.exe') { Join-Path $payload 'bin/hmjec.exe' }
@@ -86,7 +96,8 @@ try {
         Copy-Item -LiteralPath (Join-Path $native $file) -Destination $destination
     }
     CopyTree (Join-Path $source 'library') (Join-Path $payload 'library')
-    CopyTree (Join-Path $source 'platforms') (Join-Path $payload 'platforms')
+    # platforms\tests는 개발용 시험이라 설치본에 싣지 않는다(ZIP 경로 길이 260자 한도를 아끼고 크기도 줄인다).
+    CopyTree (Join-Path $source 'platforms') (Join-Path $payload 'platforms') @('tests')
     foreach ($notice in @('LICENSE', 'LICENSE-RUNTIME', 'UNICODE-LICENSE.txt', 'THIRD_PARTY_NOTICES.md', 'SOURCES.md')) {
         $noticePath = Join-Path $source $notice
         if (Test-Path -LiteralPath $noticePath -PathType Leaf) {
@@ -103,6 +114,7 @@ try {
     }
     $indexLines = Get-Content -LiteralPath (Join-Path $payload 'platform-libraries/index.tsv') -Encoding UTF8
     if ($indexLines -contains "# profile`tpublic") {
+        Copy-Item -LiteralPath (Join-Path $source 'SQLITE-NOTICE.txt') -Destination $payload
         Remove-Item -LiteralPath (Join-Path $payload 'library/Internal') -Recurse -Force -ErrorAction SilentlyContinue
     }
     Copy-Item -LiteralPath (Join-Path $source 'platform-libraries.lock') -Destination (Join-Path $payload 'platform-libraries.lock')
@@ -128,16 +140,20 @@ try {
     New-Item -ItemType Directory -Force -Path (Join-Path $staging 'bin') | Out-Null
     @('@echo off', '"%~dp0..\lib\hmje\bin\hmjec.exe" %*', 'exit /b %ERRORLEVEL%') |
         Set-Content -LiteralPath (Join-Path $staging 'bin/hmjec.cmd') -Encoding Ascii
+    if ($indexLines -contains "# profile`tpublic") {
+        & (Join-Path $source 'tools/prepare-public-payload.ps1') -Directory $payload
+        & (Join-Path $source 'tools/public-package-gate.ps1') -Directory $payload
+    }
     Move-Item -LiteralPath $staging -Destination $prefixPath
-    Write-Output "Installed $prefixPath\bin\hmjec.cmd (Windows native toolchain)"
+    Write-Output "설치했습니다: $prefixPath\bin\hmjec.cmd (Windows 네이티브 툴체인)"
     if (!$NoActivate) {
         & (Join-Path $prefixPath 'lib/hmje/bin/hmje-activate.ps1') -Prefix $prefixPath -NoPath:$NoPath
     }
     # Warm this user's shared cache with every platform library (HMJE_INSTALL_WARM=0 skips).
-    # It needs LLVM clang and the MSVC/Windows SDK libraries (the same prerequisites as a build).
+    # LLVM clang과 MSVC/Windows SDK 라이브러리가 필요하다(빌드와 같은 사전 요구).
     if ($env:HMJE_INSTALL_WARM -ne '0') {
         & (Join-Path $prefixPath 'lib/hmje/bin/hmjec.exe') --warm-platform-libraries
-        if ($LASTEXITCODE -ne 0) { Write-Warning 'platform library warm-up failed; first builds will fill the cache instead' }
+        if ($LASTEXITCODE -ne 0) { Write-Warning '플랫폼 라이브러리 예열에 실패했습니다. 첫 빌드가 캐시를 채웁니다' }
     }
 } finally {
     RemoveTree $staging

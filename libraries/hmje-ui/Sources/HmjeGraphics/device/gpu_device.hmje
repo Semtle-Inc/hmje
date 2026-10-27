@@ -45,7 +45,8 @@
 
 프로젝트 내부 함수 GPU장치정보읽기는
     변수 요청은 [GPU_DEVICE_QUERY_SIZE, GPU_DEVICE_ABI_VERSION, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]이고, 자연수 13개의 고정배열이다.
-    상수 결과값은 GPU장치시스템호출(GPU_DEVICE_QUERY, 요청의 주소, GPU_DEVICE_QUERY_SIZE)이고, 정수이다.
+    위험 작업은
+        상수 결과값은 GPU장치시스템호출(GPU_DEVICE_QUERY, 요청의 주소, GPU_DEVICE_QUERY_SIZE)이고, 정수이다.
     GPU장치정보(
         결과: 결과값,
         백엔드: 요청[GPU_DEVICE_QUERY_BACKEND_OFFSET / 8],
@@ -62,7 +63,8 @@
 
 프로젝트 내부 함수 GPU장치capset정보읽기는 (번호: 자연수)를 받아
     변수 요청은 [GPU_DEVICE_CAPSET_INFO_SIZE, GPU_DEVICE_ABI_VERSION, 0, 번호, 0, 0, 0, 0]이고, 자연수 8개의 고정배열이다.
-    상수 결과값은 GPU장치시스템호출(GPU_DEVICE_CAPSET_INFO, 요청의 주소, GPU_DEVICE_CAPSET_INFO_SIZE)이고, 정수이다.
+    위험 작업은
+        상수 결과값은 GPU장치시스템호출(GPU_DEVICE_CAPSET_INFO, 요청의 주소, GPU_DEVICE_CAPSET_INFO_SIZE)이고, 정수이다.
     GPU장치capset정보(
         결과: 결과값,
         ID: 요청[GPU_DEVICE_CAPSET_INFO_ID_OFFSET / 8],
@@ -72,7 +74,8 @@
 
 프로젝트 내부 함수 GPU장치capset읽기는 (ID: 자연수, 버전: 자연수, 출력주소: 주소, 출력용량: 자연수)를 받아
     변수 요청은 [GPU_DEVICE_CAPSET_READ_SIZE, GPU_DEVICE_ABI_VERSION, 0, ID, 버전, 자연수(출력주소), 출력용량, 0]이고, 자연수 8개의 고정배열이다.
-    상수 결과값은 GPU장치시스템호출(GPU_DEVICE_CAPSET_READ, 요청의 주소, GPU_DEVICE_CAPSET_READ_SIZE)이고, 정수이다.
+    위험 작업은
+        상수 결과값은 GPU장치시스템호출(GPU_DEVICE_CAPSET_READ, 요청의 주소, GPU_DEVICE_CAPSET_READ_SIZE)이고, 정수이다.
     만약 결과값 != 0이면
         결과값을 정수로 반환한다.
     정수(요청[GPU_DEVICE_CAPSET_READ_OUT_SIZE_OFFSET / 8])를 정수로 반환한다.
@@ -82,7 +85,8 @@
     만약 표시권한이면
         플래그는 GPU_DEVICE_CONTEXT_PRESENT이다.
     변수 요청은 [GPU_DEVICE_CONTEXT_CREATE_SIZE, GPU_DEVICE_ABI_VERSION, 플래그, 0, 0, 0, 0]이고, 자연수 7개의 고정배열이다.
-    상수 결과값은 GPU장치시스템호출(GPU_DEVICE_CONTEXT_CREATE, 요청의 주소, GPU_DEVICE_CONTEXT_CREATE_SIZE)이고, 정수이다.
+    위험 작업은
+        상수 결과값은 GPU장치시스템호출(GPU_DEVICE_CONTEXT_CREATE, 요청의 주소, GPU_DEVICE_CONTEXT_CREATE_SIZE)이고, 정수이다.
     GPU장치문맥(
         결과: 결과값,
         핸들: 요청[GPU_DEVICE_CONTEXT_CREATE_HANDLE_OFFSET / 8],
@@ -93,40 +97,49 @@
 
 프로젝트 내부 함수 GPU장치문맥닫기는 (문맥핸들: 자연수)를 받아
     변수 요청은 [GPU_DEVICE_CONTEXT_DESTROY_SIZE, GPU_DEVICE_ABI_VERSION, 0, 문맥핸들]이고, 자연수 4개의 고정배열이다.
-    GPU장치시스템호출(GPU_DEVICE_CONTEXT_DESTROY, 요청의 주소, GPU_DEVICE_CONTEXT_DESTROY_SIZE)를 정수로 반환한다.
+    위험 작업은
+        GPU장치시스템호출(GPU_DEVICE_CONTEXT_DESTROY, 요청의 주소, GPU_DEVICE_CONTEXT_DESTROY_SIZE)를 정수로 반환한다.
 
 프로젝트 내부 함수 GPU장치버퍼만들기는 (문맥핸들: 자연수, 바이트수: 자연수, 사용법: 자연수)를 받아
     변수 요청은 [GPU_DEVICE_RESOURCE_CREATE_SIZE, GPU_DEVICE_ABI_VERSION, 0, 문맥핸들, GPU_DEVICE_RESOURCE_BUFFER, GPU_DEVICE_FORMAT_NONE, 0, 0, 바이트수, 사용법, 0, 0]이고, 자연수 12개의 고정배열이다.
-    상수 결과값은 GPU장치시스템호출(GPU_DEVICE_RESOURCE_CREATE, 요청의 주소, GPU_DEVICE_RESOURCE_CREATE_SIZE)이고, 정수이다.
+    위험 작업은
+        상수 결과값은 GPU장치시스템호출(GPU_DEVICE_RESOURCE_CREATE, 요청의 주소, GPU_DEVICE_RESOURCE_CREATE_SIZE)이고, 정수이다.
     GPU장치리소스(결과: 결과값, 핸들: 요청[GPU_DEVICE_RESOURCE_CREATE_HANDLE_OFFSET / 8], wireID: 요청[GPU_DEVICE_RESOURCE_CREATE_WIRE_ID_OFFSET / 8])를 GPU장치리소스로 반환한다.
 
 프로젝트 내부 함수 GPU장치이미지만들기는 (문맥핸들: 자연수, 너비: 자연수, 높이: 자연수, 형식: 자연수, 사용법: 자연수)를 받아
     변수 요청은 [GPU_DEVICE_RESOURCE_CREATE_SIZE, GPU_DEVICE_ABI_VERSION, 0, 문맥핸들, GPU_DEVICE_RESOURCE_IMAGE_2D, 형식, 너비, 높이, 0, 사용법, 0, 0]이고, 자연수 12개의 고정배열이다.
-    상수 결과값은 GPU장치시스템호출(GPU_DEVICE_RESOURCE_CREATE, 요청의 주소, GPU_DEVICE_RESOURCE_CREATE_SIZE)이고, 정수이다.
+    위험 작업은
+        상수 결과값은 GPU장치시스템호출(GPU_DEVICE_RESOURCE_CREATE, 요청의 주소, GPU_DEVICE_RESOURCE_CREATE_SIZE)이고, 정수이다.
     GPU장치리소스(결과: 결과값, 핸들: 요청[GPU_DEVICE_RESOURCE_CREATE_HANDLE_OFFSET / 8], wireID: 요청[GPU_DEVICE_RESOURCE_CREATE_WIRE_ID_OFFSET / 8])를 GPU장치리소스로 반환한다.
 
 프로젝트 내부 함수 GPU장치리소스닫기는 (문맥핸들: 자연수, 리소스핸들: 자연수)를 받아
     변수 요청은 [GPU_DEVICE_RESOURCE_DESTROY_SIZE, GPU_DEVICE_ABI_VERSION, 0, 문맥핸들, 리소스핸들]이고, 자연수 5개의 고정배열이다.
-    GPU장치시스템호출(GPU_DEVICE_RESOURCE_DESTROY, 요청의 주소, GPU_DEVICE_RESOURCE_DESTROY_SIZE)를 정수로 반환한다.
+    위험 작업은
+        GPU장치시스템호출(GPU_DEVICE_RESOURCE_DESTROY, 요청의 주소, GPU_DEVICE_RESOURCE_DESTROY_SIZE)를 정수로 반환한다.
 
 프로젝트 내부 함수 GPU장치버퍼쓰기는 (문맥핸들: 자연수, 리소스핸들: 자연수, 원본주소: 주소, 원본길이: 자연수, 대상오프셋: 자연수)를 받아
     변수 요청은 [GPU_DEVICE_RESOURCE_WRITE_SIZE, GPU_DEVICE_ABI_VERSION, 0, 문맥핸들, 리소스핸들, 자연수(원본주소), 원본길이, 0, 0, 0, 0, 0, 대상오프셋]이고, 자연수 13개의 고정배열이다.
-    GPU장치시스템호출(GPU_DEVICE_RESOURCE_WRITE, 요청의 주소, GPU_DEVICE_RESOURCE_WRITE_SIZE)를 정수로 반환한다.
+    위험 작업은
+        GPU장치시스템호출(GPU_DEVICE_RESOURCE_WRITE, 요청의 주소, GPU_DEVICE_RESOURCE_WRITE_SIZE)를 정수로 반환한다.
 
 프로젝트 내부 함수 GPU장치이미지쓰기는 (문맥핸들: 자연수, 리소스핸들: 자연수, 원본주소: 주소, 원본길이: 자연수, 원본피치: 자연수, x: 자연수, y: 자연수, 너비: 자연수, 높이: 자연수)를 받아
     변수 요청은 [GPU_DEVICE_RESOURCE_WRITE_SIZE, GPU_DEVICE_ABI_VERSION, 0, 문맥핸들, 리소스핸들, 자연수(원본주소), 원본길이, 원본피치, x, y, 너비, 높이, 0]이고, 자연수 13개의 고정배열이다.
-    GPU장치시스템호출(GPU_DEVICE_RESOURCE_WRITE, 요청의 주소, GPU_DEVICE_RESOURCE_WRITE_SIZE)를 정수로 반환한다.
+    위험 작업은
+        GPU장치시스템호출(GPU_DEVICE_RESOURCE_WRITE, 요청의 주소, GPU_DEVICE_RESOURCE_WRITE_SIZE)를 정수로 반환한다.
 
 프로젝트 내부 함수 GPU장치명령제출은 (문맥핸들: 자연수, 명령주소: 주소, 명령길이: 자연수, 핸들목록주소: 주소, 핸들개수: 자연수, 기다림값: 자연수)를 받아
     변수 요청은 [GPU_DEVICE_SUBMIT_SIZE, GPU_DEVICE_ABI_VERSION, 0, 문맥핸들, 자연수(명령주소), 명령길이, 자연수(핸들목록주소), 핸들개수, 기다림값, 0]이고, 자연수 10개의 고정배열이다.
-    상수 결과값은 GPU장치시스템호출(GPU_DEVICE_SUBMIT, 요청의 주소, GPU_DEVICE_SUBMIT_SIZE)이고, 정수이다.
+    위험 작업은
+        상수 결과값은 GPU장치시스템호출(GPU_DEVICE_SUBMIT, 요청의 주소, GPU_DEVICE_SUBMIT_SIZE)이고, 정수이다.
     GPU장치제출결과(결과: 결과값, 신호값: 요청[GPU_DEVICE_SUBMIT_SIGNAL_OFFSET / 8])를 GPU장치제출결과로 반환한다.
 
 프로젝트 내부 함수 GPU장치timeline기다리기는 (문맥핸들: 자연수, 값: 자연수, 절대마감밀리초: 자연수)를 받아
     변수 요청은 [GPU_DEVICE_WAIT_SIZE, GPU_DEVICE_ABI_VERSION, 0, 문맥핸들, 값, 절대마감밀리초, 0]이고, 자연수 7개의 고정배열이다.
-    상수 결과값은 GPU장치시스템호출(GPU_DEVICE_WAIT, 요청의 주소, GPU_DEVICE_WAIT_SIZE)이고, 정수이다.
+    위험 작업은
+        상수 결과값은 GPU장치시스템호출(GPU_DEVICE_WAIT, 요청의 주소, GPU_DEVICE_WAIT_SIZE)이고, 정수이다.
     GPU장치대기결과(결과: 결과값, 완료값: 요청[GPU_DEVICE_WAIT_COMPLETED_OFFSET / 8])를 GPU장치대기결과로 반환한다.
 
 프로젝트 내부 함수 GPU장치화면표시는 (문맥핸들: 자연수, 화면핸들: 자연수, 기다림값: 자연수, x: 자연수, y: 자연수, 너비: 자연수, 높이: 자연수)를 받아
     변수 요청은 [GPU_DEVICE_PRESENT_SIZE, GPU_DEVICE_ABI_VERSION, 0, 문맥핸들, 화면핸들, 기다림값, x, y, 너비, 높이]이고, 자연수 10개의 고정배열이다.
-    GPU장치시스템호출(GPU_DEVICE_PRESENT, 요청의 주소, GPU_DEVICE_PRESENT_SIZE)를 정수로 반환한다.
+    위험 작업은
+        GPU장치시스템호출(GPU_DEVICE_PRESENT, 요청의 주소, GPU_DEVICE_PRESENT_SIZE)를 정수로 반환한다.

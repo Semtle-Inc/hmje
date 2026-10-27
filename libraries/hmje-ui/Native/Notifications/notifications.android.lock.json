@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "roots": [
+    "net.semtle.hmje:ui-notifications:1.0"
+  ],
+  "artifacts": [
+    {
+      "id": "net.semtle.hmje:ui-notifications:1.0",
+      "type": "aar",
+      "path": "hmje-notifications.aar",
+      "sha256": "817bfad2c0f5e9059eb6439c9b3d52eb3e64c12eb1fcb5206ba747e37b7c8045",
+      "dependencies": []
+    }
+  ]
+}

@@ -12,6 +12,7 @@ HMJE의 제한 라이선스는 아래 제삼자 자료의 원래 권리를 변�
 | Pretendard 1.309 | `libraries/hmje-ui/assets/fonts/Pretendard-*` | SIL Open Font License 1.1 |
 | Unicode 17.0 줄바꿈·문자소 분리·이모지 속성 데이터 | `libraries/hmje-ui/assets/unicode/unicode-17.0-break.bin`, `libraries/hmje-ui/Sources/HmjeGraphics/graphics/emoji_properties.hmje` | [Unicode License v3](UNICODE-LICENSE.txt) |
 | SUITE 2.040 | `libraries/hmje-ui/assets/fonts/SUITE-*` | SIL Open Font License 1.1 |
+| Brotli 정적 사전(RFC 7932) | `libraries/hmje-ui/assets/fonts/brotli-rfc7932.bin` | MIT (`libraries/hmje-ui/assets/fonts/Brotli-LICENSE.txt`) |
 
 SQLite 저자는 코드를 퍼블릭 도메인으로 제공하며 상용·비상용 복제·수정·배포를
 허용합니다. 원본 파일의 고지는 보존했습니다. [SQLite 공식 고지](https://www.sqlite.org/copyright.html).

@@ -128,3 +128,5 @@ done_folder:
     CoUninitialize();
     return status;
 }
+
+#include "file_dialog_async_stub.c"
