@@ -152,8 +152,24 @@ static wchar_t *hmje_child_path(const wchar_t *directory, const wchar_t *name) {
     return path;
 }
 
+/* The first entry that stopped discovery, kept so the caller can name it. */
+struct hmje_reject {
+    int kind; /* 0 none, 1 reparse point, 2 unreadable */
+    wchar_t *path;
+};
+
+static void hmje_reject_note(struct hmje_reject *reject, int kind,
+                             const wchar_t *path) {
+    if (!reject || reject->kind) return;
+    wchar_t *copy = _wcsdup(path);
+    if (!copy) return;
+    reject->kind = kind;
+    reject->path = copy;
+}
+
 static int64_t hmje_collect_paths(const wchar_t *root, struct hmje_paths *paths,
-                                  int source_only, unsigned depth) {
+                                  int source_only, unsigned depth,
+                                  struct hmje_reject *reject) {
     if (depth > 256) return -40;
     wchar_t *pattern = hmje_child_path(root, L"*");
     if (!pattern) return -ENOMEM;
@@ -162,19 +178,24 @@ static int64_t hmje_collect_paths(const wchar_t *root, struct hmje_paths *paths,
     free(pattern);
     if (search == INVALID_HANDLE_VALUE) {
         DWORD error = GetLastError();
-        return error == ERROR_FILE_NOT_FOUND ? 0 : hmje_windows_error(error);
+        if (error == ERROR_FILE_NOT_FOUND) return 0;
+        hmje_reject_note(reject, 2, root);
+        return hmje_windows_error(error);
     }
     int64_t status = 0;
     do {
         if (!wcscmp(entry.cFileName, L".") || !wcscmp(entry.cFileName, L"..")) continue;
         if (entry.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT) {
+            wchar_t *link = hmje_child_path(root, entry.cFileName);
+            if (link) hmje_reject_note(reject, 1, link);
+            free(link);
             status = -40;
             break;
         }
         wchar_t *child = hmje_child_path(root, entry.cFileName);
         if (!child) { status = -ENOMEM; break; }
         if (entry.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
-            status = hmje_collect_paths(child, paths, source_only, depth + 1);
+            status = hmje_collect_paths(child, paths, source_only, depth + 1, reject);
         else
             status = hmje_paths_add(paths, child, source_only);
         free(child);
@@ -182,7 +203,10 @@ static int64_t hmje_collect_paths(const wchar_t *root, struct hmje_paths *paths,
     } while (FindNextFileW(search, &entry));
     if (!status) {
         DWORD error = GetLastError();
-        if (error != ERROR_NO_MORE_FILES) status = hmje_windows_error(error);
+        if (error != ERROR_NO_MORE_FILES) {
+            status = hmje_windows_error(error);
+            hmje_reject_note(reject, 2, root);
+        }
     }
     FindClose(search);
     return status;
@@ -194,7 +218,7 @@ static int hmje_compare_paths(const void *a, const void *b) {
 
 static int64_t hmje_list_paths(uint64_t input_address, uint64_t input_length,
                                uint64_t output_address, uint64_t output_capacity,
-                               int source_only) {
+                               int source_only, struct hmje_reject *reject) {
     if (!input_address || !input_length || input_length >= 65536) return -EINVAL;
     wchar_t *root = hmje_final_path(input_address, input_length);
     if (!root) return -ENOENT;
@@ -207,9 +231,20 @@ static int64_t hmje_list_paths(uint64_t input_address, uint64_t input_length,
     struct hmje_paths paths = {0};
     int64_t status;
     if (attributes & FILE_ATTRIBUTE_DIRECTORY)
-        status = hmje_collect_paths(root, &paths, source_only, 0);
+        status = hmje_collect_paths(root, &paths, source_only, 0, reject);
     else
         status = hmje_paths_add(&paths, root, source_only);
+    if (reject && reject->path) {
+        /* Report the entry relative to the canonical root that was walked. */
+        size_t root_length = wcslen(root);
+        if (wcsncmp(reject->path, root, root_length) == 0 &&
+            reject->path[root_length] == L'\\') {
+            wchar_t *relative = _wcsdup(reject->path + root_length + 1);
+            free(reject->path);
+            reject->path = relative;
+            if (!relative) reject->kind = 0;
+        }
+    }
     free(root);
     if (status) { hmje_paths_free(&paths); return status; }
     qsort(paths.items, paths.count, sizeof(char *), hmje_compare_paths);
@@ -242,12 +277,41 @@ static int64_t hmje_list_paths(uint64_t input_address, uint64_t input_length,
 int64_t hmje_host_list_hmje_sources(uint64_t input_address, uint64_t input_length,
                                     uint64_t output_address, uint64_t output_capacity) {
     return hmje_list_paths(input_address, input_length, output_address,
-                           output_capacity, 1);
+                           output_capacity, 1, NULL);
 }
 
 int64_t hmje_host_list_project_files(uint64_t input_address, uint64_t input_length,
                                      uint64_t output_address, uint64_t output_capacity) {
     return hmje_list_paths(input_address, input_length, output_address,
-                           output_capacity, 0);
+                           output_capacity, 0, NULL);
+}
+
+/* Names the entry that made a discovery call fail, as
+ * "<kind>\t<path relative to the root>" (kind: reparse or unreadable, "/"
+ * separators). Same contract as the POSIX host: the walk is repeated, 0 means
+ * no single entry is to blame. */
+int64_t hmje_host_explain_list_failure(uint64_t input_address, uint64_t input_length,
+                                       uint64_t output_address, uint64_t output_capacity) {
+    if (!output_address || !output_capacity) return 0;
+    struct hmje_reject reject = {0, NULL};
+    int64_t status = hmje_list_paths(input_address, input_length, 0, 0, 0, &reject);
+    int64_t written = 0;
+    if (status < 0 && reject.kind && reject.path) {
+        char *bytes = hmje_wide_to_utf8(reject.path);
+        if (bytes) {
+            const char *kind = reject.kind == 1 ? "reparse" : "unreadable";
+            size_t kind_length = strlen(kind), path_length = strlen(bytes);
+            if (kind_length + 1 + path_length <= output_capacity) {
+                char *output = (char *)(uintptr_t)output_address;
+                memcpy(output, kind, kind_length);
+                output[kind_length] = '\t';
+                memcpy(output + kind_length + 1, bytes, path_length);
+                written = (int64_t)(kind_length + 1 + path_length);
+            }
+            free(bytes);
+        }
+    }
+    free(reject.path);
+    return written;
 }
 #endif

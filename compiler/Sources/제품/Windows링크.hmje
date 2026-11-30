@@ -493,7 +493,7 @@
         링크인자들에 "-Wl,/subsystem:windows"를 추가한다.
         링크인자들에 "-Wl,/entry:mainCRTStartup"를 추가한다.
     만약 앱오브젝트들.길이 > 0이면
-        만약 윈도우환경값("HMJE_WINDOWS_SPLIT_LTO", "") == "thin" 그리고 조정기빌드프로필() != "development"이면
+        만약 윈도우환경값("HMJE_WINDOWS_SPLIT_LTO", "") != "off" 그리고 조정기빌드프로필() != "development"이면
             링크인자들에 "-flto=thin"을 추가한다.
             상수 캐시뿌리는 조정기환경값("HMJE_PARSE_CACHE")이고, 문자열이다.
             만약 캐시쓰나 그리고 캐시뿌리 != ""이면

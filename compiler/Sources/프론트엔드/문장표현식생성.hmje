@@ -1,0 +1,60 @@
+# 생성물: tools/loaded-ast/generate_statement_expression.py. 손으로 고치지 않는다.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러구문초안을 가져온다.
+컴파일러타입표기를 가져온다.
+컴파일러파서모형을 가져온다.
+
+함수 문장식생성FixedArrayFillExpr1은 (value: AST초안노드?, type_name: 문자열)를 받아
+    AST초안만들기FixedArrayFillExpr(AST초안자료FixedArrayFillExpr(키순서: [AST초안키(AST초안필드.value), AST초안키(AST초안필드.type_name)], 값_value: value, 값_type_name: 타입숫자표기정규화(type_name), 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장식생성ChannelReceiveExpr2은 (receiver: AST초안노드?)를 받아
+    AST초안만들기ChannelReceiveExpr(AST초안자료ChannelReceiveExpr(키순서: [AST초안키(AST초안필드.receiver)], 값_receiver: receiver, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장식생성ChannelAsyncReceiveExpr3은 (receiver: AST초안노드?)를 받아
+    AST초안만들기ChannelAsyncReceiveExpr(AST초안자료ChannelAsyncReceiveExpr(키순서: [AST초안키(AST초안필드.receiver)], 값_receiver: receiver, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장식생성ChannelAsyncSendExpr4은 (value: AST초안노드?, sender: AST초안노드?)를 받아
+    AST초안만들기ChannelAsyncSendExpr(AST초안자료ChannelAsyncSendExpr(키순서: [AST초안키(AST초안필드.value), AST초안키(AST초안필드.sender)], 값_value: value, 값_sender: sender, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장식생성ChannelTrySendExpr5은 (value: AST초안노드?, sender: AST초안노드?)를 받아
+    AST초안만들기ChannelTrySendExpr(AST초안자료ChannelTrySendExpr(키순서: [AST초안키(AST초안필드.value), AST초안키(AST초안필드.sender)], 값_value: value, 값_sender: sender, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장식생성AwaitExpr6은 (call: AST초안노드?)를 받아
+    AST초안만들기AwaitExpr(AST초안자료AwaitExpr(키순서: [AST초안키(AST초안필드.call)], 값_call: call, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장식생성FileDataExpr7은 (path: 문자열)를 받아
+    AST초안만들기FileDataExpr(AST초안자료FileDataExpr(키순서: [AST초안키(AST초안필드.path)], 값_path: path, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장식생성FunctionAddressExpr8은 (name: 문자열, entry_param_types: 문자열의 배열)를 받아
+    AST초안만들기FunctionAddressExpr(AST초안자료FunctionAddressExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.entry_param_types)], 값_name: name, 값_entry_param_types: entry_param_types, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장식생성DynamicArrayPopExpr9은 (name: 문자열)를 받아
+    AST초안만들기DynamicArrayPopExpr(AST초안자료DynamicArrayPopExpr(키순서: [AST초안키(AST초안필드.name)], 값_name: name, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장식생성MemoryReadExpr10은 (base: AST초안노드?, index: AST초안노드?, value_type: 문자열)를 받아
+    AST초안만들기MemoryReadExpr(AST초안자료MemoryReadExpr(키순서: [AST초안키(AST초안필드.base), AST초안키(AST초안필드.index), AST초안키(AST초안필드.value_type)], 값_base: base, 값_index: index, 값_value_type: 타입숫자표기정규화(value_type), 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장식생성CallExpr11은 (name: 문자열, args: AST초안식인자의 배열, compiler_generated: 참거짓)를 받아
+    AST초안만들기CallExpr(AST초안자료CallExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args), AST초안키(AST초안필드.compiler_generated)], 값_name: name, 값_args: args, 값_compiler_generated: compiler_generated, 값_natural: 없음, 값_subject_value: 없음, 값_deprecated: 없음, 값_module_qualifier: 없음, 값_method_call: 없음, 값_wait_statement: 없음, 값_named_args: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.
+
+함수 문장식생성BinaryExpr12은 (left: AST초안노드?, op: 문자열, right: AST초안노드?)를 받아
+    AST초안만들기BinaryExpr(AST초안자료BinaryExpr(키순서: [AST초안키(AST초안필드.left), AST초안키(AST초안필드.op), AST초안키(AST초안필드.right)], 값_left: left, 값_op: op, 값_right: right, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.
+
+함수 문장식생성CastExpr13은 (type_name: 문자열, expr: AST초안노드?, compiler_generated: 참거짓)를 받아
+    AST초안만들기CastExpr(AST초안자료CastExpr(키순서: [AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.compiler_generated)], 값_type_name: 타입숫자표기정규화(type_name), 값_expr: expr, 값_compiler_generated: compiler_generated, 값_source_cast_line: 없음, 값_source_cast_column: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.
+
+함수 문장식생성FieldAccessExpr14은 (base: AST초안노드?, field: 문자열)를 받아
+    AST초안만들기FieldAccessExpr(AST초안자료FieldAccessExpr(키순서: [AST초안키(AST초안필드.base), AST초안키(AST초안필드.field)], 값_base: base, 값_field: field, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.
+
+함수 문장식생성IndexAccessExpr15은 (base: AST초안노드?, index: AST초안노드?, natural: 참거짓)를 받아
+    AST초안만들기IndexAccessExpr(AST초안자료IndexAccessExpr(키순서: [AST초안키(AST초안필드.base), AST초안키(AST초안필드.index), AST초안키(AST초안필드.natural)], 값_base: base, 값_index: index, 값_natural: natural, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.
+
+함수 문장식생성OffsetMemoryReadExpr16은 (address: AST초안노드?, value_type: 문자열)를 받아
+    AST초안만들기OffsetMemoryReadExpr(AST초안자료OffsetMemoryReadExpr(키순서: [AST초안키(AST초안필드.address), AST초안키(AST초안필드.value_type)], 값_address: address, 값_value_type: 타입숫자표기정규화(value_type), 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장식생성CallExpr17은 (name: 문자열, args: AST초안식인자의 배열)를 받아
+    AST초안만들기CallExpr(AST초안자료CallExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args)], 값_name: name, 값_args: args, 값_compiler_generated: 없음, 값_natural: 없음, 값_subject_value: 없음, 값_deprecated: 없음, 값_module_qualifier: 없음, 값_method_call: 없음, 값_wait_statement: 없음, 값_named_args: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.
+
+함수 문장식생성NameExpr18은 (name: 문자열, compiler_generated: 참거짓)를 받아
+    AST초안만들기NameExpr(AST초안자료NameExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.compiler_generated)], 값_name: name, 값_compiler_generated: compiler_generated, 값_module_qualifier: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.

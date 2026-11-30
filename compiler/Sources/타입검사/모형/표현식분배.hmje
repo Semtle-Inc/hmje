@@ -1,0 +1,646 @@
+# 생성물: tools/loaded-ast/typecheck/generate_expression_types.py.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러파서모형을 가져온다.
+컴파일러타입표기를 가져온다.
+
+프로젝트 내부 함수 검사표현식타입모형은 (표현식: AST적재노드?, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    만약 표현식이 없으면
+        "void"를 문자열로 반환한다.
+    상수 노드는 표현식!이고, AST적재노드이다.
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        검사표현식타입그룹0모형(묶음, 환경, 힌트)를 문자열로 반환한다.
+    그룹1(묶음)인 경우
+        검사표현식타입그룹1모형(묶음, 환경, 힌트)를 문자열로 반환한다.
+    그룹2(묶음)인 경우
+        검사표현식타입그룹2모형(묶음, 환경, 힌트)를 문자열로 반환한다.
+    그룹3(묶음)인 경우
+        검사표현식타입그룹3모형(묶음, 환경, 힌트)를 문자열로 반환한다.
+    그룹4(묶음)인 경우
+        검사표현식타입그룹4모형(묶음, 환경, 힌트)를 문자열로 반환한다.
+    그룹5(묶음)인 경우
+        검사표현식타입그룹5모형(묶음, 환경, 힌트)를 문자열로 반환한다.
+    그룹6(묶음)인 경우
+        검사표현식타입그룹6모형(묶음, 환경, 힌트)를 문자열로 반환한다.
+    그룹7(묶음)인 경우
+        검사표현식타입그룹7모형(묶음, 환경, 힌트)를 문자열로 반환한다.
+    그룹8(묶음)인 경우
+        검사표현식타입그룹8모형(묶음, 환경, 힌트)를 문자열로 반환한다.
+    그룹9(묶음)인 경우
+        검사표현식타입그룹9모형(묶음, 환경, 힌트)를 문자열로 반환한다.
+    그룹10(묶음)인 경우
+        검사표현식타입그룹10모형(묶음, 환경, 힌트)를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 검사표현식타입그룹0모형은 (묶음: AST적재묶음0, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류0이다.
+    내용이 AddressOfExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AddressOfExpr이다.
+        검사식AddressOfExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    ArrayBufferViewExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayBufferViewExpr이다.
+        검사식ArrayBufferViewExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    ArrayLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayLiteral이다.
+        검사식ArrayLiteral타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    Assign(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Assign이다.
+        ""를 문자열로 반환한다.
+    AsyncRootRun(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AsyncRootRun이다.
+        ""를 문자열로 반환한다.
+    AwaitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AwaitExpr이다.
+        검사식AwaitExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    BinaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BinaryExpr이다.
+        검사식BinaryExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    BlockInheritedDecl(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockInheritedDecl이다.
+        ""를 문자열로 반환한다.
+    BlockModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierDef이다.
+        ""를 문자열로 반환한다.
+    BlockModifierParam(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierParam이다.
+        ""를 문자열로 반환한다.
+    BoolExprCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolExprCondition이다.
+        ""를 문자열로 반환한다.
+    BoolLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolLiteral이다.
+        검사식BoolLiteral타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 검사표현식타입그룹1모형은 (묶음: AST적재묶음1, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류1이다.
+    내용이 BorrowDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BorrowDefine이다.
+        ""를 문자열로 반환한다.
+    Break(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Break이다.
+        ""를 문자열로 반환한다.
+    CallExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CallExpr이다.
+        검사식CallExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    CastExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CastExpr이다.
+        검사식CastExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    ChannelAsyncReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        ""를 문자열로 반환한다.
+    ChannelAsyncSendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        ""를 문자열로 반환한다.
+    ChannelClose(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelClose이다.
+        ""를 문자열로 반환한다.
+    ChannelCreate(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelCreate이다.
+        ""를 문자열로 반환한다.
+    ChannelReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelReceiveExpr이다.
+        ""를 문자열로 반환한다.
+    ChannelSend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelSend이다.
+        ""를 문자열로 반환한다.
+    ChannelTrySendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelTrySendExpr이다.
+        ""를 문자열로 반환한다.
+    ClassDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassDef이다.
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 검사표현식타입그룹2모형은 (묶음: AST적재묶음2, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류2이다.
+    내용이 ClassField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassField이다.
+        ""를 문자열로 반환한다.
+    CompareCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CompareCondition이다.
+        ""를 문자열로 반환한다.
+    ConcurrentBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ConcurrentBlock이다.
+        ""를 문자열로 반환한다.
+    Continue(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Continue이다.
+        ""를 문자열로 반환한다.
+    DeadlineBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeadlineBlock이다.
+        ""를 문자열로 반환한다.
+    DeferredDefaultExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeferredDefaultExpr이다.
+        ""를 문자열로 반환한다.
+    Define(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Define이다.
+        ""를 문자열로 반환한다.
+    DynamicArrayAppend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayAppend이다.
+        ""를 문자열로 반환한다.
+    DynamicArrayClear(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayClear이다.
+        ""를 문자열로 반환한다.
+    DynamicArrayInsert(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayInsert이다.
+        ""를 문자열로 반환한다.
+    DynamicArrayPopExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayPopExpr이다.
+        검사식DynamicArrayPopExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    DynamicArrayRemove(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayRemove이다.
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 검사표현식타입그룹3모형은 (묶음: AST적재묶음3, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류3이다.
+    내용이 DynamicArrayReserve(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayReserve이다.
+        ""를 문자열로 반환한다.
+    EnumDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumDef이다.
+        ""를 문자열로 반환한다.
+    Execute(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Execute이다.
+        ""를 문자열로 반환한다.
+    ExprStmt(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExprStmt이다.
+        ""를 문자열로 반환한다.
+    ExtensionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExtensionDef이다.
+        ""를 문자열로 반환한다.
+    ExternalGlobal(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExternalGlobal이다.
+        ""를 문자열로 반환한다.
+    FieldAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldAccessExpr이다.
+        검사식FieldAccessExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    FieldTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldTarget이다.
+        ""를 문자열로 반환한다.
+    FileDataExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FileDataExpr이다.
+        검사식FileDataExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    FilterDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FilterDefine이다.
+        ""를 문자열로 반환한다.
+    FixedArrayFillExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FixedArrayFillExpr이다.
+        검사식FixedArrayFillExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    FloatLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FloatLiteral이다.
+        검사식FloatLiteral타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 검사표현식타입그룹4모형은 (묶음: AST적재묶음4, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류4이다.
+    내용이 ForEach(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ForEach이다.
+        ""를 문자열로 반환한다.
+    Forget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Forget이다.
+        ""를 문자열로 반환한다.
+    FunctionAddressExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionAddressExpr이다.
+        검사식FunctionAddressExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    FunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionDef이다.
+        ""를 문자열로 반환한다.
+    FunctionModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionModifierDef이다.
+        ""를 문자열로 반환한다.
+    FunctionValueDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionValueDefine이다.
+        ""를 문자열로 반환한다.
+    GlobalDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료GlobalDefine이다.
+        ""를 문자열로 반환한다.
+    IdentityCompareExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IdentityCompareExpr이다.
+        검사식IdentityCompareExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    If(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료If이다.
+        ""를 문자열로 반환한다.
+    Import(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Import이다.
+        ""를 문자열로 반환한다.
+    IndexAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexAccessExpr이다.
+        검사식IndexAccessExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    IndexTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexTarget이다.
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 검사표현식타입그룹5모형은 (묶음: AST적재묶음5, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류5이다.
+    내용이 IntLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IntLiteral이다.
+        검사식IntLiteral타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    LogicalCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LogicalCondition이다.
+        ""를 문자열로 반환한다.
+    LoopModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LoopModifierDef이다.
+        ""를 문자열로 반환한다.
+    ManualRelease(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ManualRelease이다.
+        ""를 문자열로 반환한다.
+    MapDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MapDefine이다.
+        ""를 문자열로 반환한다.
+    MemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryReadExpr이다.
+        검사식MemoryReadExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    MemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryTarget이다.
+        ""를 문자열로 반환한다.
+    ModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModifierDef이다.
+        ""를 문자열로 반환한다.
+    ModuleImport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleImport이다.
+        ""를 문자열로 반환한다.
+    ModuleReexport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleReexport이다.
+        ""를 문자열로 반환한다.
+    MoveDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MoveDefine이다.
+        ""를 문자열로 반환한다.
+    NameExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameExpr이다.
+        검사식NameExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 검사표현식타입그룹6모형은 (묶음: AST적재묶음6, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류6이다.
+    내용이 NameTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameTarget이다.
+        ""를 문자열로 반환한다.
+    NotCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NotCondition이다.
+        ""를 문자열로 반환한다.
+    OffsetMemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        검사식OffsetMemoryReadExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    OffsetMemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryTarget이다.
+        ""를 문자열로 반환한다.
+    OptionalBindCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalBindCondition이다.
+        ""를 문자열로 반환한다.
+    OptionalHasValueCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalHasValueCondition이다.
+        ""를 문자열로 반환한다.
+    OptionalNoneExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalNoneExpr이다.
+        검사식OptionalNoneExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    OptionalUnwrapExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalUnwrapExpr이다.
+        검사식OptionalUnwrapExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    OverlayBindExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OverlayBindExpr이다.
+        검사식OverlayBindExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    Parameter(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Parameter이다.
+        ""를 문자열로 반환한다.
+    PinAddress(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PinAddress이다.
+        ""를 문자열로 반환한다.
+    PreemptDisableBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PreemptDisableBlock이다.
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 검사표현식타입그룹7모형은 (묶음: AST적재묶음7, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류7이다.
+    내용이 ReferenceDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ReferenceDefine이다.
+        ""를 문자열로 반환한다.
+    Return(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Return이다.
+        ""를 문자열로 반환한다.
+    SortDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SortDefine이다.
+        ""를 문자열로 반환한다.
+    SourceLine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SourceLine이다.
+        ""를 문자열로 반환한다.
+    StorageModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StorageModifierDef이다.
+        ""를 문자열로 반환한다.
+    StoredBody(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredBody이다.
+        ""를 문자열로 반환한다.
+    StoredField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredField이다.
+        ""를 문자열로 반환한다.
+    StringLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StringLiteral이다.
+        검사식StringLiteral타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    StructDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructDef이다.
+        ""를 문자열로 반환한다.
+    StructFieldMetadata(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructFieldMetadata이다.
+        ""를 문자열로 반환한다.
+    StructInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitExpr이다.
+        검사식StructInitExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    StructInitializerAssignment(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerAssignment이다.
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 검사표현식타입그룹8모형은 (묶음: AST적재묶음8, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류8이다.
+    내용이 StructInitializerDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerDef이다.
+        ""를 문자열로 반환한다.
+    SurfaceDatabaseBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        ""를 문자열로 반환한다.
+    SurfaceDatabaseStatement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        ""를 문자열로 반환한다.
+    SurfaceDisplayFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        ""를 문자열로 반환한다.
+    SurfaceInheritDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceInheritDef이다.
+        ""를 문자열로 반환한다.
+    SurfacePreviewDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfacePreviewDef이다.
+        ""를 문자열로 반환한다.
+    SurfaceRouteBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteBlock이다.
+        ""를 문자열로 반환한다.
+    SurfaceRouteMount(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteMount이다.
+        ""를 문자열로 반환한다.
+    SurfaceScreenDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceScreenDef이다.
+        ""를 문자열로 반환한다.
+    SurfaceWindowFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        ""를 문자열로 반환한다.
+    Switch(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Switch이다.
+        ""를 문자열로 반환한다.
+    TakeDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TakeDefine이다.
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 검사표현식타입그룹9모형은 (묶음: AST적재묶음9, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류9이다.
+    내용이 Throw(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Throw이다.
+        ""를 문자열로 반환한다.
+    TraitDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitDef이다.
+        ""를 문자열로 반환한다.
+    TraitRequirement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitRequirement이다.
+        ""를 문자열로 반환한다.
+    TransferOwnership(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TransferOwnership이다.
+        ""를 문자열로 반환한다.
+    TryBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryBlock이다.
+        ""를 문자열로 반환한다.
+    TryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryExpr이다.
+        검사식TryExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    TypeSizeExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TypeSizeExpr이다.
+        검사식TypeSizeExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    UnaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnaryExpr이다.
+        검사식UnaryExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    UnsafeBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnsafeBlock이다.
+        ""를 문자열로 반환한다.
+    UnstructuredTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnstructuredTaskStart이다.
+        ""를 문자열로 반환한다.
+    While(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료While이다.
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 검사표현식타입그룹10모형은 (묶음: AST적재묶음10, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류10이다.
+    내용이 DBFailure(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DBFailure이다.
+        ""를 문자열로 반환한다.
+    EnumInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumInitExpr이다.
+        검사식EnumInitExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    StoredClass(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClass이다.
+        ""를 문자열로 반환한다.
+    ClassMissingFieldExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassMissingFieldExpr이다.
+        ""를 문자열로 반환한다.
+    ClosureValueExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClosureValueExpr이다.
+        검사식ClosureValueExpr타입모형(자료, 환경, 힌트)를 문자열로 반환한다.
+    UIAsyncTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UIAsyncTaskStart이다.
+        ""를 문자열로 반환한다.
+    StoredClassColumn(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClassColumn이다.
+        ""를 문자열로 반환한다.
+    EnumUnreachable(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumUnreachable이다.
+        ""를 문자열로 반환한다.
+    EnumZeroExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumZeroExpr이다.
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 검사식IntLiteral타입모형은 (자료: AST적재자료IntLiteral, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    만약 문자열시작하는가(힌트, "i") 또는 문자열시작하는가(힌트, "u") 또는 문자열시작하는가(힌트, "f") 또는 힌트 == "address"이면
+        힌트를 문자열로 반환한다.
+    "i64"를 문자열로 반환한다.
+
+함수 검사식FloatLiteral타입모형은 (자료: AST적재자료FloatLiteral, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    만약 힌트 == "f32" 또는 힌트 == "f64"이면
+        힌트를 문자열로 반환한다.
+    "f64"를 문자열로 반환한다.
+
+함수 검사식StringLiteral타입모형은 (자료: AST적재자료StringLiteral, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    만약 힌트 == "char"이면
+        "char"를 문자열로 반환한다.
+    "text"를 문자열로 반환한다.
+
+함수 검사식FileDataExpr타입모형은 (자료: AST적재자료FileDataExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    힌트를 문자열로 반환한다.
+
+함수 검사식OptionalNoneExpr타입모형은 (자료: AST적재자료OptionalNoneExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    만약 문자열끝나는가(힌트, "선택값")이면
+        힌트를 문자열로 반환한다.
+    상수 열거는 검사열거정의찾기모형(환경.구조체들, 검사열거문맥이름환경모형(힌트, 환경.구조체들))이고, AST적재자료EnumDef?이다.
+    만약 열거가 있으면
+        만약 검사열거사례있나모형(열거!, "없음")이면
+            힌트를 문자열로 반환한다.
+    "!선택값문맥없음"을 문자열로 반환한다.
+
+함수 검사식BoolLiteral타입모형은 (자료: AST적재자료BoolLiteral, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    "bool"을 문자열로 반환한다.
+
+함수 검사식NameExpr타입모형은 (자료: AST적재자료NameExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    상수 이름은 자료.값_name이고, 문자열이다.
+    상수 보관은 검사심볼타입모형(환경.심볼들, 이름)이고, 문자열이다.
+    만약 보관 == ""이면
+        상수 열거는 검사열거정의찾기모형(환경.구조체들, 검사열거문맥이름환경모형(힌트, 환경.구조체들))이고, AST적재자료EnumDef?이다.
+        만약 열거가 있으면
+            만약 검사열거사례있나모형(열거!, 이름)이면
+                힌트를 문자열로 반환한다.
+    만약 보관 == "" 그리고 검사함수타입인가(힌트) 그리고 AST검사함수군찾기(환경.함수들, 이름)이 있으면
+        힌트를 문자열로 반환한다.
+    보관을 문자열로 반환한다.
+
+함수 검사식ClosureValueExpr타입모형은 (자료: AST적재자료ClosureValueExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    상수 선택은 AST검사함수군찾기(환경.함수들, 자료.값_function_name)이고, AST검사함수군?이다.
+    만약 선택이 있으면
+        상수 후보들은 선택!.후보들이고, AST검사함수서명의 배열이다.
+        만약 후보들.길이 == 1이면
+            검사함수정의타입모형(후보들[0], 참)을 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 검사식OverlayBindExpr타입모형은 (자료: AST적재자료OverlayBindExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    변수 원소는 검사선언타입정규화모형(자료.값_struct_name, 환경.구조체들)이고, 문자열이다.
+    만약 자료.값_is_array이면
+        "overlay_array:" + 원소를 문자열로 반환한다.
+    만약 문자열시작하는가(원소, "struct:")이면
+        원소는 문자열바이트부분(원소, 7, 문자열바이트길이(원소) - 7)이다.
+    "overlay:" + 원소를 문자열로 반환한다.
+
+함수 검사식ArrayBufferViewExpr타입모형은 (자료: AST적재자료ArrayBufferViewExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    "struct:버퍼뷰"를 문자열로 반환한다.
+
+함수 검사식UnaryExpr타입모형은 (자료: AST적재자료UnaryExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    검사표현식타입모형(자료.값_operand, 환경, 힌트)를 문자열로 반환한다.
+
+함수 검사식AwaitExpr타입모형은 (자료: AST적재자료AwaitExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    검사표현식타입모형(자료.값_call, 환경, 힌트)를 문자열로 반환한다.
+
+함수 검사식TryExpr타입모형은 (자료: AST적재자료TryExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    검사표현식타입모형(자료.값_expr, 환경, 힌트)를 문자열로 반환한다.
+
+함수 검사식FixedArrayFillExpr타입모형은 (자료: AST적재자료FixedArrayFillExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    검사선언타입정규화모형(자료.값_type_name, 환경.구조체들)을 문자열로 반환한다.
+
+함수 검사식MemoryReadExpr타입모형은 (자료: AST적재자료MemoryReadExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    검사선언타입정규화모형(자료.값_value_type, 환경.구조체들)을 문자열로 반환한다.
+
+함수 검사식OffsetMemoryReadExpr타입모형은 (자료: AST적재자료OffsetMemoryReadExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    검사선언타입정규화모형(자료.값_value_type, 환경.구조체들)을 문자열로 반환한다.
+
+함수 검사식ArrayLiteral타입모형은 (자료: AST적재자료ArrayLiteral, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    만약 문자열끝나는가(힌트, "고정배열") 또는 문자열시작하는가(힌트, "array<") 또는 타입표기동적배열구조인가(힌트) 또는 문자열끝나는가(힌트, "선택값")이면
+        힌트를 문자열로 반환한다.
+    상수 원소들은 자료.값_elements이고, AST적재노드의 배열이다.
+    변수 원소타입은 "u64"이고, 문자열이다.
+    만약 원소들.길이 > 0이면
+        원소타입은 검사표현식타입모형(원소들[0], 환경, "")이다.
+    만약 원소타입 == ""이면
+        ""를 문자열로 반환한다.
+    "\(타입표기표시(원소타입)) \(원소들.길이)개의 고정배열"을 문자열로 반환한다.
+
+함수 검사식FunctionAddressExpr타입모형은 (자료: AST적재자료FunctionAddressExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    만약 타입표기외부함수인가(힌트)이면
+        힌트를 문자열로 반환한다.
+    "address"를 문자열로 반환한다.
+
+함수 검사식CastExpr타입모형은 (자료: AST적재자료CastExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    검사선언타입정규화모형(자료.값_type_name, 환경.구조체들)을 문자열로 반환한다.
+
+함수 검사식AddressOfExpr타입모형은 (자료: AST적재자료AddressOfExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    "address"를 문자열로 반환한다.
+
+함수 검사식TypeSizeExpr타입모형은 (자료: AST적재자료TypeSizeExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    "u64"를 문자열로 반환한다.
+
+함수 검사식EnumInitExpr타입모형은 (자료: AST적재자료EnumInitExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    "struct:" + 자료.값_enum_name을 문자열로 반환한다.
+
+함수 검사식StructInitExpr타입모형은 (자료: AST적재자료StructInitExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    상수 필드선택은 AST검사배치필드찾기(환경.구조체들, 검사표시타입(힌트))이고, AST적재문자지도?이다.
+    만약 필드선택이 있으면
+        상수 필드들은 필드선택!이고, AST적재문자지도이다.
+        필드들.순서에서 각 필드마다
+            만약 필드 == "__열거표지"이면
+                힌트를 문자열로 반환한다.
+    "struct:" + 자료.값_name을 문자열로 반환한다.
+
+함수 검사식CallExpr타입모형은 (자료: AST적재자료CallExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    상수 타입은 검사호출타입모형(자료, 환경)이고, 문자열이다.
+    만약 타입 == "" 그리고 자료.값_args.길이 == 2이면
+        만약 자료.값_name == "같은지" 또는 자료.값_name == "작은지"이면
+            "bool"을 문자열로 반환한다.
+    타입을 문자열로 반환한다.
+
+함수 검사식OptionalUnwrapExpr타입모형은 (자료: AST적재자료OptionalUnwrapExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    상수 타입은 검사표현식타입모형(자료.값_expr, 환경, "")이고, 문자열이다.
+    만약 문자열시작하는가(타입, "struct:")이면
+        상수 이름은 문자열바이트부분(타입, 7, 문자열바이트길이(타입) - 7)이고, 문자열이다.
+        상수 필드선택은 AST검사배치필드찾기(환경.구조체들, 이름)이고, AST적재문자지도?이다.
+        만약 필드선택이 있으면
+            검사선언타입정규화모형(AST검사배치필드타입(환경.구조체들, 이름, "값"), 환경.구조체들)을 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 검사식DynamicArrayPopExpr타입모형은 (자료: AST적재자료DynamicArrayPopExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    상수 타입은 검사심볼타입모형(환경.심볼들, 자료.값_name)이고, 문자열이다.
+    만약 문자열시작하는가(타입, "struct:") 그리고 타입표기동적배열구조인가(타입)이면
+        상수 접두는 타입표기배열함수접두(문자열바이트부분(타입, 7, 문자열바이트길이(타입) - 7 - 문자열바이트길이("동적배열형")))이고, 문자열이다.
+        상수 군은 AST검사함수군찾기(환경.함수들, 접두 + "동적배열꺼내기값")이고, AST검사함수군?이다.
+        만약 군이 있으면
+            만약 군!.후보들.길이 > 0이면
+                검사선언타입정규화모형(검사함수첫반환모형(환경.함수들, 접두 + "동적배열꺼내기값"), 환경.구조체들)을 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 검사식IndexAccessExpr타입모형은 (자료: AST적재자료IndexAccessExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    상수 타입은 검사표현식타입모형(자료.값_base, 환경, "")이고, 문자열이다.
+    만약 타입 == "text"이면
+        "char"를 문자열로 반환한다.
+    만약 문자열시작하는가(타입, "overlay_array:")이면
+        문자열바이트부분(타입, 14, 문자열바이트길이(타입) - 14)을 문자열로 반환한다.
+    상수 원소는 타입표기고정배열원소(타입)이고, 문자열이다.
+    만약 원소 != ""이면
+        검사선언타입정규화모형(원소, 환경.구조체들)을 문자열로 반환한다.
+    만약 문자열시작하는가(타입, "struct:") 그리고 타입표기동적배열구조인가(타입)이면
+        상수 접두는 타입표기배열함수접두(문자열바이트부분(타입, 7, 문자열바이트길이(타입) - 7 - 문자열바이트길이("동적배열형")))이고, 문자열이다.
+        상수 군은 AST검사함수군찾기(환경.함수들, 접두 + "동적배열가져오기")이고, AST검사함수군?이다.
+        만약 군이 있으면
+            만약 군!.후보들.길이 > 0이면
+                검사함수첫반환모형(환경.함수들, 접두 + "동적배열가져오기")를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 검사식IdentityCompareExpr타입모형은 (자료: AST적재자료IdentityCompareExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    상수 왼쪽은 검사표현식타입모형(자료.값_left, 환경, "")이고, 문자열이다.
+    상수 오른쪽은 검사표현식타입모형(자료.값_right, 환경, "")이고, 문자열이다.
+    만약 왼쪽 == "!moved" 또는 오른쪽 == "!moved"이면
+        "!moved"를 문자열로 반환한다.
+    "bool"을 문자열로 반환한다.
+
+함수 검사식BinaryExpr타입모형은 (자료: AST적재자료BinaryExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    상수 왼쪽은 검사비교왼쪽타입모형(자료.값_left, 자료.값_right, 자료.값_op, 환경, 힌트)이고, 문자열이다.
+    상수 오른쪽은 검사표현식타입모형(자료.값_right, 환경, 왼쪽)이고, 문자열이다.
+    만약 왼쪽 == "!moved" 또는 오른쪽 == "!moved"이면
+        "!moved"를 문자열로 반환한다.
+    상수 연산은 자료.값_op이고, 문자열이다.
+    만약 왼쪽 == "address" 그리고 (연산 == "+" 또는 연산 == "-") 그리고 (오른쪽 == "address" 또는 검사숫자타입인가(오른쪽))이면
+        "address"를 문자열로 반환한다.
+    만약 검사문맥타입호환모형(왼쪽, 오른쪽, 환경.구조체들)이면
+        만약 연산 == "==" 또는 연산 == "!=" 또는 연산 == "<" 또는 연산 == "<=" 또는 연산 == ">" 또는 연산 == ">="이면
+            "bool"을 문자열로 반환한다.
+        숫자넓은타입(왼쪽, 오른쪽)을 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 검사식FieldAccessExpr타입모형은 (자료: AST적재자료FieldAccessExpr, 환경: 검사표현식환경, 힌트: 문자열)를 받아
+    검사필드타입모형(자료.값_base, 자료.값_field, 환경)을 문자열로 반환한다.
+

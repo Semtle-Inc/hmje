@@ -10,6 +10,7 @@
 #include <fcntl.h>
 #include <sys/resource.h>
 #include <limits.h>
+#include <time.h>
 #include <unistd.h>
 #include <signal.h>
 #include <sys/wait.h>
@@ -17,7 +18,6 @@
 #include <glob.h>
 #endif
 #if defined(__APPLE__)
-#include <mach/mach.h>
 #include <sys/sysctl.h>
 #endif
 
@@ -133,7 +133,10 @@ static size_t hmje_compiler_worker_stack_size(void) {
 static int64_t hmje_compiler_tasks(uint64_t jobs, uint64_t count, uint64_t results,
                                    uint64_t workers, int hash_files, uint64_t callback) {
     if (!count) return 0;
-    if (!jobs || !results || count > 4096 || !workers || workers > 64) return -EINVAL;
+    /* Any number of jobs: descriptors and results are caller-owned spans and the
+     * pool hands out indices, so a job count needs no bound (a cap made callers
+     * with more jobs silently fall back to serial work). */
+    if (!jobs || !results || !workers || workers > 64) return -EINVAL;
     if (workers > count) workers = count;
     struct hmje_compile_pool pool = {
         .jobs = (const uint64_t *)(uintptr_t)jobs,
@@ -245,85 +248,34 @@ uint64_t hmje_compiler_physical_cpu_count(void) {
     return 1;
 }
 
-/* Darwin keeps most RAM as file cache, purgeable and inactive pages, so "free
- * plus inactive" reads a few GiB on a machine that could start a dozen links.
- * Reclaimable memory = free (vm free_count already includes speculative pages)
- * + the larger of inactive and file-backed (external) pages, since the two sets
- * overlap and only the union is reclaimable without swapping live work, + purgeable.
- * Wired pages, active anonymous pages and the compressor are never counted; the
- * result is also capped at physical pages minus wired. Counts are in pages.
- * Kept free of OS calls so tests can feed fake counts. */
-uint64_t hmje_compiler_darwin_available_bytes(uint64_t free_pages, uint64_t inactive_pages,
-                                              uint64_t external_pages, uint64_t purgeable_pages,
-                                              uint64_t wired_pages, uint64_t total_pages,
-                                              uint64_t page_size) {
-    uint64_t pages = free_pages + (inactive_pages > external_pages ? inactive_pages : external_pages) +
-                     purgeable_pages;
-    if (total_pages) {
-        uint64_t ceiling = total_pages > wired_pages ? total_pages - wired_pages : 0;
-        if (pages > ceiling) pages = ceiling;
-    }
-    return pages * page_size;
-}
-
-/* Physical memory that could back a new process in bytes; 0 when unknown.
- * Active pages of running processes, including this driver, are excluded
- * (Darwin: free + inactive/file cache + purgeable; Linux: MemAvailable). */
-uint64_t hmje_compiler_available_memory(void) {
-    uint64_t available = 0;
+/* Installed physical RAM in bytes; 0 when unknown. Worker budgets compare their
+ * measured peaks with a fixed share of this total (compiler/Sources/호스트/작업예산.hmje)
+ * instead of the momentary "available" reading, which macOS keeps low because of
+ * file cache and which moves while other work runs. */
+uint64_t hmje_compiler_total_memory(void) {
 #if defined(__APPLE__)
-    mach_port_t host = mach_host_self();
-    vm_statistics64_data_t vm;
-    mach_msg_type_number_t count = HOST_VM_INFO64_COUNT;
-    if (host_statistics64(host, HOST_VM_INFO64, (host_info64_t)&vm, &count) == KERN_SUCCESS) {
-        vm_size_t page_size = 0;
-        if (host_page_size(host, &page_size) == KERN_SUCCESS) {
-            uint64_t memsize = 0;
-            size_t memsize_length = sizeof(memsize);
-            if (sysctlbyname("hw.memsize", &memsize, &memsize_length, NULL, 0) != 0) memsize = 0;
-            available = hmje_compiler_darwin_available_bytes(
-                vm.free_count, vm.inactive_count, vm.external_page_count, vm.purgeable_count,
-                vm.wire_count, page_size ? memsize / page_size : 0, page_size);
-        }
-    }
-    mach_port_deallocate(mach_task_self(), host);
-#elif defined(__linux__)
-    FILE *meminfo = fopen("/proc/meminfo", "r");
-    if (meminfo) {
-        char line[128];
-        while (fgets(line, sizeof(line), meminfo)) {
-            unsigned long long kib = 0;
-            if (sscanf(line, "MemAvailable: %llu kB", &kib) == 1) {
-                available = (uint64_t)kib * 1024;
-                break;
-            }
-        }
-        fclose(meminfo);
-    }
+    uint64_t memsize = 0;
+    size_t length = sizeof(memsize);
+    if (sysctlbyname("hw.memsize", &memsize, &length, NULL, 0) == 0) return memsize;
+    return 0;
+#else
+    long pages = sysconf(_SC_PHYS_PAGES), page_size = sysconf(_SC_PAGESIZE);
+    if (pages <= 0 || page_size <= 0) return 0;
+    return (uint64_t)pages * (uint64_t)page_size;
 #endif
-    return available;
 }
 
-uint64_t hmje_compiler_default_jobs(void) {
-    uint64_t available = hmje_compiler_available_memory();
-    /* Budget 1 GiB per clang process optimizing a split LLVM unit. Measured on
-     * the 680-unit IDE build: per-process peak RSS median 33 MB, p90 127 MB,
-     * p99 1.1 GiB, max 1.24 GiB; 32 concurrent Mojori workers used 17.3 GiB in
-     * total. The former 2 GiB per job reserved about twice the real peak.
-     * The available-memory reading excludes active processes and leaves their
-     * current working sets to the frontend, linker and other apps.
-     * An explicit HMJE_JOBS overrides this default in the product coordinator. */
-    uint64_t jobs = hmje_compiler_cpu_count();
-    if (jobs > 32) jobs = 32;
-    if (!available) {
-        /* Unknown memory: retain the former conservative cap. */
-        if (jobs > 4) jobs = 4;
-    } else {
-        uint64_t memory_jobs = available / (1ULL << 30);
-        if (memory_jobs < 1) memory_jobs = 1;
-        if (jobs > memory_jobs) jobs = memory_jobs;
-    }
-    return jobs;
+/* Peak resident size of this process so far in bytes; 0 when unknown. The
+ * frontend sizes its HMIR thread pool from its own measured base, so a small app
+ * keeps every thread on an 8 GiB machine while a large one backs off. */
+uint64_t hmje_compiler_peak_resident_memory(void) {
+    struct rusage usage;
+    if (getrusage(RUSAGE_SELF, &usage) != 0 || usage.ru_maxrss <= 0) return 0;
+#if defined(__APPLE__)
+    return (uint64_t)usage.ru_maxrss;
+#else
+    return (uint64_t)usage.ru_maxrss * 1024;
+#endif
 }
 
 /* Stream SHA-256 so a large LLVM module does not have to be copied into a
@@ -497,9 +449,21 @@ int64_t hmje_compiler_link_published(uint64_t source_address, uint64_t source_le
     memcpy(target, (const void *)(uintptr_t)target_address, (size_t)target_length);
     target[target_length] = 0;
     if (strlen(source) != source_length || strlen(target) != target_length) return -EINVAL;
-    snprintf(temporary, sizeof temporary, "%s.hmje-link-%ld", target, (long)getpid());
-    unlink(temporary);
-    if (link(source, temporary) != 0) return -(int64_t)errno;
+    /* link(2) never replaces an existing name, so a unique temporary is enough:
+     * do not unlink a same-named temporary, which may belong to another writer
+     * (a second PID namespace on a shared volume can reuse our PID). */
+    static unsigned long sequence;
+    int linked = -1;
+    for (int attempt = 0; attempt < 16 && linked != 0; ++attempt) {
+        struct timespec now = {0, 0};
+        clock_gettime(CLOCK_MONOTONIC, &now);
+        unsigned long serial = __atomic_add_fetch(&sequence, 1, __ATOMIC_RELAXED);
+        snprintf(temporary, sizeof temporary, "%s.hmje-link-%ld-%lx-%lx-%lu", target, (long)getpid(),
+                 (unsigned long)now.tv_sec, (unsigned long)now.tv_nsec, serial);
+        linked = link(source, temporary);
+        if (linked != 0 && errno != EEXIST) return -(int64_t)errno;
+    }
+    if (linked != 0) return -(int64_t)EEXIST;
     if (rename(temporary, target) != 0) {
         int error = errno;
         unlink(temporary);

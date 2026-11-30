@@ -428,7 +428,7 @@
     줄들에 "module asm \"\\09ret\""를 추가한다.
     줄들을 문자열의 배열로 반환한다.
 
-# aarch64_exception_vectors_llvm (kernel_syscall=True) (+ 자립 덧붙임: EL0 IRQ 폴백 cbz 가드)
+# aarch64_exception_vectors_llvm (kernel_syscall=True) (+ 자립 덧붙임: EL0 진입 TLS 보존·sp_el0=실행 상태 주소·FP 프레임·벡터별 처리·EL0 예외 앱 종료)
 함수 aarch64텍스트커널예외벡터은 (소비하는 줄들: 문자열의 배열)를 받아
     줄들에 "module asm \".section .bss.kctx,\\22aw\\22,@nobits\""를 추가한다.
     줄들에 "module asm \".balign 16\""를 추가한다.
@@ -442,86 +442,50 @@
     줄들에 "module asm \".balign 2048\""를 추가한다.
     줄들에 "module asm \"_hmje_exc_vectors:\""를 추가한다.
     줄들에 "module asm \"\\09.balign 128\""를 추가한다.
-    줄들에 "module asm \"\\09b _hmje_exc_handler\""를 추가한다.
+    줄들에 "module asm \"\\09b _hmje_exc_panic\""를 추가한다.
     줄들에 "module asm \"\\09.balign 128\""를 추가한다.
     줄들에 "module asm \"\\09b _hmje_irq_handler\""를 추가한다.
     줄들에 "module asm \"\\09.balign 128\""를 추가한다.
-    줄들에 "module asm \"\\09b _hmje_exc_handler\""를 추가한다.
+    줄들에 "module asm \"\\09b _hmje_exc_panic\""를 추가한다.
     줄들에 "module asm \"\\09.balign 128\""를 추가한다.
-    줄들에 "module asm \"\\09b _hmje_exc_handler\""를 추가한다.
+    줄들에 "module asm \"\\09b _hmje_exc_panic\""를 추가한다.
     줄들에 "module asm \"\\09.balign 128\""를 추가한다.
     줄들에 "module asm \"\\09b _hmje_el1_sync_entry\""를 추가한다.
     줄들에 "module asm \"\\09.balign 128\""를 추가한다.
     줄들에 "module asm \"\\09b _hmje_irq_handler\""를 추가한다.
     줄들에 "module asm \"\\09.balign 128\""를 추가한다.
-    줄들에 "module asm \"\\09b _hmje_exc_handler\""를 추가한다.
+    줄들에 "module asm \"\\09b _hmje_irq_handler\""를 추가한다.
     줄들에 "module asm \"\\09.balign 128\""를 추가한다.
-    줄들에 "module asm \"\\09b _hmje_exc_handler\""를 추가한다.
+    줄들에 "module asm \"\\09b _hmje_exc_panic\""를 추가한다.
     줄들에 "module asm \"\\09.balign 128\""를 추가한다.
     줄들에 "module asm \"\\09b _hmje_el0_sync_entry\""를 추가한다.
     줄들에 "module asm \"\\09.balign 128\""를 추가한다.
     줄들에 "module asm \"\\09b _hmje_el0_irq_entry\""를 추가한다.
     줄들에 "module asm \"\\09.balign 128\""를 추가한다.
-    줄들에 "module asm \"\\09b _hmje_exc_handler\""를 추가한다.
+    줄들에 "module asm \"\\09b _hmje_el0_irq_entry\""를 추가한다.
     줄들에 "module asm \"\\09.balign 128\""를 추가한다.
-    줄들에 "module asm \"\\09b _hmje_exc_handler\""를 추가한다.
+    줄들에 "module asm \"\\09b _hmje_el0_serror_entry\""를 추가한다.
     줄들에 "module asm \"\\09.balign 128\""를 추가한다.
-    줄들에 "module asm \"\\09b _hmje_exc_handler\""를 추가한다.
+    줄들에 "module asm \"\\09b _hmje_el0_sync_entry\""를 추가한다.
     줄들에 "module asm \"\\09.balign 128\""를 추가한다.
-    줄들에 "module asm \"\\09b _hmje_exc_handler\""를 추가한다.
+    줄들에 "module asm \"\\09b _hmje_el0_irq_entry\""를 추가한다.
     줄들에 "module asm \"\\09.balign 128\""를 추가한다.
-    줄들에 "module asm \"\\09b _hmje_exc_handler\""를 추가한다.
+    줄들에 "module asm \"\\09b _hmje_el0_irq_entry\""를 추가한다.
     줄들에 "module asm \"\\09.balign 128\""를 추가한다.
-    줄들에 "module asm \"\\09b _hmje_exc_handler\""를 추가한다.
+    줄들에 "module asm \"\\09b _hmje_el0_serror_entry\""를 추가한다.
     줄들에 "module asm \".balign 128\""를 추가한다.
     줄들에 "module asm \"_hmje_el0_sync_entry:\""를 추가한다.
-    줄들에 "module asm \"\\09msr tpidrro_el0, x9\""를 추가한다.
-    줄들에 "module asm \"\\09msr tpidr_el0, x10\""를 추가한다.
-    줄들에 "module asm \"\\09adrp x10, hmje_global_h_m_j_e___c_p_u___l_o_c_a_l___d_a_t_a\""를 추가한다.
-    줄들에 "module asm \"\\09add x10, x10, :lo12:hmje_global_h_m_j_e___c_p_u___l_o_c_a_l___d_a_t_a\""를 추가한다.
-    줄들에 "module asm \"\\09ldr x10, [x10]\""를 추가한다.
-    줄들에 "module asm \"\\09cbz x10, 20f\""를 추가한다.
-    줄들에 "module asm \"\\09mrs x9, tpidr_el1\""를 추가한다.
-    줄들에 "module asm \"\\09lsl x9, x9, #9\""를 추가한다.
-    줄들에 "module asm \"\\09add x9, x9, #8\""를 추가한다.
-    줄들에 "module asm \"\\09ldr x9, [x10, x9]\""를 추가한다.
-    줄들에 "module asm \"\\09cbz x9, 20f\""를 추가한다.
-    줄들에 "module asm \"\\09mov sp, x9\""를 추가한다.
-    줄들에 "module asm \"\\09b 21f\""를 추가한다.
-    줄들에 "module asm \"20:\""를 추가한다.
-    줄들에 "module asm \"\\09adrp x9, hmje_global_h_m_j_e___k_e_r_n_e_l___s_t_a_c_k___t_o_p\""를 추가한다.
-    줄들에 "module asm \"\\09add x9, x9, :lo12:hmje_global_h_m_j_e___k_e_r_n_e_l___s_t_a_c_k___t_o_p\""를 추가한다.
-    줄들에 "module asm \"\\09ldr x9, [x9]\""를 추가한다.
-    줄들에 "module asm \"\\09cbz x9, 21f\""를 추가한다.
-    줄들에 "module asm \"\\09mov sp, x9\""를 추가한다.
-    줄들에 "module asm \"21:\""를 추가한다.
-    줄들에 "module asm \"\\09mrs x10, tpidr_el0\""를 추가한다.
-    줄들에 "module asm \"\\09mrs x9, tpidrro_el0\""를 추가한다.
-    줄들에 "module asm \"\\09b _hmje_exc_handler\""를 추가한다.
+    줄들에 "module asm \"\\09str x9, [sp, #-8]\""를 추가한다.
+    줄들에 "module asm \"\\09mrs x9, esr_el1\""를 추가한다.
+    줄들에 "module asm \"\\09lsr x9, x9, #26\""를 추가한다.
+    줄들에 "module asm \"\\09cmp x9, #0x15\""를 추가한다.
+    줄들에 "module asm \"\\09b.eq _hmje_svc_dispatch\""를 추가한다.
+    줄들에 "module asm \"\\09b _hmje_data_abort_dispatch\""를 추가한다.
     줄들에 "module asm \"_hmje_el0_irq_entry:\""를 추가한다.
-    줄들에 "module asm \"\\09msr tpidrro_el0, x9\""를 추가한다.
-    줄들에 "module asm \"\\09msr tpidr_el0, x10\""를 추가한다.
-    줄들에 "module asm \"\\09adrp x10, hmje_global_h_m_j_e___c_p_u___l_o_c_a_l___d_a_t_a\""를 추가한다.
-    줄들에 "module asm \"\\09add x10, x10, :lo12:hmje_global_h_m_j_e___c_p_u___l_o_c_a_l___d_a_t_a\""를 추가한다.
-    줄들에 "module asm \"\\09ldr x10, [x10]\""를 추가한다.
-    줄들에 "module asm \"\\09cbz x10, 22f\""를 추가한다.
-    줄들에 "module asm \"\\09mrs x9, tpidr_el1\""를 추가한다.
-    줄들에 "module asm \"\\09lsl x9, x9, #9\""를 추가한다.
-    줄들에 "module asm \"\\09add x9, x9, #8\""를 추가한다.
-    줄들에 "module asm \"\\09ldr x9, [x10, x9]\""를 추가한다.
-    줄들에 "module asm \"\\09cbz x9, 22f\""를 추가한다.
-    줄들에 "module asm \"\\09mov sp, x9\""를 추가한다.
-    줄들에 "module asm \"\\09b 23f\""를 추가한다.
-    줄들에 "module asm \"22:\""를 추가한다.
-    줄들에 "module asm \"\\09adrp x9, hmje_global_h_m_j_e___k_e_r_n_e_l___s_t_a_c_k___t_o_p\""를 추가한다.
-    줄들에 "module asm \"\\09add x9, x9, :lo12:hmje_global_h_m_j_e___k_e_r_n_e_l___s_t_a_c_k___t_o_p\""를 추가한다.
-    줄들에 "module asm \"\\09ldr x9, [x9]\""를 추가한다.
-    줄들에 "module asm \"\\09cbz x9, 23f\""를 추가한다.
-    줄들에 "module asm \"\\09mov sp, x9\""를 추가한다.
-    줄들에 "module asm \"23:\""를 추가한다.
-    줄들에 "module asm \"\\09mrs x10, tpidr_el0\""를 추가한다.
-    줄들에 "module asm \"\\09mrs x9, tpidrro_el0\""를 추가한다.
     줄들에 "module asm \"\\09b _hmje_irq_handler\""를 추가한다.
+    줄들에 "module asm \"_hmje_el0_serror_entry:\""를 추가한다.
+    줄들에 "module asm \"\\09str x9, [sp, #-8]\""를 추가한다.
+    줄들에 "module asm \"\\09b _hmje_data_abort_dispatch\""를 추가한다.
     줄들에 "module asm \".balign 128\""를 추가한다.
     줄들에 "module asm \"_hmje_exc_handler:\""를 추가한다.
     줄들에 "module asm \"\\09mrs x9, esr_el1\""를 추가한다.
@@ -591,11 +555,25 @@
     줄들에 "module asm \"\\09stp x28, x29, [sp, #224]\""를 추가한다.
     줄들에 "module asm \"\\09mrs x9, sp_el0\""를 추가한다.
     줄들에 "module asm \"\\09stp x30, x9, [sp, #240]\""를 추가한다.
-    줄들에 "module asm \"\\09mrs x9, tpidrro_el0\""를 추가한다.
+    줄들에 "module asm \"\\09ldr x9, [sp, #808]\""를 추가한다.
     줄들에 "module asm \"\\09str x9, [sp, #72]\""를 추가한다.
     줄들에 "module asm \"\\09mrs x10, elr_el1\""를 추가한다.
     줄들에 "module asm \"\\09mrs x11, spsr_el1\""를 추가한다.
     줄들에 "module asm \"\\09stp x10, x11, [sp, #256]\""를 추가한다.
+    줄들에 "module asm \"\\09mrs x9, tpidr_el0\""를 추가한다.
+    줄들에 "module asm \"\\09str x9, [sp, #800]\""를 추가한다.
+    줄들에 "module asm \"\\09tst x11, #0xf\""를 추가한다.
+    줄들에 "module asm \"\\09b.ne .Lhmje_exec_state_keep_abort\""를 추가한다.
+    줄들에 "module asm \"\\09adrp x9, hmje_global_h_m_j_e___c_p_u___l_o_c_a_l___d_a_t_a\""를 추가한다.
+    줄들에 "module asm \"\\09add x9, x9, :lo12:hmje_global_h_m_j_e___c_p_u___l_o_c_a_l___d_a_t_a\""를 추가한다.
+    줄들에 "module asm \"\\09ldr x9, [x9]\""를 추가한다.
+    줄들에 "module asm \"\\09cbz x9, .Lhmje_exec_state_none_abort\""를 추가한다.
+    줄들에 "module asm \"\\09mrs x10, tpidr_el1\""를 추가한다.
+    줄들에 "module asm \"\\09add x9, x9, x10, lsl #9\""를 추가한다.
+    줄들에 "module asm \"\\09ldr x9, [x9, #328]\""를 추가한다.
+    줄들에 "module asm \".Lhmje_exec_state_none_abort:\""를 추가한다.
+    줄들에 "module asm \"\\09msr sp_el0, x9\""를 추가한다.
+    줄들에 "module asm \".Lhmje_exec_state_keep_abort:\""를 추가한다.
     줄들에 "module asm \"\\09stp q0, q1, [sp, #272]\""를 추가한다.
     줄들에 "module asm \"\\09stp q2, q3, [sp, #304]\""를 추가한다.
     줄들에 "module asm \"\\09stp q4, q5, [sp, #336]\""를 추가한다.
@@ -621,6 +599,7 @@
     줄들에 "module asm \"\\09mrs x2, elr_el1\""를 추가한다.
     줄들에 "module asm \"\\09bl hmje_fn_h_m_j_e___a_a_r_c_h_6_4___a_p_p___e_x_c_e_p_t_i_o_n___r_e_c_o_v_e_r__u_6_4_u_6_4_u_6_4\""를 추가한다.
     줄들에 "module asm \"\\09cbz x0, _hmje_data_abort_unrecoverable\""를 추가한다.
+    줄들에 "module asm \"\\09msr daifset, #2\""를 추가한다.
     줄들에 "module asm \"\\09ldr x10, [sp, #784]\""를 추가한다.
     줄들에 "module asm \"\\09ldr x11, [sp, #792]\""를 추가한다.
     줄들에 "module asm \"\\09msr fpsr, x10\""를 추가한다.
@@ -644,6 +623,8 @@
     줄들에 "module asm \"\\09ldp x10, x11, [sp, #256]\""를 추가한다.
     줄들에 "module asm \"\\09msr elr_el1, x10\""를 추가한다.
     줄들에 "module asm \"\\09msr spsr_el1, x11\""를 추가한다.
+    줄들에 "module asm \"\\09ldr x9, [sp, #800]\""를 추가한다.
+    줄들에 "module asm \"\\09msr tpidr_el0, x9\""를 추가한다.
     줄들에 "module asm \"\\09ldp x30, x9, [sp, #240]\""를 추가한다.
     줄들에 "module asm \"\\09msr sp_el0, x9\""를 추가한다.
     줄들에 "module asm \"\\09ldp x28, x29, [sp, #224]\""를 추가한다.
@@ -667,7 +648,7 @@
     줄들에 "module asm \"\\09add sp, sp, #816\""를 추가한다.
     줄들에 "module asm \"\\09b _hmje_exc_panic\""를 추가한다.
     줄들에 "module asm \"_hmje_el1_sync_entry:\""를 추가한다.
-    줄들에 "module asm \"\\09sub sp, sp, #272\""를 추가한다.
+    줄들에 "module asm \"\\09sub sp, sp, #800\""를 추가한다.
     줄들에 "module asm \"\\09stp x0, x1, [sp, #0]\""를 추가한다.
     줄들에 "module asm \"\\09stp x2, x3, [sp, #16]\""를 추가한다.
     줄들에 "module asm \"\\09stp x4, x5, [sp, #32]\""를 추가한다.
@@ -687,12 +668,52 @@
     줄들에 "module asm \"\\09mrs x10, elr_el1\""를 추가한다.
     줄들에 "module asm \"\\09mrs x11, spsr_el1\""를 추가한다.
     줄들에 "module asm \"\\09stp x10, x11, [sp, #256]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q0, q1, [sp, #272]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q2, q3, [sp, #304]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q4, q5, [sp, #336]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q6, q7, [sp, #368]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q8, q9, [sp, #400]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q10, q11, [sp, #432]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q12, q13, [sp, #464]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q14, q15, [sp, #496]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q16, q17, [sp, #528]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q18, q19, [sp, #560]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q20, q21, [sp, #592]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q22, q23, [sp, #624]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q24, q25, [sp, #656]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q26, q27, [sp, #688]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q28, q29, [sp, #720]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q30, q31, [sp, #752]\""를 추가한다.
+    줄들에 "module asm \"\\09mrs x9, fpsr\""를 추가한다.
+    줄들에 "module asm \"\\09mrs x10, fpcr\""를 추가한다.
+    줄들에 "module asm \"\\09str x9, [sp, #784]\""를 추가한다.
+    줄들에 "module asm \"\\09str x10, [sp, #792]\""를 추가한다.
     줄들에 "module asm \"\\09mrs x0, esr_el1\""를 추가한다.
     줄들에 "module asm \"\\09mrs x1, far_el1\""를 추가한다.
     줄들에 "module asm \"\\09mrs x2, elr_el1\""를 추가한다.
     줄들에 "module asm \"\\09bl hmje_fn_h_m_j_e___a_a_r_c_h_6_4___k_e_r_n_e_l___e_x_c_e_p_t_i_o_n___r_e_c_o_v_e_r__u_6_4_u_6_4_u_6_4\""를 추가한다.
     줄들에 "module asm \"\\09cbz x0, _hmje_el1_sync_unrecoverable\""를 추가한다.
     줄들에 "module asm \"\\09msr elr_el1, x0\""를 추가한다.
+    줄들에 "module asm \"\\09ldr x9, [sp, #784]\""를 추가한다.
+    줄들에 "module asm \"\\09ldr x10, [sp, #792]\""를 추가한다.
+    줄들에 "module asm \"\\09msr fpsr, x9\""를 추가한다.
+    줄들에 "module asm \"\\09msr fpcr, x10\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q30, q31, [sp, #752]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q28, q29, [sp, #720]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q26, q27, [sp, #688]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q24, q25, [sp, #656]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q22, q23, [sp, #624]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q20, q21, [sp, #592]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q18, q19, [sp, #560]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q16, q17, [sp, #528]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q14, q15, [sp, #496]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q12, q13, [sp, #464]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q10, q11, [sp, #432]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q8, q9, [sp, #400]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q6, q7, [sp, #368]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q4, q5, [sp, #336]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q2, q3, [sp, #304]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q0, q1, [sp, #272]\""를 추가한다.
     줄들에 "module asm \"\\09ldp x10, x11, [sp, #256]\""를 추가한다.
     줄들에 "module asm \"\\09msr spsr_el1, x11\""를 추가한다.
     줄들에 "module asm \"\\09ldr x30, [sp, #240]\""를 추가한다.
@@ -711,13 +732,13 @@
     줄들에 "module asm \"\\09ldp x4, x5, [sp, #32]\""를 추가한다.
     줄들에 "module asm \"\\09ldp x2, x3, [sp, #16]\""를 추가한다.
     줄들에 "module asm \"\\09ldp x0, x1, [sp, #0]\""를 추가한다.
-    줄들에 "module asm \"\\09add sp, sp, #272\""를 추가한다.
+    줄들에 "module asm \"\\09add sp, sp, #800\""를 추가한다.
     줄들에 "module asm \"\\09eret\""를 추가한다.
     줄들에 "module asm \"_hmje_el1_sync_unrecoverable:\""를 추가한다.
-    줄들에 "module asm \"\\09add sp, sp, #272\""를 추가한다.
+    줄들에 "module asm \"\\09add sp, sp, #800\""를 추가한다.
     줄들에 "module asm \"\\09b _hmje_exc_panic\""를 추가한다.
     줄들에 "module asm \"_hmje_svc_dispatch:\""를 추가한다.
-    줄들에 "module asm \"\\09sub sp, sp, #272\""를 추가한다.
+    줄들에 "module asm \"\\09sub sp, sp, #816\""를 추가한다.
     줄들에 "module asm \"\\09stp x0, x1, [sp, #0]\""를 추가한다.
     줄들에 "module asm \"\\09stp x2, x3, [sp, #16]\""를 추가한다.
     줄들에 "module asm \"\\09stp x4, x5, [sp, #32]\""를 추가한다.
@@ -738,6 +759,40 @@
     줄들에 "module asm \"\\09mrs x10, elr_el1\""를 추가한다.
     줄들에 "module asm \"\\09mrs x11, spsr_el1\""를 추가한다.
     줄들에 "module asm \"\\09stp x10, x11, [sp, #256]\""를 추가한다.
+    줄들에 "module asm \"\\09mrs x9, tpidr_el0\""를 추가한다.
+    줄들에 "module asm \"\\09str x9, [sp, #800]\""를 추가한다.
+    줄들에 "module asm \"\\09tst x11, #0xf\""를 추가한다.
+    줄들에 "module asm \"\\09b.ne .Lhmje_exec_state_keep_svc\""를 추가한다.
+    줄들에 "module asm \"\\09adrp x9, hmje_global_h_m_j_e___c_p_u___l_o_c_a_l___d_a_t_a\""를 추가한다.
+    줄들에 "module asm \"\\09add x9, x9, :lo12:hmje_global_h_m_j_e___c_p_u___l_o_c_a_l___d_a_t_a\""를 추가한다.
+    줄들에 "module asm \"\\09ldr x9, [x9]\""를 추가한다.
+    줄들에 "module asm \"\\09cbz x9, .Lhmje_exec_state_none_svc\""를 추가한다.
+    줄들에 "module asm \"\\09mrs x10, tpidr_el1\""를 추가한다.
+    줄들에 "module asm \"\\09add x9, x9, x10, lsl #9\""를 추가한다.
+    줄들에 "module asm \"\\09ldr x9, [x9, #328]\""를 추가한다.
+    줄들에 "module asm \".Lhmje_exec_state_none_svc:\""를 추가한다.
+    줄들에 "module asm \"\\09msr sp_el0, x9\""를 추가한다.
+    줄들에 "module asm \".Lhmje_exec_state_keep_svc:\""를 추가한다.
+    줄들에 "module asm \"\\09stp q0, q1, [sp, #272]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q2, q3, [sp, #304]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q4, q5, [sp, #336]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q6, q7, [sp, #368]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q8, q9, [sp, #400]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q10, q11, [sp, #432]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q12, q13, [sp, #464]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q14, q15, [sp, #496]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q16, q17, [sp, #528]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q18, q19, [sp, #560]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q20, q21, [sp, #592]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q22, q23, [sp, #624]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q24, q25, [sp, #656]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q26, q27, [sp, #688]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q28, q29, [sp, #720]\""를 추가한다.
+    줄들에 "module asm \"\\09stp q30, q31, [sp, #752]\""를 추가한다.
+    줄들에 "module asm \"\\09mrs x9, fpsr\""를 추가한다.
+    줄들에 "module asm \"\\09mrs x10, fpcr\""를 추가한다.
+    줄들에 "module asm \"\\09str x9, [sp, #784]\""를 추가한다.
+    줄들에 "module asm \"\\09str x10, [sp, #792]\""를 추가한다.
     줄들에 "module asm \"\\09mov x0, #1\""를 추가한다.
     줄들에 "module asm \"\\09bl hmje_fn_ud604_uc7ac_C_P_U_uc2dc_uc2a4_ud15c_ud638_ucd9c_uc720_uc800_uc0c1_ud0dc_uc124_uc815__u_6_4\""를 추가한다.
     줄들에 "module asm \"\\09ldr x0, [sp, #64]\""를 추가한다.
@@ -752,9 +807,31 @@
     줄들에 "module asm \"\\09msr daifset, #2\""를 추가한다.
     줄들에 "module asm \"\\09mov x0, #0\""를 추가한다.
     줄들에 "module asm \"\\09bl hmje_fn_ud604_uc7ac_C_P_U_uc2dc_uc2a4_ud15c_ud638_ucd9c_uc720_uc800_uc0c1_ud0dc_uc124_uc815__u_6_4\""를 추가한다.
+    줄들에 "module asm \"\\09ldr x9, [sp, #784]\""를 추가한다.
+    줄들에 "module asm \"\\09ldr x10, [sp, #792]\""를 추가한다.
+    줄들에 "module asm \"\\09msr fpsr, x9\""를 추가한다.
+    줄들에 "module asm \"\\09msr fpcr, x10\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q30, q31, [sp, #752]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q28, q29, [sp, #720]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q26, q27, [sp, #688]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q24, q25, [sp, #656]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q22, q23, [sp, #624]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q20, q21, [sp, #592]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q18, q19, [sp, #560]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q16, q17, [sp, #528]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q14, q15, [sp, #496]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q12, q13, [sp, #464]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q10, q11, [sp, #432]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q8, q9, [sp, #400]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q6, q7, [sp, #368]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q4, q5, [sp, #336]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q2, q3, [sp, #304]\""를 추가한다.
+    줄들에 "module asm \"\\09ldp q0, q1, [sp, #272]\""를 추가한다.
     줄들에 "module asm \"\\09ldp x10, x11, [sp, #256]\""를 추가한다.
     줄들에 "module asm \"\\09msr elr_el1, x10\""를 추가한다.
     줄들에 "module asm \"\\09msr spsr_el1, x11\""를 추가한다.
+    줄들에 "module asm \"\\09ldr x9, [sp, #800]\""를 추가한다.
+    줄들에 "module asm \"\\09msr tpidr_el0, x9\""를 추가한다.
     줄들에 "module asm \"\\09ldp x30, x9, [sp, #240]\""를 추가한다.
     줄들에 "module asm \"\\09msr sp_el0, x9\""를 추가한다.
     줄들에 "module asm \"\\09ldp x28, x29, [sp, #224]\""를 추가한다.
@@ -772,7 +849,7 @@
     줄들에 "module asm \"\\09ldp x4, x5, [sp, #32]\""를 추가한다.
     줄들에 "module asm \"\\09ldp x2, x3, [sp, #16]\""를 추가한다.
     줄들에 "module asm \"\\09ldp x0, x1, [sp, #0]\""를 추가한다.
-    줄들에 "module asm \"\\09add sp, sp, #272\""를 추가한다.
+    줄들에 "module asm \"\\09add sp, sp, #816\""를 추가한다.
     줄들에 "module asm \"\\09eret\""를 추가한다.
     줄들에 "module asm \"_hmje_exc_msg:\""를 추가한다.
     줄들에 "module asm \"\\09.asciz \\22aarch64-exc:caught\\0A\\22\""를 추가한다.
@@ -1061,7 +1138,7 @@
     줄들에 "module asm \"\\09ret\""를 추가한다.
     줄들을 문자열의 배열로 반환한다.
 
-# aarch64_irq_llvm (kernel_scheduler=True, 스케줄러타이머선점요청·스케줄러인터럽트복귀선점)
+# aarch64_irq_llvm (kernel_scheduler=True, 스케줄러타이머선점요청·스케줄러인터럽트복귀선점) (+ 자립 덧붙임: EL0 IRQ의 sp_el0=실행 상태 주소)
 함수 aarch64텍스트커널IRQ은 (소비하는 줄들: 문자열의 배열)를 받아
     줄들에 "module asm \".section .bss.irq,\\22aw\\22,@nobits\""를 추가한다.
     줄들에 "module asm \".balign 8\""를 추가한다.
@@ -1075,7 +1152,7 @@
     줄들에 "module asm \"\\09.space 8\""를 추가한다.
     줄들에 "module asm \".section .text.irq,\\22ax\\22,@progbits\""를 추가한다.
     줄들에 "module asm \"_hmje_irq_handler:\""를 추가한다.
-    줄들에 "module asm \"\\09sub sp, sp, #800\""를 추가한다.
+    줄들에 "module asm \"\\09sub sp, sp, #816\""를 추가한다.
     줄들에 "module asm \"\\09stp x0, x1, [sp, #0]\""를 추가한다.
     줄들에 "module asm \"\\09stp x2, x3, [sp, #16]\""를 추가한다.
     줄들에 "module asm \"\\09stp x4, x5, [sp, #32]\""를 추가한다.
@@ -1097,6 +1174,20 @@
     줄들에 "module asm \"\\09stp x9, x10, [sp, #248]\""를 추가한다.
     줄들에 "module asm \"\\09mrs x9, sp_el0\""를 추가한다.
     줄들에 "module asm \"\\09str x9, [sp, #264]\""를 추가한다.
+    줄들에 "module asm \"\\09mrs x9, tpidr_el0\""를 추가한다.
+    줄들에 "module asm \"\\09str x9, [sp, #800]\""를 추가한다.
+    줄들에 "module asm \"\\09tst x10, #0xf\""를 추가한다.
+    줄들에 "module asm \"\\09b.ne .Lhmje_exec_state_keep_irq\""를 추가한다.
+    줄들에 "module asm \"\\09adrp x9, hmje_global_h_m_j_e___c_p_u___l_o_c_a_l___d_a_t_a\""를 추가한다.
+    줄들에 "module asm \"\\09add x9, x9, :lo12:hmje_global_h_m_j_e___c_p_u___l_o_c_a_l___d_a_t_a\""를 추가한다.
+    줄들에 "module asm \"\\09ldr x9, [x9]\""를 추가한다.
+    줄들에 "module asm \"\\09cbz x9, .Lhmje_exec_state_none_irq\""를 추가한다.
+    줄들에 "module asm \"\\09mrs x10, tpidr_el1\""를 추가한다.
+    줄들에 "module asm \"\\09add x9, x9, x10, lsl #9\""를 추가한다.
+    줄들에 "module asm \"\\09ldr x9, [x9, #328]\""를 추가한다.
+    줄들에 "module asm \".Lhmje_exec_state_none_irq:\""를 추가한다.
+    줄들에 "module asm \"\\09msr sp_el0, x9\""를 추가한다.
+    줄들에 "module asm \".Lhmje_exec_state_keep_irq:\""를 추가한다.
     줄들에 "module asm \"\\09stp q0, q1, [sp, #272]\""를 추가한다.
     줄들에 "module asm \"\\09stp q2, q3, [sp, #304]\""를 추가한다.
     줄들에 "module asm \"\\09stp q4, q5, [sp, #336]\""를 추가한다.
@@ -1169,6 +1260,8 @@
     줄들에 "module asm \"\\09ldp q4, q5, [sp, #336]\""를 추가한다.
     줄들에 "module asm \"\\09ldp q2, q3, [sp, #304]\""를 추가한다.
     줄들에 "module asm \"\\09ldp q0, q1, [sp, #272]\""를 추가한다.
+    줄들에 "module asm \"\\09ldr x9, [sp, #800]\""를 추가한다.
+    줄들에 "module asm \"\\09msr tpidr_el0, x9\""를 추가한다.
     줄들에 "module asm \"\\09ldr x9, [sp, #264]\""를 추가한다.
     줄들에 "module asm \"\\09msr sp_el0, x9\""를 추가한다.
     줄들에 "module asm \"\\09ldp x9, x10, [sp, #248]\""를 추가한다.
@@ -1190,7 +1283,7 @@
     줄들에 "module asm \"\\09ldp x26, x27, [sp, #208]\""를 추가한다.
     줄들에 "module asm \"\\09ldp x28, x29, [sp, #224]\""를 추가한다.
     줄들에 "module asm \"\\09ldr x30, [sp, #240]\""를 추가한다.
-    줄들에 "module asm \"\\09add sp, sp, #800\""를 추가한다.
+    줄들에 "module asm \"\\09add sp, sp, #816\""를 추가한다.
     줄들에 "module asm \"\\09eret\""를 추가한다.
     줄들에 "module asm \".global hmje_aarch64_irq_off\""를 추가한다.
     줄들에 "module asm \"hmje_aarch64_irq_off:\""를 추가한다.
@@ -1308,12 +1401,13 @@
     줄들에 "module asm \"\\09ret\""를 추가한다.
     줄들을 문자열의 배열로 반환한다.
 
-# aarch64_context_switch_llvm
+# aarch64_context_switch_llvm (+ 자립 덧붙임: d8-d15를 나가는 스택에 저장)
 함수 aarch64텍스트문맥전환은 (소비하는 줄들: 문자열의 배열)를 받아
     줄들에 ""를 추가한다.
     줄들에 "define void @hmje_context_switch(i64 %previous, i64 %next) naked noinline nounwind {"를 추가한다.
-    변수 조각2은 "  call void asm sideeffect \"mov x9, x30\\0A\\09mov x10, sp\\0A\\09str x10, [x0, #0]\\0A\\09stp x19, x20, [x0, #8]\\0A\\09stp x21, x22, [x0, #24]\\0A\\09stp x23, x24, [x0, #40]\\0A\\09stp x25, x26, [x0, #56]\\0A\\09stp x27, x28, [x0, #72]\\0A\\09stp x29, x9, [x0, #88]\\0A\\09ldp x29, x9, [x1, #88]\\0A\\09ldp x27, x28, [x1, #72]\\0A\\09ldp x25, x26, [x1, #56]\\0A\\09ldp x23, x24, [x1, #40]\\0A\\09ldp x21, x22, [x1, #24]\\0A\\0"이고, 문자열이다.
-    조각2은 문자열붙인값(조각2, "9ldp x19, x20, [x1, #8]\\0A\\09ldr x10, [x1, #0]\\0A\\09mov sp, x10\\0A\\09mov x30, x9\\0A\\09ret\", \"~{x9},~{x10},~{x19},~{x20},~{x21},~{x22},~{x23},~{x24},~{x25},~{x26},~{x27},~{x28},~{x29},~{x30},~{memory}\"()")이다.
+    변수 조각2은 "  call void asm sideeffect \"mov x9, x30\\0A\\09mov x10, sp\\0A\\09sub sp, sp, #64\\0A\\09stp d8, d9, [sp, #0]\\0A\\09stp d10, d11, [sp, #16]\\0A\\09stp d12, d13, [sp, #32]\\0A\\09stp d14, d15, [sp, #48]\\0A\\09str x10, [x0, #0]\\0A\\09stp x19, x20, [x0, #8]\\0A\\09stp x21, x22, [x0, #24]\\0A\\09stp x23, x24, [x0, #40]\\0A\\09stp x25, x26, [x0, #56]\\0A\\09stp x27, x28, [x0, #72]\\0A\\09stp x29, x9, [x0, #88]\\0A\\09ldp x29, "이고, 문자열이다.
+    조각2은 문자열붙인값(조각2, "x9, [x1, #88]\\0A\\09ldp x27, x28, [x1, #72]\\0A\\09ldp x25, x26, [x1, #56]\\0A\\09ldp x23, x24, [x1, #40]\\0A\\09ldp x21, x22, [x1, #24]\\0A\\09ldp x19, x20, [x1, #8]\\0A\\09ldr x10, [x1, #0]\\0A\\09ldp d8, d9, [x10, #-64]\\0A\\09ldp d10, d11, [x10, #-48]\\0A\\09ldp d12, d13, [x10, #-32]\\0A\\09ldp d14, d15, [x10, #-16]\\0A\\09mov sp, x10\\0A\\09mov x30, x9\\0A\\09ret\", \"~{x9},~{x10},~{x19},~{x20},~{x21},~{x22},~{x23},~{x")이다.
+    조각2은 문자열붙인값(조각2, "24},~{x25},~{x26},~{x27},~{x28},~{x29},~{x30},~{d8},~{d9},~{d10},~{d11},~{d12},~{d13},~{d14},~{d15},~{memory}\"()")이다.
     줄들에 조각2을 추가한다.
     줄들에 "  unreachable"를 추가한다.
     줄들에 "}"를 추가한다.

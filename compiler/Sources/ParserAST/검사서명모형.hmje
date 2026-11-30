@@ -1,0 +1,191 @@
+# 생성물: tools/loaded-ast/typecheck/generate_interfaces.py.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+
+AST검사함수종류의 프로젝트 내부 종류는
+    직접정의와,
+    간접함수이다.
+
+AST검사매개종류의 프로젝트 내부 종류는
+    명시매개와,
+    간접타입이다.
+
+AST검사서명태그의 프로젝트 내부 종류는
+    타입우선과,
+    필드우선타입과,
+    종류우선과,
+    필드우선종류이다.
+
+프로젝트 내부 구조체 AST검사함수군의
+    프로젝트 내부 후보들은 AST검사함수서명의 배열이다.
+
+프로젝트 내부 클래스 AST검사함수환경의
+    프로젝트 내부 상수 이름들은 문자열의 배열이고,
+    프로젝트 내부 상수 군들은 AST검사함수군의 배열이고,
+    프로젝트 내부 상수 처음색인은 문자열로 자연수를 찾는 사전이다.
+
+프로젝트 내부 함수 AST검사함수환경만들기는 (이름들: 문자열의 배열, 군들: AST검사함수군의 배열)를 받아
+    만약 이름들.길이 != 군들.길이이면
+        "함수 interface 이름과 후보군의 수가 다릅니다"를 오류로 출력한다.
+        코드 1로 종료한다.
+    변수 색인은 문자열로 자연수를 찾는 사전이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    번 < 이름들.길이일 동안
+        상수 이름은 이름들[번]이고, 문자열이다.
+        만약 사전에있는가(색인, 이름) == 거짓이면
+            색인에서 이름의 값은 번 + 1이다.
+        번은 번 + 1이다.
+    AST검사함수환경(이름들: 이름들, 군들: 군들, 처음색인: 색인)을 AST검사함수환경으로 반환한다.
+
+프로젝트 내부 함수 AST검사빈함수환경은
+    AST검사함수환경만들기([], [])를 AST검사함수환경으로 반환한다.
+
+# 함수 이름 조회는 모두 이 함수를 지난다. 열린 의존 기록(타입 검사·함수 HMIR 캐시)이 있으면
+# 찾은 이름을 F 의존으로 남긴다(없는 이름도 남겨 나중에 그 이름이 생기면 누락된다).
+외부 함수 hmje_compiler_dep_record는 (종류: 자연수, 이름주소: 자연수, 이름길이: 자연수)를 받아 정수로 반환한다.
+
+프로젝트 내부 함수 AST검사함수군찾기는 (환경: AST검사함수환경, 이름: 문자열)를 받아
+    상수 기록은 hmje_compiler_dep_record(70, 자연수(문자열주소(이름)), 문자열바이트길이(이름))이고, 정수이다.
+    상수 색인은 환경.처음색인이고, 문자열로 자연수를 찾는 사전이다.
+    상수 위치는 사전에서찾기(색인, 이름, 자연수(0))이고, 자연수이다.
+    만약 위치 > 0이면
+        환경.군들[위치 - 1]을 AST검사함수군?로 반환한다.
+    없음을 AST검사함수군?로 반환한다.
+
+프로젝트 내부 함수 AST검사함수환경그룹추가는 (환경: AST검사함수환경, 이름: 문자열, 군: AST검사함수군)를 받아
+    변수 이름들은 환경.이름들이고, 문자열의 배열이다.
+    변수 군들은 환경.군들이고, AST검사함수군의 배열이다.
+    변수 색인은 환경.처음색인이고, 문자열로 자연수를 찾는 사전이다.
+    이름들에 이름을 추가한다.
+    군들에 군을 추가한다.
+    만약 사전에있는가(색인, 이름) == 거짓이면
+        색인에서 이름의 값은 이름들.길이이다.
+    AST검사함수환경(이름들: 이름들, 군들: 군들, 처음색인: 색인)을 AST검사함수환경으로 반환한다.
+
+프로젝트 내부 함수 AST검사함수환경후보추가는 (환경: AST검사함수환경, 이름: 문자열, 후보: AST검사함수서명)를 받아
+    상수 색인은 환경.처음색인이고, 문자열로 자연수를 찾는 사전이다.
+    상수 위치는 사전에서찾기(색인, 이름, 자연수(0))이고, 자연수이다.
+    만약 위치 == 0이면
+        AST검사함수환경그룹추가(환경, 이름, AST검사함수군(후보들: [후보]))를 AST검사함수환경으로 반환한다.
+    변수 군들은 환경.군들이고, AST검사함수군의 배열이다.
+    변수 후보들은 군들[위치 - 1].후보들이고, AST검사함수서명의 배열이다.
+    후보들에 후보를 추가한다.
+    군들[위치 - 1]은 AST검사함수군(후보들: 후보들)이다.
+    AST검사함수환경(이름들: 환경.이름들, 군들: 군들, 처음색인: 환경.처음색인)을 AST검사함수환경으로 반환한다.
+
+프로젝트 내부 구조체 AST검사매개서명의
+    프로젝트 내부 종류는 AST검사매개종류이고,
+    프로젝트 내부 태그는 AST검사서명태그이고,
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_type_name은 문자열이고,
+    프로젝트 내부 값_consuming은 참거짓이고,
+    프로젝트 내부 값_compiler_generated은 참거짓이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_source_path은 문자열?이고,
+    프로젝트 내부 값_source_line_base은 문자열?이고,
+    프로젝트 내부 값_source_hash은 문자열?이고,
+    프로젝트 내부 값_prepare_owner은 문자열?이고,
+    프로젝트 내부 값_prepare_source_path은 문자열?이고,
+    프로젝트 내부 값_declaration_id은 문자열?이고,
+    프로젝트 내부 값_access_owner은 문자열?이고,
+    프로젝트 내부 값_access_imports은 문자열?이고,
+    프로젝트 내부 값_storage_use_owner은 문자열?이고,
+    프로젝트 내부 값_storage_use_imports은 문자열?이고,
+    프로젝트 내부 값_nominal_owner은 문자열?이고,
+    프로젝트 내부 값_nominal_key은 문자열?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_generation_phase은 문자열?이고,
+    프로젝트 내부 값_diagnostic_source_path은 문자열?이고,
+    프로젝트 내부 값_diagnostic_source_line은 문자열?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_dependency_module_id은 문자열?이고,
+    프로젝트 내부 값_dependency_global_storage은 문자열?이고,
+    프로젝트 내부 값_reexport_name은 문자열?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_replay은 AST적재선언재생?이다.
+
+프로젝트 내부 함수 AST검사매개서명올리기는 (자료: AST적재자료Parameter)를 받아
+    AST검사매개서명(종류: AST검사매개종류.명시매개, 태그: AST검사서명태그.종류우선, 키순서: 자료.키순서, 값_name: 자료.값_name, 값_type_name: 자료.값_type_name, 값_consuming: 자료.값_consuming, 값_compiler_generated: 자료.값_compiler_generated, 값_sentence_warnings: 자료.값_sentence_warnings, 값_source_path: 공통값_source_path(자료.값_공통), 값_source_line_base: 공통값_source_line_base(자료.값_공통), 값_source_hash: 공통값_source_hash(자료.값_공통), 값_prepare_owner: 공통값_prepare_owner(자료.값_공통), 값_prepare_source_path: 공통값_prepare_source_path(자료.값_공통), 값_declaration_id: 공통값_declaration_id(자료.값_공통), 값_access_owner: 공통값_access_owner(자료.값_공통), 값_access_imports: 공통값_access_imports(자료.값_공통), 값_storage_use_owner: 공통값_storage_use_owner(자료.값_공통), 값_storage_use_imports: 공통값_storage_use_imports(자료.값_공통), 값_nominal_owner: 공통값_nominal_owner(자료.값_공통), 값_nominal_key: 공통값_nominal_key(자료.값_공통), 값_prepare_shared: 자료.값_prepare_shared, 값_compiler_internal_dependency: 자료.값_compiler_internal_dependency, 값_compiler_generation_phase: 공통값_compiler_generation_phase(자료.값_공통), 값_diagnostic_source_path: 공통값_diagnostic_source_path(자료.값_공통), 값_diagnostic_source_line: 공통값_diagnostic_source_line(자료.값_공통), 값_compiler_module_dependency: 자료.값_compiler_module_dependency, 값_dependency_module_id: 공통값_dependency_module_id(자료.값_공통), 값_dependency_global_storage: 공통값_dependency_global_storage(자료.값_공통), 값_reexport_name: 공통값_reexport_name(자료.값_공통), 값_module_renamed: 자료.값_module_renamed, 값_compiler_inferred_context: 자료.값_compiler_inferred_context, 값_compiler_replay: 공통값_compiler_replay(자료.값_공통))를 AST검사매개서명로 반환한다.
+
+프로젝트 내부 구조체 AST검사함수서명의
+    프로젝트 내부 종류는 AST검사함수종류이고,
+    프로젝트 내부 태그는 AST검사서명태그이고,
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_params은 AST검사매개서명의 배열이고,
+    프로젝트 내부 값_body은 AST적재문장줄의 배열?이고,
+    프로젝트 내부 값_return_type은 문자열?이고,
+    프로젝트 내부 값_external_name은 문자열?이고,
+    프로젝트 내부 값_unsafe은 참거짓이고,
+    프로젝트 내부 값_can_fail은 참거짓이고,
+    프로젝트 내부 값_type_params은 문자열의 배열이고,
+    프로젝트 내부 값_type_constraints은 AST적재타입제약의 배열이고,
+    프로젝트 내부 값_visibility은 AST적재열거원문이고,
+    프로젝트 내부 값_compiler_generated은 참거짓이고,
+    프로젝트 내부 값_is_async은 참거짓이고,
+    프로젝트 내부 값_opaque_trait_name은 문자열?이고,
+    프로젝트 내부 값_error_type은 문자열?이고,
+    프로젝트 내부 값_source_path은 문자열?이고,
+    프로젝트 내부 값_nominal_owner은 문자열?이고,
+    프로젝트 내부 값_nominal_key은 문자열?이고,
+    프로젝트 내부 값_exported_name은 문자열?이고,
+    프로젝트 내부 값_exported_thread은 문자열?이고,
+    프로젝트 내부 값_function_modifiers은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_source_line_base은 문자열?이고,
+    프로젝트 내부 값_source_hash은 문자열?이고,
+    프로젝트 내부 값_prepare_owner은 문자열?이고,
+    프로젝트 내부 값_prepare_source_path은 문자열?이고,
+    프로젝트 내부 값_declaration_id은 문자열?이고,
+    프로젝트 내부 값_access_owner은 문자열?이고,
+    프로젝트 내부 값_access_imports은 문자열?이고,
+    프로젝트 내부 값_storage_use_owner은 문자열?이고,
+    프로젝트 내부 값_storage_use_imports은 문자열?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_generation_phase은 문자열?이고,
+    프로젝트 내부 값_diagnostic_source_path은 문자열?이고,
+    프로젝트 내부 값_diagnostic_source_line은 문자열?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_dependency_module_id은 문자열?이고,
+    프로젝트 내부 값_dependency_global_storage은 문자열?이고,
+    프로젝트 내부 값_reexport_name은 문자열?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_replay은 AST적재선언재생?이고,
+    프로젝트 내부 값_class_owner은 문자열?이고,
+    프로젝트 내부 값_method_of은 문자열?이고,
+    프로젝트 내부 값_source_declaration_line은 문자열?이고,
+    프로젝트 내부 값_mutating_receiver은 참거짓?이고,
+    프로젝트 내부 값_extension_method은 참거짓?이고,
+    프로젝트 내부 값_emit_name은 문자열?이고,
+    프로젝트 내부 값_untyped_failure_output은 참거짓?이고,
+    프로젝트 내부 값_body_inspection은 AST적재본문사실?이고,
+    프로젝트 내부 값_body_warnings은 문자열의 배열?이고,
+    프로젝트 내부 값_optimization_body은 AST적재문장줄의 배열?이고,
+    프로젝트 내부 값_compiler_closure_hoisted은 참거짓?이고,
+    프로젝트 내부 값_compiler_generic_specialization은 참거짓?이고,
+    프로젝트 내부 값_specialization_parameters은 문자열의 배열?이고,
+    프로젝트 내부 값_specialization_arguments은 문자열의 배열?이고,
+    프로젝트 내부 값_specialization_constraints은 AST적재타입제약의 배열?이고,
+    프로젝트 내부 값_indirect은 참거짓?이다.
+
+프로젝트 내부 함수 AST검사함수서명올리기는 (자료: AST적재자료FunctionDef)를 받아
+    변수 매개들은 []이고, AST검사매개서명의 배열이다.
+    자료.값_params에서 각 매개마다
+        매개들에 AST검사매개서명올리기(AST적재꺼내기Parameter(매개)!)를 추가한다.
+    변수 본문은 없음이고, AST적재문장줄의 배열?이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            본문은 자료.값_body이다.
+    AST검사함수서명(종류: AST검사함수종류.직접정의, 태그: AST검사서명태그.종류우선, 키순서: 자료.키순서, 값_name: 자료.값_name, 값_params: 매개들, 값_body: 본문, 값_return_type: 자료.값_return_type, 값_external_name: 자료.값_external_name, 값_unsafe: 자료.값_unsafe, 값_can_fail: 자료.값_can_fail, 값_type_params: 자료.값_type_params, 값_type_constraints: 자료.값_type_constraints, 값_visibility: 자료.값_visibility, 값_compiler_generated: 자료.값_compiler_generated, 값_is_async: 자료.값_is_async, 값_opaque_trait_name: 자료.값_opaque_trait_name, 값_error_type: 자료.값_error_type, 값_source_path: 공통값_source_path(자료.값_공통), 값_nominal_owner: 공통값_nominal_owner(자료.값_공통), 값_nominal_key: 공통값_nominal_key(자료.값_공통), 값_exported_name: 자료.값_exported_name, 값_exported_thread: 자료.값_exported_thread, 값_function_modifiers: 자료.값_function_modifiers, 값_sentence_warnings: 자료.값_sentence_warnings, 값_source_line_base: 공통값_source_line_base(자료.값_공통), 값_source_hash: 공통값_source_hash(자료.값_공통), 값_prepare_owner: 공통값_prepare_owner(자료.값_공통), 값_prepare_source_path: 공통값_prepare_source_path(자료.값_공통), 값_declaration_id: 공통값_declaration_id(자료.값_공통), 값_access_owner: 공통값_access_owner(자료.값_공통), 값_access_imports: 공통값_access_imports(자료.값_공통), 값_storage_use_owner: 공통값_storage_use_owner(자료.값_공통), 값_storage_use_imports: 공통값_storage_use_imports(자료.값_공통), 값_prepare_shared: 자료.값_prepare_shared, 값_compiler_internal_dependency: 자료.값_compiler_internal_dependency, 값_compiler_generation_phase: 공통값_compiler_generation_phase(자료.값_공통), 값_diagnostic_source_path: 공통값_diagnostic_source_path(자료.값_공통), 값_diagnostic_source_line: 공통값_diagnostic_source_line(자료.값_공통), 값_compiler_module_dependency: 자료.값_compiler_module_dependency, 값_dependency_module_id: 공통값_dependency_module_id(자료.값_공통), 값_dependency_global_storage: 공통값_dependency_global_storage(자료.값_공통), 값_reexport_name: 공통값_reexport_name(자료.값_공통), 값_module_renamed: 자료.값_module_renamed, 값_compiler_inferred_context: 자료.값_compiler_inferred_context, 값_compiler_replay: 공통값_compiler_replay(자료.값_공통), 값_class_owner: 자료.값_class_owner, 값_method_of: 자료.값_method_of, 값_source_declaration_line: 자료.값_source_declaration_line, 값_mutating_receiver: 자료.값_mutating_receiver, 값_extension_method: 자료.값_extension_method, 값_emit_name: 자료.값_emit_name, 값_untyped_failure_output: 자료.값_untyped_failure_output, 값_body_inspection: 자료.값_body_inspection, 값_body_warnings: 자료.값_body_warnings, 값_optimization_body: 자료.값_optimization_body, 값_compiler_closure_hoisted: 자료.값_compiler_closure_hoisted, 값_compiler_generic_specialization: 자료.값_compiler_generic_specialization, 값_specialization_parameters: 자료.값_specialization_parameters, 값_specialization_arguments: 자료.값_specialization_arguments, 값_specialization_constraints: 자료.값_specialization_constraints, 값_indirect: 없음)를 AST검사함수서명로 반환한다.
+
+프로젝트 내부 함수 AST검사간접함수서명은 (타입들: 문자열의 배열, 반환: 문자열, 비동기: 참거짓, 실패가능: 참거짓, 오류타입: 문자열)를 받아
+    변수 매개들은 []이고, AST검사매개서명의 배열이다.
+    타입들에서 각 타입마다
+        매개들에 AST검사매개서명(종류: AST검사매개종류.간접타입, 태그: AST검사서명태그.종류우선, 키순서: [AST초안키(AST초안필드.type_name)], 값_name: 없음, 값_type_name: 타입, 값_consuming: 거짓, 값_compiler_generated: 거짓, 값_sentence_warnings: 없음, 값_source_path: 없음, 값_source_line_base: 없음, 값_source_hash: 없음, 값_prepare_owner: 없음, 값_prepare_source_path: 없음, 값_declaration_id: 없음, 값_access_owner: 없음, 값_access_imports: 없음, 값_storage_use_owner: 없음, 값_storage_use_imports: 없음, 값_nominal_owner: 없음, 값_nominal_key: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_generation_phase: 없음, 값_diagnostic_source_path: 없음, 값_diagnostic_source_line: 없음, 값_compiler_module_dependency: 없음, 값_dependency_module_id: 없음, 값_dependency_global_storage: 없음, 값_reexport_name: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_replay: 없음)를 추가한다.
+    AST검사함수서명(종류: AST검사함수종류.간접함수, 태그: AST검사서명태그.종류우선, 키순서: [AST초안키(AST초안필드.params), AST초안키(AST초안필드.return_type), AST초안키(AST초안필드.is_async), AST초안키(AST초안필드.can_fail), AST초안키(AST초안필드.error_type), AST초안키(AST초안필드.indirect)], 값_name: 없음, 값_params: 매개들, 값_body: 없음, 값_return_type: 반환, 값_external_name: 없음, 값_unsafe: 거짓, 값_can_fail: 실패가능, 값_type_params: [], 값_type_constraints: [], 값_visibility: AST적재열거원문(값_enum: "Visibility", 값_value: ""), 값_compiler_generated: 거짓, 값_is_async: 비동기, 값_opaque_trait_name: 없음, 값_error_type: 오류타입, 값_source_path: 없음, 값_nominal_owner: 없음, 값_nominal_key: 없음, 값_exported_name: 없음, 값_exported_thread: 없음, 값_function_modifiers: 없음, 값_sentence_warnings: 없음, 값_source_line_base: 없음, 값_source_hash: 없음, 값_prepare_owner: 없음, 값_prepare_source_path: 없음, 값_declaration_id: 없음, 값_access_owner: 없음, 값_access_imports: 없음, 값_storage_use_owner: 없음, 값_storage_use_imports: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_generation_phase: 없음, 값_diagnostic_source_path: 없음, 값_diagnostic_source_line: 없음, 값_compiler_module_dependency: 없음, 값_dependency_module_id: 없음, 값_dependency_global_storage: 없음, 값_reexport_name: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_replay: 없음, 값_class_owner: 없음, 값_method_of: 없음, 값_source_declaration_line: 없음, 값_mutating_receiver: 없음, 값_extension_method: 없음, 값_emit_name: 없음, 값_untyped_failure_output: 없음, 값_body_inspection: 없음, 값_body_warnings: 없음, 값_optimization_body: 없음, 값_compiler_closure_hoisted: 없음, 값_compiler_generic_specialization: 없음, 값_specialization_parameters: 없음, 값_specialization_arguments: 없음, 값_specialization_constraints: 없음, 값_indirect: 참)를 AST검사함수서명으로 반환한다.
+

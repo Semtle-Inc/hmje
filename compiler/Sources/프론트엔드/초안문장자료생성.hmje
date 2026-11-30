@@ -1,0 +1,60 @@
+# 생성물: tools/loaded-ast/parser-draft/generate.py. 손으로 고치지 않는다.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러구문초안을 가져온다.
+컴파일러파서모형을 가져온다.
+
+함수 초안블록속성자료은 (이름: 문자열, 타입: 문자열, 기본: AST초안노드?)를 받아
+    AST초안자료BlockModifierParam(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.default)], 값_name: 이름, 값_type_name: 타입숫자표기정규화(타입), 값_default: 기본, 값_renamed_from: 없음, 값_event_value_parameter: 없음, 값_event_connector: 없음, 값_sentence_warnings: 없음)를 AST초안자료BlockModifierParam로 반환한다.
+
+함수 초안저장자료은 (구절: 문자열, 매개: AST초안노드?의 배열, 시작: AST초안문장줄의 배열, 읽기: AST초안문장줄의 배열, 쓰기: AST초안문장줄의 배열, 쓰기매개: AST초안노드?의 배열, 끝: AST초안문장줄의 배열)를 받아
+    AST초안자료StorageModifierDef(키순서: [AST초안키(AST초안필드.phrase), AST초안키(AST초안필드.params), AST초안키(AST초안필드.setup), AST초안키(AST초안필드.read), AST초안키(AST초안필드.write), AST초안키(AST초안필드.write_params), AST초안키(AST초안필드.finish), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints)], 값_phrase: 구절, 값_params: 매개, 값_setup: 시작, 값_read: 읽기, 값_write: 쓰기, 값_write_params: 쓰기매개, 값_finish: 끝, 값_type_params: 초안선언빈배열0(), 값_type_constraints: 초안선언빈배열1(), 값_animate: 없음, 값_animate_params: 없음, 값_sentence_warnings: 없음)를 AST초안자료StorageModifierDef로 반환한다.
+
+함수 초안함수자료은 (이름: 문자열, 매개: AST초안노드?의 배열, 본문: AST초안문장줄의 배열?, 반환: 문자열?, 위험함: 참거짓, 실패가능함: 참거짓, 가시성: 문자열, 비동기함: 참거짓, 오류타입: 문자열)를 받아
+    AST초안자료FunctionDef(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.params), AST초안키(AST초안필드.body), AST초안키(AST초안필드.return_type), AST초안키(AST초안필드.external_name), AST초안키(AST초안필드.unsafe), AST초안키(AST초안필드.can_fail), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.is_async), AST초안키(AST초안필드.opaque_trait_name), AST초안키(AST초안필드.error_type)], 값_name: 이름, 값_params: 매개, 값_body: 본문, 값_return_type: 초안타입선택정규화(반환), 값_external_name: 없음, 값_unsafe: 위험함, 값_can_fail: 실패가능함, 값_type_params: 초안선언빈배열0(), 값_type_constraints: 초안선언빈배열1(), 값_visibility: AST초안열거원문(값_enum: "Visibility", 값_value: 가시성), 값_compiler_generated: 거짓, 값_is_async: 비동기함, 값_opaque_trait_name: 없음, 값_error_type: 오류타입, 값_source_path: 없음, 값_nominal_owner: 없음, 값_nominal_key: 없음, 값_exported_name: 없음, 값_exported_thread: 없음, 값_function_modifiers: 없음, 값_sentence_warnings: 없음)를 AST초안자료FunctionDef로 반환한다.
+
+함수 초안구조자료은 (이름: 문자열, 필드키: 문자열의 배열, 필드값: 문자열의 배열, 밀착: 참거짓, 엔디안: 문자열?, 가시성: 문자열, 메타: AST초안노드?의 배열, 초기화: AST초안노드?의 배열, 메서드: AST초안문장줄의 배열)를 받아
+    AST초안자료StructDef(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.fields), AST초안키(AST초안필드.packed), AST초안키(AST초안필드.endian), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.field_metadata), AST초안키(AST초안필드.initializers), AST초안키(AST초안필드.member_functions), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.compiler_generated_fields)], 값_name: 이름, 값_fields: 초안타입지도정규화(AST초안문자지도(순서: 필드키, 값들: 필드값)), 값_packed: 밀착, 값_endian: 엔디안, 값_type_params: 초안선언빈배열0(), 값_type_constraints: 초안선언빈배열1(), 값_visibility: AST초안열거원문(값_enum: "Visibility", 값_value: 가시성), 값_field_metadata: 메타, 값_initializers: 초기화, 값_member_functions: 메서드, 값_compiler_generated: 거짓, 값_compiler_generated_fields: 초안선언빈배열0(), 값_sentence_warnings: 없음, 값_modifier_words: 없음)를 AST초안자료StructDef로 반환한다.
+
+초안빌림종류의 종류는
+    빌림과,
+    옮김이다.
+
+함수 초안빌림선언은 (종류: 초안빌림종류, 이름: 문자열?, 주소식: AST초안노드?, 타입: 문자열?)를 받아
+    종류가 빌림인 경우
+        AST초안만들기BorrowDefine(AST초안자료BorrowDefine(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.address), AST초안키(AST초안필드.type_name)], 값_name: 이름, 값_address: 주소식, 값_type_name: 초안타입선택정규화(타입), 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+    옮김인 경우
+        AST초안만들기TakeDefine(AST초안자료TakeDefine(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.address), AST초안키(AST초안필드.type_name)], 값_name: 이름, 값_address: 주소식, 값_type_name: 초안타입선택정규화(타입), 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+    "내부 오류: 알 수 없는 빌림 종류"를 오류로 출력한다.
+    코드 1로 종료한다.
+
+함수 파싱대상변환은 (식: AST초안노드?)를 받아
+    상수 선택NameExpr은 AST초안꺼내기NameExpr(식)이고, AST초안자료NameExpr?이다.
+    만약 선택NameExpr이 있으면
+        상수 자료는 선택NameExpr!이고, AST초안자료NameExpr이다.
+        AST초안만들기NameTarget(AST초안자료NameTarget(키순서: [AST초안키(AST초안필드.name)], 값_name: 자료.값_name, 값_module_qualifier: 없음, 값_sentence_warnings: 없음))를 AST초안노드?로 반환한다.
+    상수 선택FieldAccessExpr은 AST초안꺼내기FieldAccessExpr(식)이고, AST초안자료FieldAccessExpr?이다.
+    만약 선택FieldAccessExpr이 있으면
+        상수 자료는 선택FieldAccessExpr!이고, AST초안자료FieldAccessExpr이다.
+        AST초안만들기FieldTarget(AST초안자료FieldTarget(키순서: [AST초안키(AST초안필드.base), AST초안키(AST초안필드.field)], 값_base: 파싱대상변환(자료.값_base), 값_field: 자료.값_field, 값_sentence_warnings: 없음))를 AST초안노드?로 반환한다.
+    상수 선택IndexAccessExpr은 AST초안꺼내기IndexAccessExpr(식)이고, AST초안자료IndexAccessExpr?이다.
+    만약 선택IndexAccessExpr이 있으면
+        상수 자료는 선택IndexAccessExpr!이고, AST초안자료IndexAccessExpr이다.
+        AST초안만들기IndexTarget(AST초안자료IndexTarget(키순서: [AST초안키(AST초안필드.base), AST초안키(AST초안필드.index), AST초안키(AST초안필드.natural)], 값_base: 파싱대상변환(자료.값_base), 값_index: 자료.값_index, 값_natural: 초안선택참거짓(자료.값_natural), 값_sentence_warnings: 없음))를 AST초안노드?로 반환한다.
+    상수 선택OffsetMemoryReadExpr은 AST초안꺼내기OffsetMemoryReadExpr(식)이고, AST초안자료OffsetMemoryReadExpr?이다.
+    만약 선택OffsetMemoryReadExpr이 있으면
+        상수 자료는 선택OffsetMemoryReadExpr!이고, AST초안자료OffsetMemoryReadExpr이다.
+        AST초안만들기OffsetMemoryTarget(AST초안자료OffsetMemoryTarget(키순서: [AST초안키(AST초안필드.address), AST초안키(AST초안필드.value_type)], 값_address: 자료.값_address, 값_value_type: 초안타입선택정규화(자료.값_value_type), 값_sentence_warnings: 없음))를 AST초안노드?로 반환한다.
+    상수 선택MemoryReadExpr은 AST초안꺼내기MemoryReadExpr(식)이고, AST초안자료MemoryReadExpr?이다.
+    만약 선택MemoryReadExpr이 있으면
+        상수 자료는 선택MemoryReadExpr!이고, AST초안자료MemoryReadExpr이다.
+        AST초안만들기MemoryTarget(AST초안자료MemoryTarget(키순서: [AST초안키(AST초안필드.base), AST초안키(AST초안필드.index), AST초안키(AST초안필드.value_type)], 값_base: 자료.값_base, 값_index: 자료.값_index, 값_value_type: 초안타입선택정규화(자료.값_value_type), 값_sentence_warnings: 없음))를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선언빈배열0은
+    상수 결과는 []이고, 문자열의 배열이다.
+    결과를 문자열의 배열로 반환한다.
+
+함수 초안선언빈배열1은
+    상수 결과는 []이고, AST초안타입제약의 배열이다.
+    결과를 AST초안타입제약의 배열로 반환한다.

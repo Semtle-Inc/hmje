@@ -16,6 +16,7 @@
     macOS 설정의
         원본 파일은
             "network_trust_apple.c"와,
+            "network_trust_name_platform.c"와,
             "network_async_posix.c"이고,
         시스템 프레임워크는
             Security과,
@@ -24,6 +25,7 @@
     iOS 설정의
         원본 파일은
             "network_trust_apple.c"와,
+            "network_trust_name_platform.c"와,
             "network_async_posix.c"이고,
         시스템 프레임워크는
             Security과,
@@ -32,6 +34,7 @@
     Linux 설정의
         원본 파일은
             "network_trust_openssl.c"와,
+            "network_trust_name_platform.c"와,
             "network_async_posix.c"이고,
         시스템 라이브러리는
             ssl과,
@@ -45,6 +48,7 @@
     Windows 설정의
         원본 파일은
             "network_trust_windows.c"와,
+            "network_trust_name_platform.c"와,
             "network_async_windows.c"이고,
         시스템 라이브러리는
             bcrypt과,
@@ -137,3 +141,10 @@
 
 실행 파일 NetworkPlatformSmoke의
     시작 모듈은 HmjeNetworkPlatformSmoke이다.
+
+모듈 HmjeNetworkQueueTests의
+    원본 경로는 "Sources/HmjeNetworkQueueTests"이고,
+    의존 모듈은 HmjeNetwork이다.
+
+실행 파일 NetworkQueueTests의
+    시작 모듈은 HmjeNetworkQueueTests이다.

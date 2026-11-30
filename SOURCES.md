@@ -4,12 +4,12 @@
 
 | 구성 | 원본 프로젝트 | 정확한 커밋 |
 | --- | --- | --- |
-| compiler / library / platforms | hmje-toolchain | `4f59bc3332f145dd33109750ea56ba2496299bd5` |
+| compiler / library / platforms | hmje-toolchain | `05111dfd596cd24d9663b996a739e5b317fc6062` |
 | libraries/hmje-llm | hmje-llm | `7dcdf68fd198dbc07951cbe03f7fba9ab049bdc3` |
 | libraries/hmje-sem | hmje-sem | `177b02364863084685fa89c1cc54ef4e414accbe` |
 | libraries/hmje-realtime | hmje-realtime | `26186e12f1e692cc207f2baef183f5892e69806e` |
-| libraries/hmje-network | hmje-network | `6f4b18f16b495a9b45215bcc6cf013079b8ad5d0` |
-| libraries/hmje-ui | hmje-ui | `ca3f09e49bd04cc5e633e4febe90c782ffc04700` |
+| libraries/hmje-network | hmje-network | `8df7c69be62b9ba11ac740f1b68b818e1f850173` |
+| libraries/hmje-ui | hmje-ui | `297d4f51f5bbc45e9394aa0cb6c16cd605f6295f` |
 | libraries/hmje-crypto | hmje-crypto | `27d1a65b6ca30510c2b5135c4b57986c3db84129` |
 | libraries/hmje-vault | hmje-vault | `75f33b36d79de129345ab3d3de4c0715e6a2c686` |
 | libraries/hmje-jindo | hmje-jindo | `339c7a15e4f1962ee080d02b6b59596c27ebc59e` |
@@ -20,9 +20,9 @@
 
 이 저장소에는 컴파일러·런타임·플랫폼 연결과 공개 라이브러리 10개를 포함합니다. IDE 본체, 비공개 구성요소, 이전 빌드 도구와 실험 자료는 포함하지 않습니다. 의존성 경로와 문서 링크는 이 저장소의 디렉터리 구성을 사용하며, 컴파일러의 안내 진단은 공개 라이브러리 범위를 기준으로 합니다.
 
-Beta 2 빌드 `2026102606`의 툴체인 출처는 `4f59bc3332f145dd33109750ea56ba2496299bd5`입니다. 패키지의 macOS ARM64 네이티브 도구는 `e1f06a0c9b37e14249fb86b73db32e7a05670806`에서 만든 바이트를 재사용합니다. 두 커밋의 compiler/library/bin/tools 소스는 동일합니다. 공개 디렉터리 배치·공개 진단·설치와 고지는 이 저장소에 맞춥니다.
+Beta 3 빌드 `2026112903`의 툴체인 출처는 `05111dfd596cd24d9663b996a739e5b317fc6062`입니다. 공개 디렉터리 배치·공개 진단·설치와 고지는 이 저장소에 맞춥니다. `compiler/global-state-registry.txt`는 컴파일러가 실행 중 읽는 등록부라 같은 커밋에서 함께 싣습니다.
 
-패키지 IDE 버전은 `9933659e0589ecdac5a5f34283b441c0eb088d34`, HmjeUI는 위 고정 커밋입니다. IDE 본체 소스는 포함하지 않습니다.
+패키지 IDE 버전은 `6c59200`, HmjeUI는 위 고정 커밋입니다. IDE 본체 소스는 포함하지 않습니다.
 
 ## 문서 및 검증
 

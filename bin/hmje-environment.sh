@@ -284,6 +284,17 @@ hmje_ios_prepare() {
     exit 2
 }
 
+hmje_sanitize_target() {
+    case "$(uname -s):$1:$2" in
+        Darwin:posix-host-exe:|Darwin:posix-host-exe:darwin|Darwin:posix-host-exe:Darwin|Darwin:posix-host-exe:macOS|Darwin:macos-app:|Darwin:macos-app:darwin|Darwin:macos-app:Darwin|Darwin:macos-app:macOS|Darwin:ios-sim-app:) ;;
+        *) hmje_error "--sanitize=address는 이 대상에서 지원하지 않습니다: $1 (${2:-$(uname -s)}). 지원 대상: macOS posix-host-exe·macos-app, iOS 시뮬레이터 ios-sim-app"; exit 2 ;;
+    esac
+    if [ "${HMJE_CHECK_ONLY:-0}" = 1 ] || [ "$3" = 1 ]; then
+        hmje_error '--sanitize=address에는 실행 파일 또는 앱을 만드는 빌드가 필요합니다'
+        exit 2
+    fi
+}
+
 hmje_resolve_link() {
     HMJE_RL=$1
     while [ -L "$HMJE_RL" ]; do

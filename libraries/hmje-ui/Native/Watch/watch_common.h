@@ -27,6 +27,76 @@ typedef struct WatchBase {
     char *event_root;
 } WatchBase;
 
+/* Public handles are table ids, never addresses. A stopped watch is freed, so
+ * a consumer that still holds its handle (an await completed but the task has
+ * not resumed yet, or a plain second stop) would otherwise read freed memory.
+ * Ids are never reused: any id up to the last one issued that is no longer in
+ * the table is a stopped watch (-ECANCELED); anything else is invalid (-EINVAL).
+ * Every call pins the watch (`uses`) while it runs and stop unlinks the slot
+ * first, then waits for the calls in flight, so teardown never races a caller. */
+typedef struct WatchSlot {
+    struct WatchSlot *next;
+    int64_t id;
+    void *watch;
+    unsigned uses;
+} WatchSlot;
+static pthread_mutex_t watch_table_lock = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t watch_table_idle = PTHREAD_COND_INITIALIZER;
+static WatchSlot *watch_table;
+static int64_t watch_last_id;
+
+static int64_t watch_publish(void *watch) {
+    WatchSlot *slot = calloc(1, sizeof(*slot));
+    if (!slot) return -ENOMEM;
+    slot->watch = watch;
+    pthread_mutex_lock(&watch_table_lock);
+    slot->id = ++watch_last_id;
+    slot->next = watch_table;
+    watch_table = slot;
+    pthread_mutex_unlock(&watch_table_lock);
+    return slot->id;
+}
+/* Returns the pinned slot (watch in slot->watch) or NULL with *error set to
+ * EINVAL (never issued) or ECANCELED (stopped). Pair with watch_unpin. */
+static WatchSlot *watch_pin(int64_t id, int *error) {
+    WatchSlot *slot = NULL;
+    *error = EINVAL;
+    if (id <= 0) return NULL;
+    pthread_mutex_lock(&watch_table_lock);
+    for (slot = watch_table; slot && slot->id != id; slot = slot->next) {}
+    if (slot) slot->uses++;
+    else if (id <= watch_last_id) *error = ECANCELED;
+    pthread_mutex_unlock(&watch_table_lock);
+    return slot;
+}
+static void watch_unpin(WatchSlot *slot) {
+    pthread_mutex_lock(&watch_table_lock);
+    if (--slot->uses == 0) pthread_cond_broadcast(&watch_table_idle);
+    pthread_mutex_unlock(&watch_table_lock);
+}
+/* Unlinks the handle so no new call can reach the watch, waits for the calls
+ * already running, and hands the watch to the caller for teardown. Only one
+ * of several concurrent stops gets it; the others see ECANCELED. */
+static void *watch_retire(int64_t id, int *error) {
+    WatchSlot **link;
+    *error = EINVAL;
+    if (id <= 0) return NULL;
+    pthread_mutex_lock(&watch_table_lock);
+    for (link = &watch_table; *link && (*link)->id != id; link = &(*link)->next) {}
+    WatchSlot *slot = *link;
+    if (!slot) {
+        if (id <= watch_last_id) *error = ECANCELED;
+        pthread_mutex_unlock(&watch_table_lock);
+        return NULL;
+    }
+    *link = slot->next;
+    while (slot->uses) pthread_cond_wait(&watch_table_idle, &watch_table_lock);
+    pthread_mutex_unlock(&watch_table_lock);
+    void *watch = slot->watch;
+    free(slot);
+    return watch;
+}
+
 static uint64_t watch_now_ms(void) {
     struct timespec now;
     clock_gettime(CLOCK_MONOTONIC, &now);
@@ -148,12 +218,14 @@ static void *watch_wait_worker(void *pointer) {
     pthread_mutex_unlock(&watch->lock);
     return NULL;
 }
-static void watch_wait_async(WatchBase *watch, uint64_t token) {
+/* Returns 0 once the worker owns the completion, else the error to complete
+ * with. The caller completes errors after unpinning the handle, so a consumer
+ * that stops the watch from that completion cannot wait on its own pin. */
+static int watch_wait_begin(WatchBase *watch, uint64_t token) {
     pthread_mutex_lock(&watch->lock);
     if (watch->stopped || watch->waiter_active) {
         pthread_mutex_unlock(&watch->lock);
-        hmje_async_complete_u64(token, EBUSY, 0);
-        return;
+        return EBUSY;
     }
     watch->waiter_active = 1;
     watch->waiter_count++;
@@ -164,7 +236,7 @@ static void watch_wait_async(WatchBase *watch, uint64_t token) {
         watch->waiter_active = 0; watch->waiter_count--;
         pthread_cond_broadcast(&watch->changed);
         pthread_mutex_unlock(&watch->lock);
-        hmje_async_complete_u64(token, ENOMEM, 0); return;
+        return ENOMEM;
     }
     request->watch = watch; request->token = token;
     pthread_t thread;
@@ -175,8 +247,10 @@ static void watch_wait_async(WatchBase *watch, uint64_t token) {
         watch->waiter_active = 0; watch->waiter_count--;
         pthread_cond_broadcast(&watch->changed);
         pthread_mutex_unlock(&watch->lock);
-        hmje_async_complete_u64(token, error, 0);
-    } else pthread_detach(thread);
+        return error;
+    }
+    pthread_detach(thread);
+    return 0;
 }
 static int64_t watch_next(WatchBase *watch, uint8_t *output, uint64_t capacity, uint64_t *written) {
     if (written) *written = 0;
@@ -187,27 +261,44 @@ static int64_t watch_next(WatchBase *watch, uint8_t *output, uint64_t capacity, 
     if (!watch->first || watch_now_ms() < watch->last_ms + watch->delay_ms) {
         pthread_mutex_unlock(&watch->lock); return 0;
     }
+    /* Serialize whole leading events while they fit. The rest stay queued for the
+     * next call, which the (already elapsed) coalescing deadline releases at once. */
     size_t size = 8;
-    for (WatchEvent *event = watch->first; event; event = event->next) {
-        size_t length = strlen(event->path);
-        if (length > SIZE_MAX - size - 16) { pthread_mutex_unlock(&watch->lock); return -EOVERFLOW; }
-        size += 16 + length;
-    }
-    if (size > capacity) { pthread_mutex_unlock(&watch->lock); return -ERANGE; }
-    uint64_t count = watch->count;
-    memcpy(output, &count, 8);
-    size_t offset = 8;
+    uint64_t count = 0;
     WatchEvent *event = watch->first;
     while (event) {
         size_t length = strlen(event->path);
-        uint64_t bytes = length;
-        memcpy(output + offset, &event->kind, 8); offset += 8;
-        memcpy(output + offset, &bytes, 8); offset += 8;
-        memcpy(output + offset, event->path, length); offset += length;
-        WatchEvent *next = event->next;
-        free(event->path); free(event); event = next;
+        if (capacity - size < 16 || length > capacity - size - 16) break;
+        size += 16 + length;
+        count++;
+        event = event->next;
     }
-    watch->first = watch->last = NULL; watch->count = 0;
+    if (!count) {
+        /* The first event alone is larger than the whole buffer. Discard just
+         * that event and report it, so the handle and the rest of the queue
+         * stay usable instead of failing every later call. */
+        WatchEvent *dropped = watch->first;
+        watch->first = dropped->next;
+        if (!watch->first) watch->last = NULL;
+        watch->count--;
+        free(dropped->path); free(dropped);
+        pthread_mutex_unlock(&watch->lock);
+        return -ERANGE;
+    }
+    memcpy(output, &count, 8);
+    size_t offset = 8;
+    for (uint64_t index = 0; index < count; ++index) {
+        WatchEvent *current = watch->first;
+        size_t length = strlen(current->path);
+        uint64_t bytes = length;
+        memcpy(output + offset, &current->kind, 8); offset += 8;
+        memcpy(output + offset, &bytes, 8); offset += 8;
+        memcpy(output + offset, current->path, length); offset += length;
+        watch->first = current->next;
+        free(current->path); free(current);
+    }
+    if (!watch->first) watch->last = NULL;
+    watch->count -= (size_t)count;
     *written = offset;
     pthread_mutex_unlock(&watch->lock);
     return 1;
@@ -223,5 +314,23 @@ static void watch_base_destroy(WatchBase *watch) {
     pthread_cond_destroy(&watch->changed);
     pthread_mutex_destroy(&watch->lock);
     free(watch->root); free(watch->excludes); free(watch->event_root);
+}
+/* The shared bodies of the public next/wait entry points. */
+static int64_t watch_handle_next(int64_t handle, uint8_t *output, uint64_t capacity, uint64_t *written) {
+    int error;
+    WatchSlot *slot = watch_pin(handle, &error);
+    if (!slot) { if (written) *written = 0; return -error; }
+    int64_t status = watch_next((WatchBase *)slot->watch, output, capacity, written);
+    watch_unpin(slot);
+    return status;
+}
+static void watch_handle_wait_async(int64_t handle, uint64_t token) {
+    int error;
+    WatchSlot *slot = watch_pin(handle, &error);
+    /* A stopped handle ends the await like a stop does (ready = 0). */
+    if (!slot) { hmje_async_complete_u64(token, error == ECANCELED ? 0 : error, 0); return; }
+    int status = watch_wait_begin((WatchBase *)slot->watch, token);
+    watch_unpin(slot);
+    if (status) hmje_async_complete_u64(token, status, 0);
 }
 #endif

@@ -1,0 +1,2240 @@
+# 생성물: tools/loaded-ast/parser-draft/generate.py. 손으로 고치지 않는다.
+기반을 가져온다.
+컴파일러파서모형을 가져온다.
+
+AST파서변환오류로 실패할 수 있는 함수 AST초안지도검사는 (키들: 문자열의 배열, 값수: 자연수, 이름: 문자열)를 받아
+    만약 키들.길이 != 값수이면
+        AST파서변환오류.모양(기대: 이름)로 실패한다.
+    변수 번은 0이고, 자연수이다.
+    번 < 키들.길이일 동안
+        변수 앞은 0이고, 자연수이다.
+        앞 < 번일 동안
+            만약 키들[앞] == 키들[번]이면
+                AST파서변환오류.모양(기대: 이름)로 실패한다.
+            앞은 앞 + 1이다.
+        번은 번 + 1이다.
+    반환한다.
+
+AST파서변환오류로 실패할 수 있는 함수 AST초안필드검사는 (키들: AST초안키표기의 배열, 허용: AST초안키표기의 배열, 필수: AST초안키표기의 배열, 종류: AST파서종류)를 받아
+    변수 번은 0이고, 자연수이다.
+    키들에서 각 키마다
+        변수 찾음은 거짓이고, 참거짓이다.
+        허용에서 각 후보마다
+            만약 AST초안필드같음(키.필드, 후보.필드)이면
+                찾음은 참이다.
+        만약 찾음 == 거짓이면
+            AST파서변환오류.필드(종류: 종류, 이름: "fields")로 실패한다.
+        변수 앞은 0이고, 자연수이다.
+        앞 < 번일 동안
+            만약 AST초안필드같음(키들[앞].필드, 키.필드)이면
+                AST파서변환오류.필드(종류: 종류, 이름: "fields")로 실패한다.
+            앞은 앞 + 1이다.
+        번은 번 + 1이다.
+    필수에서 각 키마다
+        변수 찾음은 거짓이고, 참거짓이다.
+        키들에서 각 후보마다
+            만약 AST초안필드같음(키.필드, 후보.필드)이면
+                찾음은 참이다.
+        만약 찾음 == 거짓이면
+            AST파서변환오류.필드(종류: 종류, 이름: AST초안필드문자열(키.필드))로 실패한다.
+    반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증노드은 (값: AST초안노드?)를 받아
+    만약 값이 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 내용은 값!.내용이고, AST초안내용이다.
+    내용이 그룹0(묶음)인 경우
+        AST초안검증그룹0(묶음)를 AST파서노드로 반환한다.
+    그룹1(묶음)인 경우
+        AST초안검증그룹1(묶음)를 AST파서노드로 반환한다.
+    그룹2(묶음)인 경우
+        AST초안검증그룹2(묶음)를 AST파서노드로 반환한다.
+    그룹3(묶음)인 경우
+        AST초안검증그룹3(묶음)를 AST파서노드로 반환한다.
+    그룹4(묶음)인 경우
+        AST초안검증그룹4(묶음)를 AST파서노드로 반환한다.
+    그룹5(묶음)인 경우
+        AST초안검증그룹5(묶음)를 AST파서노드로 반환한다.
+    그룹6(묶음)인 경우
+        AST초안검증그룹6(묶음)를 AST파서노드로 반환한다.
+    그룹7(묶음)인 경우
+        AST초안검증그룹7(묶음)를 AST파서노드로 반환한다.
+    그룹8(묶음)인 경우
+        AST초안검증그룹8(묶음)를 AST파서노드로 반환한다.
+    그룹9(묶음)인 경우
+        AST초안검증그룹9(묶음)를 AST파서노드로 반환한다.
+    AST파서변환오류.모양(기대: "node")로 실패한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서정수원문을 반환하는 함수 AST초안검증정수원문은 (값: AST초안정수원문)를 받아
+    AST파서정수원문(값_raw: 값.값_raw)를 AST파서정수원문로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서문장경고을 반환하는 함수 AST초안검증문장경고은 (값: AST초안문장경고)를 받아
+    AST파서문장경고(값_line: AST초안검증정수원문(값.값_line), 값_message: 값.값_message)를 AST파서문장경고로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서문장경고의 배열을 반환하는 함수 AST초안검증배열문장경고은 (값: AST초안문장경고의 배열)를 받아
+    변수 결과는 []이고, AST파서문장경고의 배열이다.
+    값에서 각 원소마다
+        결과에 AST초안검증문장경고(원소)를 추가한다.
+    결과를 AST파서문장경고의 배열로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서문장경고의 배열?을 반환하는 함수 AST초안검증선택배열문장경고은 (값: AST초안문장경고의 배열?)를 받아
+    만약 값이 있으면
+        AST초안검증배열문장경고(값!)를 AST파서문장경고의 배열?로 반환한다.
+    없음을 AST파서문장경고의 배열?로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료AddressOfExpr은 (자료: AST초안자료AddressOfExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name)], AST파서종류.AddressOfExpr)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음0(내용: AST파서묶음종류0.AddressOfExpr(키순서: 자료.키순서, 값_name: 값_name, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음0이다.
+    AST파서노드(내용: AST파서내용.그룹0(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료ArrayBufferViewExpr은 (자료: AST초안자료ArrayBufferViewExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.array), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.array)], AST파서종류.ArrayBufferViewExpr)로 실행한다.
+    만약 자료.값_array가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_array는 AST초안검증노드(자료.값_array!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음0(내용: AST파서묶음종류0.ArrayBufferViewExpr(키순서: 자료.키순서, 값_array: 값_array, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음0이다.
+    AST파서노드(내용: AST파서내용.그룹0(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드의 배열을 반환하는 함수 AST초안검증배열노드은 (값: AST초안노드?의 배열)를 받아
+    변수 결과는 []이고, AST파서노드의 배열이다.
+    값에서 각 원소마다
+        결과에 AST초안검증노드(원소)를 추가한다.
+    결과를 AST파서노드의 배열로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료ArrayLiteral은 (자료: AST초안자료ArrayLiteral)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.elements), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.elements)], AST파서종류.ArrayLiteral)로 실행한다.
+    만약 자료.값_elements가 없으면
+        AST파서변환오류.모양(기대: "배열노드")로 실패한다.
+    상수 값_elements는 AST초안검증배열노드(자료.값_elements!)이고, AST파서노드의 배열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음0(내용: AST파서묶음종류0.ArrayLiteral(키순서: 자료.키순서, 값_elements: 값_elements, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음0이다.
+    AST파서노드(내용: AST파서내용.그룹0(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료Assign은 (자료: AST초안자료Assign)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.target), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.target), AST초안키(AST초안필드.expr)], AST파서종류.Assign)로 실행한다.
+    만약 자료.값_target가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_target는 AST초안검증노드(자료.값_target!)이고, AST파서노드이다.
+    만약 자료.값_expr가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_expr는 AST초안검증노드(자료.값_expr!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음0(내용: AST파서묶음종류0.Assign(키순서: 자료.키순서, 값_target: 값_target, 값_expr: 값_expr, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음0이다.
+    AST파서노드(내용: AST파서내용.그룹0(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료AsyncRootRun은 (자료: AST초안자료AsyncRootRun)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.call), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.call), AST초안키(AST초안필드.compiler_generated)], AST파서종류.AsyncRootRun)로 실행한다.
+    만약 자료.값_call가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_call는 AST초안검증노드(자료.값_call!)이고, AST파서노드이다.
+    만약 자료.값_compiler_generated가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_compiler_generated는 자료.값_compiler_generated!이고, 참거짓이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음0(내용: AST파서묶음종류0.AsyncRootRun(키순서: 자료.키순서, 값_call: 값_call, 값_compiler_generated: 값_compiler_generated, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음0이다.
+    AST파서노드(내용: AST파서내용.그룹0(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료AwaitExpr은 (자료: AST초안자료AwaitExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.call), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.call)], AST파서종류.AwaitExpr)로 실행한다.
+    만약 자료.값_call가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_call는 AST초안검증노드(자료.값_call!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음0(내용: AST파서묶음종류0.AwaitExpr(키순서: 자료.키순서, 값_call: 값_call, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음0이다.
+    AST파서노드(내용: AST파서내용.그룹0(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서표현식위치을 반환하는 함수 AST초안검증표현식위치은 (값: AST초안표현식위치)를 받아
+    AST파서표현식위치(값_source_expr_line: 값.값_source_expr_line, 값_source_expr_column: 값.값_source_expr_column, 값_source_expr_end_line: 값.값_source_expr_end_line, 값_source_expr_end_column: 값.값_source_expr_end_column, 값_source_expr_tokens: 값.값_source_expr_tokens)를 AST파서표현식위치로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료BinaryExpr은 (자료: AST초안자료BinaryExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.left), AST초안키(AST초안필드.op), AST초안키(AST초안필드.right), AST초안키(AST초안필드.sentence_warnings), AST초안키(AST초안필드.source_expr_line), AST초안키(AST초안필드.source_expr_column), AST초안키(AST초안필드.source_expr_end_line), AST초안키(AST초안필드.source_expr_end_column), AST초안키(AST초안필드.source_expr_tokens)], [AST초안키(AST초안필드.left), AST초안키(AST초안필드.op), AST초안키(AST초안필드.right)], AST파서종류.BinaryExpr)로 실행한다.
+    만약 자료.값_left가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_left는 AST초안검증노드(자료.값_left!)이고, AST파서노드이다.
+    만약 자료.값_op가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_op는 자료.값_op!이고, 문자열이다.
+    만약 자료.값_right가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_right는 AST초안검증노드(자료.값_right!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 값_표현식위치는 AST초안검증위치존재(자료.값_표현식위치, 자료.키순서)이고, AST파서표현식위치?이다.
+    상수 묶음은 AST파서묶음0(내용: AST파서묶음종류0.BinaryExpr(키순서: 자료.키순서, 값_left: 값_left, 값_op: 값_op, 값_right: 값_right, 값_sentence_warnings: 값_sentence_warnings, 값_표현식위치: 값_표현식위치))이고, AST파서묶음0이다.
+    AST파서노드(내용: AST파서내용.그룹0(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료BlockInheritedDecl은 (자료: AST초안자료BlockInheritedDecl)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name)], AST파서종류.BlockInheritedDecl)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_type_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_type_name는 자료.값_type_name!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음0(내용: AST파서묶음종류0.BlockInheritedDecl(키순서: 자료.키순서, 값_name: 값_name, 값_type_name: 값_type_name, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음0이다.
+    AST파서노드(내용: AST파서내용.그룹0(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서문장줄을 반환하는 함수 AST초안검증문장줄은 (값: AST초안문장줄)를 받아
+    만약 값.값_line가 없으면
+        AST파서변환오류.모양(기대: "정수원문")로 실패한다.
+    상수 표기는 값.값_line!이고, AST초안줄표기이다.
+    표기가 원문정수(원문)인 경우
+        AST파서문장줄(값_line: AST초안검증정수원문(원문), 값_node: AST초안검증노드(값.값_node))를 AST파서문장줄로 반환한다.
+    합성숫자(숫자, 원문)인 경우
+        AST파서변환오류.모양(기대: "정수원문")로 실패한다.
+    AST파서변환오류.모양(기대: "문장줄")로 실패한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서문장줄의 배열을 반환하는 함수 AST초안검증배열문장줄은 (값: AST초안문장줄의 배열)를 받아
+    변수 결과는 []이고, AST파서문장줄의 배열이다.
+    값에서 각 원소마다
+        결과에 AST초안검증문장줄(원소)를 추가한다.
+    결과를 AST파서문장줄의 배열로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료BlockModifierDef은 (자료: AST초안자료BlockModifierDef)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.phrase), AST초안키(AST초안필드.params), AST초안키(AST초안필드.body), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.phrase), AST초안키(AST초안필드.params), AST초안키(AST초안필드.body)], AST파서종류.BlockModifierDef)로 실행한다.
+    만약 자료.값_phrase가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_phrase는 자료.값_phrase!이고, 문자열이다.
+    만약 자료.값_params가 없으면
+        AST파서변환오류.모양(기대: "배열노드")로 실패한다.
+    상수 값_params는 AST초안검증배열노드(자료.값_params!)이고, AST파서노드의 배열이다.
+    만약 자료.값_body가 없으면
+        AST파서변환오류.모양(기대: "배열문장줄")로 실패한다.
+    상수 값_body는 AST초안검증배열문장줄(자료.값_body!)이고, AST파서문장줄의 배열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음0(내용: AST파서묶음종류0.BlockModifierDef(키순서: 자료.키순서, 값_phrase: 값_phrase, 값_params: 값_params, 값_body: 값_body, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음0이다.
+    AST파서노드(내용: AST파서내용.그룹0(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드?을 반환하는 함수 AST초안검증선택노드은 (값: AST초안노드?)를 받아
+    만약 값이 있으면
+        AST초안검증노드(값!)를 AST파서노드?로 반환한다.
+    없음을 AST파서노드?로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료BlockModifierParam은 (자료: AST초안자료BlockModifierParam)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.default), AST초안키(AST초안필드.renamed_from), AST초안키(AST초안필드.event_value_parameter), AST초안키(AST초안필드.event_connector), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name)], AST파서종류.BlockModifierParam)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_type_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_type_name는 자료.값_type_name!이고, 문자열이다.
+    상수 값_default는 AST초안검증선택노드(자료.값_default)이고, AST파서노드?이다.
+    상수 값_renamed_from는 자료.값_renamed_from이고, 문자열?이다.
+    상수 값_event_value_parameter는 자료.값_event_value_parameter이고, 문자열?이다.
+    상수 값_event_connector는 자료.값_event_connector이고, 문자열?이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음0(내용: AST파서묶음종류0.BlockModifierParam(키순서: 자료.키순서, 값_name: 값_name, 값_type_name: 값_type_name, 값_default: 값_default, 값_renamed_from: 값_renamed_from, 값_event_value_parameter: 값_event_value_parameter, 값_event_connector: 값_event_connector, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음0이다.
+    AST파서노드(내용: AST파서내용.그룹0(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료BoolExprCondition은 (자료: AST초안자료BoolExprCondition)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.expr)], AST파서종류.BoolExprCondition)로 실행한다.
+    만약 자료.값_expr가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_expr는 AST초안검증노드(자료.값_expr!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음0(내용: AST파서묶음종류0.BoolExprCondition(키순서: 자료.키순서, 값_expr: 값_expr, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음0이다.
+    AST파서노드(내용: AST파서내용.그룹0(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료BoolLiteral은 (자료: AST초안자료BoolLiteral)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.value), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.value)], AST파서종류.BoolLiteral)로 실행한다.
+    만약 자료.값_value가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_value는 자료.값_value!이고, 참거짓이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음0(내용: AST파서묶음종류0.BoolLiteral(키순서: 자료.키순서, 값_value: 값_value, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음0이다.
+    AST파서노드(내용: AST파서내용.그룹0(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료BorrowDefine은 (자료: AST초안자료BorrowDefine)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.address), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.address), AST초안키(AST초안필드.type_name)], AST파서종류.BorrowDefine)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_address가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_address는 AST초안검증노드(자료.값_address!)이고, AST파서노드이다.
+    만약 자료.값_type_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_type_name는 자료.값_type_name!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음1(내용: AST파서묶음종류1.BorrowDefine(키순서: 자료.키순서, 값_name: 값_name, 값_address: 값_address, 값_type_name: 값_type_name, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음1이다.
+    AST파서노드(내용: AST파서내용.그룹1(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료Break은 (자료: AST초안자료Break)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.sentence_warnings)], [], AST파서종류.Break)로 실행한다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음1(내용: AST파서묶음종류1.Break(키순서: 자료.키순서, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음1이다.
+    AST파서노드(내용: AST파서내용.그룹1(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서호출인자을 반환하는 함수 AST초안검증호출인자은 (값: AST초안호출인자)를 받아
+    AST파서호출인자(값_label: 값.값_label, 값_value: AST초안검증노드(값.값_value))를 AST파서호출인자로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서식인자을 반환하는 함수 AST초안검증식인자은 (값: AST초안식인자)를 받아
+    값이 위치(노드)인 경우
+        AST파서식인자.위치(값: AST초안검증노드(노드))를 AST파서식인자로 반환한다.
+    이름(쌍)인 경우
+        AST파서식인자.이름(값: AST초안검증호출인자(쌍))를 AST파서식인자로 반환한다.
+    AST파서변환오류.모양(기대: "식인자")로 실패한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서식인자의 배열을 반환하는 함수 AST초안검증배열식인자은 (값: AST초안식인자의 배열)를 받아
+    변수 결과는 []이고, AST파서식인자의 배열이다.
+    값에서 각 원소마다
+        결과에 AST초안검증식인자(원소)를 추가한다.
+    결과를 AST파서식인자의 배열로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료CallExpr은 (자료: AST초안자료CallExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.natural), AST초안키(AST초안필드.subject_value), AST초안키(AST초안필드.deprecated), AST초안키(AST초안필드.module_qualifier), AST초안키(AST초안필드.method_call), AST초안키(AST초안필드.wait_statement), AST초안키(AST초안필드.named_args), AST초안키(AST초안필드.sentence_warnings), AST초안키(AST초안필드.source_expr_line), AST초안키(AST초안필드.source_expr_column), AST초안키(AST초안필드.source_expr_end_line), AST초안키(AST초안필드.source_expr_end_column), AST초안키(AST초안필드.source_expr_tokens)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args)], AST파서종류.CallExpr)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_args가 없으면
+        AST파서변환오류.모양(기대: "배열식인자")로 실패한다.
+    상수 값_args는 AST초안검증배열식인자(자료.값_args!)이고, AST파서식인자의 배열이다.
+    상수 값_compiler_generated는 자료.값_compiler_generated이고, 참거짓?이다.
+    상수 값_natural는 자료.값_natural이고, 참거짓?이다.
+    상수 값_subject_value는 자료.값_subject_value이고, 참거짓?이다.
+    상수 값_deprecated는 자료.값_deprecated이고, 문자열?이다.
+    상수 값_module_qualifier는 자료.값_module_qualifier이고, 문자열?이다.
+    상수 값_method_call는 자료.값_method_call이고, 참거짓?이다.
+    상수 값_wait_statement는 자료.값_wait_statement이고, 참거짓?이다.
+    상수 값_named_args는 자료.값_named_args이고, 참거짓?이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 값_표현식위치는 AST초안검증위치존재(자료.값_표현식위치, 자료.키순서)이고, AST파서표현식위치?이다.
+    상수 묶음은 AST파서묶음1(내용: AST파서묶음종류1.CallExpr(키순서: 자료.키순서, 값_name: 값_name, 값_args: 값_args, 값_compiler_generated: 값_compiler_generated, 값_natural: 값_natural, 값_subject_value: 값_subject_value, 값_deprecated: 값_deprecated, 값_module_qualifier: 값_module_qualifier, 값_method_call: 값_method_call, 값_wait_statement: 값_wait_statement, 값_named_args: 값_named_args, 값_sentence_warnings: 값_sentence_warnings, 값_표현식위치: 값_표현식위치))이고, AST파서묶음1이다.
+    AST파서노드(내용: AST파서내용.그룹1(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료CastExpr은 (자료: AST초안자료CastExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.source_cast_line), AST초안키(AST초안필드.source_cast_column), AST초안키(AST초안필드.sentence_warnings), AST초안키(AST초안필드.source_expr_line), AST초안키(AST초안필드.source_expr_column), AST초안키(AST초안필드.source_expr_end_line), AST초안키(AST초안필드.source_expr_end_column), AST초안키(AST초안필드.source_expr_tokens)], [AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.compiler_generated)], AST파서종류.CastExpr)로 실행한다.
+    만약 자료.값_type_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_type_name는 자료.값_type_name!이고, 문자열이다.
+    만약 자료.값_expr가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_expr는 AST초안검증노드(자료.값_expr!)이고, AST파서노드이다.
+    만약 자료.값_compiler_generated가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_compiler_generated는 자료.값_compiler_generated!이고, 참거짓이다.
+    상수 값_source_cast_line는 자료.값_source_cast_line이고, 문자열?이다.
+    상수 값_source_cast_column는 자료.값_source_cast_column이고, 문자열?이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 값_표현식위치는 AST초안검증위치존재(자료.값_표현식위치, 자료.키순서)이고, AST파서표현식위치?이다.
+    상수 묶음은 AST파서묶음1(내용: AST파서묶음종류1.CastExpr(키순서: 자료.키순서, 값_type_name: 값_type_name, 값_expr: 값_expr, 값_compiler_generated: 값_compiler_generated, 값_source_cast_line: 값_source_cast_line, 값_source_cast_column: 값_source_cast_column, 값_sentence_warnings: 값_sentence_warnings, 값_표현식위치: 값_표현식위치))이고, AST파서묶음1이다.
+    AST파서노드(내용: AST파서내용.그룹1(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료ChannelAsyncReceiveExpr은 (자료: AST초안자료ChannelAsyncReceiveExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.receiver), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.receiver)], AST파서종류.ChannelAsyncReceiveExpr)로 실행한다.
+    만약 자료.값_receiver가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_receiver는 AST초안검증노드(자료.값_receiver!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음1(내용: AST파서묶음종류1.ChannelAsyncReceiveExpr(키순서: 자료.키순서, 값_receiver: 값_receiver, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음1이다.
+    AST파서노드(내용: AST파서내용.그룹1(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료ChannelAsyncSendExpr은 (자료: AST초안자료ChannelAsyncSendExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.value), AST초안키(AST초안필드.sender), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.value), AST초안키(AST초안필드.sender)], AST파서종류.ChannelAsyncSendExpr)로 실행한다.
+    만약 자료.값_value가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_value는 AST초안검증노드(자료.값_value!)이고, AST파서노드이다.
+    만약 자료.값_sender가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_sender는 AST초안검증노드(자료.값_sender!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음1(내용: AST파서묶음종류1.ChannelAsyncSendExpr(키순서: 자료.키순서, 값_value: 값_value, 값_sender: 값_sender, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음1이다.
+    AST파서노드(내용: AST파서내용.그룹1(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료ChannelClose은 (자료: AST초안자료ChannelClose)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.sender), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.sender)], AST파서종류.ChannelClose)로 실행한다.
+    만약 자료.값_sender가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_sender는 AST초안검증노드(자료.값_sender!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음1(내용: AST파서묶음종류1.ChannelClose(키순서: 자료.키순서, 값_sender: 값_sender, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음1이다.
+    AST파서노드(내용: AST파서내용.그룹1(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료ChannelCreate은 (자료: AST초안자료ChannelCreate)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.sender_name), AST초안키(AST초안필드.receiver_name), AST초안키(AST초안필드.capacity), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.sender_name), AST초안키(AST초안필드.receiver_name), AST초안키(AST초안필드.capacity), AST초안키(AST초안필드.type_name)], AST파서종류.ChannelCreate)로 실행한다.
+    만약 자료.값_sender_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_sender_name는 자료.값_sender_name!이고, 문자열이다.
+    만약 자료.값_receiver_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_receiver_name는 자료.값_receiver_name!이고, 문자열이다.
+    만약 자료.값_capacity가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_capacity는 AST초안검증노드(자료.값_capacity!)이고, AST파서노드이다.
+    만약 자료.값_type_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_type_name는 자료.값_type_name!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음1(내용: AST파서묶음종류1.ChannelCreate(키순서: 자료.키순서, 값_sender_name: 값_sender_name, 값_receiver_name: 값_receiver_name, 값_capacity: 값_capacity, 값_type_name: 값_type_name, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음1이다.
+    AST파서노드(내용: AST파서내용.그룹1(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료ChannelReceiveExpr은 (자료: AST초안자료ChannelReceiveExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.receiver), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.receiver)], AST파서종류.ChannelReceiveExpr)로 실행한다.
+    만약 자료.값_receiver가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_receiver는 AST초안검증노드(자료.값_receiver!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음1(내용: AST파서묶음종류1.ChannelReceiveExpr(키순서: 자료.키순서, 값_receiver: 값_receiver, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음1이다.
+    AST파서노드(내용: AST파서내용.그룹1(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료ChannelSend은 (자료: AST초안자료ChannelSend)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.value), AST초안키(AST초안필드.sender), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.value), AST초안키(AST초안필드.sender)], AST파서종류.ChannelSend)로 실행한다.
+    만약 자료.값_value가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_value는 AST초안검증노드(자료.값_value!)이고, AST파서노드이다.
+    만약 자료.값_sender가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_sender는 AST초안검증노드(자료.값_sender!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음1(내용: AST파서묶음종류1.ChannelSend(키순서: 자료.키순서, 값_value: 값_value, 값_sender: 값_sender, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음1이다.
+    AST파서노드(내용: AST파서내용.그룹1(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료ChannelTrySendExpr은 (자료: AST초안자료ChannelTrySendExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.value), AST초안키(AST초안필드.sender), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.value), AST초안키(AST초안필드.sender)], AST파서종류.ChannelTrySendExpr)로 실행한다.
+    만약 자료.값_value가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_value는 AST초안검증노드(자료.값_value!)이고, AST파서노드이다.
+    만약 자료.값_sender가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_sender는 AST초안검증노드(자료.값_sender!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음1(내용: AST파서묶음종류1.ChannelTrySendExpr(키순서: 자료.키순서, 값_value: 값_value, 값_sender: 값_sender, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음1이다.
+    AST파서노드(내용: AST파서내용.그룹1(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서열거원문을 반환하는 함수 AST초안검증열거원문은 (값: AST초안열거원문)를 받아
+    AST파서열거원문(값_enum: 값.값_enum, 값_value: 값.값_value)를 AST파서열거원문로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서타입제약을 반환하는 함수 AST초안검증타입제약은 (값: AST초안타입제약)를 받아
+    AST파서타입제약(값_name: 값.값_name, 값_traits: 값.값_traits)를 AST파서타입제약로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서타입제약의 배열을 반환하는 함수 AST초안검증배열타입제약은 (값: AST초안타입제약의 배열)를 받아
+    변수 결과는 []이고, AST파서타입제약의 배열이다.
+    값에서 각 원소마다
+        결과에 AST초안검증타입제약(원소)를 추가한다.
+    결과를 AST파서타입제약의 배열로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서문장줄의 배열?을 반환하는 함수 AST초안검증선택배열문장줄은 (값: AST초안문장줄의 배열?)를 받아
+    만약 값이 있으면
+        AST초안검증배열문장줄(값!)를 AST파서문장줄의 배열?로 반환한다.
+    없음을 AST파서문장줄의 배열?로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료ClassDef은 (자료: AST초안자료ClassDef)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.modifiers), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.fields), AST초안키(AST초안필드.methods), AST초안키(AST초안필드.init_body), AST초안키(AST초안필드.deinit_body), AST초안키(AST초안필드.db_body), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.modifiers), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.fields), AST초안키(AST초안필드.methods)], AST파서종류.ClassDef)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_visibility가 없으면
+        AST파서변환오류.모양(기대: "열거원문")로 실패한다.
+    상수 값_visibility는 AST초안검증열거원문(자료.값_visibility!)이고, AST파서열거원문이다.
+    만약 자료.값_modifiers가 없으면
+        AST파서변환오류.모양(기대: "배열문자열")로 실패한다.
+    상수 값_modifiers는 자료.값_modifiers!이고, 문자열의 배열이다.
+    만약 자료.값_type_params가 없으면
+        AST파서변환오류.모양(기대: "배열문자열")로 실패한다.
+    상수 값_type_params는 자료.값_type_params!이고, 문자열의 배열이다.
+    만약 자료.값_type_constraints가 없으면
+        AST파서변환오류.모양(기대: "배열타입제약")로 실패한다.
+    상수 값_type_constraints는 AST초안검증배열타입제약(자료.값_type_constraints!)이고, AST파서타입제약의 배열이다.
+    만약 자료.값_fields가 없으면
+        AST파서변환오류.모양(기대: "배열노드")로 실패한다.
+    상수 값_fields는 AST초안검증배열노드(자료.값_fields!)이고, AST파서노드의 배열이다.
+    만약 자료.값_methods가 없으면
+        AST파서변환오류.모양(기대: "배열문장줄")로 실패한다.
+    상수 값_methods는 AST초안검증배열문장줄(자료.값_methods!)이고, AST파서문장줄의 배열이다.
+    상수 값_init_body는 AST초안검증선택배열문장줄(자료.값_init_body)이고, AST파서문장줄의 배열?이다.
+    상수 값_deinit_body는 AST초안검증선택배열문장줄(자료.값_deinit_body)이고, AST파서문장줄의 배열?이다.
+    상수 값_db_body는 AST초안검증선택노드(자료.값_db_body)이고, AST파서노드?이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음1(내용: AST파서묶음종류1.ClassDef(키순서: 자료.키순서, 값_name: 값_name, 값_visibility: 값_visibility, 값_modifiers: 값_modifiers, 값_type_params: 값_type_params, 값_type_constraints: 값_type_constraints, 값_fields: 값_fields, 값_methods: 값_methods, 값_init_body: 값_init_body, 값_deinit_body: 값_deinit_body, 값_db_body: 값_db_body, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음1이다.
+    AST파서노드(내용: AST파서내용.그룹1(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료ClassField은 (자료: AST초안자료ClassField)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.default), AST초안키(AST초안필드.mutability), AST초안키(AST초안필드.weak), AST초안키(AST초안필드.modifier_words), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.line), AST초안키(AST초안필드.db_field), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.mutability), AST초안키(AST초안필드.weak), AST초안키(AST초안필드.modifier_words), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.line)], AST파서종류.ClassField)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_type_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_type_name는 자료.값_type_name!이고, 문자열이다.
+    상수 값_default는 AST초안검증선택노드(자료.값_default)이고, AST파서노드?이다.
+    만약 자료.값_mutability가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_mutability는 자료.값_mutability!이고, 문자열이다.
+    만약 자료.값_weak가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_weak는 자료.값_weak!이고, 참거짓이다.
+    만약 자료.값_modifier_words가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_modifier_words는 자료.값_modifier_words!이고, 문자열이다.
+    만약 자료.값_visibility가 없으면
+        AST파서변환오류.모양(기대: "열거원문")로 실패한다.
+    상수 값_visibility는 AST초안검증열거원문(자료.값_visibility!)이고, AST파서열거원문이다.
+    만약 자료.값_line가 없으면
+        AST파서변환오류.모양(기대: "정수원문")로 실패한다.
+    상수 값_line는 AST초안검증정수원문(자료.값_line!)이고, AST파서정수원문이다.
+    상수 값_db_field는 AST초안검증선택노드(자료.값_db_field)이고, AST파서노드?이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음2(내용: AST파서묶음종류2.ClassField(키순서: 자료.키순서, 값_name: 값_name, 값_type_name: 값_type_name, 값_default: 값_default, 값_mutability: 값_mutability, 값_weak: 값_weak, 값_modifier_words: 값_modifier_words, 값_visibility: 값_visibility, 값_line: 값_line, 값_db_field: 값_db_field, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음2이다.
+    AST파서노드(내용: AST파서내용.그룹2(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료CompareCondition은 (자료: AST초안자료CompareCondition)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.left), AST초안키(AST초안필드.op), AST초안키(AST초안필드.right), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.left), AST초안키(AST초안필드.op), AST초안키(AST초안필드.right)], AST파서종류.CompareCondition)로 실행한다.
+    만약 자료.값_left가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_left는 AST초안검증노드(자료.값_left!)이고, AST파서노드이다.
+    만약 자료.값_op가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_op는 자료.값_op!이고, 문자열이다.
+    만약 자료.값_right가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_right는 AST초안검증노드(자료.값_right!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음2(내용: AST파서묶음종류2.CompareCondition(키순서: 자료.키순서, 값_left: 값_left, 값_op: 값_op, 값_right: 값_right, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음2이다.
+    AST파서노드(내용: AST파서내용.그룹2(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료ConcurrentBlock은 (자료: AST초안자료ConcurrentBlock)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.body), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.body)], AST파서종류.ConcurrentBlock)로 실행한다.
+    만약 자료.값_body가 없으면
+        AST파서변환오류.모양(기대: "배열문장줄")로 실패한다.
+    상수 값_body는 AST초안검증배열문장줄(자료.값_body!)이고, AST파서문장줄의 배열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음2(내용: AST파서묶음종류2.ConcurrentBlock(키순서: 자료.키순서, 값_body: 값_body, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음2이다.
+    AST파서노드(내용: AST파서내용.그룹2(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료Continue은 (자료: AST초안자료Continue)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.sentence_warnings)], [], AST파서종류.Continue)로 실행한다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음2(내용: AST파서묶음종류2.Continue(키순서: 자료.키순서, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음2이다.
+    AST파서노드(내용: AST파서내용.그룹2(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료DeadlineBlock은 (자료: AST초안자료DeadlineBlock)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.milliseconds), AST초안키(AST초안필드.body), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.milliseconds), AST초안키(AST초안필드.body)], AST파서종류.DeadlineBlock)로 실행한다.
+    만약 자료.값_milliseconds가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_milliseconds는 AST초안검증노드(자료.값_milliseconds!)이고, AST파서노드이다.
+    만약 자료.값_body가 없으면
+        AST파서변환오류.모양(기대: "배열문장줄")로 실패한다.
+    상수 값_body는 AST초안검증배열문장줄(자료.값_body!)이고, AST파서문장줄의 배열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음2(내용: AST파서묶음종류2.DeadlineBlock(키순서: 자료.키순서, 값_milliseconds: 값_milliseconds, 값_body: 값_body, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음2이다.
+    AST파서노드(내용: AST파서내용.그룹2(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료DeferredDefaultExpr은 (자료: AST초안자료DeferredDefaultExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.sentence_warnings)], [], AST파서종류.DeferredDefaultExpr)로 실행한다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음2(내용: AST파서묶음종류2.DeferredDefaultExpr(키순서: 자료.키순서, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음2이다.
+    AST파서노드(내용: AST파서내용.그룹2(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료Define은 (자료: AST초안자료Define)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.retain_borrowed_owner), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.storage_phrase), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.retain_borrowed_owner), AST초안키(AST초안필드.compiler_generated)], AST파서종류.Define)로 실행한다.
+    만약 자료.값_mutable가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_mutable는 자료.값_mutable!이고, 참거짓이다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    상수 값_type_name는 자료.값_type_name이고, 문자열?이다.
+    만약 자료.값_expr가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_expr는 AST초안검증노드(자료.값_expr!)이고, AST파서노드이다.
+    만약 자료.값_retain_borrowed_owner가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_retain_borrowed_owner는 자료.값_retain_borrowed_owner!이고, 참거짓이다.
+    만약 자료.값_compiler_generated가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_compiler_generated는 자료.값_compiler_generated!이고, 참거짓이다.
+    상수 값_storage_phrase는 자료.값_storage_phrase이고, 문자열?이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음2(내용: AST파서묶음종류2.Define(키순서: 자료.키순서, 값_mutable: 값_mutable, 값_name: 값_name, 값_type_name: 값_type_name, 값_expr: 값_expr, 값_retain_borrowed_owner: 값_retain_borrowed_owner, 값_compiler_generated: 값_compiler_generated, 값_storage_phrase: 값_storage_phrase, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음2이다.
+    AST파서노드(내용: AST파서내용.그룹2(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료DynamicArrayAppend은 (자료: AST초안자료DynamicArrayAppend)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.expr)], AST파서종류.DynamicArrayAppend)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_expr가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_expr는 AST초안검증노드(자료.값_expr!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음2(내용: AST파서묶음종류2.DynamicArrayAppend(키순서: 자료.키순서, 값_name: 값_name, 값_expr: 값_expr, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음2이다.
+    AST파서노드(내용: AST파서내용.그룹2(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료DynamicArrayClear은 (자료: AST초안자료DynamicArrayClear)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name)], AST파서종류.DynamicArrayClear)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음2(내용: AST파서묶음종류2.DynamicArrayClear(키순서: 자료.키순서, 값_name: 값_name, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음2이다.
+    AST파서노드(내용: AST파서내용.그룹2(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료DynamicArrayInsert은 (자료: AST초안자료DynamicArrayInsert)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.target), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.target), AST초안키(AST초안필드.expr)], AST파서종류.DynamicArrayInsert)로 실행한다.
+    만약 자료.값_target가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_target는 AST초안검증노드(자료.값_target!)이고, AST파서노드이다.
+    만약 자료.값_expr가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_expr는 AST초안검증노드(자료.값_expr!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음2(내용: AST파서묶음종류2.DynamicArrayInsert(키순서: 자료.키순서, 값_target: 값_target, 값_expr: 값_expr, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음2이다.
+    AST파서노드(내용: AST파서내용.그룹2(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료DynamicArrayPopExpr은 (자료: AST초안자료DynamicArrayPopExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name)], AST파서종류.DynamicArrayPopExpr)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음2(내용: AST파서묶음종류2.DynamicArrayPopExpr(키순서: 자료.키순서, 값_name: 값_name, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음2이다.
+    AST파서노드(내용: AST파서내용.그룹2(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료DynamicArrayRemove은 (자료: AST초안자료DynamicArrayRemove)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.target), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.target)], AST파서종류.DynamicArrayRemove)로 실행한다.
+    만약 자료.값_target가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_target는 AST초안검증노드(자료.값_target!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음2(내용: AST파서묶음종류2.DynamicArrayRemove(키순서: 자료.키순서, 값_target: 값_target, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음2이다.
+    AST파서노드(내용: AST파서내용.그룹2(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료DynamicArrayReserve은 (자료: AST초안자료DynamicArrayReserve)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.capacity), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.capacity)], AST파서종류.DynamicArrayReserve)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_capacity가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_capacity는 AST초안검증노드(자료.값_capacity!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음3(내용: AST파서묶음종류3.DynamicArrayReserve(키순서: 자료.키순서, 값_name: 값_name, 값_capacity: 값_capacity, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음3이다.
+    AST파서노드(내용: AST파서내용.그룹3(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서열거사례을 반환하는 함수 AST초안검증열거사례은 (값: AST초안열거사례)를 받아
+    AST파서열거사례(값_name: 값.값_name, 값_value: AST초안검증선택노드(값.값_value), 값_params: AST초안검증배열노드(값.값_params))를 AST파서열거사례로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서열거사례의 배열을 반환하는 함수 AST초안검증배열열거사례은 (값: AST초안열거사례의 배열)를 받아
+    변수 결과는 []이고, AST파서열거사례의 배열이다.
+    값에서 각 원소마다
+        결과에 AST초안검증열거사례(원소)를 추가한다.
+    결과를 AST파서열거사례의 배열로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료EnumDef은 (자료: AST초안자료EnumDef)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.base_type), AST초안키(AST초안필드.cases), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.deprecated_block), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.cases), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.deprecated_block)], AST파서종류.EnumDef)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    상수 값_base_type는 자료.값_base_type이고, 문자열?이다.
+    만약 자료.값_cases가 없으면
+        AST파서변환오류.모양(기대: "배열열거사례")로 실패한다.
+    상수 값_cases는 AST초안검증배열열거사례(자료.값_cases!)이고, AST파서열거사례의 배열이다.
+    만약 자료.값_visibility가 없으면
+        AST파서변환오류.모양(기대: "열거원문")로 실패한다.
+    상수 값_visibility는 AST초안검증열거원문(자료.값_visibility!)이고, AST파서열거원문이다.
+    만약 자료.값_deprecated_block가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_deprecated_block는 자료.값_deprecated_block!이고, 참거짓이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음3(내용: AST파서묶음종류3.EnumDef(키순서: 자료.키순서, 값_name: 값_name, 값_base_type: 값_base_type, 값_cases: 값_cases, 값_visibility: 값_visibility, 값_deprecated_block: 값_deprecated_block, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음3이다.
+    AST파서노드(내용: AST파서내용.그룹3(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서호출인자의 배열을 반환하는 함수 AST초안검증배열호출인자은 (값: AST초안호출인자의 배열)를 받아
+    변수 결과는 []이고, AST파서호출인자의 배열이다.
+    값에서 각 원소마다
+        결과에 AST초안검증호출인자(원소)를 추가한다.
+    결과를 AST파서호출인자의 배열로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료Execute은 (자료: AST초안자료Execute)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args), AST초안키(AST초안필드.is_try), AST초안키(AST초안필드.module_qualifier), AST초안키(AST초안필드.method_call), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args), AST초안키(AST초안필드.is_try)], AST파서종류.Execute)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_args가 없으면
+        AST파서변환오류.모양(기대: "배열호출인자")로 실패한다.
+    상수 값_args는 AST초안검증배열호출인자(자료.값_args!)이고, AST파서호출인자의 배열이다.
+    만약 자료.값_is_try가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_is_try는 자료.값_is_try!이고, 참거짓이다.
+    상수 값_module_qualifier는 자료.값_module_qualifier이고, 문자열?이다.
+    상수 값_method_call는 자료.값_method_call이고, 참거짓?이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음3(내용: AST파서묶음종류3.Execute(키순서: 자료.키순서, 값_name: 값_name, 값_args: 값_args, 값_is_try: 값_is_try, 값_module_qualifier: 값_module_qualifier, 값_method_call: 값_method_call, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음3이다.
+    AST파서노드(내용: AST파서내용.그룹3(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료ExprStmt은 (자료: AST초안자료ExprStmt)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.deprecated_bare_call), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.expr)], AST파서종류.ExprStmt)로 실행한다.
+    만약 자료.값_expr가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_expr는 AST초안검증노드(자료.값_expr!)이고, AST파서노드이다.
+    상수 값_deprecated_bare_call는 자료.값_deprecated_bare_call이고, 참거짓?이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음3(내용: AST파서묶음종류3.ExprStmt(키순서: 자료.키순서, 값_expr: 값_expr, 값_deprecated_bare_call: 값_deprecated_bare_call, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음3이다.
+    AST파서노드(내용: AST파서내용.그룹3(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료ExtensionDef은 (자료: AST초안자료ExtensionDef)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.methods), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.methods)], AST파서종류.ExtensionDef)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_methods가 없으면
+        AST파서변환오류.모양(기대: "배열문장줄")로 실패한다.
+    상수 값_methods는 AST초안검증배열문장줄(자료.값_methods!)이고, AST파서문장줄의 배열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음3(내용: AST파서묶음종류3.ExtensionDef(키순서: 자료.키순서, 값_name: 값_name, 값_methods: 값_methods, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음3이다.
+    AST파서노드(내용: AST파서내용.그룹3(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료ExternalGlobal은 (자료: AST초안자료ExternalGlobal)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name)], AST파서종류.ExternalGlobal)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_type_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_type_name는 자료.값_type_name!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음3(내용: AST파서묶음종류3.ExternalGlobal(키순서: 자료.키순서, 값_name: 값_name, 값_type_name: 값_type_name, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음3이다.
+    AST파서노드(내용: AST파서내용.그룹3(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료FieldAccessExpr은 (자료: AST초안자료FieldAccessExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.base), AST초안키(AST초안필드.field), AST초안키(AST초안필드.sentence_warnings), AST초안키(AST초안필드.source_expr_line), AST초안키(AST초안필드.source_expr_column), AST초안키(AST초안필드.source_expr_end_line), AST초안키(AST초안필드.source_expr_end_column), AST초안키(AST초안필드.source_expr_tokens)], [AST초안키(AST초안필드.base), AST초안키(AST초안필드.field)], AST파서종류.FieldAccessExpr)로 실행한다.
+    만약 자료.값_base가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_base는 AST초안검증노드(자료.값_base!)이고, AST파서노드이다.
+    만약 자료.값_field가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_field는 자료.값_field!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 값_표현식위치는 AST초안검증위치존재(자료.값_표현식위치, 자료.키순서)이고, AST파서표현식위치?이다.
+    상수 묶음은 AST파서묶음3(내용: AST파서묶음종류3.FieldAccessExpr(키순서: 자료.키순서, 값_base: 값_base, 값_field: 값_field, 값_sentence_warnings: 값_sentence_warnings, 값_표현식위치: 값_표현식위치))이고, AST파서묶음3이다.
+    AST파서노드(내용: AST파서내용.그룹3(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료FieldTarget은 (자료: AST초안자료FieldTarget)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.base), AST초안키(AST초안필드.field), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.field)], AST파서종류.FieldTarget)로 실행한다.
+    상수 값_base는 AST초안검증선택노드(자료.값_base)이고, AST파서노드?이다.
+    만약 자료.값_field가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_field는 자료.값_field!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음3(내용: AST파서묶음종류3.FieldTarget(키순서: 자료.키순서, 값_base: 값_base, 값_field: 값_field, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음3이다.
+    AST파서노드(내용: AST파서내용.그룹3(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료FileDataExpr은 (자료: AST초안자료FileDataExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.path), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.path)], AST파서종류.FileDataExpr)로 실행한다.
+    만약 자료.값_path가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_path는 자료.값_path!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음3(내용: AST파서묶음종류3.FileDataExpr(키순서: 자료.키순서, 값_path: 값_path, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음3이다.
+    AST파서노드(내용: AST파서내용.그룹3(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료FilterDefine은 (자료: AST초안자료FilterDefine)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.array), AST초안키(AST초안필드.item_name), AST초안키(AST초안필드.position_name), AST초안키(AST초안필드.condition), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.array), AST초안키(AST초안필드.item_name), AST초안키(AST초안필드.condition)], AST파서종류.FilterDefine)로 실행한다.
+    만약 자료.값_mutable가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_mutable는 자료.값_mutable!이고, 참거짓이다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_array가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_array는 AST초안검증노드(자료.값_array!)이고, AST파서노드이다.
+    만약 자료.값_item_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_item_name는 자료.값_item_name!이고, 문자열이다.
+    상수 값_position_name는 자료.값_position_name이고, 문자열?이다.
+    만약 자료.값_condition가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_condition는 AST초안검증노드(자료.값_condition!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음3(내용: AST파서묶음종류3.FilterDefine(키순서: 자료.키순서, 값_mutable: 값_mutable, 값_name: 값_name, 값_array: 값_array, 값_item_name: 값_item_name, 값_position_name: 값_position_name, 값_condition: 값_condition, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음3이다.
+    AST파서노드(내용: AST파서내용.그룹3(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료FixedArrayFillExpr은 (자료: AST초안자료FixedArrayFillExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.value), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.value), AST초안키(AST초안필드.type_name)], AST파서종류.FixedArrayFillExpr)로 실행한다.
+    만약 자료.값_value가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_value는 AST초안검증노드(자료.값_value!)이고, AST파서노드이다.
+    만약 자료.값_type_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_type_name는 자료.값_type_name!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음3(내용: AST파서묶음종류3.FixedArrayFillExpr(키순서: 자료.키순서, 값_value: 값_value, 값_type_name: 값_type_name, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음3이다.
+    AST파서노드(내용: AST파서내용.그룹3(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서실수원문을 반환하는 함수 AST초안검증실수원문은 (값: AST초안실수원문)를 받아
+    AST파서실수원문(값_raw: 값.값_raw)를 AST파서실수원문로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료FloatLiteral은 (자료: AST초안자료FloatLiteral)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.value), AST초안키(AST초안필드.sentence_warnings), AST초안키(AST초안필드.source_expr_line), AST초안키(AST초안필드.source_expr_column), AST초안키(AST초안필드.source_expr_end_line), AST초안키(AST초안필드.source_expr_end_column), AST초안키(AST초안필드.source_expr_tokens)], [AST초안키(AST초안필드.value)], AST파서종류.FloatLiteral)로 실행한다.
+    만약 자료.값_value가 없으면
+        AST파서변환오류.모양(기대: "실수원문")로 실패한다.
+    상수 값_value는 AST초안검증실수원문(자료.값_value!)이고, AST파서실수원문이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 값_표현식위치는 AST초안검증위치존재(자료.값_표현식위치, 자료.키순서)이고, AST파서표현식위치?이다.
+    상수 묶음은 AST파서묶음3(내용: AST파서묶음종류3.FloatLiteral(키순서: 자료.키순서, 값_value: 값_value, 값_sentence_warnings: 값_sentence_warnings, 값_표현식위치: 값_표현식위치))이고, AST파서묶음3이다.
+    AST파서노드(내용: AST파서내용.그룹3(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료ForEach은 (자료: AST초안자료ForEach)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.array), AST초안키(AST초안필드.item_name), AST초안키(AST초안필드.position_name), AST초안키(AST초안필드.body), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.array), AST초안키(AST초안필드.item_name), AST초안키(AST초안필드.body)], AST파서종류.ForEach)로 실행한다.
+    만약 자료.값_array가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_array는 AST초안검증노드(자료.값_array!)이고, AST파서노드이다.
+    만약 자료.값_item_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_item_name는 자료.값_item_name!이고, 문자열이다.
+    상수 값_position_name는 자료.값_position_name이고, 문자열?이다.
+    만약 자료.값_body가 없으면
+        AST파서변환오류.모양(기대: "배열문장줄")로 실패한다.
+    상수 값_body는 AST초안검증배열문장줄(자료.값_body!)이고, AST파서문장줄의 배열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음4(내용: AST파서묶음종류4.ForEach(키순서: 자료.키순서, 값_array: 값_array, 값_item_name: 값_item_name, 값_position_name: 값_position_name, 값_body: 값_body, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음4이다.
+    AST파서노드(내용: AST파서내용.그룹4(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료Forget은 (자료: AST초안자료Forget)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name)], AST파서종류.Forget)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음4(내용: AST파서묶음종류4.Forget(키순서: 자료.키순서, 값_name: 값_name, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음4이다.
+    AST파서노드(내용: AST파서내용.그룹4(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료FunctionAddressExpr은 (자료: AST초안자료FunctionAddressExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.entry_param_types), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.entry_param_types)], AST파서종류.FunctionAddressExpr)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_entry_param_types가 없으면
+        AST파서변환오류.모양(기대: "배열문자열")로 실패한다.
+    상수 값_entry_param_types는 자료.값_entry_param_types!이고, 문자열의 배열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음4(내용: AST파서묶음종류4.FunctionAddressExpr(키순서: 자료.키순서, 값_name: 값_name, 값_entry_param_types: 값_entry_param_types, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음4이다.
+    AST파서노드(내용: AST파서내용.그룹4(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료FunctionDef은 (자료: AST초안자료FunctionDef)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.params), AST초안키(AST초안필드.body), AST초안키(AST초안필드.return_type), AST초안키(AST초안필드.external_name), AST초안키(AST초안필드.unsafe), AST초안키(AST초안필드.can_fail), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.is_async), AST초안키(AST초안필드.opaque_trait_name), AST초안키(AST초안필드.error_type), AST초안키(AST초안필드.source_path), AST초안키(AST초안필드.nominal_owner), AST초안키(AST초안필드.nominal_key), AST초안키(AST초안필드.exported_name), AST초안키(AST초안필드.exported_thread), AST초안키(AST초안필드.function_modifiers), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.params), AST초안키(AST초안필드.body), AST초안키(AST초안필드.unsafe), AST초안키(AST초안필드.can_fail), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.is_async)], AST파서종류.FunctionDef)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_params가 없으면
+        AST파서변환오류.모양(기대: "배열노드")로 실패한다.
+    상수 값_params는 AST초안검증배열노드(자료.값_params!)이고, AST파서노드의 배열이다.
+    만약 자료.값_body가 없으면
+        AST파서변환오류.모양(기대: "배열문장줄")로 실패한다.
+    상수 값_body는 AST초안검증배열문장줄(자료.값_body!)이고, AST파서문장줄의 배열이다.
+    상수 값_return_type는 자료.값_return_type이고, 문자열?이다.
+    상수 값_external_name는 자료.값_external_name이고, 문자열?이다.
+    만약 자료.값_unsafe가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_unsafe는 자료.값_unsafe!이고, 참거짓이다.
+    만약 자료.값_can_fail가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_can_fail는 자료.값_can_fail!이고, 참거짓이다.
+    만약 자료.값_type_params가 없으면
+        AST파서변환오류.모양(기대: "배열문자열")로 실패한다.
+    상수 값_type_params는 자료.값_type_params!이고, 문자열의 배열이다.
+    만약 자료.값_type_constraints가 없으면
+        AST파서변환오류.모양(기대: "배열타입제약")로 실패한다.
+    상수 값_type_constraints는 AST초안검증배열타입제약(자료.값_type_constraints!)이고, AST파서타입제약의 배열이다.
+    만약 자료.값_visibility가 없으면
+        AST파서변환오류.모양(기대: "열거원문")로 실패한다.
+    상수 값_visibility는 AST초안검증열거원문(자료.값_visibility!)이고, AST파서열거원문이다.
+    만약 자료.값_compiler_generated가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_compiler_generated는 자료.값_compiler_generated!이고, 참거짓이다.
+    만약 자료.값_is_async가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_is_async는 자료.값_is_async!이고, 참거짓이다.
+    상수 값_opaque_trait_name는 자료.값_opaque_trait_name이고, 문자열?이다.
+    상수 값_error_type는 자료.값_error_type이고, 문자열?이다.
+    상수 값_source_path는 자료.값_source_path이고, 문자열?이다.
+    상수 값_nominal_owner는 자료.값_nominal_owner이고, 문자열?이다.
+    상수 값_nominal_key는 자료.값_nominal_key이고, 문자열?이다.
+    상수 값_exported_name는 자료.값_exported_name이고, 문자열?이다.
+    상수 값_exported_thread는 자료.값_exported_thread이고, 문자열?이다.
+    상수 값_function_modifiers는 자료.값_function_modifiers이고, 문자열?이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음4(내용: AST파서묶음종류4.FunctionDef(키순서: 자료.키순서, 값_name: 값_name, 값_params: 값_params, 값_body: 값_body, 값_return_type: 값_return_type, 값_external_name: 값_external_name, 값_unsafe: 값_unsafe, 값_can_fail: 값_can_fail, 값_type_params: 값_type_params, 값_type_constraints: 값_type_constraints, 값_visibility: 값_visibility, 값_compiler_generated: 값_compiler_generated, 값_is_async: 값_is_async, 값_opaque_trait_name: 값_opaque_trait_name, 값_error_type: 값_error_type, 값_source_path: 값_source_path, 값_nominal_owner: 값_nominal_owner, 값_nominal_key: 값_nominal_key, 값_exported_name: 값_exported_name, 값_exported_thread: 값_exported_thread, 값_function_modifiers: 값_function_modifiers, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음4이다.
+    AST파서노드(내용: AST파서내용.그룹4(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료FunctionModifierDef은 (자료: AST초안자료FunctionModifierDef)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.phrase), AST초안키(AST초안필드.params), AST초안키(AST초안필드.setup), AST초안키(AST초안필드.finish), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.conjugation), AST초안키(AST초안필드.fail), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.phrase), AST초안키(AST초안필드.params), AST초안키(AST초안필드.setup), AST초안키(AST초안필드.finish), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints)], AST파서종류.FunctionModifierDef)로 실행한다.
+    만약 자료.값_phrase가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_phrase는 자료.값_phrase!이고, 문자열이다.
+    만약 자료.값_params가 없으면
+        AST파서변환오류.모양(기대: "배열노드")로 실패한다.
+    상수 값_params는 AST초안검증배열노드(자료.값_params!)이고, AST파서노드의 배열이다.
+    만약 자료.값_setup가 없으면
+        AST파서변환오류.모양(기대: "배열문장줄")로 실패한다.
+    상수 값_setup는 AST초안검증배열문장줄(자료.값_setup!)이고, AST파서문장줄의 배열이다.
+    만약 자료.값_finish가 없으면
+        AST파서변환오류.모양(기대: "배열문장줄")로 실패한다.
+    상수 값_finish는 AST초안검증배열문장줄(자료.값_finish!)이고, AST파서문장줄의 배열이다.
+    만약 자료.값_type_params가 없으면
+        AST파서변환오류.모양(기대: "배열문자열")로 실패한다.
+    상수 값_type_params는 자료.값_type_params!이고, 문자열의 배열이다.
+    만약 자료.값_type_constraints가 없으면
+        AST파서변환오류.모양(기대: "배열타입제약")로 실패한다.
+    상수 값_type_constraints는 AST초안검증배열타입제약(자료.값_type_constraints!)이고, AST파서타입제약의 배열이다.
+    상수 값_conjugation는 자료.값_conjugation이고, 문자열?이다.
+    상수 값_fail는 AST초안검증선택배열문장줄(자료.값_fail)이고, AST파서문장줄의 배열?이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음4(내용: AST파서묶음종류4.FunctionModifierDef(키순서: 자료.키순서, 값_phrase: 값_phrase, 값_params: 값_params, 값_setup: 값_setup, 값_finish: 값_finish, 값_type_params: 값_type_params, 값_type_constraints: 값_type_constraints, 값_conjugation: 값_conjugation, 값_fail: 값_fail, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음4이다.
+    AST파서노드(내용: AST파서내용.그룹4(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료FunctionValueDefine은 (자료: AST초안자료FunctionValueDefine)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.function_name), AST초안키(AST초안필드.params), AST초안키(AST초안필드.return_type), AST초안키(AST초안필드.body), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.is_async), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.function_name), AST초안키(AST초안필드.params), AST초안키(AST초안필드.body), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.is_async)], AST파서종류.FunctionValueDefine)로 실행한다.
+    만약 자료.값_mutable가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_mutable는 자료.값_mutable!이고, 참거짓이다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_function_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_function_name는 자료.값_function_name!이고, 문자열이다.
+    만약 자료.값_params가 없으면
+        AST파서변환오류.모양(기대: "배열노드")로 실패한다.
+    상수 값_params는 AST초안검증배열노드(자료.값_params!)이고, AST파서노드의 배열이다.
+    상수 값_return_type는 자료.값_return_type이고, 문자열?이다.
+    만약 자료.값_body가 없으면
+        AST파서변환오류.모양(기대: "배열문장줄")로 실패한다.
+    상수 값_body는 AST초안검증배열문장줄(자료.값_body!)이고, AST파서문장줄의 배열이다.
+    만약 자료.값_compiler_generated가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_compiler_generated는 자료.값_compiler_generated!이고, 참거짓이다.
+    만약 자료.값_is_async가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_is_async는 자료.값_is_async!이고, 참거짓이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음4(내용: AST파서묶음종류4.FunctionValueDefine(키순서: 자료.키순서, 값_mutable: 값_mutable, 값_name: 값_name, 값_function_name: 값_function_name, 값_params: 값_params, 값_return_type: 값_return_type, 값_body: 값_body, 값_compiler_generated: 값_compiler_generated, 값_is_async: 값_is_async, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음4이다.
+    AST파서노드(내용: AST파서내용.그룹4(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서정수원문?을 반환하는 함수 AST초안검증선택정수원문은 (값: AST초안정수원문?)를 받아
+    만약 값이 있으면
+        AST초안검증정수원문(값!)를 AST파서정수원문?로 반환한다.
+    없음을 AST파서정수원문?로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료GlobalDefine은 (자료: AST초안자료GlobalDefine)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.section), AST초안키(AST초안필드.alignment), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.visibility)], AST파서종류.GlobalDefine)로 실행한다.
+    만약 자료.값_mutable가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_mutable는 자료.값_mutable!이고, 참거짓이다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_type_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_type_name는 자료.값_type_name!이고, 문자열이다.
+    만약 자료.값_expr가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_expr는 AST초안검증노드(자료.값_expr!)이고, AST파서노드이다.
+    상수 값_section는 자료.값_section이고, 문자열?이다.
+    상수 값_alignment는 AST초안검증선택정수원문(자료.값_alignment)이고, AST파서정수원문?이다.
+    만약 자료.값_visibility가 없으면
+        AST파서변환오류.모양(기대: "열거원문")로 실패한다.
+    상수 값_visibility는 AST초안검증열거원문(자료.값_visibility!)이고, AST파서열거원문이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음4(내용: AST파서묶음종류4.GlobalDefine(키순서: 자료.키순서, 값_mutable: 값_mutable, 값_name: 값_name, 값_type_name: 값_type_name, 값_expr: 값_expr, 값_section: 값_section, 값_alignment: 값_alignment, 값_visibility: 값_visibility, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음4이다.
+    AST파서노드(내용: AST파서내용.그룹4(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료IdentityCompareExpr은 (자료: AST초안자료IdentityCompareExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.left), AST초안키(AST초안필드.right), AST초안키(AST초안필드.negate), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.left), AST초안키(AST초안필드.right), AST초안키(AST초안필드.negate)], AST파서종류.IdentityCompareExpr)로 실행한다.
+    만약 자료.값_left가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_left는 AST초안검증노드(자료.값_left!)이고, AST파서노드이다.
+    만약 자료.값_right가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_right는 AST초안검증노드(자료.값_right!)이고, AST파서노드이다.
+    만약 자료.값_negate가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_negate는 자료.값_negate!이고, 참거짓이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음4(내용: AST파서묶음종류4.IdentityCompareExpr(키순서: 자료.키순서, 값_left: 값_left, 값_right: 값_right, 값_negate: 값_negate, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음4이다.
+    AST파서노드(내용: AST파서내용.그룹4(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서분기을 반환하는 함수 AST초안검증분기은 (값: AST초안분기)를 받아
+    AST파서분기(값_condition: AST초안검증노드(값.값_condition), 값_body: AST초안검증배열문장줄(값.값_body))를 AST파서분기로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서분기의 배열을 반환하는 함수 AST초안검증배열분기은 (값: AST초안분기의 배열)를 받아
+    변수 결과는 []이고, AST파서분기의 배열이다.
+    값에서 각 원소마다
+        결과에 AST초안검증분기(원소)를 추가한다.
+    결과를 AST파서분기의 배열로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료If은 (자료: AST초안자료If)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.branches), AST초안키(AST초안필드.else_body), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.branches)], AST파서종류.If)로 실행한다.
+    만약 자료.값_branches가 없으면
+        AST파서변환오류.모양(기대: "배열분기")로 실패한다.
+    상수 값_branches는 AST초안검증배열분기(자료.값_branches!)이고, AST파서분기의 배열이다.
+    상수 값_else_body는 AST초안검증선택배열문장줄(자료.값_else_body)이고, AST파서문장줄의 배열?이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음4(내용: AST파서묶음종류4.If(키순서: 자료.키순서, 값_branches: 값_branches, 값_else_body: 값_else_body, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음4이다.
+    AST파서노드(내용: AST파서내용.그룹4(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료Import은 (자료: AST초안자료Import)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.path), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.path)], AST파서종류.Import)로 실행한다.
+    만약 자료.값_path가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_path는 자료.값_path!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음4(내용: AST파서묶음종류4.Import(키순서: 자료.키순서, 값_path: 값_path, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음4이다.
+    AST파서노드(내용: AST파서내용.그룹4(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료IndexAccessExpr은 (자료: AST초안자료IndexAccessExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.base), AST초안키(AST초안필드.index), AST초안키(AST초안필드.natural), AST초안키(AST초안필드.sentence_warnings), AST초안키(AST초안필드.source_expr_line), AST초안키(AST초안필드.source_expr_column), AST초안키(AST초안필드.source_expr_end_line), AST초안키(AST초안필드.source_expr_end_column), AST초안키(AST초안필드.source_expr_tokens)], [AST초안키(AST초안필드.base), AST초안키(AST초안필드.index), AST초안키(AST초안필드.natural)], AST파서종류.IndexAccessExpr)로 실행한다.
+    만약 자료.값_base가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_base는 AST초안검증노드(자료.값_base!)이고, AST파서노드이다.
+    만약 자료.값_index가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_index는 AST초안검증노드(자료.값_index!)이고, AST파서노드이다.
+    만약 자료.값_natural가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_natural는 자료.값_natural!이고, 참거짓이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 값_표현식위치는 AST초안검증위치존재(자료.값_표현식위치, 자료.키순서)이고, AST파서표현식위치?이다.
+    상수 묶음은 AST파서묶음4(내용: AST파서묶음종류4.IndexAccessExpr(키순서: 자료.키순서, 값_base: 값_base, 값_index: 값_index, 값_natural: 값_natural, 값_sentence_warnings: 값_sentence_warnings, 값_표현식위치: 값_표현식위치))이고, AST파서묶음4이다.
+    AST파서노드(내용: AST파서내용.그룹4(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료IndexTarget은 (자료: AST초안자료IndexTarget)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.base), AST초안키(AST초안필드.index), AST초안키(AST초안필드.natural), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.index), AST초안키(AST초안필드.natural)], AST파서종류.IndexTarget)로 실행한다.
+    상수 값_base는 AST초안검증선택노드(자료.값_base)이고, AST파서노드?이다.
+    만약 자료.값_index가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_index는 AST초안검증노드(자료.값_index!)이고, AST파서노드이다.
+    만약 자료.값_natural가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_natural는 자료.값_natural!이고, 참거짓이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음4(내용: AST파서묶음종류4.IndexTarget(키순서: 자료.키순서, 값_base: 값_base, 값_index: 값_index, 값_natural: 값_natural, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음4이다.
+    AST파서노드(내용: AST파서내용.그룹4(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료IntLiteral은 (자료: AST초안자료IntLiteral)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.value), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.value)], AST파서종류.IntLiteral)로 실행한다.
+    만약 자료.값_value가 없으면
+        AST파서변환오류.모양(기대: "정수원문")로 실패한다.
+    상수 값_value는 AST초안검증정수원문(자료.값_value!)이고, AST파서정수원문이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음5(내용: AST파서묶음종류5.IntLiteral(키순서: 자료.키순서, 값_value: 값_value, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음5이다.
+    AST파서노드(내용: AST파서내용.그룹5(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료LogicalCondition은 (자료: AST초안자료LogicalCondition)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.left), AST초안키(AST초안필드.op), AST초안키(AST초안필드.right), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.left), AST초안키(AST초안필드.op), AST초안키(AST초안필드.right)], AST파서종류.LogicalCondition)로 실행한다.
+    만약 자료.값_left가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_left는 AST초안검증노드(자료.값_left!)이고, AST파서노드이다.
+    만약 자료.값_op가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_op는 자료.값_op!이고, 문자열이다.
+    만약 자료.값_right가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_right는 AST초안검증노드(자료.값_right!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음5(내용: AST파서묶음종류5.LogicalCondition(키순서: 자료.키순서, 값_left: 값_left, 값_op: 값_op, 값_right: 값_right, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음5이다.
+    AST파서노드(내용: AST파서내용.그룹5(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료LoopModifierDef은 (자료: AST초안자료LoopModifierDef)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.phrase), AST초안키(AST초안필드.params), AST초안키(AST초안필드.setup), AST초안키(AST초안필드.step), AST초안키(AST초안필드.finish), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.phrase), AST초안키(AST초안필드.params), AST초안키(AST초안필드.setup), AST초안키(AST초안필드.step), AST초안키(AST초안필드.finish)], AST파서종류.LoopModifierDef)로 실행한다.
+    만약 자료.값_phrase가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_phrase는 자료.값_phrase!이고, 문자열이다.
+    만약 자료.값_params가 없으면
+        AST파서변환오류.모양(기대: "배열노드")로 실패한다.
+    상수 값_params는 AST초안검증배열노드(자료.값_params!)이고, AST파서노드의 배열이다.
+    만약 자료.값_setup가 없으면
+        AST파서변환오류.모양(기대: "배열문장줄")로 실패한다.
+    상수 값_setup는 AST초안검증배열문장줄(자료.값_setup!)이고, AST파서문장줄의 배열이다.
+    만약 자료.값_step가 없으면
+        AST파서변환오류.모양(기대: "배열문장줄")로 실패한다.
+    상수 값_step는 AST초안검증배열문장줄(자료.값_step!)이고, AST파서문장줄의 배열이다.
+    만약 자료.값_finish가 없으면
+        AST파서변환오류.모양(기대: "배열문장줄")로 실패한다.
+    상수 값_finish는 AST초안검증배열문장줄(자료.값_finish!)이고, AST파서문장줄의 배열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음5(내용: AST파서묶음종류5.LoopModifierDef(키순서: 자료.키순서, 값_phrase: 값_phrase, 값_params: 값_params, 값_setup: 값_setup, 값_step: 값_step, 값_finish: 값_finish, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음5이다.
+    AST파서노드(내용: AST파서내용.그룹5(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료ManualRelease은 (자료: AST초안자료ManualRelease)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name)], AST파서종류.ManualRelease)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음5(내용: AST파서묶음종류5.ManualRelease(키순서: 자료.키순서, 값_name: 값_name, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음5이다.
+    AST파서노드(내용: AST파서내용.그룹5(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료MapDefine은 (자료: AST초안자료MapDefine)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.array), AST초안키(AST초안필드.item_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.array), AST초안키(AST초안필드.item_name), AST초안키(AST초안필드.expr)], AST파서종류.MapDefine)로 실행한다.
+    만약 자료.값_mutable가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_mutable는 자료.값_mutable!이고, 참거짓이다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_array가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_array는 AST초안검증노드(자료.값_array!)이고, AST파서노드이다.
+    만약 자료.값_item_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_item_name는 자료.값_item_name!이고, 문자열이다.
+    만약 자료.값_expr가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_expr는 AST초안검증노드(자료.값_expr!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음5(내용: AST파서묶음종류5.MapDefine(키순서: 자료.키순서, 값_mutable: 값_mutable, 값_name: 값_name, 값_array: 값_array, 값_item_name: 값_item_name, 값_expr: 값_expr, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음5이다.
+    AST파서노드(내용: AST파서내용.그룹5(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료MemoryReadExpr은 (자료: AST초안자료MemoryReadExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.base), AST초안키(AST초안필드.index), AST초안키(AST초안필드.value_type), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.base), AST초안키(AST초안필드.index), AST초안키(AST초안필드.value_type)], AST파서종류.MemoryReadExpr)로 실행한다.
+    만약 자료.값_base가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_base는 AST초안검증노드(자료.값_base!)이고, AST파서노드이다.
+    만약 자료.값_index가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_index는 AST초안검증노드(자료.값_index!)이고, AST파서노드이다.
+    만약 자료.값_value_type가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_value_type는 자료.값_value_type!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음5(내용: AST파서묶음종류5.MemoryReadExpr(키순서: 자료.키순서, 값_base: 값_base, 값_index: 값_index, 값_value_type: 값_value_type, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음5이다.
+    AST파서노드(내용: AST파서내용.그룹5(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료MemoryTarget은 (자료: AST초안자료MemoryTarget)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.base), AST초안키(AST초안필드.index), AST초안키(AST초안필드.value_type), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.base), AST초안키(AST초안필드.index), AST초안키(AST초안필드.value_type)], AST파서종류.MemoryTarget)로 실행한다.
+    만약 자료.값_base가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_base는 AST초안검증노드(자료.값_base!)이고, AST파서노드이다.
+    만약 자료.값_index가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_index는 AST초안검증노드(자료.값_index!)이고, AST파서노드이다.
+    만약 자료.값_value_type가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_value_type는 자료.값_value_type!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음5(내용: AST파서묶음종류5.MemoryTarget(키순서: 자료.키순서, 값_base: 값_base, 값_index: 값_index, 값_value_type: 값_value_type, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음5이다.
+    AST파서노드(내용: AST파서내용.그룹5(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서훅을 반환하는 함수 AST초안검증훅은 (값: AST초안훅)를 받아
+    AST파서훅(값_name: 값.값_name, 값_body: AST초안검증배열문장줄(값.값_body))를 AST파서훅로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서훅의 배열을 반환하는 함수 AST초안검증배열훅은 (값: AST초안훅의 배열)를 받아
+    변수 결과는 []이고, AST파서훅의 배열이다.
+    값에서 각 원소마다
+        결과에 AST초안검증훅(원소)를 추가한다.
+    결과를 AST파서훅의 배열로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서문자경고을 반환하는 함수 AST초안검증문자경고은 (값: AST초안문자경고)를 받아
+    AST파서문자경고(값_line: 값.값_line, 값_message: 값.값_message)를 AST파서문자경고로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서문자경고의 배열을 반환하는 함수 AST초안검증배열문자경고은 (값: AST초안문자경고의 배열)를 받아
+    변수 결과는 []이고, AST파서문자경고의 배열이다.
+    값에서 각 원소마다
+        결과에 AST초안검증문자경고(원소)를 추가한다.
+    결과를 AST파서문자경고의 배열로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료ModifierDef은 (자료: AST초안자료ModifierDef)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.kind), AST초안키(AST초안필드.phrase), AST초안키(AST초안필드.conjugation), AST초안키(AST초안필드.targets), AST초안키(AST초안필드.field_type), AST초안키(AST초안필드.count), AST초안키(AST초안필드.thread), AST초안키(AST초안필드.role), AST초안키(AST초안필드.hooks), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.quoted_properties), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.kind), AST초안키(AST초안필드.phrase), AST초안키(AST초안필드.conjugation), AST초안키(AST초안필드.targets), AST초안키(AST초안필드.field_type), AST초안키(AST초안필드.count), AST초안키(AST초안필드.thread), AST초안키(AST초안필드.role), AST초안키(AST초안필드.hooks), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.quoted_properties)], AST파서종류.ModifierDef)로 실행한다.
+    만약 자료.값_kind가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_kind는 자료.값_kind!이고, 문자열이다.
+    만약 자료.값_phrase가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_phrase는 자료.값_phrase!이고, 문자열이다.
+    만약 자료.값_conjugation가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_conjugation는 자료.값_conjugation!이고, 문자열이다.
+    만약 자료.값_targets가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_targets는 자료.값_targets!이고, 문자열이다.
+    만약 자료.값_field_type가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_field_type는 자료.값_field_type!이고, 문자열이다.
+    만약 자료.값_count가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_count는 자료.값_count!이고, 문자열이다.
+    만약 자료.값_thread가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_thread는 자료.값_thread!이고, 문자열이다.
+    만약 자료.값_role가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_role는 자료.값_role!이고, 문자열이다.
+    만약 자료.값_hooks가 없으면
+        AST파서변환오류.모양(기대: "배열훅")로 실패한다.
+    상수 값_hooks는 AST초안검증배열훅(자료.값_hooks!)이고, AST파서훅의 배열이다.
+    만약 자료.값_visibility가 없으면
+        AST파서변환오류.모양(기대: "열거원문")로 실패한다.
+    상수 값_visibility는 AST초안검증열거원문(자료.값_visibility!)이고, AST파서열거원문이다.
+    만약 자료.값_quoted_properties가 없으면
+        AST파서변환오류.모양(기대: "배열문자경고")로 실패한다.
+    상수 값_quoted_properties는 AST초안검증배열문자경고(자료.값_quoted_properties!)이고, AST파서문자경고의 배열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음5(내용: AST파서묶음종류5.ModifierDef(키순서: 자료.키순서, 값_kind: 값_kind, 값_phrase: 값_phrase, 값_conjugation: 값_conjugation, 값_targets: 값_targets, 값_field_type: 값_field_type, 값_count: 값_count, 값_thread: 값_thread, 값_role: 값_role, 값_hooks: 값_hooks, 값_visibility: 값_visibility, 값_quoted_properties: 값_quoted_properties, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음5이다.
+    AST파서노드(내용: AST파서내용.그룹5(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료ModuleImport은 (자료: AST초안자료ModuleImport)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.module_name), AST초안키(AST초안필드.reexport), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.module_name)], AST파서종류.ModuleImport)로 실행한다.
+    만약 자료.값_module_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_module_name는 자료.값_module_name!이고, 문자열이다.
+    상수 값_reexport는 자료.값_reexport이고, 참거짓?이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음5(내용: AST파서묶음종류5.ModuleImport(키순서: 자료.키순서, 값_module_name: 값_module_name, 값_reexport: 값_reexport, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음5이다.
+    AST파서노드(내용: AST파서내용.그룹5(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료ModuleReexport은 (자료: AST초안자료ModuleReexport)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.module_name), AST초안키(AST초안필드.names), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.module_name), AST초안키(AST초안필드.names)], AST파서종류.ModuleReexport)로 실행한다.
+    만약 자료.값_module_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_module_name는 자료.값_module_name!이고, 문자열이다.
+    만약 자료.값_names가 없으면
+        AST파서변환오류.모양(기대: "배열문자열")로 실패한다.
+    상수 값_names는 자료.값_names!이고, 문자열의 배열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음5(내용: AST파서묶음종류5.ModuleReexport(키순서: 자료.키순서, 값_module_name: 값_module_name, 값_names: 값_names, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음5이다.
+    AST파서노드(내용: AST파서내용.그룹5(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료MoveDefine은 (자료: AST초안자료MoveDefine)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.source), AST초안키(AST초안필드.name), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.source), AST초안키(AST초안필드.name)], AST파서종류.MoveDefine)로 실행한다.
+    만약 자료.값_source가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_source는 자료.값_source!이고, 문자열이다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음5(내용: AST파서묶음종류5.MoveDefine(키순서: 자료.키순서, 값_source: 값_source, 값_name: 값_name, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음5이다.
+    AST파서노드(내용: AST파서내용.그룹5(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료NameExpr은 (자료: AST초안자료NameExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.module_qualifier), AST초안키(AST초안필드.sentence_warnings), AST초안키(AST초안필드.source_expr_line), AST초안키(AST초안필드.source_expr_column), AST초안키(AST초안필드.source_expr_end_line), AST초안키(AST초안필드.source_expr_end_column), AST초안키(AST초안필드.source_expr_tokens)], [AST초안키(AST초안필드.name)], AST파서종류.NameExpr)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    상수 값_compiler_generated는 자료.값_compiler_generated이고, 참거짓?이다.
+    상수 값_module_qualifier는 자료.값_module_qualifier이고, 문자열?이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 값_표현식위치는 AST초안검증위치존재(자료.값_표현식위치, 자료.키순서)이고, AST파서표현식위치?이다.
+    상수 묶음은 AST파서묶음5(내용: AST파서묶음종류5.NameExpr(키순서: 자료.키순서, 값_name: 값_name, 값_compiler_generated: 값_compiler_generated, 값_module_qualifier: 값_module_qualifier, 값_sentence_warnings: 값_sentence_warnings, 값_표현식위치: 값_표현식위치))이고, AST파서묶음5이다.
+    AST파서노드(내용: AST파서내용.그룹5(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료NameTarget은 (자료: AST초안자료NameTarget)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.module_qualifier), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name)], AST파서종류.NameTarget)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    상수 값_module_qualifier는 자료.값_module_qualifier이고, 문자열?이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음6(내용: AST파서묶음종류6.NameTarget(키순서: 자료.키순서, 값_name: 값_name, 값_module_qualifier: 값_module_qualifier, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음6이다.
+    AST파서노드(내용: AST파서내용.그룹6(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료NotCondition은 (자료: AST초안자료NotCondition)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.condition), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.condition)], AST파서종류.NotCondition)로 실행한다.
+    만약 자료.값_condition가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_condition는 AST초안검증노드(자료.값_condition!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음6(내용: AST파서묶음종류6.NotCondition(키순서: 자료.키순서, 값_condition: 값_condition, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음6이다.
+    AST파서노드(내용: AST파서내용.그룹6(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료OffsetMemoryReadExpr은 (자료: AST초안자료OffsetMemoryReadExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.address), AST초안키(AST초안필드.value_type), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.address), AST초안키(AST초안필드.value_type)], AST파서종류.OffsetMemoryReadExpr)로 실행한다.
+    만약 자료.값_address가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_address는 AST초안검증노드(자료.값_address!)이고, AST파서노드이다.
+    만약 자료.값_value_type가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_value_type는 자료.값_value_type!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음6(내용: AST파서묶음종류6.OffsetMemoryReadExpr(키순서: 자료.키순서, 값_address: 값_address, 값_value_type: 값_value_type, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음6이다.
+    AST파서노드(내용: AST파서내용.그룹6(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료OffsetMemoryTarget은 (자료: AST초안자료OffsetMemoryTarget)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.address), AST초안키(AST초안필드.value_type), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.address), AST초안키(AST초안필드.value_type)], AST파서종류.OffsetMemoryTarget)로 실행한다.
+    만약 자료.값_address가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_address는 AST초안검증노드(자료.값_address!)이고, AST파서노드이다.
+    만약 자료.값_value_type가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_value_type는 자료.값_value_type!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음6(내용: AST파서묶음종류6.OffsetMemoryTarget(키순서: 자료.키순서, 값_address: 값_address, 값_value_type: 값_value_type, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음6이다.
+    AST파서노드(내용: AST파서내용.그룹6(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료OptionalBindCondition은 (자료: AST초안자료OptionalBindCondition)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.name), AST초안키(AST초안필드.narrowed), AST초안키(AST초안필드.deprecated), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.name)], AST파서종류.OptionalBindCondition)로 실행한다.
+    만약 자료.값_expr가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_expr는 AST초안검증노드(자료.값_expr!)이고, AST파서노드이다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    상수 값_narrowed는 자료.값_narrowed이고, 참거짓?이다.
+    상수 값_deprecated는 자료.값_deprecated이고, 문자열?이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음6(내용: AST파서묶음종류6.OptionalBindCondition(키순서: 자료.키순서, 값_expr: 값_expr, 값_name: 값_name, 값_narrowed: 값_narrowed, 값_deprecated: 값_deprecated, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음6이다.
+    AST파서노드(내용: AST파서내용.그룹6(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료OptionalHasValueCondition은 (자료: AST초안자료OptionalHasValueCondition)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.has_value), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.has_value)], AST파서종류.OptionalHasValueCondition)로 실행한다.
+    만약 자료.값_expr가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_expr는 AST초안검증노드(자료.값_expr!)이고, AST파서노드이다.
+    만약 자료.값_has_value가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_has_value는 자료.값_has_value!이고, 참거짓이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음6(내용: AST파서묶음종류6.OptionalHasValueCondition(키순서: 자료.키순서, 값_expr: 값_expr, 값_has_value: 값_has_value, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음6이다.
+    AST파서노드(내용: AST파서내용.그룹6(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료OptionalNoneExpr은 (자료: AST초안자료OptionalNoneExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.sentence_warnings)], [], AST파서종류.OptionalNoneExpr)로 실행한다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음6(내용: AST파서묶음종류6.OptionalNoneExpr(키순서: 자료.키순서, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음6이다.
+    AST파서노드(내용: AST파서내용.그룹6(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료OptionalUnwrapExpr은 (자료: AST초안자료OptionalUnwrapExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.sentence_warnings), AST초안키(AST초안필드.source_expr_line), AST초안키(AST초안필드.source_expr_column), AST초안키(AST초안필드.source_expr_end_line), AST초안키(AST초안필드.source_expr_end_column), AST초안키(AST초안필드.source_expr_tokens)], [AST초안키(AST초안필드.expr)], AST파서종류.OptionalUnwrapExpr)로 실행한다.
+    만약 자료.값_expr가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_expr는 AST초안검증노드(자료.값_expr!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 값_표현식위치는 AST초안검증위치존재(자료.값_표현식위치, 자료.키순서)이고, AST파서표현식위치?이다.
+    상수 묶음은 AST파서묶음6(내용: AST파서묶음종류6.OptionalUnwrapExpr(키순서: 자료.키순서, 값_expr: 값_expr, 값_sentence_warnings: 값_sentence_warnings, 값_표현식위치: 값_표현식위치))이고, AST파서묶음6이다.
+    AST파서노드(내용: AST파서내용.그룹6(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료OverlayBindExpr은 (자료: AST초안자료OverlayBindExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.buffer), AST초안키(AST초안필드.struct_name), AST초안키(AST초안필드.is_array), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.buffer), AST초안키(AST초안필드.struct_name), AST초안키(AST초안필드.is_array)], AST파서종류.OverlayBindExpr)로 실행한다.
+    만약 자료.값_buffer가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_buffer는 AST초안검증노드(자료.값_buffer!)이고, AST파서노드이다.
+    만약 자료.값_struct_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_struct_name는 자료.값_struct_name!이고, 문자열이다.
+    만약 자료.값_is_array가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_is_array는 자료.값_is_array!이고, 참거짓이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음6(내용: AST파서묶음종류6.OverlayBindExpr(키순서: 자료.키순서, 값_buffer: 값_buffer, 값_struct_name: 값_struct_name, 값_is_array: 값_is_array, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음6이다.
+    AST파서노드(내용: AST파서내용.그룹6(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료Parameter은 (자료: AST초안자료Parameter)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.consuming), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.consuming), AST초안키(AST초안필드.compiler_generated)], AST파서종류.Parameter)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_type_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_type_name는 자료.값_type_name!이고, 문자열이다.
+    만약 자료.값_consuming가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_consuming는 자료.값_consuming!이고, 참거짓이다.
+    만약 자료.값_compiler_generated가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_compiler_generated는 자료.값_compiler_generated!이고, 참거짓이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음6(내용: AST파서묶음종류6.Parameter(키순서: 자료.키순서, 값_name: 값_name, 값_type_name: 값_type_name, 값_consuming: 값_consuming, 값_compiler_generated: 값_compiler_generated, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음6이다.
+    AST파서노드(내용: AST파서내용.그룹6(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료PinAddress은 (자료: AST초안자료PinAddress)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name)], AST파서종류.PinAddress)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음6(내용: AST파서묶음종류6.PinAddress(키순서: 자료.키순서, 값_name: 값_name, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음6이다.
+    AST파서노드(내용: AST파서내용.그룹6(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료PreemptDisableBlock은 (자료: AST초안자료PreemptDisableBlock)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.body), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.body)], AST파서종류.PreemptDisableBlock)로 실행한다.
+    만약 자료.값_body가 없으면
+        AST파서변환오류.모양(기대: "배열문장줄")로 실패한다.
+    상수 값_body는 AST초안검증배열문장줄(자료.값_body!)이고, AST파서문장줄의 배열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음6(내용: AST파서묶음종류6.PreemptDisableBlock(키순서: 자료.키순서, 값_body: 값_body, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음6이다.
+    AST파서노드(내용: AST파서내용.그룹6(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료ReferenceDefine은 (자료: AST초안자료ReferenceDefine)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.expr)], AST파서종류.ReferenceDefine)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_expr가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_expr는 AST초안검증노드(자료.값_expr!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음7(내용: AST파서묶음종류7.ReferenceDefine(키순서: 자료.키순서, 값_name: 값_name, 값_expr: 값_expr, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음7이다.
+    AST파서노드(내용: AST파서내용.그룹7(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료Return은 (자료: AST초안자료Return)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.opaque_trait_name), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.compiler_generated)], AST파서종류.Return)로 실행한다.
+    상수 값_expr는 AST초안검증선택노드(자료.값_expr)이고, AST파서노드?이다.
+    상수 값_type_name는 자료.값_type_name이고, 문자열?이다.
+    만약 자료.값_compiler_generated가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_compiler_generated는 자료.값_compiler_generated!이고, 참거짓이다.
+    상수 값_opaque_trait_name는 자료.값_opaque_trait_name이고, 문자열?이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음7(내용: AST파서묶음종류7.Return(키순서: 자료.키순서, 값_expr: 값_expr, 값_type_name: 값_type_name, 값_compiler_generated: 값_compiler_generated, 값_opaque_trait_name: 값_opaque_trait_name, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음7이다.
+    AST파서노드(내용: AST파서내용.그룹7(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료SortDefine은 (자료: AST초안자료SortDefine)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.array), AST초안키(AST초안필드.left_name), AST초안키(AST초안필드.right_name), AST초안키(AST초안필드.condition), AST초안키(AST초안필드.item_name), AST초안키(AST초안필드.key_expr), AST초안키(AST초안필드.descending), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.array), AST초안키(AST초안필드.descending)], AST파서종류.SortDefine)로 실행한다.
+    만약 자료.값_mutable가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_mutable는 자료.값_mutable!이고, 참거짓이다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_array가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_array는 AST초안검증노드(자료.값_array!)이고, AST파서노드이다.
+    상수 값_left_name는 자료.값_left_name이고, 문자열?이다.
+    상수 값_right_name는 자료.값_right_name이고, 문자열?이다.
+    상수 값_condition는 AST초안검증선택노드(자료.값_condition)이고, AST파서노드?이다.
+    상수 값_item_name는 자료.값_item_name이고, 문자열?이다.
+    상수 값_key_expr는 AST초안검증선택노드(자료.값_key_expr)이고, AST파서노드?이다.
+    만약 자료.값_descending가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_descending는 자료.값_descending!이고, 참거짓이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음7(내용: AST파서묶음종류7.SortDefine(키순서: 자료.키순서, 값_mutable: 값_mutable, 값_name: 값_name, 값_array: 값_array, 값_left_name: 값_left_name, 값_right_name: 값_right_name, 값_condition: 값_condition, 값_item_name: 값_item_name, 값_key_expr: 값_key_expr, 값_descending: 값_descending, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음7이다.
+    AST파서노드(내용: AST파서내용.그룹7(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료SourceLine은 (자료: AST초안자료SourceLine)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.line_no), AST초안키(AST초안필드.indent), AST초안키(AST초안필드.text), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.line_no), AST초안키(AST초안필드.indent), AST초안키(AST초안필드.text)], AST파서종류.SourceLine)로 실행한다.
+    만약 자료.값_line_no가 없으면
+        AST파서변환오류.모양(기대: "정수원문")로 실패한다.
+    상수 값_line_no는 AST초안검증정수원문(자료.값_line_no!)이고, AST파서정수원문이다.
+    만약 자료.값_indent가 없으면
+        AST파서변환오류.모양(기대: "정수원문")로 실패한다.
+    상수 값_indent는 AST초안검증정수원문(자료.값_indent!)이고, AST파서정수원문이다.
+    만약 자료.값_text가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_text는 자료.값_text!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음7(내용: AST파서묶음종류7.SourceLine(키순서: 자료.키순서, 값_line_no: 값_line_no, 값_indent: 값_indent, 값_text: 값_text, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음7이다.
+    AST파서노드(내용: AST파서내용.그룹7(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드의 배열?을 반환하는 함수 AST초안검증선택배열노드은 (값: AST초안노드?의 배열?)를 받아
+    만약 값이 있으면
+        AST초안검증배열노드(값!)를 AST파서노드의 배열?로 반환한다.
+    없음을 AST파서노드의 배열?로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료StorageModifierDef은 (자료: AST초안자료StorageModifierDef)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.phrase), AST초안키(AST초안필드.params), AST초안키(AST초안필드.setup), AST초안키(AST초안필드.read), AST초안키(AST초안필드.write), AST초안키(AST초안필드.write_params), AST초안키(AST초안필드.finish), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.animate), AST초안키(AST초안필드.animate_params), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.phrase), AST초안키(AST초안필드.params), AST초안키(AST초안필드.setup), AST초안키(AST초안필드.read), AST초안키(AST초안필드.write), AST초안키(AST초안필드.write_params), AST초안키(AST초안필드.finish), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints)], AST파서종류.StorageModifierDef)로 실행한다.
+    만약 자료.값_phrase가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_phrase는 자료.값_phrase!이고, 문자열이다.
+    만약 자료.값_params가 없으면
+        AST파서변환오류.모양(기대: "배열노드")로 실패한다.
+    상수 값_params는 AST초안검증배열노드(자료.값_params!)이고, AST파서노드의 배열이다.
+    만약 자료.값_setup가 없으면
+        AST파서변환오류.모양(기대: "배열문장줄")로 실패한다.
+    상수 값_setup는 AST초안검증배열문장줄(자료.값_setup!)이고, AST파서문장줄의 배열이다.
+    만약 자료.값_read가 없으면
+        AST파서변환오류.모양(기대: "배열문장줄")로 실패한다.
+    상수 값_read는 AST초안검증배열문장줄(자료.값_read!)이고, AST파서문장줄의 배열이다.
+    만약 자료.값_write가 없으면
+        AST파서변환오류.모양(기대: "배열문장줄")로 실패한다.
+    상수 값_write는 AST초안검증배열문장줄(자료.값_write!)이고, AST파서문장줄의 배열이다.
+    만약 자료.값_write_params가 없으면
+        AST파서변환오류.모양(기대: "배열노드")로 실패한다.
+    상수 값_write_params는 AST초안검증배열노드(자료.값_write_params!)이고, AST파서노드의 배열이다.
+    만약 자료.값_finish가 없으면
+        AST파서변환오류.모양(기대: "배열문장줄")로 실패한다.
+    상수 값_finish는 AST초안검증배열문장줄(자료.값_finish!)이고, AST파서문장줄의 배열이다.
+    만약 자료.값_type_params가 없으면
+        AST파서변환오류.모양(기대: "배열문자열")로 실패한다.
+    상수 값_type_params는 자료.값_type_params!이고, 문자열의 배열이다.
+    만약 자료.값_type_constraints가 없으면
+        AST파서변환오류.모양(기대: "배열타입제약")로 실패한다.
+    상수 값_type_constraints는 AST초안검증배열타입제약(자료.값_type_constraints!)이고, AST파서타입제약의 배열이다.
+    상수 값_animate는 AST초안검증선택배열문장줄(자료.값_animate)이고, AST파서문장줄의 배열?이다.
+    상수 값_animate_params는 AST초안검증선택배열노드(자료.값_animate_params)이고, AST파서노드의 배열?이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음7(내용: AST파서묶음종류7.StorageModifierDef(키순서: 자료.키순서, 값_phrase: 값_phrase, 값_params: 값_params, 값_setup: 값_setup, 값_read: 값_read, 값_write: 값_write, 값_write_params: 값_write_params, 값_finish: 값_finish, 값_type_params: 값_type_params, 값_type_constraints: 값_type_constraints, 값_animate: 값_animate, 값_animate_params: 값_animate_params, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음7이다.
+    AST파서노드(내용: AST파서내용.그룹7(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서고유조합을 반환하는 함수 AST초안검증고유조합은 (값: AST초안고유조합)를 받아
+    AST파서고유조합(값_line: AST초안검증정수원문(값.값_line), 값_names: 값.값_names)를 AST파서고유조합로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서고유조합의 배열을 반환하는 함수 AST초안검증배열고유조합은 (값: AST초안고유조합의 배열)를 받아
+    변수 결과는 []이고, AST파서고유조합의 배열이다.
+    값에서 각 원소마다
+        결과에 AST초안검증고유조합(원소)를 추가한다.
+    결과를 AST파서고유조합의 배열로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료StoredBody은 (자료: AST초안자료StoredBody)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.table), AST초안키(AST초안필드.line), AST초안키(AST초안필드.unique_sets), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.line), AST초안키(AST초안필드.unique_sets)], AST파서종류.StoredBody)로 실행한다.
+    상수 값_table는 AST초안검증선택노드(자료.값_table)이고, AST파서노드?이다.
+    만약 자료.값_line가 없으면
+        AST파서변환오류.모양(기대: "정수원문")로 실패한다.
+    상수 값_line는 AST초안검증정수원문(자료.값_line!)이고, AST파서정수원문이다.
+    만약 자료.값_unique_sets가 없으면
+        AST파서변환오류.모양(기대: "배열고유조합")로 실패한다.
+    상수 값_unique_sets는 AST초안검증배열고유조합(자료.값_unique_sets!)이고, AST파서고유조합의 배열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음7(내용: AST파서묶음종류7.StoredBody(키순서: 자료.키순서, 값_table: 값_table, 값_line: 값_line, 값_unique_sets: 값_unique_sets, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음7이다.
+    AST파서노드(내용: AST파서내용.그룹7(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료StoredField은 (자료: AST초안자료StoredField)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.column), AST초안키(AST초안필드.primary_key), AST초안키(AST초안필드.unique), AST초안키(AST초안필드.auto), AST초안키(AST초안필드.db_default), AST초안키(AST초안필드.default_case), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.primary_key), AST초안키(AST초안필드.unique), AST초안키(AST초안필드.auto), AST초안키(AST초안필드.default_case)], AST파서종류.StoredField)로 실행한다.
+    상수 값_column는 자료.값_column이고, 문자열?이다.
+    만약 자료.값_primary_key가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_primary_key는 자료.값_primary_key!이고, 참거짓이다.
+    만약 자료.값_unique가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_unique는 자료.값_unique!이고, 참거짓이다.
+    만약 자료.값_auto가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_auto는 자료.값_auto!이고, 참거짓이다.
+    상수 값_db_default는 AST초안검증선택노드(자료.값_db_default)이고, AST파서노드?이다.
+    만약 자료.값_default_case가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_default_case는 자료.값_default_case!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음7(내용: AST파서묶음종류7.StoredField(키순서: 자료.키순서, 값_column: 값_column, 값_primary_key: 값_primary_key, 값_unique: 값_unique, 값_auto: 값_auto, 값_db_default: 값_db_default, 값_default_case: 값_default_case, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음7이다.
+    AST파서노드(내용: AST파서내용.그룹7(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료StringLiteral은 (자료: AST초안자료StringLiteral)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.value), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.value)], AST파서종류.StringLiteral)로 실행한다.
+    만약 자료.값_value가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_value는 자료.값_value!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음7(내용: AST파서묶음종류7.StringLiteral(키순서: 자료.키순서, 값_value: 값_value, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음7이다.
+    AST파서노드(내용: AST파서내용.그룹7(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서문자지도을 반환하는 함수 AST초안검증문자지도은 (값: AST초안문자지도)를 받아
+    AST초안지도검사를 (값.순서, 값.값들.길이, "문자지도")로 실행한다.
+    변수 결과는 문자열로 문자열를 찾는 사전이다.
+    변수 번은 0이고, 자연수이다.
+    번 < 값.순서.길이일 동안
+        결과에서 값.순서[번]의 값은 값.값들[번]이다.
+        번은 번 + 1이다.
+    AST파서문자지도(순서: 값.순서, 값들: 결과)를 AST파서문자지도로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료StructDef은 (자료: AST초안자료StructDef)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.fields), AST초안키(AST초안필드.packed), AST초안키(AST초안필드.endian), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.field_metadata), AST초안키(AST초안필드.initializers), AST초안키(AST초안필드.member_functions), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.compiler_generated_fields), AST초안키(AST초안필드.sentence_warnings), AST초안키(AST초안필드.modifier_words)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.fields), AST초안키(AST초안필드.packed), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.field_metadata), AST초안키(AST초안필드.initializers), AST초안키(AST초안필드.member_functions), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.compiler_generated_fields)], AST파서종류.StructDef)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_fields가 없으면
+        AST파서변환오류.모양(기대: "문자지도")로 실패한다.
+    상수 값_fields는 AST초안검증문자지도(자료.값_fields!)이고, AST파서문자지도이다.
+    만약 자료.값_packed가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_packed는 자료.값_packed!이고, 참거짓이다.
+    상수 값_endian는 자료.값_endian이고, 문자열?이다.
+    만약 자료.값_type_params가 없으면
+        AST파서변환오류.모양(기대: "배열문자열")로 실패한다.
+    상수 값_type_params는 자료.값_type_params!이고, 문자열의 배열이다.
+    만약 자료.값_type_constraints가 없으면
+        AST파서변환오류.모양(기대: "배열타입제약")로 실패한다.
+    상수 값_type_constraints는 AST초안검증배열타입제약(자료.값_type_constraints!)이고, AST파서타입제약의 배열이다.
+    만약 자료.값_visibility가 없으면
+        AST파서변환오류.모양(기대: "열거원문")로 실패한다.
+    상수 값_visibility는 AST초안검증열거원문(자료.값_visibility!)이고, AST파서열거원문이다.
+    만약 자료.값_field_metadata가 없으면
+        AST파서변환오류.모양(기대: "배열노드")로 실패한다.
+    상수 값_field_metadata는 AST초안검증배열노드(자료.값_field_metadata!)이고, AST파서노드의 배열이다.
+    만약 자료.값_initializers가 없으면
+        AST파서변환오류.모양(기대: "배열노드")로 실패한다.
+    상수 값_initializers는 AST초안검증배열노드(자료.값_initializers!)이고, AST파서노드의 배열이다.
+    만약 자료.값_member_functions가 없으면
+        AST파서변환오류.모양(기대: "배열문장줄")로 실패한다.
+    상수 값_member_functions는 AST초안검증배열문장줄(자료.값_member_functions!)이고, AST파서문장줄의 배열이다.
+    만약 자료.값_compiler_generated가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_compiler_generated는 자료.값_compiler_generated!이고, 참거짓이다.
+    만약 자료.값_compiler_generated_fields가 없으면
+        AST파서변환오류.모양(기대: "배열문자열")로 실패한다.
+    상수 값_compiler_generated_fields는 자료.값_compiler_generated_fields!이고, 문자열의 배열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 값_modifier_words는 자료.값_modifier_words이고, 문자열의 배열?이다.
+    상수 묶음은 AST파서묶음7(내용: AST파서묶음종류7.StructDef(키순서: 자료.키순서, 값_name: 값_name, 값_fields: 값_fields, 값_packed: 값_packed, 값_endian: 값_endian, 값_type_params: 값_type_params, 값_type_constraints: 값_type_constraints, 값_visibility: 값_visibility, 값_field_metadata: 값_field_metadata, 값_initializers: 값_initializers, 값_member_functions: 값_member_functions, 값_compiler_generated: 값_compiler_generated, 값_compiler_generated_fields: 값_compiler_generated_fields, 값_sentence_warnings: 값_sentence_warnings, 값_modifier_words: 값_modifier_words))이고, AST파서묶음7이다.
+    AST파서노드(내용: AST파서내용.그룹7(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료StructFieldMetadata은 (자료: AST초안자료StructFieldMetadata)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.mutability), AST초안키(AST초안필드.line), AST초안키(AST초안필드.modifier_words), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.mutability), AST초안키(AST초안필드.line)], AST파서종류.StructFieldMetadata)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_type_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_type_name는 자료.값_type_name!이고, 문자열이다.
+    만약 자료.값_visibility가 없으면
+        AST파서변환오류.모양(기대: "열거원문")로 실패한다.
+    상수 값_visibility는 AST초안검증열거원문(자료.값_visibility!)이고, AST파서열거원문이다.
+    만약 자료.값_mutability가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_mutability는 자료.값_mutability!이고, 문자열이다.
+    만약 자료.값_line가 없으면
+        AST파서변환오류.모양(기대: "정수원문")로 실패한다.
+    상수 값_line는 AST초안검증정수원문(자료.값_line!)이고, AST파서정수원문이다.
+    상수 값_modifier_words는 자료.값_modifier_words이고, 문자열의 배열?이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음7(내용: AST파서묶음종류7.StructFieldMetadata(키순서: 자료.키순서, 값_name: 값_name, 값_type_name: 값_type_name, 값_visibility: 값_visibility, 값_mutability: 값_mutability, 값_line: 값_line, 값_modifier_words: 값_modifier_words, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음7이다.
+    AST파서노드(내용: AST파서내용.그룹7(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드지도을 반환하는 함수 AST초안검증노드지도은 (값: AST초안노드지도)를 받아
+    AST초안지도검사를 (값.순서, 값.값들.길이, "노드지도")로 실행한다.
+    변수 결과는 문자열로 AST파서노드?를 찾는 사전이다.
+    변수 번은 0이고, 자연수이다.
+    번 < 값.순서.길이일 동안
+        상수 선택은 값.값들[번]이고, AST초안노드?이다.
+        만약 선택이 없으면
+            AST파서변환오류.모양(기대: "node")로 실패한다.
+        결과에서 값.순서[번]의 값은 AST초안검증노드(선택!)이다.
+        번은 번 + 1이다.
+    AST파서노드지도(순서: 값.순서, 값들: 결과)를 AST파서노드지도로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료StructInitExpr은 (자료: AST초안자료StructInitExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.fields), AST초안키(AST초안필드.unsafe), AST초안키(AST초안필드.base), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.module_qualifier), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.fields), AST초안키(AST초안필드.unsafe), AST초안키(AST초안필드.compiler_generated)], AST파서종류.StructInitExpr)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_fields가 없으면
+        AST파서변환오류.모양(기대: "노드지도")로 실패한다.
+    상수 값_fields는 AST초안검증노드지도(자료.값_fields!)이고, AST파서노드지도이다.
+    만약 자료.값_unsafe가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_unsafe는 자료.값_unsafe!이고, 참거짓이다.
+    상수 값_base는 AST초안검증선택노드(자료.값_base)이고, AST파서노드?이다.
+    만약 자료.값_compiler_generated가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_compiler_generated는 자료.값_compiler_generated!이고, 참거짓이다.
+    상수 값_module_qualifier는 자료.값_module_qualifier이고, 문자열?이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음7(내용: AST파서묶음종류7.StructInitExpr(키순서: 자료.키순서, 값_name: 값_name, 값_fields: 값_fields, 값_unsafe: 값_unsafe, 값_base: 값_base, 값_compiler_generated: 값_compiler_generated, 값_module_qualifier: 값_module_qualifier, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음7이다.
+    AST파서노드(내용: AST파서내용.그룹7(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료StructInitializerAssignment은 (자료: AST초안자료StructInitializerAssignment)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.field_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.field_name), AST초안키(AST초안필드.expr)], AST파서종류.StructInitializerAssignment)로 실행한다.
+    만약 자료.값_field_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_field_name는 자료.값_field_name!이고, 문자열이다.
+    만약 자료.값_expr가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_expr는 AST초안검증노드(자료.값_expr!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음7(내용: AST파서묶음종류7.StructInitializerAssignment(키순서: 자료.키순서, 값_field_name: 값_field_name, 값_expr: 값_expr, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음7이다.
+    AST파서노드(내용: AST파서내용.그룹7(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료StructInitializerDef은 (자료: AST초안자료StructInitializerDef)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.params), AST초안키(AST초안필드.assignments), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.params), AST초안키(AST초안필드.assignments), AST초안키(AST초안필드.visibility)], AST파서종류.StructInitializerDef)로 실행한다.
+    만약 자료.값_params가 없으면
+        AST파서변환오류.모양(기대: "배열노드")로 실패한다.
+    상수 값_params는 AST초안검증배열노드(자료.값_params!)이고, AST파서노드의 배열이다.
+    만약 자료.값_assignments가 없으면
+        AST파서변환오류.모양(기대: "배열노드")로 실패한다.
+    상수 값_assignments는 AST초안검증배열노드(자료.값_assignments!)이고, AST파서노드의 배열이다.
+    만약 자료.값_visibility가 없으면
+        AST파서변환오류.모양(기대: "열거원문")로 실패한다.
+    상수 값_visibility는 AST초안검증열거원문(자료.값_visibility!)이고, AST파서열거원문이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음8(내용: AST파서묶음종류8.StructInitializerDef(키순서: 자료.키순서, 값_params: 값_params, 값_assignments: 값_assignments, 값_visibility: 값_visibility, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음8이다.
+    AST파서노드(내용: AST파서내용.그룹8(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료SurfaceDatabaseBlock은 (자료: AST초안자료SurfaceDatabaseBlock)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.header), AST초안키(AST초안필드.lines), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.header), AST초안키(AST초안필드.lines)], AST파서종류.SurfaceDatabaseBlock)로 실행한다.
+    만약 자료.값_header가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_header는 자료.값_header!이고, 문자열이다.
+    만약 자료.값_lines가 없으면
+        AST파서변환오류.모양(기대: "배열노드")로 실패한다.
+    상수 값_lines는 AST초안검증배열노드(자료.값_lines!)이고, AST파서노드의 배열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음8(내용: AST파서묶음종류8.SurfaceDatabaseBlock(키순서: 자료.키순서, 값_header: 값_header, 값_lines: 값_lines, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음8이다.
+    AST파서노드(내용: AST파서내용.그룹8(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료SurfaceDatabaseStatement은 (자료: AST초안자료SurfaceDatabaseStatement)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.header), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.header)], AST파서종류.SurfaceDatabaseStatement)로 실행한다.
+    만약 자료.값_header가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_header는 자료.값_header!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음8(내용: AST파서묶음종류8.SurfaceDatabaseStatement(키순서: 자료.키순서, 값_header: 값_header, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음8이다.
+    AST파서노드(내용: AST파서내용.그룹8(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료SurfaceDisplayFunctionDef은 (자료: AST초안자료SurfaceDisplayFunctionDef)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.header), AST초안키(AST초안필드.lines), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.header), AST초안키(AST초안필드.lines), AST초안키(AST초안필드.visibility)], AST파서종류.SurfaceDisplayFunctionDef)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_header가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_header는 자료.값_header!이고, 문자열이다.
+    만약 자료.값_lines가 없으면
+        AST파서변환오류.모양(기대: "배열노드")로 실패한다.
+    상수 값_lines는 AST초안검증배열노드(자료.값_lines!)이고, AST파서노드의 배열이다.
+    만약 자료.값_visibility가 없으면
+        AST파서변환오류.모양(기대: "열거원문")로 실패한다.
+    상수 값_visibility는 AST초안검증열거원문(자료.값_visibility!)이고, AST파서열거원문이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음8(내용: AST파서묶음종류8.SurfaceDisplayFunctionDef(키순서: 자료.키순서, 값_name: 값_name, 값_header: 값_header, 값_lines: 값_lines, 값_visibility: 값_visibility, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음8이다.
+    AST파서노드(내용: AST파서내용.그룹8(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료SurfaceInheritDef은 (자료: AST초안자료SurfaceInheritDef)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.init), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.legacy), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.init), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.legacy)], AST파서종류.SurfaceInheritDef)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_init가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_init는 자료.값_init!이고, 문자열이다.
+    만약 자료.값_type_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_type_name는 자료.값_type_name!이고, 문자열이다.
+    만약 자료.값_visibility가 없으면
+        AST파서변환오류.모양(기대: "열거원문")로 실패한다.
+    상수 값_visibility는 AST초안검증열거원문(자료.값_visibility!)이고, AST파서열거원문이다.
+    만약 자료.값_legacy가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_legacy는 자료.값_legacy!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음8(내용: AST파서묶음종류8.SurfaceInheritDef(키순서: 자료.키순서, 값_name: 값_name, 값_init: 값_init, 값_type_name: 값_type_name, 값_visibility: 값_visibility, 값_legacy: 값_legacy, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음8이다.
+    AST파서노드(내용: AST파서내용.그룹8(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료SurfacePreviewDef은 (자료: AST초안자료SurfacePreviewDef)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.lines), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.lines)], AST파서종류.SurfacePreviewDef)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_lines가 없으면
+        AST파서변환오류.모양(기대: "배열노드")로 실패한다.
+    상수 값_lines는 AST초안검증배열노드(자료.값_lines!)이고, AST파서노드의 배열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음8(내용: AST파서묶음종류8.SurfacePreviewDef(키순서: 자료.키순서, 값_name: 값_name, 값_lines: 값_lines, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음8이다.
+    AST파서노드(내용: AST파서내용.그룹8(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료SurfaceRouteBlock은 (자료: AST초안자료SurfaceRouteBlock)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.header), AST초안키(AST초안필드.lines), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.header), AST초안키(AST초안필드.lines)], AST파서종류.SurfaceRouteBlock)로 실행한다.
+    만약 자료.값_header가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_header는 자료.값_header!이고, 문자열이다.
+    만약 자료.값_lines가 없으면
+        AST파서변환오류.모양(기대: "배열노드")로 실패한다.
+    상수 값_lines는 AST초안검증배열노드(자료.값_lines!)이고, AST파서노드의 배열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음8(내용: AST파서묶음종류8.SurfaceRouteBlock(키순서: 자료.키순서, 값_header: 값_header, 값_lines: 값_lines, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음8이다.
+    AST파서노드(내용: AST파서내용.그룹8(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료SurfaceRouteMount은 (자료: AST초안자료SurfaceRouteMount)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.header), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.header)], AST파서종류.SurfaceRouteMount)로 실행한다.
+    만약 자료.값_header가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_header는 자료.값_header!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음8(내용: AST파서묶음종류8.SurfaceRouteMount(키순서: 자료.키순서, 값_header: 값_header, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음8이다.
+    AST파서노드(내용: AST파서내용.그룹8(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료SurfaceScreenDef은 (자료: AST초안자료SurfaceScreenDef)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.lines), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.lines), AST초안키(AST초안필드.visibility)], AST파서종류.SurfaceScreenDef)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_lines가 없으면
+        AST파서변환오류.모양(기대: "배열노드")로 실패한다.
+    상수 값_lines는 AST초안검증배열노드(자료.값_lines!)이고, AST파서노드의 배열이다.
+    만약 자료.값_visibility가 없으면
+        AST파서변환오류.모양(기대: "열거원문")로 실패한다.
+    상수 값_visibility는 AST초안검증열거원문(자료.값_visibility!)이고, AST파서열거원문이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음8(내용: AST파서묶음종류8.SurfaceScreenDef(키순서: 자료.키순서, 값_name: 값_name, 값_lines: 값_lines, 값_visibility: 값_visibility, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음8이다.
+    AST파서노드(내용: AST파서내용.그룹8(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료SurfaceWindowFunctionDef은 (자료: AST초안자료SurfaceWindowFunctionDef)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.header), AST초안키(AST초안필드.params), AST초안키(AST초안필드.lines), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.header), AST초안키(AST초안필드.params), AST초안키(AST초안필드.lines), AST초안키(AST초안필드.visibility)], AST파서종류.SurfaceWindowFunctionDef)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_header가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_header는 자료.값_header!이고, 문자열이다.
+    만약 자료.값_params가 없으면
+        AST파서변환오류.모양(기대: "배열노드")로 실패한다.
+    상수 값_params는 AST초안검증배열노드(자료.값_params!)이고, AST파서노드의 배열이다.
+    만약 자료.값_lines가 없으면
+        AST파서변환오류.모양(기대: "배열노드")로 실패한다.
+    상수 값_lines는 AST초안검증배열노드(자료.값_lines!)이고, AST파서노드의 배열이다.
+    만약 자료.값_visibility가 없으면
+        AST파서변환오류.모양(기대: "열거원문")로 실패한다.
+    상수 값_visibility는 AST초안검증열거원문(자료.값_visibility!)이고, AST파서열거원문이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음8(내용: AST파서묶음종류8.SurfaceWindowFunctionDef(키순서: 자료.키순서, 값_name: 값_name, 값_header: 값_header, 값_params: 값_params, 값_lines: 값_lines, 값_visibility: 값_visibility, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음8이다.
+    AST파서노드(내용: AST파서내용.그룹8(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료Switch은 (자료: AST초안자료Switch)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.branches), AST초안키(AST초안필드.else_body), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.branches)], AST파서종류.Switch)로 실행한다.
+    만약 자료.값_branches가 없으면
+        AST파서변환오류.모양(기대: "배열분기")로 실패한다.
+    상수 값_branches는 AST초안검증배열분기(자료.값_branches!)이고, AST파서분기의 배열이다.
+    상수 값_else_body는 AST초안검증선택배열문장줄(자료.값_else_body)이고, AST파서문장줄의 배열?이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음8(내용: AST파서묶음종류8.Switch(키순서: 자료.키순서, 값_branches: 값_branches, 값_else_body: 값_else_body, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음8이다.
+    AST파서노드(내용: AST파서내용.그룹8(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료TakeDefine은 (자료: AST초안자료TakeDefine)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.address), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.address), AST초안키(AST초안필드.type_name)], AST파서종류.TakeDefine)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_address가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_address는 AST초안검증노드(자료.값_address!)이고, AST파서노드이다.
+    만약 자료.값_type_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_type_name는 자료.값_type_name!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음8(내용: AST파서묶음종류8.TakeDefine(키순서: 자료.키순서, 값_name: 값_name, 값_address: 값_address, 값_type_name: 값_type_name, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음8이다.
+    AST파서노드(내용: AST파서내용.그룹8(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료Throw은 (자료: AST초안자료Throw)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.expr)], AST파서종류.Throw)로 실행한다.
+    만약 자료.값_expr가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_expr는 AST초안검증노드(자료.값_expr!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음9(내용: AST파서묶음종류9.Throw(키순서: 자료.키순서, 값_expr: 값_expr, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음9이다.
+    AST파서노드(내용: AST파서내용.그룹9(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료TraitDef은 (자료: AST초안자료TraitDef)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.self_type), AST초안키(AST초안필드.supertraits), AST초안키(AST초안필드.associated_types), AST초안키(AST초안필드.associated_type_bounds), AST초안키(AST초안필드.requirements), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.self_type), AST초안키(AST초안필드.supertraits), AST초안키(AST초안필드.associated_types), AST초안키(AST초안필드.associated_type_bounds), AST초안키(AST초안필드.requirements), AST초안키(AST초안필드.visibility)], AST파서종류.TraitDef)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_self_type가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_self_type는 자료.값_self_type!이고, 문자열이다.
+    만약 자료.값_supertraits가 없으면
+        AST파서변환오류.모양(기대: "배열문자열")로 실패한다.
+    상수 값_supertraits는 자료.값_supertraits!이고, 문자열의 배열이다.
+    만약 자료.값_associated_types가 없으면
+        AST파서변환오류.모양(기대: "배열문자열")로 실패한다.
+    상수 값_associated_types는 자료.값_associated_types!이고, 문자열의 배열이다.
+    만약 자료.값_associated_type_bounds가 없으면
+        AST파서변환오류.모양(기대: "배열타입제약")로 실패한다.
+    상수 값_associated_type_bounds는 AST초안검증배열타입제약(자료.값_associated_type_bounds!)이고, AST파서타입제약의 배열이다.
+    만약 자료.값_requirements가 없으면
+        AST파서변환오류.모양(기대: "배열노드")로 실패한다.
+    상수 값_requirements는 AST초안검증배열노드(자료.값_requirements!)이고, AST파서노드의 배열이다.
+    만약 자료.값_visibility가 없으면
+        AST파서변환오류.모양(기대: "열거원문")로 실패한다.
+    상수 값_visibility는 AST초안검증열거원문(자료.값_visibility!)이고, AST파서열거원문이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음9(내용: AST파서묶음종류9.TraitDef(키순서: 자료.키순서, 값_name: 값_name, 값_self_type: 값_self_type, 값_supertraits: 값_supertraits, 값_associated_types: 값_associated_types, 값_associated_type_bounds: 값_associated_type_bounds, 값_requirements: 값_requirements, 값_visibility: 값_visibility, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음9이다.
+    AST파서노드(내용: AST파서내용.그룹9(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료TraitRequirement은 (자료: AST초안자료TraitRequirement)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.params), AST초안키(AST초안필드.return_type), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.params), AST초안키(AST초안필드.return_type)], AST파서종류.TraitRequirement)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_params가 없으면
+        AST파서변환오류.모양(기대: "배열노드")로 실패한다.
+    상수 값_params는 AST초안검증배열노드(자료.값_params!)이고, AST파서노드의 배열이다.
+    만약 자료.값_return_type가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_return_type는 자료.값_return_type!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음9(내용: AST파서묶음종류9.TraitRequirement(키순서: 자료.키순서, 값_name: 값_name, 값_params: 값_params, 값_return_type: 값_return_type, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음9이다.
+    AST파서노드(내용: AST파서내용.그룹9(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료TransferOwnership은 (자료: AST초안자료TransferOwnership)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.target), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.name), AST초안키(AST초안필드.target)], AST파서종류.TransferOwnership)로 실행한다.
+    만약 자료.값_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_name는 자료.값_name!이고, 문자열이다.
+    만약 자료.값_target가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_target는 자료.값_target!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음9(내용: AST파서묶음종류9.TransferOwnership(키순서: 자료.키순서, 값_name: 값_name, 값_target: 값_target, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음9이다.
+    AST파서노드(내용: AST파서내용.그룹9(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료TryBlock은 (자료: AST초안자료TryBlock)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.body), AST초안키(AST초안필드.failure_body), AST초안키(AST초안필드.finally_body), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.body)], AST파서종류.TryBlock)로 실행한다.
+    만약 자료.값_body가 없으면
+        AST파서변환오류.모양(기대: "배열문장줄")로 실패한다.
+    상수 값_body는 AST초안검증배열문장줄(자료.값_body!)이고, AST파서문장줄의 배열이다.
+    상수 값_failure_body는 AST초안검증선택배열문장줄(자료.값_failure_body)이고, AST파서문장줄의 배열?이다.
+    상수 값_finally_body는 AST초안검증선택배열문장줄(자료.값_finally_body)이고, AST파서문장줄의 배열?이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음9(내용: AST파서묶음종류9.TryBlock(키순서: 자료.키순서, 값_body: 값_body, 값_failure_body: 값_failure_body, 값_finally_body: 값_finally_body, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음9이다.
+    AST파서노드(내용: AST파서내용.그룹9(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료TryExpr은 (자료: AST초안자료TryExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.expr)], AST파서종류.TryExpr)로 실행한다.
+    만약 자료.값_expr가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_expr는 AST초안검증노드(자료.값_expr!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음9(내용: AST파서묶음종류9.TryExpr(키순서: 자료.키순서, 값_expr: 값_expr, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음9이다.
+    AST파서노드(내용: AST파서내용.그룹9(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료TypeSizeExpr은 (자료: AST초안자료TypeSizeExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.type_name)], AST파서종류.TypeSizeExpr)로 실행한다.
+    만약 자료.값_type_name가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_type_name는 자료.값_type_name!이고, 문자열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음9(내용: AST파서묶음종류9.TypeSizeExpr(키순서: 자료.키순서, 값_type_name: 값_type_name, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음9이다.
+    AST파서노드(내용: AST파서내용.그룹9(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료UnaryExpr은 (자료: AST초안자료UnaryExpr)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.op), AST초안키(AST초안필드.operand), AST초안키(AST초안필드.sentence_warnings), AST초안키(AST초안필드.source_expr_line), AST초안키(AST초안필드.source_expr_column), AST초안키(AST초안필드.source_expr_end_line), AST초안키(AST초안필드.source_expr_end_column), AST초안키(AST초안필드.source_expr_tokens)], [AST초안키(AST초안필드.op), AST초안키(AST초안필드.operand)], AST파서종류.UnaryExpr)로 실행한다.
+    만약 자료.값_op가 없으면
+        AST파서변환오류.모양(기대: "문자열")로 실패한다.
+    상수 값_op는 자료.값_op!이고, 문자열이다.
+    만약 자료.값_operand가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_operand는 AST초안검증노드(자료.값_operand!)이고, AST파서노드이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 값_표현식위치는 AST초안검증위치존재(자료.값_표현식위치, 자료.키순서)이고, AST파서표현식위치?이다.
+    상수 묶음은 AST파서묶음9(내용: AST파서묶음종류9.UnaryExpr(키순서: 자료.키순서, 값_op: 값_op, 값_operand: 값_operand, 값_sentence_warnings: 값_sentence_warnings, 값_표현식위치: 값_표현식위치))이고, AST파서묶음9이다.
+    AST파서노드(내용: AST파서내용.그룹9(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료UnsafeBlock은 (자료: AST초안자료UnsafeBlock)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.body), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.body)], AST파서종류.UnsafeBlock)로 실행한다.
+    만약 자료.값_body가 없으면
+        AST파서변환오류.모양(기대: "배열문장줄")로 실패한다.
+    상수 값_body는 AST초안검증배열문장줄(자료.값_body!)이고, AST파서문장줄의 배열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음9(내용: AST파서묶음종류9.UnsafeBlock(키순서: 자료.키순서, 값_body: 값_body, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음9이다.
+    AST파서노드(내용: AST파서내용.그룹9(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료UnstructuredTaskStart은 (자료: AST초안자료UnstructuredTaskStart)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.call), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.call), AST초안키(AST초안필드.compiler_generated)], AST파서종류.UnstructuredTaskStart)로 실행한다.
+    만약 자료.값_call가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_call는 AST초안검증노드(자료.값_call!)이고, AST파서노드이다.
+    만약 자료.값_compiler_generated가 없으면
+        AST파서변환오류.모양(기대: "참거짓")로 실패한다.
+    상수 값_compiler_generated는 자료.값_compiler_generated!이고, 참거짓이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음9(내용: AST파서묶음종류9.UnstructuredTaskStart(키순서: 자료.키순서, 값_call: 값_call, 값_compiler_generated: 값_compiler_generated, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음9이다.
+    AST파서노드(내용: AST파서내용.그룹9(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증자료While은 (자료: AST초안자료While)를 받아
+    AST초안필드검사를 (자료.키순서, [AST초안키(AST초안필드.condition), AST초안키(AST초안필드.body), AST초안키(AST초안필드.sentence_warnings)], [AST초안키(AST초안필드.condition), AST초안키(AST초안필드.body)], AST파서종류.While)로 실행한다.
+    만약 자료.값_condition가 없으면
+        AST파서변환오류.모양(기대: "node")로 실패한다.
+    상수 값_condition는 AST초안검증노드(자료.값_condition!)이고, AST파서노드이다.
+    만약 자료.값_body가 없으면
+        AST파서변환오류.모양(기대: "배열문장줄")로 실패한다.
+    상수 값_body는 AST초안검증배열문장줄(자료.값_body!)이고, AST파서문장줄의 배열이다.
+    상수 값_sentence_warnings는 AST초안검증선택배열문장경고(자료.값_sentence_warnings)이고, AST파서문장경고의 배열?이다.
+    상수 묶음은 AST파서묶음9(내용: AST파서묶음종류9.While(키순서: 자료.키순서, 값_condition: 값_condition, 값_body: 값_body, 값_sentence_warnings: 값_sentence_warnings))이고, AST파서묶음9이다.
+    AST파서노드(내용: AST파서내용.그룹9(값: 묶음))를 AST파서노드로 반환한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증그룹0은 (묶음: AST초안묶음0)를 받아
+    상수 내용은 묶음.내용이고, AST초안묶음종류0이다.
+    내용이 AddressOfExpr(자료)인 경우
+        AST초안검증자료AddressOfExpr(자료)를 AST파서노드로 반환한다.
+    ArrayBufferViewExpr(자료)인 경우
+        AST초안검증자료ArrayBufferViewExpr(자료)를 AST파서노드로 반환한다.
+    ArrayLiteral(자료)인 경우
+        AST초안검증자료ArrayLiteral(자료)를 AST파서노드로 반환한다.
+    Assign(자료)인 경우
+        AST초안검증자료Assign(자료)를 AST파서노드로 반환한다.
+    AsyncRootRun(자료)인 경우
+        AST초안검증자료AsyncRootRun(자료)를 AST파서노드로 반환한다.
+    AwaitExpr(자료)인 경우
+        AST초안검증자료AwaitExpr(자료)를 AST파서노드로 반환한다.
+    BinaryExpr(자료)인 경우
+        AST초안검증자료BinaryExpr(자료)를 AST파서노드로 반환한다.
+    BlockInheritedDecl(자료)인 경우
+        AST초안검증자료BlockInheritedDecl(자료)를 AST파서노드로 반환한다.
+    BlockModifierDef(자료)인 경우
+        AST초안검증자료BlockModifierDef(자료)를 AST파서노드로 반환한다.
+    BlockModifierParam(자료)인 경우
+        AST초안검증자료BlockModifierParam(자료)를 AST파서노드로 반환한다.
+    BoolExprCondition(자료)인 경우
+        AST초안검증자료BoolExprCondition(자료)를 AST파서노드로 반환한다.
+    BoolLiteral(자료)인 경우
+        AST초안검증자료BoolLiteral(자료)를 AST파서노드로 반환한다.
+    AST파서변환오류.모양(기대: "node")로 실패한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증그룹1은 (묶음: AST초안묶음1)를 받아
+    상수 내용은 묶음.내용이고, AST초안묶음종류1이다.
+    내용이 BorrowDefine(자료)인 경우
+        AST초안검증자료BorrowDefine(자료)를 AST파서노드로 반환한다.
+    Break(자료)인 경우
+        AST초안검증자료Break(자료)를 AST파서노드로 반환한다.
+    CallExpr(자료)인 경우
+        AST초안검증자료CallExpr(자료)를 AST파서노드로 반환한다.
+    CastExpr(자료)인 경우
+        AST초안검증자료CastExpr(자료)를 AST파서노드로 반환한다.
+    ChannelAsyncReceiveExpr(자료)인 경우
+        AST초안검증자료ChannelAsyncReceiveExpr(자료)를 AST파서노드로 반환한다.
+    ChannelAsyncSendExpr(자료)인 경우
+        AST초안검증자료ChannelAsyncSendExpr(자료)를 AST파서노드로 반환한다.
+    ChannelClose(자료)인 경우
+        AST초안검증자료ChannelClose(자료)를 AST파서노드로 반환한다.
+    ChannelCreate(자료)인 경우
+        AST초안검증자료ChannelCreate(자료)를 AST파서노드로 반환한다.
+    ChannelReceiveExpr(자료)인 경우
+        AST초안검증자료ChannelReceiveExpr(자료)를 AST파서노드로 반환한다.
+    ChannelSend(자료)인 경우
+        AST초안검증자료ChannelSend(자료)를 AST파서노드로 반환한다.
+    ChannelTrySendExpr(자료)인 경우
+        AST초안검증자료ChannelTrySendExpr(자료)를 AST파서노드로 반환한다.
+    ClassDef(자료)인 경우
+        AST초안검증자료ClassDef(자료)를 AST파서노드로 반환한다.
+    AST파서변환오류.모양(기대: "node")로 실패한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증그룹2은 (묶음: AST초안묶음2)를 받아
+    상수 내용은 묶음.내용이고, AST초안묶음종류2이다.
+    내용이 ClassField(자료)인 경우
+        AST초안검증자료ClassField(자료)를 AST파서노드로 반환한다.
+    CompareCondition(자료)인 경우
+        AST초안검증자료CompareCondition(자료)를 AST파서노드로 반환한다.
+    ConcurrentBlock(자료)인 경우
+        AST초안검증자료ConcurrentBlock(자료)를 AST파서노드로 반환한다.
+    Continue(자료)인 경우
+        AST초안검증자료Continue(자료)를 AST파서노드로 반환한다.
+    DeadlineBlock(자료)인 경우
+        AST초안검증자료DeadlineBlock(자료)를 AST파서노드로 반환한다.
+    DeferredDefaultExpr(자료)인 경우
+        AST초안검증자료DeferredDefaultExpr(자료)를 AST파서노드로 반환한다.
+    Define(자료)인 경우
+        AST초안검증자료Define(자료)를 AST파서노드로 반환한다.
+    DynamicArrayAppend(자료)인 경우
+        AST초안검증자료DynamicArrayAppend(자료)를 AST파서노드로 반환한다.
+    DynamicArrayClear(자료)인 경우
+        AST초안검증자료DynamicArrayClear(자료)를 AST파서노드로 반환한다.
+    DynamicArrayInsert(자료)인 경우
+        AST초안검증자료DynamicArrayInsert(자료)를 AST파서노드로 반환한다.
+    DynamicArrayPopExpr(자료)인 경우
+        AST초안검증자료DynamicArrayPopExpr(자료)를 AST파서노드로 반환한다.
+    DynamicArrayRemove(자료)인 경우
+        AST초안검증자료DynamicArrayRemove(자료)를 AST파서노드로 반환한다.
+    AST파서변환오류.모양(기대: "node")로 실패한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증그룹3은 (묶음: AST초안묶음3)를 받아
+    상수 내용은 묶음.내용이고, AST초안묶음종류3이다.
+    내용이 DynamicArrayReserve(자료)인 경우
+        AST초안검증자료DynamicArrayReserve(자료)를 AST파서노드로 반환한다.
+    EnumDef(자료)인 경우
+        AST초안검증자료EnumDef(자료)를 AST파서노드로 반환한다.
+    Execute(자료)인 경우
+        AST초안검증자료Execute(자료)를 AST파서노드로 반환한다.
+    ExprStmt(자료)인 경우
+        AST초안검증자료ExprStmt(자료)를 AST파서노드로 반환한다.
+    ExtensionDef(자료)인 경우
+        AST초안검증자료ExtensionDef(자료)를 AST파서노드로 반환한다.
+    ExternalGlobal(자료)인 경우
+        AST초안검증자료ExternalGlobal(자료)를 AST파서노드로 반환한다.
+    FieldAccessExpr(자료)인 경우
+        AST초안검증자료FieldAccessExpr(자료)를 AST파서노드로 반환한다.
+    FieldTarget(자료)인 경우
+        AST초안검증자료FieldTarget(자료)를 AST파서노드로 반환한다.
+    FileDataExpr(자료)인 경우
+        AST초안검증자료FileDataExpr(자료)를 AST파서노드로 반환한다.
+    FilterDefine(자료)인 경우
+        AST초안검증자료FilterDefine(자료)를 AST파서노드로 반환한다.
+    FixedArrayFillExpr(자료)인 경우
+        AST초안검증자료FixedArrayFillExpr(자료)를 AST파서노드로 반환한다.
+    FloatLiteral(자료)인 경우
+        AST초안검증자료FloatLiteral(자료)를 AST파서노드로 반환한다.
+    AST파서변환오류.모양(기대: "node")로 실패한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증그룹4은 (묶음: AST초안묶음4)를 받아
+    상수 내용은 묶음.내용이고, AST초안묶음종류4이다.
+    내용이 ForEach(자료)인 경우
+        AST초안검증자료ForEach(자료)를 AST파서노드로 반환한다.
+    Forget(자료)인 경우
+        AST초안검증자료Forget(자료)를 AST파서노드로 반환한다.
+    FunctionAddressExpr(자료)인 경우
+        AST초안검증자료FunctionAddressExpr(자료)를 AST파서노드로 반환한다.
+    FunctionDef(자료)인 경우
+        AST초안검증자료FunctionDef(자료)를 AST파서노드로 반환한다.
+    FunctionModifierDef(자료)인 경우
+        AST초안검증자료FunctionModifierDef(자료)를 AST파서노드로 반환한다.
+    FunctionValueDefine(자료)인 경우
+        AST초안검증자료FunctionValueDefine(자료)를 AST파서노드로 반환한다.
+    GlobalDefine(자료)인 경우
+        AST초안검증자료GlobalDefine(자료)를 AST파서노드로 반환한다.
+    IdentityCompareExpr(자료)인 경우
+        AST초안검증자료IdentityCompareExpr(자료)를 AST파서노드로 반환한다.
+    If(자료)인 경우
+        AST초안검증자료If(자료)를 AST파서노드로 반환한다.
+    Import(자료)인 경우
+        AST초안검증자료Import(자료)를 AST파서노드로 반환한다.
+    IndexAccessExpr(자료)인 경우
+        AST초안검증자료IndexAccessExpr(자료)를 AST파서노드로 반환한다.
+    IndexTarget(자료)인 경우
+        AST초안검증자료IndexTarget(자료)를 AST파서노드로 반환한다.
+    AST파서변환오류.모양(기대: "node")로 실패한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증그룹5은 (묶음: AST초안묶음5)를 받아
+    상수 내용은 묶음.내용이고, AST초안묶음종류5이다.
+    내용이 IntLiteral(자료)인 경우
+        AST초안검증자료IntLiteral(자료)를 AST파서노드로 반환한다.
+    LogicalCondition(자료)인 경우
+        AST초안검증자료LogicalCondition(자료)를 AST파서노드로 반환한다.
+    LoopModifierDef(자료)인 경우
+        AST초안검증자료LoopModifierDef(자료)를 AST파서노드로 반환한다.
+    ManualRelease(자료)인 경우
+        AST초안검증자료ManualRelease(자료)를 AST파서노드로 반환한다.
+    MapDefine(자료)인 경우
+        AST초안검증자료MapDefine(자료)를 AST파서노드로 반환한다.
+    MemoryReadExpr(자료)인 경우
+        AST초안검증자료MemoryReadExpr(자료)를 AST파서노드로 반환한다.
+    MemoryTarget(자료)인 경우
+        AST초안검증자료MemoryTarget(자료)를 AST파서노드로 반환한다.
+    ModifierDef(자료)인 경우
+        AST초안검증자료ModifierDef(자료)를 AST파서노드로 반환한다.
+    ModuleImport(자료)인 경우
+        AST초안검증자료ModuleImport(자료)를 AST파서노드로 반환한다.
+    ModuleReexport(자료)인 경우
+        AST초안검증자료ModuleReexport(자료)를 AST파서노드로 반환한다.
+    MoveDefine(자료)인 경우
+        AST초안검증자료MoveDefine(자료)를 AST파서노드로 반환한다.
+    NameExpr(자료)인 경우
+        AST초안검증자료NameExpr(자료)를 AST파서노드로 반환한다.
+    AST파서변환오류.모양(기대: "node")로 실패한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증그룹6은 (묶음: AST초안묶음6)를 받아
+    상수 내용은 묶음.내용이고, AST초안묶음종류6이다.
+    내용이 NameTarget(자료)인 경우
+        AST초안검증자료NameTarget(자료)를 AST파서노드로 반환한다.
+    NotCondition(자료)인 경우
+        AST초안검증자료NotCondition(자료)를 AST파서노드로 반환한다.
+    OffsetMemoryReadExpr(자료)인 경우
+        AST초안검증자료OffsetMemoryReadExpr(자료)를 AST파서노드로 반환한다.
+    OffsetMemoryTarget(자료)인 경우
+        AST초안검증자료OffsetMemoryTarget(자료)를 AST파서노드로 반환한다.
+    OptionalBindCondition(자료)인 경우
+        AST초안검증자료OptionalBindCondition(자료)를 AST파서노드로 반환한다.
+    OptionalHasValueCondition(자료)인 경우
+        AST초안검증자료OptionalHasValueCondition(자료)를 AST파서노드로 반환한다.
+    OptionalNoneExpr(자료)인 경우
+        AST초안검증자료OptionalNoneExpr(자료)를 AST파서노드로 반환한다.
+    OptionalUnwrapExpr(자료)인 경우
+        AST초안검증자료OptionalUnwrapExpr(자료)를 AST파서노드로 반환한다.
+    OverlayBindExpr(자료)인 경우
+        AST초안검증자료OverlayBindExpr(자료)를 AST파서노드로 반환한다.
+    Parameter(자료)인 경우
+        AST초안검증자료Parameter(자료)를 AST파서노드로 반환한다.
+    PinAddress(자료)인 경우
+        AST초안검증자료PinAddress(자료)를 AST파서노드로 반환한다.
+    PreemptDisableBlock(자료)인 경우
+        AST초안검증자료PreemptDisableBlock(자료)를 AST파서노드로 반환한다.
+    AST파서변환오류.모양(기대: "node")로 실패한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증그룹7은 (묶음: AST초안묶음7)를 받아
+    상수 내용은 묶음.내용이고, AST초안묶음종류7이다.
+    내용이 ReferenceDefine(자료)인 경우
+        AST초안검증자료ReferenceDefine(자료)를 AST파서노드로 반환한다.
+    Return(자료)인 경우
+        AST초안검증자료Return(자료)를 AST파서노드로 반환한다.
+    SortDefine(자료)인 경우
+        AST초안검증자료SortDefine(자료)를 AST파서노드로 반환한다.
+    SourceLine(자료)인 경우
+        AST초안검증자료SourceLine(자료)를 AST파서노드로 반환한다.
+    StorageModifierDef(자료)인 경우
+        AST초안검증자료StorageModifierDef(자료)를 AST파서노드로 반환한다.
+    StoredBody(자료)인 경우
+        AST초안검증자료StoredBody(자료)를 AST파서노드로 반환한다.
+    StoredField(자료)인 경우
+        AST초안검증자료StoredField(자료)를 AST파서노드로 반환한다.
+    StringLiteral(자료)인 경우
+        AST초안검증자료StringLiteral(자료)를 AST파서노드로 반환한다.
+    StructDef(자료)인 경우
+        AST초안검증자료StructDef(자료)를 AST파서노드로 반환한다.
+    StructFieldMetadata(자료)인 경우
+        AST초안검증자료StructFieldMetadata(자료)를 AST파서노드로 반환한다.
+    StructInitExpr(자료)인 경우
+        AST초안검증자료StructInitExpr(자료)를 AST파서노드로 반환한다.
+    StructInitializerAssignment(자료)인 경우
+        AST초안검증자료StructInitializerAssignment(자료)를 AST파서노드로 반환한다.
+    AST파서변환오류.모양(기대: "node")로 실패한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증그룹8은 (묶음: AST초안묶음8)를 받아
+    상수 내용은 묶음.내용이고, AST초안묶음종류8이다.
+    내용이 StructInitializerDef(자료)인 경우
+        AST초안검증자료StructInitializerDef(자료)를 AST파서노드로 반환한다.
+    SurfaceDatabaseBlock(자료)인 경우
+        AST초안검증자료SurfaceDatabaseBlock(자료)를 AST파서노드로 반환한다.
+    SurfaceDatabaseStatement(자료)인 경우
+        AST초안검증자료SurfaceDatabaseStatement(자료)를 AST파서노드로 반환한다.
+    SurfaceDisplayFunctionDef(자료)인 경우
+        AST초안검증자료SurfaceDisplayFunctionDef(자료)를 AST파서노드로 반환한다.
+    SurfaceInheritDef(자료)인 경우
+        AST초안검증자료SurfaceInheritDef(자료)를 AST파서노드로 반환한다.
+    SurfacePreviewDef(자료)인 경우
+        AST초안검증자료SurfacePreviewDef(자료)를 AST파서노드로 반환한다.
+    SurfaceRouteBlock(자료)인 경우
+        AST초안검증자료SurfaceRouteBlock(자료)를 AST파서노드로 반환한다.
+    SurfaceRouteMount(자료)인 경우
+        AST초안검증자료SurfaceRouteMount(자료)를 AST파서노드로 반환한다.
+    SurfaceScreenDef(자료)인 경우
+        AST초안검증자료SurfaceScreenDef(자료)를 AST파서노드로 반환한다.
+    SurfaceWindowFunctionDef(자료)인 경우
+        AST초안검증자료SurfaceWindowFunctionDef(자료)를 AST파서노드로 반환한다.
+    Switch(자료)인 경우
+        AST초안검증자료Switch(자료)를 AST파서노드로 반환한다.
+    TakeDefine(자료)인 경우
+        AST초안검증자료TakeDefine(자료)를 AST파서노드로 반환한다.
+    AST파서변환오류.모양(기대: "node")로 실패한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서노드을 반환하는 함수 AST초안검증그룹9은 (묶음: AST초안묶음9)를 받아
+    상수 내용은 묶음.내용이고, AST초안묶음종류9이다.
+    내용이 Throw(자료)인 경우
+        AST초안검증자료Throw(자료)를 AST파서노드로 반환한다.
+    TraitDef(자료)인 경우
+        AST초안검증자료TraitDef(자료)를 AST파서노드로 반환한다.
+    TraitRequirement(자료)인 경우
+        AST초안검증자료TraitRequirement(자료)를 AST파서노드로 반환한다.
+    TransferOwnership(자료)인 경우
+        AST초안검증자료TransferOwnership(자료)를 AST파서노드로 반환한다.
+    TryBlock(자료)인 경우
+        AST초안검증자료TryBlock(자료)를 AST파서노드로 반환한다.
+    TryExpr(자료)인 경우
+        AST초안검증자료TryExpr(자료)를 AST파서노드로 반환한다.
+    TypeSizeExpr(자료)인 경우
+        AST초안검증자료TypeSizeExpr(자료)를 AST파서노드로 반환한다.
+    UnaryExpr(자료)인 경우
+        AST초안검증자료UnaryExpr(자료)를 AST파서노드로 반환한다.
+    UnsafeBlock(자료)인 경우
+        AST초안검증자료UnsafeBlock(자료)를 AST파서노드로 반환한다.
+    UnstructuredTaskStart(자료)인 경우
+        AST초안검증자료UnstructuredTaskStart(자료)를 AST파서노드로 반환한다.
+    While(자료)인 경우
+        AST초안검증자료While(자료)를 AST파서노드로 반환한다.
+    AST파서변환오류.모양(기대: "node")로 실패한다.
+
+AST파서변환오류로 실패할 수 있고 AST파서표현식위치?을 반환하는 함수 AST초안검증위치존재는 (값: AST초안표현식위치?, 키들: AST초안키표기의 배열)를 받아
+    만약 값이 있으면
+        AST초안검증표현식위치(값!)를 AST파서표현식위치?로 반환한다.
+    키들에서 각 키마다
+        만약 키.필드 == AST초안필드.source_expr_line 또는 키.필드 == AST초안필드.source_expr_column 또는 키.필드 == AST초안필드.source_expr_end_line 또는 키.필드 == AST초안필드.source_expr_end_column 또는 키.필드 == AST초안필드.source_expr_tokens이면
+            AST파서표현식위치(값_source_expr_line: 없음, 값_source_expr_column: 없음, 값_source_expr_end_line: 없음, 값_source_expr_end_column: 없음, 값_source_expr_tokens: 없음)를 AST파서표현식위치?로 반환한다.
+    없음을 AST파서표현식위치?로 반환한다.
+
+프로젝트 내부 함수 AST초안완성문장들은 (문장들: AST초안문장줄의 배열)를 받아
+    시도할 작업은
+        상수 값은 AST초안검증배열문장줄(문장들)이고, AST파서문장줄의 배열이다.
+        AST파서결과배열문장줄.읽음(값: 값)을 AST파서결과배열문장줄로 반환한다.
+    실패하면
+        AST파서결과배열문장줄.오류(이유: 실패값)를 AST파서결과배열문장줄로 반환한다.
+    AST파서결과배열문장줄.오류(이유: AST파서변환오류.모양(기대: "boundary"))를 AST파서결과배열문장줄로 반환한다.
+
+프로젝트 내부 함수 AST초안완성노드는 (노드: AST초안노드?)를 받아
+    시도할 작업은
+        상수 값은 AST초안검증노드(노드)이고, AST파서노드이다.
+        AST파서결과노드.읽음(값: 값)을 AST파서결과노드로 반환한다.
+    실패하면
+        AST파서결과노드.오류(이유: 실패값)를 AST파서결과노드로 반환한다.
+    AST파서결과노드.오류(이유: AST파서변환오류.모양(기대: "boundary"))를 AST파서결과노드로 반환한다.

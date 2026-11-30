@@ -1,0 +1,63 @@
+컴파일러파서모형을 가져온다.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+
+# HMIR생성/문장.hmje 전용 닫힌 AST 도우미. JSON 노드를 만들지 않는다.
+
+# 없는 선택 몸통은 빈 문장 목록처럼 다룬다(예전 JSON 널 몸통의 길이 0과 같다).
+함수 HMIR적재문장몸통또는빈은 (몸통: AST적재문장줄의 배열?)를 받아
+    만약 몸통이 없으면
+        []을 AST적재문장줄의 배열로 반환한다.
+    몸통!을 AST적재문장줄의 배열로 반환한다.
+
+# 호출식 인자를 실행문 인자로 옮긴다. 이름 없는 위치 인자는 빈 이름표를 단다
+# (예전 JSON에서는 실행문 args에 맨 노드가 그대로 들어갔다).
+함수 HMIR적재문장식인자들을호출인자로는 (인자들: AST적재식인자의 배열)를 받아
+    변수 결과는 []이고, AST적재호출인자의 배열이다.
+    인자들에서 각 인자마다
+        인자가 위치(식)인 경우
+            결과에 AST적재호출인자(값_label: "", 값_value: 식)를 추가한다.
+        이름(자료)인 경우
+            결과에 자료를 추가한다.
+    결과를 AST적재호출인자의 배열로 반환한다.
+
+# 실행문 인자([이름표, 노드])를 호출식의 이름 인자로 옮긴다.
+함수 HMIR적재문장호출인자를식인자로는 (인자들: AST적재호출인자의 배열)를 받아
+    변수 결과는 []이고, AST적재식인자의 배열이다.
+    인자들에서 각 인자마다
+        결과에 AST적재식인자.이름(값: 인자)를 추가한다.
+    결과를 AST적재식인자의 배열로 반환한다.
+
+# 예전 HMIR합성AST노드3("Define", "name", "type_name", "expr", …)과 같은 키 순서다.
+함수 HMIR적재문장정의_name_type_name_expr은 (이름: 문자열, 타입이름: 문자열?, 식: AST적재노드)를 받아
+    AST적재만들기Define(AST적재자료Define(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr)], 값_mutable: 거짓, 값_name: 이름, 값_type_name: 타입이름, 값_expr: 식, 값_retain_borrowed_owner: 거짓, 값_compiler_generated: 거짓, 값_storage_phrase: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_storage_move: 없음, 값_compiler_storage_projection: 없음))를 AST적재노드로 반환한다.
+
+# 예전 HMIR합성AST노드2("Continue", "unused", "unused2", 널, 널). 널 필드는 키에 남기지 않는다.
+함수 HMIR적재문장빈계속은
+    AST적재만들기Continue(AST적재자료Continue(키순서: [], 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+# 예전 HMIR합성AST노드2("If", "branches", "else_body", …). 빈 아니면몸통도 없음이 아니라 빈 목록으로 둔다.
+함수 HMIR적재문장If_branches_else_body는 (가지들: AST적재분기의 배열, 아니면몸통: AST적재문장줄의 배열?)를 받아
+    AST적재만들기If(AST적재자료If(키순서: [AST초안키(AST초안필드.branches), AST초안키(AST초안필드.else_body)], 값_branches: 가지들, 값_else_body: 아니면몸통, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+# 예전 {"kind": "CallExpr", "fields": <실행문 fields 그대로>}. 실행문에만 있는 is_try는 키에서 뺀다.
+함수 HMIR적재문장실행을호출로는 (자료: AST적재자료Execute)를 받아
+    변수 키들은 []이고, AST초안키표기의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 != AST초안필드.is_try이면
+            키들에 키를 추가한다.
+    AST적재만들기CallExpr(AST적재자료CallExpr(키순서: 키들, 값_name: 자료.값_name, 값_args: HMIR적재문장호출인자를식인자로(자료.값_args), 값_compiler_generated: 자료.값_compiler_generated, 값_natural: 없음, 값_subject_value: 없음, 값_deprecated: 없음, 값_module_qualifier: 자료.값_module_qualifier, 값_method_call: 자료.값_method_call, 값_wait_statement: 없음, 값_named_args: 없음, 값_sentence_warnings: 자료.값_sentence_warnings, 값_표현식위치: 없음, 값_공통: AST적재공통값(값_source_path: 공통값_source_path(자료.값_공통), 값_source_line_base: 공통값_source_line_base(자료.값_공통), 값_source_hash: 공통값_source_hash(자료.값_공통), 값_prepare_owner: 공통값_prepare_owner(자료.값_공통), 값_prepare_source_path: 공통값_prepare_source_path(자료.값_공통), 값_declaration_id: 공통값_declaration_id(자료.값_공통), 값_access_owner: 공통값_access_owner(자료.값_공통), 값_access_imports: 공통값_access_imports(자료.값_공통), 값_storage_use_owner: 공통값_storage_use_owner(자료.값_공통), 값_storage_use_imports: 공통값_storage_use_imports(자료.값_공통), 값_nominal_owner: 공통값_nominal_owner(자료.값_공통), 값_nominal_key: 공통값_nominal_key(자료.값_공통), 값_compiler_generation_phase: 공통값_compiler_generation_phase(자료.값_공통), 값_diagnostic_source_path: 공통값_diagnostic_source_path(자료.값_공통), 값_diagnostic_source_line: 공통값_diagnostic_source_line(자료.값_공통), 값_dependency_module_id: 공통값_dependency_module_id(자료.값_공통), 값_dependency_global_storage: 공통값_dependency_global_storage(자료.값_공통), 값_reexport_name: 공통값_reexport_name(자료.값_공통), 값_compiler_replay: 공통값_compiler_replay(자료.값_공통)), 값_prepare_shared: 자료.값_prepare_shared, 값_compiler_internal_dependency: 자료.값_compiler_internal_dependency, 값_compiler_module_dependency: 자료.값_compiler_module_dependency, 값_module_renamed: 자료.값_module_renamed, 값_compiler_inferred_context: 자료.값_compiler_inferred_context, 값_class_construct: 없음, 값_callee: 자료.값_callee, 값_compiler_discarded_result: 없음))를 AST적재노드로 반환한다.
+
+# 예전 HMIRpayload필드교체(노드, "compiler_discarded_result", 참): 키가 있으면 자리를 지키고 없으면 끝에 붙인다.
+# 받은 노드의 키 목록은 건드리지 않고 새 목록을 만든다.
+함수 HMIR적재문장버린결과표시는 (노드: AST적재노드)를 받아
+    상수 선택은 AST적재꺼내기CallExpr(노드)이고, AST적재자료CallExpr?이다.
+    만약 선택이 없으면
+        노드를 AST적재노드로 반환한다.
+    상수 자료는 선택!이고, AST적재자료CallExpr이다.
+    변수 키들은 []이고, AST초안키표기의 배열이다.
+    자료.키순서에서 각 키마다
+        키들에 키를 추가한다.
+    만약 AST키있음(키들, AST초안필드.compiler_discarded_result) == 거짓이면
+        키들에 AST초안키(AST초안필드.compiler_discarded_result)를 추가한다.
+    AST적재만들기CallExpr(AST적재자료CallExpr(키순서: 키들, 값_name: 자료.값_name, 값_args: 자료.값_args, 값_compiler_generated: 자료.값_compiler_generated, 값_natural: 자료.값_natural, 값_subject_value: 자료.값_subject_value, 값_deprecated: 자료.값_deprecated, 값_module_qualifier: 자료.값_module_qualifier, 값_method_call: 자료.값_method_call, 값_wait_statement: 자료.값_wait_statement, 값_named_args: 자료.값_named_args, 값_sentence_warnings: 자료.값_sentence_warnings, 값_표현식위치: 자료.값_표현식위치, 값_공통: AST적재공통값(값_source_path: 공통값_source_path(자료.값_공통), 값_source_line_base: 공통값_source_line_base(자료.값_공통), 값_source_hash: 공통값_source_hash(자료.값_공통), 값_prepare_owner: 공통값_prepare_owner(자료.값_공통), 값_prepare_source_path: 공통값_prepare_source_path(자료.값_공통), 값_declaration_id: 공통값_declaration_id(자료.값_공통), 값_access_owner: 공통값_access_owner(자료.값_공통), 값_access_imports: 공통값_access_imports(자료.값_공통), 값_storage_use_owner: 공통값_storage_use_owner(자료.값_공통), 값_storage_use_imports: 공통값_storage_use_imports(자료.값_공통), 값_nominal_owner: 공통값_nominal_owner(자료.값_공통), 값_nominal_key: 공통값_nominal_key(자료.값_공통), 값_compiler_generation_phase: 공통값_compiler_generation_phase(자료.값_공통), 값_diagnostic_source_path: 공통값_diagnostic_source_path(자료.값_공통), 값_diagnostic_source_line: 공통값_diagnostic_source_line(자료.값_공통), 값_dependency_module_id: 공통값_dependency_module_id(자료.값_공통), 값_dependency_global_storage: 공통값_dependency_global_storage(자료.값_공통), 값_reexport_name: 공통값_reexport_name(자료.값_공통), 값_compiler_replay: 공통값_compiler_replay(자료.값_공통)), 값_prepare_shared: 자료.값_prepare_shared, 값_compiler_internal_dependency: 자료.값_compiler_internal_dependency, 값_compiler_module_dependency: 자료.값_compiler_module_dependency, 값_module_renamed: 자료.값_module_renamed, 값_compiler_inferred_context: 자료.값_compiler_inferred_context, 값_class_construct: 자료.값_class_construct, 값_callee: 자료.값_callee, 값_compiler_discarded_result: 참))를 AST적재노드로 반환한다.

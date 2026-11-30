@@ -24,6 +24,16 @@
     만약 HmjeGPU선택상태 == 1이면
         HMJEGPU_BACKEND_NONE를 자연수로 반환한다.
 
+    # 기존 hosted opt-out을 탐지 때부터 반영한다. BEGIN만 ENOSYS로 만들고
+    # QUERY는 Metal을 광고하면 UI의 fail-closed 정책이 CPU 모드도 종료한다.
+    # 명시한 CPU 모드는 GPU 부재와 같은 계약이며, 실제 GPU 오류와 구분한다.
+    상수 CPU설정은 환경변수("HMJE_POSIX_GPU")이고, 문자열?이다.
+    만약 CPU설정이 있으면
+        만약 CPU설정! == "0"이면
+            HmjeGPU선택상태는 1이다.
+            "gpu-command:explicit-cpu"를 출력한다.
+            HMJEGPU_BACKEND_NONE를 자연수로 반환한다.
+
     만약 HmjeGPUVirGL장치탐지()이면
         HmjeGPU선택상태는 2이다.
         HMJEGPU_BACKEND_VIRGL을 자연수로 반환한다.

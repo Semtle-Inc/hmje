@@ -1,0 +1,243 @@
+# 생성물: tools/loaded-ast/generate_statement_parser.py. 손으로 고치지 않는다.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러구문초안을 가져온다.
+컴파일러타입표기를 가져온다.
+컴파일러파서모형을 가져온다.
+
+함수 문장초안생성Parameter2은 (name: 문자열?, type_name: 문자열?, consuming: 참거짓?, compiler_generated: 참거짓?)를 받아
+    AST초안만들기Parameter(AST초안자료Parameter(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.consuming), AST초안키(AST초안필드.compiler_generated)], 값_name: name, 값_type_name: 초안타입선택정규화(type_name), 값_consuming: consuming, 값_compiler_generated: compiler_generated, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성NameExpr3은 (name: 문자열?, compiler_generated: 참거짓?)를 받아
+    AST초안만들기NameExpr(AST초안자료NameExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.compiler_generated)], 값_name: name, 값_compiler_generated: compiler_generated, 값_module_qualifier: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성IntLiteral4은 (value: AST초안정수원문?)를 받아
+    AST초안만들기IntLiteral(AST초안자료IntLiteral(키순서: [AST초안키(AST초안필드.value)], 값_value: value, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성OptionalNoneExpr5은 ()를 받아
+    AST초안만들기OptionalNoneExpr(AST초안자료OptionalNoneExpr(키순서: [], 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성StringLiteral6은 (value: 문자열?)를 받아
+    AST초안만들기StringLiteral(AST초안자료StringLiteral(키순서: [AST초안키(AST초안필드.value)], 값_value: value, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성BoolLiteral7은 (value: 참거짓?)를 받아
+    AST초안만들기BoolLiteral(AST초안자료BoolLiteral(키순서: [AST초안키(AST초안필드.value)], 값_value: value, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성ArrayLiteral8은 (elements: AST초안노드?의 배열)를 받아
+    AST초안만들기ArrayLiteral(AST초안자료ArrayLiteral(키순서: [AST초안키(AST초안필드.elements)], 값_elements: elements, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성CastExpr9은 (type_name: 문자열?, expr: AST초안노드?, compiler_generated: 참거짓?)를 받아
+    AST초안만들기CastExpr(AST초안자료CastExpr(키순서: [AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.compiler_generated)], 값_type_name: 초안타입선택정규화(type_name), 값_expr: expr, 값_compiler_generated: compiler_generated, 값_source_cast_line: 없음, 값_source_cast_column: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성Define10은 (mutable: 참거짓?, name: 문자열?, type_name: 문자열?, expr: AST초안노드?, retain_borrowed_owner: 참거짓?, compiler_generated: 참거짓?)를 받아
+    AST초안만들기Define(AST초안자료Define(키순서: [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.retain_borrowed_owner), AST초안키(AST초안필드.compiler_generated)], 값_mutable: mutable, 값_name: name, 값_type_name: 초안타입선택정규화(type_name), 값_expr: expr, 값_retain_borrowed_owner: retain_borrowed_owner, 값_compiler_generated: compiler_generated, 값_storage_phrase: 없음, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성NameTarget11은 (name: 문자열?)를 받아
+    AST초안만들기NameTarget(AST초안자료NameTarget(키순서: [AST초안키(AST초안필드.name)], 값_name: name, 값_module_qualifier: 없음, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성Assign12은 (target: AST초안노드?, expr: AST초안노드?)를 받아
+    AST초안만들기Assign(AST초안자료Assign(키순서: [AST초안키(AST초안필드.target), AST초안키(AST초안필드.expr)], 값_target: target, 값_expr: expr, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성CallExpr13은 (name: 문자열?, args: AST초안식인자의 배열, compiler_generated: 참거짓?)를 받아
+    AST초안만들기CallExpr(AST초안자료CallExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args), AST초안키(AST초안필드.compiler_generated)], 값_name: name, 값_args: args, 값_compiler_generated: compiler_generated, 값_natural: 없음, 값_subject_value: 없음, 값_deprecated: 없음, 값_module_qualifier: 없음, 값_method_call: 없음, 값_wait_statement: 없음, 값_named_args: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성OptionalUnwrapExpr14은 (expr: AST초안노드?)를 받아
+    AST초안만들기OptionalUnwrapExpr(AST초안자료OptionalUnwrapExpr(키순서: [AST초안키(AST초안필드.expr)], 값_expr: expr, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성OptionalHasValueCondition15은 (expr: AST초안노드?, has_value: 참거짓?)를 받아
+    AST초안만들기OptionalHasValueCondition(AST초안자료OptionalHasValueCondition(키순서: [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.has_value)], 값_expr: expr, 값_has_value: has_value, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성While16은 (condition: AST초안노드?, body: AST초안문장줄의 배열)를 받아
+    AST초안만들기While(AST초안자료While(키순서: [AST초안키(AST초안필드.condition), AST초안키(AST초안필드.body)], 값_condition: condition, 값_body: body, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성ForEach17은 (array: AST초안노드?, item_name: 문자열?, position_name: 문자열?, body: AST초안문장줄의 배열)를 받아
+    AST초안만들기ForEach(AST초안자료ForEach(키순서: [AST초안키(AST초안필드.array), AST초안키(AST초안필드.item_name), AST초안키(AST초안필드.position_name), AST초안키(AST초안필드.body)], 값_array: array, 값_item_name: item_name, 값_position_name: position_name, 값_body: body, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성LoopModifierDef18은 (phrase: 문자열?, params: AST초안노드?의 배열, setup: AST초안문장줄의 배열, step: AST초안문장줄의 배열, finish: AST초안문장줄의 배열)를 받아
+    AST초안만들기LoopModifierDef(AST초안자료LoopModifierDef(키순서: [AST초안키(AST초안필드.phrase), AST초안키(AST초안필드.params), AST초안키(AST초안필드.setup), AST초안키(AST초안필드.step), AST초안키(AST초안필드.finish)], 값_phrase: phrase, 값_params: params, 값_setup: setup, 값_step: step, 값_finish: finish, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성FieldAccessExpr19은 (base: AST초안노드?, field: 문자열?)를 받아
+    AST초안만들기FieldAccessExpr(AST초안자료FieldAccessExpr(키순서: [AST초안키(AST초안필드.base), AST초안키(AST초안필드.field)], 값_base: base, 값_field: field, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성StructInitExpr20은 (name: 문자열?, fields: AST초안노드지도?, unsafe: 참거짓?, base: AST초안노드?, compiler_generated: 참거짓?)를 받아
+    AST초안만들기StructInitExpr(AST초안자료StructInitExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.fields), AST초안키(AST초안필드.unsafe), AST초안키(AST초안필드.base), AST초안키(AST초안필드.compiler_generated)], 값_name: name, 값_fields: fields, 값_unsafe: unsafe, 값_base: base, 값_compiler_generated: compiler_generated, 값_module_qualifier: 없음, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성BinaryExpr21은 (left: AST초안노드?, op: 문자열?, right: AST초안노드?)를 받아
+    AST초안만들기BinaryExpr(AST초안자료BinaryExpr(키순서: [AST초안키(AST초안필드.left), AST초안키(AST초안필드.op), AST초안키(AST초안필드.right)], 값_left: left, 값_op: op, 값_right: right, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성CompareCondition22은 (left: AST초안노드?, op: 문자열?, right: AST초안노드?)를 받아
+    AST초안만들기CompareCondition(AST초안자료CompareCondition(키순서: [AST초안키(AST초안필드.left), AST초안키(AST초안필드.op), AST초안키(AST초안필드.right)], 값_left: left, 값_op: op, 값_right: right, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성BlockInheritedDecl23은 (name: 문자열?, type_name: 문자열?)를 받아
+    AST초안만들기BlockInheritedDecl(AST초안자료BlockInheritedDecl(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name)], 값_name: name, 값_type_name: 초안타입선택정규화(type_name), 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성DeferredDefaultExpr24은 ()를 받아
+    AST초안만들기DeferredDefaultExpr(AST초안자료DeferredDefaultExpr(키순서: [], 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성FunctionModifierDef25은 (phrase: 문자열?, params: AST초안노드?의 배열, setup: AST초안문장줄의 배열, finish: AST초안문장줄의 배열, type_params: 문자열의 배열, type_constraints: AST초안타입제약의 배열)를 받아
+    AST초안만들기FunctionModifierDef(AST초안자료FunctionModifierDef(키순서: [AST초안키(AST초안필드.phrase), AST초안키(AST초안필드.params), AST초안키(AST초안필드.setup), AST초안키(AST초안필드.finish), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints)], 값_phrase: phrase, 값_params: params, 값_setup: setup, 값_finish: finish, 값_type_params: type_params, 값_type_constraints: type_constraints, 값_conjugation: 없음, 값_fail: 없음, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성ExtensionDef26은 (name: 문자열?, methods: AST초안문장줄의 배열)를 받아
+    AST초안만들기ExtensionDef(AST초안자료ExtensionDef(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.methods)], 값_name: name, 값_methods: methods, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성Continue27은 ()를 받아
+    AST초안만들기Continue(AST초안자료Continue(키순서: [], 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성Break28은 ()를 받아
+    AST초안만들기Break(AST초안자료Break(키순서: [], 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성Return29은 (expr: AST초안노드?, type_name: 문자열?, compiler_generated: 참거짓?, opaque_trait_name: 문자열?)를 받아
+    AST초안만들기Return(AST초안자료Return(키순서: [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.opaque_trait_name)], 값_expr: expr, 값_type_name: 초안타입선택정규화(type_name), 값_compiler_generated: compiler_generated, 값_opaque_trait_name: opaque_trait_name, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성BlockModifierDef30은 (phrase: 문자열?, params: AST초안노드?의 배열, body: AST초안문장줄의 배열)를 받아
+    AST초안만들기BlockModifierDef(AST초안자료BlockModifierDef(키순서: [AST초안키(AST초안필드.phrase), AST초안키(AST초안필드.params), AST초안키(AST초안필드.body)], 값_phrase: phrase, 값_params: params, 값_body: body, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성Import31은 (path: 문자열?)를 받아
+    AST초안만들기Import(AST초안자료Import(키순서: [AST초안키(AST초안필드.path)], 값_path: path, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성ModuleImport32은 (module_name: 문자열?)를 받아
+    AST초안만들기ModuleImport(AST초안자료ModuleImport(키순서: [AST초안키(AST초안필드.module_name)], 값_module_name: module_name, 값_reexport: 없음, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성ModuleImport33은 (module_name: 문자열?, reexport: 참거짓?)를 받아
+    AST초안만들기ModuleImport(AST초안자료ModuleImport(키순서: [AST초안키(AST초안필드.module_name), AST초안키(AST초안필드.reexport)], 값_module_name: module_name, 값_reexport: reexport, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성ModuleReexport34은 (module_name: 문자열?, names: 문자열의 배열)를 받아
+    AST초안만들기ModuleReexport(AST초안자료ModuleReexport(키순서: [AST초안키(AST초안필드.module_name), AST초안키(AST초안필드.names)], 값_module_name: module_name, 값_names: names, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성GlobalDefine35은 (mutable: 참거짓?, name: 문자열?, type_name: 문자열?, expr: AST초안노드?, section: 문자열?, alignment: AST초안정수원문?, visibility: AST초안열거원문?)를 받아
+    AST초안만들기GlobalDefine(AST초안자료GlobalDefine(키순서: [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.section), AST초안키(AST초안필드.alignment), AST초안키(AST초안필드.visibility)], 값_mutable: mutable, 값_name: name, 값_type_name: 초안타입선택정규화(type_name), 값_expr: expr, 값_section: section, 값_alignment: alignment, 값_visibility: visibility, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성ExternalGlobal36은 (name: 문자열?, type_name: 문자열?)를 받아
+    AST초안만들기ExternalGlobal(AST초안자료ExternalGlobal(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name)], 값_name: name, 값_type_name: 초안타입선택정규화(type_name), 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성TraitRequirement37은 (name: 문자열?, params: AST초안노드?의 배열, return_type: 문자열?)를 받아
+    AST초안만들기TraitRequirement(AST초안자료TraitRequirement(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.params), AST초안키(AST초안필드.return_type)], 값_name: name, 값_params: params, 값_return_type: 초안타입선택정규화(return_type), 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성TraitDef38은 (name: 문자열?, self_type: 문자열?, supertraits: 문자열의 배열, associated_types: 문자열의 배열, associated_type_bounds: AST초안타입제약의 배열, requirements: AST초안노드?의 배열, visibility: AST초안열거원문?)를 받아
+    AST초안만들기TraitDef(AST초안자료TraitDef(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.self_type), AST초안키(AST초안필드.supertraits), AST초안키(AST초안필드.associated_types), AST초안키(AST초안필드.associated_type_bounds), AST초안키(AST초안필드.requirements), AST초안키(AST초안필드.visibility)], 값_name: name, 값_self_type: self_type, 값_supertraits: supertraits, 값_associated_types: associated_types, 값_associated_type_bounds: associated_type_bounds, 값_requirements: requirements, 값_visibility: visibility, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성EnumDef39은 (name: 문자열?, base_type: 문자열?, cases: AST초안열거사례의 배열, visibility: AST초안열거원문?, deprecated_block: 참거짓?)를 받아
+    AST초안만들기EnumDef(AST초안자료EnumDef(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.base_type), AST초안키(AST초안필드.cases), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.deprecated_block)], 값_name: name, 값_base_type: base_type, 값_cases: cases, 값_visibility: visibility, 값_deprecated_block: deprecated_block, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성Throw40은 (expr: AST초안노드?)를 받아
+    AST초안만들기Throw(AST초안자료Throw(키순서: [AST초안키(AST초안필드.expr)], 값_expr: expr, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성FunctionDef41은 (name: 문자열?, params: AST초안노드?의 배열, body: AST초안문장줄의 배열, return_type: 문자열?, external_name: 문자열?, unsafe: 참거짓?, can_fail: 참거짓?, type_params: 문자열의 배열, type_constraints: AST초안타입제약의 배열, visibility: AST초안열거원문?, compiler_generated: 참거짓?, is_async: 참거짓?, opaque_trait_name: 문자열?)를 받아
+    AST초안만들기FunctionDef(AST초안자료FunctionDef(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.params), AST초안키(AST초안필드.body), AST초안키(AST초안필드.return_type), AST초안키(AST초안필드.external_name), AST초안키(AST초안필드.unsafe), AST초안키(AST초안필드.can_fail), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.is_async), AST초안키(AST초안필드.opaque_trait_name)], 값_name: name, 값_params: params, 값_body: body, 값_return_type: 초안타입선택정규화(return_type), 값_external_name: external_name, 값_unsafe: unsafe, 값_can_fail: can_fail, 값_type_params: type_params, 값_type_constraints: type_constraints, 값_visibility: visibility, 값_compiler_generated: compiler_generated, 값_is_async: is_async, 값_opaque_trait_name: opaque_trait_name, 값_error_type: 없음, 값_source_path: 없음, 값_nominal_owner: 없음, 값_nominal_key: 없음, 값_exported_name: 없음, 값_exported_thread: 없음, 값_function_modifiers: 없음, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성StructFieldMetadata42은 (name: 문자열?, type_name: 문자열?, visibility: AST초안열거원문?, mutability: 문자열?, line: AST초안정수원문?)를 받아
+    AST초안만들기StructFieldMetadata(AST초안자료StructFieldMetadata(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.mutability), AST초안키(AST초안필드.line)], 값_name: name, 값_type_name: 초안타입선택정규화(type_name), 값_visibility: visibility, 값_mutability: mutability, 값_line: line, 값_modifier_words: 없음, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성StructFieldMetadata43은 (name: 문자열?, type_name: 문자열?, visibility: AST초안열거원문?, mutability: 문자열?, line: AST초안정수원문?, modifier_words: 문자열의 배열?)를 받아
+    AST초안만들기StructFieldMetadata(AST초안자료StructFieldMetadata(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.mutability), AST초안키(AST초안필드.line), AST초안키(AST초안필드.modifier_words)], 값_name: name, 값_type_name: 초안타입선택정규화(type_name), 값_visibility: visibility, 값_mutability: mutability, 값_line: line, 값_modifier_words: modifier_words, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성ExprStmt44은 (expr: AST초안노드?)를 받아
+    AST초안만들기ExprStmt(AST초안자료ExprStmt(키순서: [AST초안키(AST초안필드.expr)], 값_expr: expr, 값_deprecated_bare_call: 없음, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성ReferenceDefine45은 (name: 문자열?, expr: AST초안노드?)를 받아
+    AST초안만들기ReferenceDefine(AST초안자료ReferenceDefine(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.expr)], 값_name: name, 값_expr: expr, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성MoveDefine46은 (source: 문자열?, name: 문자열?)를 받아
+    AST초안만들기MoveDefine(AST초안자료MoveDefine(키순서: [AST초안키(AST초안필드.source), AST초안키(AST초안필드.name)], 값_source: source, 값_name: name, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성PinAddress47은 (name: 문자열?)를 받아
+    AST초안만들기PinAddress(AST초안자료PinAddress(키순서: [AST초안키(AST초안필드.name)], 값_name: name, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성ManualRelease48은 (name: 문자열?)를 받아
+    AST초안만들기ManualRelease(AST초안자료ManualRelease(키순서: [AST초안키(AST초안필드.name)], 값_name: name, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성Forget49은 (name: 문자열?)를 받아
+    AST초안만들기Forget(AST초안자료Forget(키순서: [AST초안키(AST초안필드.name)], 값_name: name, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성Execute50은 (name: 문자열?, args: AST초안호출인자의 배열, is_try: 참거짓?)를 받아
+    AST초안만들기Execute(AST초안자료Execute(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args), AST초안키(AST초안필드.is_try)], 값_name: name, 값_args: args, 값_is_try: is_try, 값_module_qualifier: 없음, 값_method_call: 없음, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성TransferOwnership51은 (name: 문자열?, target: 문자열?)를 받아
+    AST초안만들기TransferOwnership(AST초안자료TransferOwnership(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.target)], 값_name: name, 값_target: target, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성DynamicArrayAppend52은 (name: 문자열?, expr: AST초안노드?)를 받아
+    AST초안만들기DynamicArrayAppend(AST초안자료DynamicArrayAppend(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.expr)], 값_name: name, 값_expr: expr, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성BoolExprCondition53은 (expr: AST초안노드?)를 받아
+    AST초안만들기BoolExprCondition(AST초안자료BoolExprCondition(키순서: [AST초안키(AST초안필드.expr)], 값_expr: expr, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성If54은 (branches: AST초안분기의 배열, else_body: AST초안문장줄의 배열?)를 받아
+    AST초안만들기If(AST초안자료If(키순서: [AST초안키(AST초안필드.branches), AST초안키(AST초안필드.else_body)], 값_branches: branches, 값_else_body: else_body, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성IndexTarget55은 (base: AST초안노드?, index: AST초안노드?, natural: 참거짓?)를 받아
+    AST초안만들기IndexTarget(AST초안자료IndexTarget(키순서: [AST초안키(AST초안필드.base), AST초안키(AST초안필드.index), AST초안키(AST초안필드.natural)], 값_base: base, 값_index: index, 값_natural: natural, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성DynamicArrayRemove56은 (target: AST초안노드?)를 받아
+    AST초안만들기DynamicArrayRemove(AST초안자료DynamicArrayRemove(키순서: [AST초안키(AST초안필드.target)], 값_target: target, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성DynamicArrayInsert57은 (target: AST초안노드?, expr: AST초안노드?)를 받아
+    AST초안만들기DynamicArrayInsert(AST초안자료DynamicArrayInsert(키순서: [AST초안키(AST초안필드.target), AST초안키(AST초안필드.expr)], 값_target: target, 값_expr: expr, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성DynamicArrayReserve58은 (name: 문자열?, capacity: AST초안노드?)를 받아
+    AST초안만들기DynamicArrayReserve(AST초안자료DynamicArrayReserve(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.capacity)], 값_name: name, 값_capacity: capacity, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성DynamicArrayClear59은 (name: 문자열?)를 받아
+    AST초안만들기DynamicArrayClear(AST초안자료DynamicArrayClear(키순서: [AST초안키(AST초안필드.name)], 값_name: name, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성CallExpr60은 (name: 문자열?, args: AST초안식인자의 배열)를 받아
+    AST초안만들기CallExpr(AST초안자료CallExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args)], 값_name: name, 값_args: args, 값_compiler_generated: 없음, 값_natural: 없음, 값_subject_value: 없음, 값_deprecated: 없음, 값_module_qualifier: 없음, 값_method_call: 없음, 값_wait_statement: 없음, 값_named_args: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성OffsetMemoryTarget61은 (address: AST초안노드?, value_type: 문자열?)를 받아
+    AST초안만들기OffsetMemoryTarget(AST초안자료OffsetMemoryTarget(키순서: [AST초안키(AST초안필드.address), AST초안키(AST초안필드.value_type)], 값_address: address, 값_value_type: 초안타입선택정규화(value_type), 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성FieldTarget62은 (base: AST초안노드?, field: 문자열?)를 받아
+    AST초안만들기FieldTarget(AST초안자료FieldTarget(키순서: [AST초안키(AST초안필드.base), AST초안키(AST초안필드.field)], 값_base: base, 값_field: field, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성CallExpr63은 (name: 문자열?, args: AST초안식인자의 배열, compiler_generated: 참거짓?, wait_statement: 참거짓?)를 받아
+    AST초안만들기CallExpr(AST초안자료CallExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.wait_statement)], 값_name: name, 값_args: args, 값_compiler_generated: compiler_generated, 값_natural: 없음, 값_subject_value: 없음, 값_deprecated: 없음, 값_module_qualifier: 없음, 값_method_call: 없음, 값_wait_statement: wait_statement, 값_named_args: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성AwaitExpr64은 (call: AST초안노드?)를 받아
+    AST초안만들기AwaitExpr(AST초안자료AwaitExpr(키순서: [AST초안키(AST초안필드.call)], 값_call: call, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성ExprStmt65은 (expr: AST초안노드?, deprecated_bare_call: 참거짓?)를 받아
+    AST초안만들기ExprStmt(AST초안자료ExprStmt(키순서: [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.deprecated_bare_call)], 값_expr: expr, 값_deprecated_bare_call: deprecated_bare_call, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성UnsafeBlock66은 (body: AST초안문장줄의 배열)를 받아
+    AST초안만들기UnsafeBlock(AST초안자료UnsafeBlock(키순서: [AST초안키(AST초안필드.body)], 값_body: body, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성PreemptDisableBlock67은 (body: AST초안문장줄의 배열)를 받아
+    AST초안만들기PreemptDisableBlock(AST초안자료PreemptDisableBlock(키순서: [AST초안키(AST초안필드.body)], 값_body: body, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성ConcurrentBlock68은 (body: AST초안문장줄의 배열)를 받아
+    AST초안만들기ConcurrentBlock(AST초안자료ConcurrentBlock(키순서: [AST초안키(AST초안필드.body)], 값_body: body, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성FunctionValueDefine69은 (mutable: 참거짓?, name: 문자열?, function_name: 문자열?, params: AST초안노드?의 배열, return_type: 문자열?, body: AST초안문장줄의 배열, compiler_generated: 참거짓?, is_async: 참거짓?)를 받아
+    AST초안만들기FunctionValueDefine(AST초안자료FunctionValueDefine(키순서: [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.function_name), AST초안키(AST초안필드.params), AST초안키(AST초안필드.return_type), AST초안키(AST초안필드.body), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.is_async)], 값_mutable: mutable, 값_name: name, 값_function_name: function_name, 값_params: params, 값_return_type: 초안타입선택정규화(return_type), 값_body: body, 값_compiler_generated: compiler_generated, 값_is_async: is_async, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성UnstructuredTaskStart70은 (call: AST초안노드?, compiler_generated: 참거짓?)를 받아
+    AST초안만들기UnstructuredTaskStart(AST초안자료UnstructuredTaskStart(키순서: [AST초안키(AST초안필드.call), AST초안키(AST초안필드.compiler_generated)], 값_call: call, 값_compiler_generated: compiler_generated, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성DeadlineBlock71은 (milliseconds: AST초안노드?, body: AST초안문장줄의 배열)를 받아
+    AST초안만들기DeadlineBlock(AST초안자료DeadlineBlock(키순서: [AST초안키(AST초안필드.milliseconds), AST초안키(AST초안필드.body)], 값_milliseconds: milliseconds, 값_body: body, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성Switch72은 (branches: AST초안분기의 배열, else_body: AST초안문장줄의 배열?)를 받아
+    AST초안만들기Switch(AST초안자료Switch(키순서: [AST초안키(AST초안필드.branches), AST초안키(AST초안필드.else_body)], 값_branches: branches, 값_else_body: else_body, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성TryBlock73은 (body: AST초안문장줄의 배열, failure_body: AST초안문장줄의 배열?, finally_body: AST초안문장줄의 배열?)를 받아
+    AST초안만들기TryBlock(AST초안자료TryBlock(키순서: [AST초안키(AST초안필드.body), AST초안키(AST초안필드.failure_body), AST초안키(AST초안필드.finally_body)], 값_body: body, 값_failure_body: failure_body, 값_finally_body: finally_body, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성ClassField74은 (name: 문자열?, type_name: 문자열?, default: AST초안노드?, mutability: 문자열?, weak: 참거짓?, modifier_words: 문자열?, visibility: AST초안열거원문?, line: AST초안정수원문?)를 받아
+    AST초안만들기ClassField(AST초안자료ClassField(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.default), AST초안키(AST초안필드.mutability), AST초안키(AST초안필드.weak), AST초안키(AST초안필드.modifier_words), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.line)], 값_name: name, 값_type_name: 초안타입선택정규화(type_name), 값_default: default, 값_mutability: mutability, 값_weak: weak, 값_modifier_words: modifier_words, 값_visibility: visibility, 값_line: line, 값_db_field: 없음, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성StoredField75은 (column: 문자열?, primary_key: 참거짓?, unique: 참거짓?, auto: 참거짓?, db_default: AST초안노드?, default_case: 문자열?)를 받아
+    AST초안만들기StoredField(AST초안자료StoredField(키순서: [AST초안키(AST초안필드.column), AST초안키(AST초안필드.primary_key), AST초안키(AST초안필드.unique), AST초안키(AST초안필드.auto), AST초안키(AST초안필드.db_default), AST초안키(AST초안필드.default_case)], 값_column: column, 값_primary_key: primary_key, 값_unique: unique, 값_auto: auto, 값_db_default: db_default, 값_default_case: default_case, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성ClassField76은 (name: 문자열?, type_name: 문자열?, default: AST초안노드?, mutability: 문자열?, weak: 참거짓?, modifier_words: 문자열?, visibility: AST초안열거원문?, line: AST초안정수원문?, db_field: AST초안노드?)를 받아
+    AST초안만들기ClassField(AST초안자료ClassField(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.default), AST초안키(AST초안필드.mutability), AST초안키(AST초안필드.weak), AST초안키(AST초안필드.modifier_words), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.line), AST초안키(AST초안필드.db_field)], 값_name: name, 값_type_name: 초안타입선택정규화(type_name), 값_default: default, 값_mutability: mutability, 값_weak: weak, 값_modifier_words: modifier_words, 값_visibility: visibility, 값_line: line, 값_db_field: db_field, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성ClassDef77은 (name: 문자열?, visibility: AST초안열거원문?, modifiers: 문자열의 배열, type_params: 문자열의 배열, type_constraints: AST초안타입제약의 배열, fields: AST초안노드?의 배열, methods: AST초안문장줄의 배열, init_body: AST초안문장줄의 배열?, deinit_body: AST초안문장줄의 배열?)를 받아
+    AST초안만들기ClassDef(AST초안자료ClassDef(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.modifiers), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.fields), AST초안키(AST초안필드.methods), AST초안키(AST초안필드.init_body), AST초안키(AST초안필드.deinit_body)], 값_name: name, 값_visibility: visibility, 값_modifiers: modifiers, 값_type_params: type_params, 값_type_constraints: type_constraints, 값_fields: fields, 값_methods: methods, 값_init_body: init_body, 값_deinit_body: deinit_body, 값_db_body: 없음, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성StoredBody78은 (table: AST초안노드?, line: AST초안정수원문?, unique_sets: AST초안고유조합의 배열)를 받아
+    AST초안만들기StoredBody(AST초안자료StoredBody(키순서: [AST초안키(AST초안필드.table), AST초안키(AST초안필드.line), AST초안키(AST초안필드.unique_sets)], 값_table: table, 값_line: line, 값_unique_sets: unique_sets, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성FunctionModifierDef79은 (phrase: 문자열?, params: AST초안노드?의 배열, setup: AST초안문장줄의 배열, finish: AST초안문장줄의 배열, type_params: 문자열의 배열, type_constraints: AST초안타입제약의 배열, conjugation: 문자열?, fail: AST초안문장줄의 배열?)를 받아
+    AST초안만들기FunctionModifierDef(AST초안자료FunctionModifierDef(키순서: [AST초안키(AST초안필드.phrase), AST초안키(AST초안필드.params), AST초안키(AST초안필드.setup), AST초안키(AST초안필드.finish), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.conjugation), AST초안키(AST초안필드.fail)], 값_phrase: phrase, 값_params: params, 값_setup: setup, 값_finish: finish, 값_type_params: type_params, 값_type_constraints: type_constraints, 값_conjugation: conjugation, 값_fail: fail, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 문장초안생성ModifierDef80은 (kind: 문자열?, phrase: 문자열?, conjugation: 문자열?, targets: 문자열?, field_type: 문자열?, count: 문자열?, thread: 문자열?, role: 문자열?, hooks: AST초안훅의 배열, visibility: AST초안열거원문?, quoted_properties: AST초안문자경고의 배열)를 받아
+    AST초안만들기ModifierDef(AST초안자료ModifierDef(키순서: [AST초안키(AST초안필드.kind), AST초안키(AST초안필드.phrase), AST초안키(AST초안필드.conjugation), AST초안키(AST초안필드.targets), AST초안키(AST초안필드.field_type), AST초안키(AST초안필드.count), AST초안키(AST초안필드.thread), AST초안키(AST초안필드.role), AST초안키(AST초안필드.hooks), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.quoted_properties)], 값_kind: kind, 값_phrase: phrase, 값_conjugation: conjugation, 값_targets: targets, 값_field_type: field_type, 값_count: count, 값_thread: thread, 값_role: role, 값_hooks: hooks, 값_visibility: visibility, 값_quoted_properties: quoted_properties, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.

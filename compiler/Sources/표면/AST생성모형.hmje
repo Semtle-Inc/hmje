@@ -1,0 +1,130 @@
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러파서모형을 가져온다.
+
+함수 표면모형선택타입은 (타입: 문자열?)를 받아
+    만약 타입이 있으면
+        타입숫자표기정규화(타입!)를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 표면모형위치인자들은 (인자들: AST적재노드의 배열)를 받아
+    변수 결과들은 []이고, AST적재식인자의 배열이다.
+    인자들에서 각 인자마다
+        결과들에 AST적재식인자.위치(값: 인자)를 추가한다.
+    결과들을 AST적재식인자의 배열로 반환한다.
+
+함수 표면모형선택노드들은 (값들: AST적재노드의 배열)를 받아
+    변수 결과들은 []이고, AST적재노드?의 배열이다.
+    값들에서 각 값마다
+        결과들에 값을 추가한다.
+    결과들을 AST적재노드?의 배열로 반환한다.
+
+함수 표면모형클로저캡처들은 (이름들: 문자열의 배열, 타입들: 문자열의 배열)를 받아
+    변수 결과들은 []이고, AST적재클로저캡처의 배열이다.
+    변수 번은 0이고, 자연수이다.
+    번 < 이름들.길이 그리고 번 < 타입들.길이일 동안
+        결과들에 AST적재클로저캡처(값_name: 이름들[번], 값_type_name: 타입들[번])를 추가한다.
+        번은 번 + 1이다.
+    결과들을 AST적재클로저캡처의 배열로 반환한다.
+
+프로젝트 내부 함수 표면모형이름은 (이름: 문자열)를 받아
+    AST적재만들기NameExpr(AST적재자료NameExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.compiler_generated)], 값_name: 이름, 값_compiler_generated: 참, 값_module_qualifier: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_move_global: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형정수는 (값: 자연수)를 받아
+    AST적재만들기IntLiteral(AST적재자료IntLiteral(키순서: [AST초안키(AST초안필드.value)], 값_value: AST적재정수원문(값_raw: 문자열로만들기(값)), 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형변환은 (타입: 문자열, 식: AST적재노드)를 받아
+    AST적재만들기CastExpr(AST적재자료CastExpr(키순서: [AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.compiler_generated)], 값_type_name: 타입숫자표기정규화(타입), 값_expr: 식, 값_compiler_generated: 참, 값_source_cast_line: 없음, 값_source_cast_column: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형호출은 (이름: 문자열, 인자들: AST적재노드의 배열)를 받아
+    AST적재만들기CallExpr(AST적재자료CallExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args), AST초안키(AST초안필드.compiler_generated)], 값_name: 이름, 값_args: 표면모형위치인자들(인자들), 값_compiler_generated: 참, 값_natural: 없음, 값_subject_value: 없음, 값_deprecated: 없음, 값_module_qualifier: 없음, 값_method_call: 없음, 값_wait_statement: 없음, 값_named_args: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_class_construct: 없음, 값_callee: 없음, 값_compiler_discarded_result: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형매개는 (이름: 문자열, 타입: 문자열)를 받아
+    AST적재만들기Parameter(AST적재자료Parameter(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.consuming), AST초안키(AST초안필드.compiler_generated)], 값_name: 이름, 값_type_name: 타입숫자표기정규화(타입), 값_consuming: 거짓, 값_compiler_generated: 참, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형정의는 (이름: 문자열, 타입: 문자열?, 식: AST적재노드)를 받아
+    AST적재만들기Define(AST적재자료Define(키순서: [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.retain_borrowed_owner), AST초안키(AST초안필드.compiler_generated)], 값_mutable: 거짓, 값_name: 이름, 값_type_name: 표면모형선택타입(타입), 값_expr: 식, 값_retain_borrowed_owner: 거짓, 값_compiler_generated: 참, 값_storage_phrase: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_storage_move: 없음, 값_compiler_storage_projection: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형변수정의는 (이름: 문자열, 타입: 문자열, 식: AST적재노드)를 받아
+    AST적재만들기Define(AST적재자료Define(키순서: [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.retain_borrowed_owner), AST초안키(AST초안필드.compiler_generated)], 값_mutable: 참, 값_name: 이름, 값_type_name: 타입숫자표기정규화(타입), 값_expr: 식, 값_retain_borrowed_owner: 거짓, 값_compiler_generated: 참, 값_storage_phrase: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_storage_move: 없음, 값_compiler_storage_projection: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형반환은 (식: AST적재노드?, 타입: 문자열?)를 받아
+    AST적재만들기Return(AST적재자료Return(키순서: [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.opaque_trait_name)], 값_expr: 식, 값_type_name: 표면모형선택타입(타입), 값_compiler_generated: 참, 값_opaque_trait_name: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형함수는 (이름: 문자열, 매개들: AST적재노드의 배열, 본문: AST적재문장줄의 배열, 반환타입: 문자열?)를 받아
+    AST적재만들기FunctionDef(AST적재자료FunctionDef(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.params), AST초안키(AST초안필드.body), AST초안키(AST초안필드.return_type), AST초안키(AST초안필드.external_name), AST초안키(AST초안필드.unsafe), AST초안키(AST초안필드.can_fail), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.is_async), AST초안키(AST초안필드.opaque_trait_name)], 값_name: 이름, 값_params: 매개들, 값_body: 본문, 값_return_type: 표면모형선택타입(반환타입), 값_external_name: 없음, 값_unsafe: 거짓, 값_can_fail: 거짓, 값_type_params: [], 값_type_constraints: [], 값_visibility: AST적재열거원문(값_enum: "Visibility", 값_value: "module"), 값_compiler_generated: 참, 값_is_async: 거짓, 값_opaque_trait_name: 없음, 값_error_type: 없음, 값_공통: 없음, 값_exported_name: 없음, 값_exported_thread: 없음, 값_function_modifiers: 없음, 값_sentence_warnings: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_class_owner: 없음, 값_method_of: 없음, 값_source_declaration_line: 없음, 값_mutating_receiver: 없음, 값_extension_method: 없음, 값_emit_name: 없음, 값_untyped_failure_output: 없음, 값_body_inspection: 없음, 값_body_warnings: 없음, 값_optimization_body: 없음, 값_compiler_closure_hoisted: 없음, 값_compiler_generic_specialization: 없음, 값_specialization_parameters: 없음, 값_specialization_arguments: 없음, 값_specialization_constraints: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형이름대상은 (이름: 문자열)를 받아
+    AST적재만들기NameTarget(AST적재자료NameTarget(키순서: [AST초안키(AST초안필드.name)], 값_name: 이름, 값_module_qualifier: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형대입은 (이름: 문자열, 식: AST적재노드)를 받아
+    AST적재만들기Assign(AST적재자료Assign(키순서: [AST초안키(AST초안필드.target), AST초안키(AST초안필드.expr)], 값_target: 표면모형이름대상(이름), 값_expr: 식, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_assignment_error: 없음, 값_compiler_storage_raw: 없음, 값_compiler_storage_move: 없음, 값_compiler_self_update: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형식문은 (식: AST적재노드)를 받아
+    AST적재만들기ExprStmt(AST적재자료ExprStmt(키순서: [AST초안키(AST초안필드.expr)], 값_expr: 식, 값_deprecated_bare_call: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형TryBlock은 (본문: AST적재문장줄의 배열, 실패: AST적재문장줄의 배열?, 정리: AST적재문장줄의 배열?)를 받아
+    AST적재만들기TryBlock(AST적재자료TryBlock(키순서: [AST초안키(AST초안필드.body), AST초안키(AST초안필드.failure_body), AST초안키(AST초안필드.finally_body)], 값_body: 본문, 값_failure_body: 실패, 값_finally_body: 정리, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_function_modifier_hook: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형OptionalNone은
+    AST적재만들기OptionalNoneExpr(AST적재자료OptionalNoneExpr(키순서: [], 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형OptionalUnwrap은 (식: AST적재노드)를 받아
+    AST적재만들기OptionalUnwrapExpr(AST적재자료OptionalUnwrapExpr(키순서: [AST초안키(AST초안필드.expr)], 값_expr: 식, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형비동기루트는 (호출: AST적재노드)를 받아
+    AST적재만들기AsyncRootRun(AST적재자료AsyncRootRun(키순서: [AST초안키(AST초안필드.call), AST초안키(AST초안필드.compiler_generated)], 값_call: 호출, 값_compiler_generated: 참, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형논리는 (값: 참거짓)를 받아
+    AST적재만들기BoolLiteral(AST적재자료BoolLiteral(키순서: [AST초안키(AST초안필드.value)], 값_value: 값, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형문자열은 (값: 문자열)를 받아
+    AST적재만들기StringLiteral(AST적재자료StringLiteral(키순서: [AST초안키(AST초안필드.value)], 값_value: 값, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형필드는 (바탕: AST적재노드, 이름: 문자열)를 받아
+    AST적재만들기FieldAccessExpr(AST적재자료FieldAccessExpr(키순서: [AST초안키(AST초안필드.base), AST초안키(AST초안필드.field)], 값_base: 바탕, 값_field: 이름, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_compiler_storage_raw: 없음, 값_compiler_move_projection: 없음, 값_enum_name: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형배열은 (원소들: AST적재노드의 배열)를 받아
+    AST적재만들기ArrayLiteral(AST적재자료ArrayLiteral(키순서: [AST초안키(AST초안필드.elements)], 값_elements: 원소들, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형구조체값은 (이름: 문자열, 필드이름들: 문자열의 배열, 필드값들: AST적재노드의 배열)를 받아
+    AST적재만들기StructInitExpr(AST적재자료StructInitExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.fields), AST초안키(AST초안필드.unsafe), AST초안키(AST초안필드.base), AST초안키(AST초안필드.compiler_generated)], 값_name: 이름, 값_fields: AST적재노드지도(순서: 필드이름들, 값들: 표면모형선택노드들(필드값들)), 값_unsafe: 거짓, 값_base: 없음, 값_compiler_generated: 참, 값_module_qualifier: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형클로저값은 (함수이름: 문자열, 캡처이름들: 문자열의 배열, 캡처타입들: 문자열의 배열)를 받아
+    AST적재만들기ClosureValueExpr(AST적재자료ClosureValueExpr(키순서: [AST초안키(AST초안필드.function_name), AST초안키(AST초안필드.captures)], 값_function_name: 함수이름, 값_captures: 표면모형클로저캡처들(캡처이름들, 캡처타입들), 값_compiler_generated: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형비교조건은 (왼쪽: AST적재노드, 연산자: 문자열, 오른쪽: AST적재노드)를 받아
+    AST적재만들기CompareCondition(AST적재자료CompareCondition(키순서: [AST초안키(AST초안필드.left), AST초안키(AST초안필드.op), AST초안키(AST초안필드.right)], 값_left: 왼쪽, 값_op: 연산자, 값_right: 오른쪽, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형식조건은 (식: AST적재노드)를 받아
+    AST적재만들기BoolExprCondition(AST적재자료BoolExprCondition(키순서: [AST초안키(AST초안필드.expr)], 값_expr: 식, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형조건은 (조건식: AST적재노드, 본문: AST적재문장줄의 배열)를 받아
+    AST적재만들기If(AST적재자료If(키순서: [AST초안키(AST초안필드.branches), AST초안키(AST초안필드.else_body)], 값_branches: [AST적재분기(값_condition: 표면모형조건노드(조건식), 값_body: 본문)], 값_else_body: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형조건아니면은 (조건식: AST적재노드, 본문: AST적재문장줄의 배열, 아니면본문: AST적재문장줄의 배열)를 받아
+    AST적재만들기If(AST적재자료If(키순서: [AST초안키(AST초안필드.branches), AST초안키(AST초안필드.else_body)], 값_branches: [AST적재분기(값_condition: 표면모형조건노드(조건식), 값_body: 본문)], 값_else_body: 아니면본문, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형비동기함수는 (이름: 문자열, 매개들: AST적재노드의 배열, 본문: AST적재문장줄의 배열, 반환타입: 문자열?)를 받아
+    AST적재만들기FunctionDef(AST적재자료FunctionDef(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.params), AST초안키(AST초안필드.body), AST초안키(AST초안필드.return_type), AST초안키(AST초안필드.external_name), AST초안키(AST초안필드.unsafe), AST초안키(AST초안필드.can_fail), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.is_async), AST초안키(AST초안필드.opaque_trait_name)], 값_name: 이름, 값_params: 매개들, 값_body: 본문, 값_return_type: 표면모형선택타입(반환타입), 값_external_name: 없음, 값_unsafe: 거짓, 값_can_fail: 거짓, 값_type_params: [], 값_type_constraints: [], 값_visibility: AST적재열거원문(값_enum: "Visibility", 값_value: "module"), 값_compiler_generated: 참, 값_is_async: 참, 값_opaque_trait_name: 없음, 값_error_type: 없음, 값_공통: 없음, 값_exported_name: 없음, 값_exported_thread: 없음, 값_function_modifiers: 없음, 값_sentence_warnings: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_class_owner: 없음, 값_method_of: 없음, 값_source_declaration_line: 없음, 값_mutating_receiver: 없음, 값_extension_method: 없음, 값_emit_name: 없음, 값_untyped_failure_output: 없음, 값_body_inspection: 없음, 값_body_warnings: 없음, 값_optimization_body: 없음, 값_compiler_closure_hoisted: 없음, 값_compiler_generic_specialization: 없음, 값_specialization_parameters: 없음, 값_specialization_arguments: 없음, 값_specialization_constraints: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형비동기작업시작은 (토큰식: AST적재노드, 호출: AST적재노드)를 받아
+    AST적재만들기UIAsyncTaskStart(AST적재자료UIAsyncTaskStart(키순서: [AST초안키(AST초안필드.token), AST초안키(AST초안필드.call), AST초안키(AST초안필드.compiler_generated)], 값_token: 토큰식, 값_call: 호출, 값_compiler_generated: 참, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))를 AST적재노드로 반환한다.
+
+# 이미 조건 노드면 그대로 쓴다(자연어 조건 파서가 낸 것). 비교 이항식은 비교 조건으로 바꾼다.
+프로젝트 내부 함수 표면모형조건노드는 (식: AST적재노드)를 받아
+    상수 종류는 AST검사노드종류(식)이고, AST적재종류이다.
+    만약 종류 == AST적재종류.CompareCondition 또는 종류 == AST적재종류.LogicalCondition 또는 종류 == AST적재종류.BoolExprCondition 또는 종류 == AST적재종류.NotCondition이면
+        식을 AST적재노드로 반환한다.
+    상수 이항은 AST적재꺼내기BinaryExpr(식)이고, AST적재자료BinaryExpr?이다.
+    만약 이항이 있으면
+        상수 연산자는 이항!.값_op이고, 문자열이다.
+        만약 연산자 == "==" 또는 연산자 == "!=" 또는 연산자 == "<" 또는 연산자 == "<=" 또는 연산자 == ">" 또는 연산자 == ">="이면
+            표면모형비교조건(이항!.값_left, 연산자, 이항!.값_right)를 AST적재노드로 반환한다.
+    표면모형식조건(식)을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형빈반환은
+    표면모형반환(없음, 없음)을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 표면모형줄은 (줄: 자연수, 노드: AST적재노드)를 받아
+    AST적재문장줄(값_line: AST적재줄표기.원문정수(값: AST적재정수원문(값_raw: 문자열로만들기(줄))), 값_node: 노드)를 AST적재문장줄로 반환한다.

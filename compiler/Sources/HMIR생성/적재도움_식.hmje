@@ -1,0 +1,66 @@
+컴파일러파서모형을 가져온다.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+
+# 표현식 낮추기가 닫힌 AST를 읽을 때 쓰는 도우미. 예전 JSON 객체 필드 읽기와
+# 같은 기본값(없으면 없음)을 지킨다.
+함수 HMIR적재노드지도값은 (지도: AST적재노드지도, 키: 문자열)를 받아
+    변수 번은 0이고, 자연수이다.
+    번 < 지도.순서.길이일 동안
+        만약 지도.순서[번] == 키이면
+            만약 번 < 지도.값들.길이이면
+                지도.값들[번]을 AST적재노드?로 반환한다.
+            없음을 AST적재노드?로 반환한다.
+        번은 번 + 1이다.
+    없음을 AST적재노드?로 반환한다.
+
+# 음수 리터럴은 자연수와 비교할 때에도 부호를 유지한다(숫자비교힌트와 같은 규칙).
+함수 HMIR적재숫자비교힌트는 (노드: AST적재노드?, 힌트: 문자열)를 받아
+    만약 숫자종류(힌트) == "u" 그리고 AST적재선택종류(노드) == AST적재종류.UnaryExpr이면
+        상수 자료는 AST적재꺼내기UnaryExpr(노드!)!이고, AST적재자료UnaryExpr이다.
+        만약 자료.값_op == "-" 그리고 AST검사노드종류(자료.값_operand) == AST적재종류.IntLiteral이면
+            "i64"를 문자열로 반환한다.
+    힌트를 문자열로 반환한다.
+
+# 예전 `[null]` 인자 목록의 원소. 정적 타입이 없는(빈) 인자 자리이다.
+함수 HMIR적재미정인자식은
+    AST적재만들기DeferredDefaultExpr(AST적재자료DeferredDefaultExpr(키순서: [], 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+
+# FieldAccessExpr 사본에 enum_name을 넣는다. 예전 필드 교체처럼 키가 있으면
+# 그 자리를 유지하고 없으면 맨 뒤에 붙인다. 원본 노드는 바꾸지 않는다.
+함수 HMIR적재필드열거이름교체는 (노드: AST적재노드, 이름: 문자열)를 받아
+    변수 자료는 AST적재꺼내기FieldAccessExpr(노드)!이고, AST적재자료FieldAccessExpr이다.
+    변수 키들은 자료.키순서이고, AST초안키표기의 배열이다.
+    변수 키있음은 거짓이고, 참거짓이다.
+    키들에서 각 키마다
+        만약 키.필드 == AST초안필드.enum_name이면
+            키있음은 참이다.
+    만약 키있음 == 거짓이면
+        키들에 AST초안키(AST초안필드.enum_name)를 추가한다.
+    자료.키순서는 키들이다.
+    자료.값_enum_name은 이름이다.
+    AST적재만들기FieldAccessExpr(자료)를 AST적재노드로 반환한다.
+
+# 키가 name·args뿐인 Execute(is_try 없음 = 거짓).
+함수 HMIR적재Execute이름인자는 (이름: 문자열, 인자들: AST적재호출인자의 배열)를 받아
+    AST적재만들기Execute(AST적재자료Execute(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args)], 값_name: 이름, 값_args: 인자들, 값_is_try: 거짓, 값_module_qualifier: 없음, 값_method_call: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_callee: 없음))를 AST적재노드로 반환한다.
+
+# CallExpr·Execute의 인자를 같은 식인자 목록으로 본다. Execute 인자는
+# 예전 JSON에서 [label, node] 쌍이었으므로 이름 인자로 담는다.
+함수 HMIR적재호출식인자들은 (노드: AST적재노드?)를 받아
+    상수 종류는 AST적재선택종류(노드)이고, AST적재종류이다.
+    만약 종류 == AST적재종류.CallExpr이면
+        AST적재꺼내기CallExpr(노드!)!.값_args를 AST적재식인자의 배열로 반환한다.
+    변수 결과는 []이고, AST적재식인자의 배열이다.
+    만약 종류 == AST적재종류.Execute이면
+        상수 실행인자들은 AST적재꺼내기Execute(노드!)!.값_args이고, AST적재호출인자의 배열이다.
+        실행인자들에서 각 인자마다
+            결과에 AST적재식인자.이름(값: 인자)를 추가한다.
+    결과를 AST적재식인자의 배열로 반환한다.
+
+# 시도한 호출: 원본은 두고 사본에 시도 표식을 단다(예전 is_try 필드 교체와 같다).
+# 원본의 다른 낮추기 표식도 사본으로 옮긴다.
+함수 HMIR적재시도복사는 (상태: HMIR생성상태, 노드: AST적재노드)를 받아
+    상수 사본은 HMIR적재노드복사(노드)이고, AST적재노드이다.
+    상수 복사상태는 HMIR적재메타복사(상태, 노드, 사본)이고, HMIR생성상태이다.
+    HMIR적재바꿈결과(상태: HMIR적재시도표시(복사상태, 사본), 노드: 사본)를 HMIR적재바꿈결과로 반환한다.

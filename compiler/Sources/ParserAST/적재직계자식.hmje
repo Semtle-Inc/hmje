@@ -1,0 +1,1630 @@
+# 생성물: tools/loaded-ast/typecheck/generate_immediate_children.py.
+기반을 가져온다.
+
+함수 AST직계노드전달은 (노드: AST적재노드, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    방문(노드)를 참거짓으로 반환한다.
+
+프로젝트 내부 함수 AST적재직계자식방문은 (노드: AST적재노드, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        AST직계그룹0(묶음, 방문)를 참거짓으로 반환한다.
+    그룹1(묶음)인 경우
+        AST직계그룹1(묶음, 방문)를 참거짓으로 반환한다.
+    그룹2(묶음)인 경우
+        AST직계그룹2(묶음, 방문)를 참거짓으로 반환한다.
+    그룹3(묶음)인 경우
+        AST직계그룹3(묶음, 방문)를 참거짓으로 반환한다.
+    그룹4(묶음)인 경우
+        AST직계그룹4(묶음, 방문)를 참거짓으로 반환한다.
+    그룹5(묶음)인 경우
+        AST직계그룹5(묶음, 방문)를 참거짓으로 반환한다.
+    그룹6(묶음)인 경우
+        AST직계그룹6(묶음, 방문)를 참거짓으로 반환한다.
+    그룹7(묶음)인 경우
+        AST직계그룹7(묶음, 방문)를 참거짓으로 반환한다.
+    그룹8(묶음)인 경우
+        AST직계그룹8(묶음, 방문)를 참거짓으로 반환한다.
+    그룹9(묶음)인 경우
+        AST직계그룹9(묶음, 방문)를 참거짓으로 반환한다.
+    그룹10(묶음)인 경우
+        AST직계그룹10(묶음, 방문)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계그룹0은 (묶음: AST적재묶음0, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류0이다.
+    내용이 AddressOfExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AddressOfExpr이다.
+        AST직계자료AddressOfExpr(자료, 방문)를 참거짓으로 반환한다.
+    ArrayBufferViewExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayBufferViewExpr이다.
+        AST직계자료ArrayBufferViewExpr(자료, 방문)를 참거짓으로 반환한다.
+    ArrayLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayLiteral이다.
+        AST직계자료ArrayLiteral(자료, 방문)를 참거짓으로 반환한다.
+    Assign(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Assign이다.
+        AST직계자료Assign(자료, 방문)를 참거짓으로 반환한다.
+    AsyncRootRun(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AsyncRootRun이다.
+        AST직계자료AsyncRootRun(자료, 방문)를 참거짓으로 반환한다.
+    AwaitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AwaitExpr이다.
+        AST직계자료AwaitExpr(자료, 방문)를 참거짓으로 반환한다.
+    BinaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BinaryExpr이다.
+        AST직계자료BinaryExpr(자료, 방문)를 참거짓으로 반환한다.
+    BlockInheritedDecl(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockInheritedDecl이다.
+        AST직계자료BlockInheritedDecl(자료, 방문)를 참거짓으로 반환한다.
+    BlockModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierDef이다.
+        AST직계자료BlockModifierDef(자료, 방문)를 참거짓으로 반환한다.
+    BlockModifierParam(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierParam이다.
+        AST직계자료BlockModifierParam(자료, 방문)를 참거짓으로 반환한다.
+    BoolExprCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolExprCondition이다.
+        AST직계자료BoolExprCondition(자료, 방문)를 참거짓으로 반환한다.
+    BoolLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolLiteral이다.
+        AST직계자료BoolLiteral(자료, 방문)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계그룹1은 (묶음: AST적재묶음1, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류1이다.
+    내용이 BorrowDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BorrowDefine이다.
+        AST직계자료BorrowDefine(자료, 방문)를 참거짓으로 반환한다.
+    Break(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Break이다.
+        AST직계자료Break(자료, 방문)를 참거짓으로 반환한다.
+    CallExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CallExpr이다.
+        AST직계자료CallExpr(자료, 방문)를 참거짓으로 반환한다.
+    CastExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CastExpr이다.
+        AST직계자료CastExpr(자료, 방문)를 참거짓으로 반환한다.
+    ChannelAsyncReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        AST직계자료ChannelAsyncReceiveExpr(자료, 방문)를 참거짓으로 반환한다.
+    ChannelAsyncSendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        AST직계자료ChannelAsyncSendExpr(자료, 방문)를 참거짓으로 반환한다.
+    ChannelClose(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelClose이다.
+        AST직계자료ChannelClose(자료, 방문)를 참거짓으로 반환한다.
+    ChannelCreate(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelCreate이다.
+        AST직계자료ChannelCreate(자료, 방문)를 참거짓으로 반환한다.
+    ChannelReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelReceiveExpr이다.
+        AST직계자료ChannelReceiveExpr(자료, 방문)를 참거짓으로 반환한다.
+    ChannelSend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelSend이다.
+        AST직계자료ChannelSend(자료, 방문)를 참거짓으로 반환한다.
+    ChannelTrySendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelTrySendExpr이다.
+        AST직계자료ChannelTrySendExpr(자료, 방문)를 참거짓으로 반환한다.
+    ClassDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassDef이다.
+        AST직계자료ClassDef(자료, 방문)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계그룹2은 (묶음: AST적재묶음2, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류2이다.
+    내용이 ClassField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassField이다.
+        AST직계자료ClassField(자료, 방문)를 참거짓으로 반환한다.
+    CompareCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CompareCondition이다.
+        AST직계자료CompareCondition(자료, 방문)를 참거짓으로 반환한다.
+    ConcurrentBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ConcurrentBlock이다.
+        AST직계자료ConcurrentBlock(자료, 방문)를 참거짓으로 반환한다.
+    Continue(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Continue이다.
+        AST직계자료Continue(자료, 방문)를 참거짓으로 반환한다.
+    DeadlineBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeadlineBlock이다.
+        AST직계자료DeadlineBlock(자료, 방문)를 참거짓으로 반환한다.
+    DeferredDefaultExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeferredDefaultExpr이다.
+        AST직계자료DeferredDefaultExpr(자료, 방문)를 참거짓으로 반환한다.
+    Define(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Define이다.
+        AST직계자료Define(자료, 방문)를 참거짓으로 반환한다.
+    DynamicArrayAppend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayAppend이다.
+        AST직계자료DynamicArrayAppend(자료, 방문)를 참거짓으로 반환한다.
+    DynamicArrayClear(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayClear이다.
+        AST직계자료DynamicArrayClear(자료, 방문)를 참거짓으로 반환한다.
+    DynamicArrayInsert(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayInsert이다.
+        AST직계자료DynamicArrayInsert(자료, 방문)를 참거짓으로 반환한다.
+    DynamicArrayPopExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayPopExpr이다.
+        AST직계자료DynamicArrayPopExpr(자료, 방문)를 참거짓으로 반환한다.
+    DynamicArrayRemove(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayRemove이다.
+        AST직계자료DynamicArrayRemove(자료, 방문)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계그룹3은 (묶음: AST적재묶음3, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류3이다.
+    내용이 DynamicArrayReserve(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayReserve이다.
+        AST직계자료DynamicArrayReserve(자료, 방문)를 참거짓으로 반환한다.
+    EnumDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumDef이다.
+        AST직계자료EnumDef(자료, 방문)를 참거짓으로 반환한다.
+    Execute(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Execute이다.
+        AST직계자료Execute(자료, 방문)를 참거짓으로 반환한다.
+    ExprStmt(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExprStmt이다.
+        AST직계자료ExprStmt(자료, 방문)를 참거짓으로 반환한다.
+    ExtensionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExtensionDef이다.
+        AST직계자료ExtensionDef(자료, 방문)를 참거짓으로 반환한다.
+    ExternalGlobal(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExternalGlobal이다.
+        AST직계자료ExternalGlobal(자료, 방문)를 참거짓으로 반환한다.
+    FieldAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldAccessExpr이다.
+        AST직계자료FieldAccessExpr(자료, 방문)를 참거짓으로 반환한다.
+    FieldTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldTarget이다.
+        AST직계자료FieldTarget(자료, 방문)를 참거짓으로 반환한다.
+    FileDataExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FileDataExpr이다.
+        AST직계자료FileDataExpr(자료, 방문)를 참거짓으로 반환한다.
+    FilterDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FilterDefine이다.
+        AST직계자료FilterDefine(자료, 방문)를 참거짓으로 반환한다.
+    FixedArrayFillExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FixedArrayFillExpr이다.
+        AST직계자료FixedArrayFillExpr(자료, 방문)를 참거짓으로 반환한다.
+    FloatLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FloatLiteral이다.
+        AST직계자료FloatLiteral(자료, 방문)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계그룹4은 (묶음: AST적재묶음4, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류4이다.
+    내용이 ForEach(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ForEach이다.
+        AST직계자료ForEach(자료, 방문)를 참거짓으로 반환한다.
+    Forget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Forget이다.
+        AST직계자료Forget(자료, 방문)를 참거짓으로 반환한다.
+    FunctionAddressExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionAddressExpr이다.
+        AST직계자료FunctionAddressExpr(자료, 방문)를 참거짓으로 반환한다.
+    FunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionDef이다.
+        AST직계자료FunctionDef(자료, 방문)를 참거짓으로 반환한다.
+    FunctionModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionModifierDef이다.
+        AST직계자료FunctionModifierDef(자료, 방문)를 참거짓으로 반환한다.
+    FunctionValueDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionValueDefine이다.
+        AST직계자료FunctionValueDefine(자료, 방문)를 참거짓으로 반환한다.
+    GlobalDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료GlobalDefine이다.
+        AST직계자료GlobalDefine(자료, 방문)를 참거짓으로 반환한다.
+    IdentityCompareExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IdentityCompareExpr이다.
+        AST직계자료IdentityCompareExpr(자료, 방문)를 참거짓으로 반환한다.
+    If(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료If이다.
+        AST직계자료If(자료, 방문)를 참거짓으로 반환한다.
+    Import(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Import이다.
+        AST직계자료Import(자료, 방문)를 참거짓으로 반환한다.
+    IndexAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexAccessExpr이다.
+        AST직계자료IndexAccessExpr(자료, 방문)를 참거짓으로 반환한다.
+    IndexTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexTarget이다.
+        AST직계자료IndexTarget(자료, 방문)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계그룹5은 (묶음: AST적재묶음5, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류5이다.
+    내용이 IntLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IntLiteral이다.
+        AST직계자료IntLiteral(자료, 방문)를 참거짓으로 반환한다.
+    LogicalCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LogicalCondition이다.
+        AST직계자료LogicalCondition(자료, 방문)를 참거짓으로 반환한다.
+    LoopModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LoopModifierDef이다.
+        AST직계자료LoopModifierDef(자료, 방문)를 참거짓으로 반환한다.
+    ManualRelease(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ManualRelease이다.
+        AST직계자료ManualRelease(자료, 방문)를 참거짓으로 반환한다.
+    MapDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MapDefine이다.
+        AST직계자료MapDefine(자료, 방문)를 참거짓으로 반환한다.
+    MemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryReadExpr이다.
+        AST직계자료MemoryReadExpr(자료, 방문)를 참거짓으로 반환한다.
+    MemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryTarget이다.
+        AST직계자료MemoryTarget(자료, 방문)를 참거짓으로 반환한다.
+    ModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModifierDef이다.
+        AST직계자료ModifierDef(자료, 방문)를 참거짓으로 반환한다.
+    ModuleImport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleImport이다.
+        AST직계자료ModuleImport(자료, 방문)를 참거짓으로 반환한다.
+    ModuleReexport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleReexport이다.
+        AST직계자료ModuleReexport(자료, 방문)를 참거짓으로 반환한다.
+    MoveDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MoveDefine이다.
+        AST직계자료MoveDefine(자료, 방문)를 참거짓으로 반환한다.
+    NameExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameExpr이다.
+        AST직계자료NameExpr(자료, 방문)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계그룹6은 (묶음: AST적재묶음6, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류6이다.
+    내용이 NameTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameTarget이다.
+        AST직계자료NameTarget(자료, 방문)를 참거짓으로 반환한다.
+    NotCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NotCondition이다.
+        AST직계자료NotCondition(자료, 방문)를 참거짓으로 반환한다.
+    OffsetMemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        AST직계자료OffsetMemoryReadExpr(자료, 방문)를 참거짓으로 반환한다.
+    OffsetMemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryTarget이다.
+        AST직계자료OffsetMemoryTarget(자료, 방문)를 참거짓으로 반환한다.
+    OptionalBindCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalBindCondition이다.
+        AST직계자료OptionalBindCondition(자료, 방문)를 참거짓으로 반환한다.
+    OptionalHasValueCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalHasValueCondition이다.
+        AST직계자료OptionalHasValueCondition(자료, 방문)를 참거짓으로 반환한다.
+    OptionalNoneExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalNoneExpr이다.
+        AST직계자료OptionalNoneExpr(자료, 방문)를 참거짓으로 반환한다.
+    OptionalUnwrapExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalUnwrapExpr이다.
+        AST직계자료OptionalUnwrapExpr(자료, 방문)를 참거짓으로 반환한다.
+    OverlayBindExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OverlayBindExpr이다.
+        AST직계자료OverlayBindExpr(자료, 방문)를 참거짓으로 반환한다.
+    Parameter(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Parameter이다.
+        AST직계자료Parameter(자료, 방문)를 참거짓으로 반환한다.
+    PinAddress(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PinAddress이다.
+        AST직계자료PinAddress(자료, 방문)를 참거짓으로 반환한다.
+    PreemptDisableBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PreemptDisableBlock이다.
+        AST직계자료PreemptDisableBlock(자료, 방문)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계그룹7은 (묶음: AST적재묶음7, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류7이다.
+    내용이 ReferenceDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ReferenceDefine이다.
+        AST직계자료ReferenceDefine(자료, 방문)를 참거짓으로 반환한다.
+    Return(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Return이다.
+        AST직계자료Return(자료, 방문)를 참거짓으로 반환한다.
+    SortDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SortDefine이다.
+        AST직계자료SortDefine(자료, 방문)를 참거짓으로 반환한다.
+    SourceLine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SourceLine이다.
+        AST직계자료SourceLine(자료, 방문)를 참거짓으로 반환한다.
+    StorageModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StorageModifierDef이다.
+        AST직계자료StorageModifierDef(자료, 방문)를 참거짓으로 반환한다.
+    StoredBody(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredBody이다.
+        AST직계자료StoredBody(자료, 방문)를 참거짓으로 반환한다.
+    StoredField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredField이다.
+        AST직계자료StoredField(자료, 방문)를 참거짓으로 반환한다.
+    StringLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StringLiteral이다.
+        AST직계자료StringLiteral(자료, 방문)를 참거짓으로 반환한다.
+    StructDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructDef이다.
+        AST직계자료StructDef(자료, 방문)를 참거짓으로 반환한다.
+    StructFieldMetadata(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructFieldMetadata이다.
+        AST직계자료StructFieldMetadata(자료, 방문)를 참거짓으로 반환한다.
+    StructInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitExpr이다.
+        AST직계자료StructInitExpr(자료, 방문)를 참거짓으로 반환한다.
+    StructInitializerAssignment(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerAssignment이다.
+        AST직계자료StructInitializerAssignment(자료, 방문)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계그룹8은 (묶음: AST적재묶음8, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류8이다.
+    내용이 StructInitializerDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerDef이다.
+        AST직계자료StructInitializerDef(자료, 방문)를 참거짓으로 반환한다.
+    SurfaceDatabaseBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        AST직계자료SurfaceDatabaseBlock(자료, 방문)를 참거짓으로 반환한다.
+    SurfaceDatabaseStatement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        AST직계자료SurfaceDatabaseStatement(자료, 방문)를 참거짓으로 반환한다.
+    SurfaceDisplayFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        AST직계자료SurfaceDisplayFunctionDef(자료, 방문)를 참거짓으로 반환한다.
+    SurfaceInheritDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceInheritDef이다.
+        AST직계자료SurfaceInheritDef(자료, 방문)를 참거짓으로 반환한다.
+    SurfacePreviewDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfacePreviewDef이다.
+        AST직계자료SurfacePreviewDef(자료, 방문)를 참거짓으로 반환한다.
+    SurfaceRouteBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteBlock이다.
+        AST직계자료SurfaceRouteBlock(자료, 방문)를 참거짓으로 반환한다.
+    SurfaceRouteMount(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteMount이다.
+        AST직계자료SurfaceRouteMount(자료, 방문)를 참거짓으로 반환한다.
+    SurfaceScreenDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceScreenDef이다.
+        AST직계자료SurfaceScreenDef(자료, 방문)를 참거짓으로 반환한다.
+    SurfaceWindowFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        AST직계자료SurfaceWindowFunctionDef(자료, 방문)를 참거짓으로 반환한다.
+    Switch(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Switch이다.
+        AST직계자료Switch(자료, 방문)를 참거짓으로 반환한다.
+    TakeDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TakeDefine이다.
+        AST직계자료TakeDefine(자료, 방문)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계그룹9은 (묶음: AST적재묶음9, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류9이다.
+    내용이 Throw(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Throw이다.
+        AST직계자료Throw(자료, 방문)를 참거짓으로 반환한다.
+    TraitDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitDef이다.
+        AST직계자료TraitDef(자료, 방문)를 참거짓으로 반환한다.
+    TraitRequirement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitRequirement이다.
+        AST직계자료TraitRequirement(자료, 방문)를 참거짓으로 반환한다.
+    TransferOwnership(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TransferOwnership이다.
+        AST직계자료TransferOwnership(자료, 방문)를 참거짓으로 반환한다.
+    TryBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryBlock이다.
+        AST직계자료TryBlock(자료, 방문)를 참거짓으로 반환한다.
+    TryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryExpr이다.
+        AST직계자료TryExpr(자료, 방문)를 참거짓으로 반환한다.
+    TypeSizeExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TypeSizeExpr이다.
+        AST직계자료TypeSizeExpr(자료, 방문)를 참거짓으로 반환한다.
+    UnaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnaryExpr이다.
+        AST직계자료UnaryExpr(자료, 방문)를 참거짓으로 반환한다.
+    UnsafeBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnsafeBlock이다.
+        AST직계자료UnsafeBlock(자료, 방문)를 참거짓으로 반환한다.
+    UnstructuredTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnstructuredTaskStart이다.
+        AST직계자료UnstructuredTaskStart(자료, 방문)를 참거짓으로 반환한다.
+    While(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료While이다.
+        AST직계자료While(자료, 방문)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계그룹10은 (묶음: AST적재묶음10, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류10이다.
+    내용이 DBFailure(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DBFailure이다.
+        AST직계자료DBFailure(자료, 방문)를 참거짓으로 반환한다.
+    EnumInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumInitExpr이다.
+        AST직계자료EnumInitExpr(자료, 방문)를 참거짓으로 반환한다.
+    StoredClass(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClass이다.
+        AST직계자료StoredClass(자료, 방문)를 참거짓으로 반환한다.
+    ClassMissingFieldExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassMissingFieldExpr이다.
+        AST직계자료ClassMissingFieldExpr(자료, 방문)를 참거짓으로 반환한다.
+    ClosureValueExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClosureValueExpr이다.
+        AST직계자료ClosureValueExpr(자료, 방문)를 참거짓으로 반환한다.
+    UIAsyncTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UIAsyncTaskStart이다.
+        AST직계자료UIAsyncTaskStart(자료, 방문)를 참거짓으로 반환한다.
+    StoredClassColumn(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClassColumn이다.
+        AST직계자료StoredClassColumn(자료, 방문)를 참거짓으로 반환한다.
+    EnumUnreachable(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumUnreachable이다.
+        AST직계자료EnumUnreachable(자료, 방문)를 참거짓으로 반환한다.
+    EnumZeroExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumZeroExpr이다.
+        AST직계자료EnumZeroExpr(자료, 방문)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료AddressOfExpr은 (자료: AST적재자료AddressOfExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료ArrayBufferViewExpr은 (자료: AST적재자료ArrayBufferViewExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            만약 AST직계노드전달(자료.값_array, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료ArrayLiteral은 (자료: AST적재자료ArrayLiteral, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.elements이면
+            만약 AST직계묶음0(자료.값_elements, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료Assign은 (자료: AST적재자료Assign, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.target이면
+            만약 AST직계노드전달(자료.값_target, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.expr이면
+            만약 AST직계노드전달(자료.값_expr, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료AsyncRootRun은 (자료: AST적재자료AsyncRootRun, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.call이면
+            만약 AST직계노드전달(자료.값_call, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료AwaitExpr은 (자료: AST적재자료AwaitExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.call이면
+            만약 AST직계노드전달(자료.값_call, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료BinaryExpr은 (자료: AST적재자료BinaryExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            만약 AST직계노드전달(자료.값_left, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.right이면
+            만약 AST직계노드전달(자료.값_right, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료BlockInheritedDecl은 (자료: AST적재자료BlockInheritedDecl, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료BlockModifierDef은 (자료: AST적재자료BlockModifierDef, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            만약 AST직계묶음0(자료.값_params, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.body이면
+            만약 AST직계묶음1(자료.값_body, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료BlockModifierParam은 (자료: AST적재자료BlockModifierParam, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.default이면
+            만약 AST직계묶음2(자료.값_default, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료BoolExprCondition은 (자료: AST적재자료BoolExprCondition, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            만약 AST직계노드전달(자료.값_expr, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료BoolLiteral은 (자료: AST적재자료BoolLiteral, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료BorrowDefine은 (자료: AST적재자료BorrowDefine, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.address이면
+            만약 AST직계노드전달(자료.값_address, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료Break은 (자료: AST적재자료Break, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료CallExpr은 (자료: AST적재자료CallExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.args이면
+            만약 AST직계묶음3(자료.값_args, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.callee이면
+            만약 AST직계묶음2(자료.값_callee, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료CastExpr은 (자료: AST적재자료CastExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            만약 AST직계노드전달(자료.값_expr, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료ChannelAsyncReceiveExpr은 (자료: AST적재자료ChannelAsyncReceiveExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.receiver이면
+            만약 AST직계노드전달(자료.값_receiver, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료ChannelAsyncSendExpr은 (자료: AST적재자료ChannelAsyncSendExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            만약 AST직계노드전달(자료.값_value, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sender이면
+            만약 AST직계노드전달(자료.값_sender, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료ChannelClose은 (자료: AST적재자료ChannelClose, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.sender이면
+            만약 AST직계노드전달(자료.값_sender, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료ChannelCreate은 (자료: AST적재자료ChannelCreate, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.capacity이면
+            만약 AST직계노드전달(자료.값_capacity, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료ChannelReceiveExpr은 (자료: AST적재자료ChannelReceiveExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.receiver이면
+            만약 AST직계노드전달(자료.값_receiver, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료ChannelSend은 (자료: AST적재자료ChannelSend, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            만약 AST직계노드전달(자료.값_value, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sender이면
+            만약 AST직계노드전달(자료.값_sender, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료ChannelTrySendExpr은 (자료: AST적재자료ChannelTrySendExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            만약 AST직계노드전달(자료.값_value, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sender이면
+            만약 AST직계노드전달(자료.값_sender, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료ClassDef은 (자료: AST적재자료ClassDef, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.fields이면
+            만약 AST직계묶음0(자료.값_fields, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.methods이면
+            만약 AST직계묶음1(자료.값_methods, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.init_body이면
+            만약 AST직계묶음4(자료.값_init_body, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.deinit_body이면
+            만약 AST직계묶음4(자료.값_deinit_body, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.db_body이면
+            만약 AST직계묶음2(자료.값_db_body, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료ClassField은 (자료: AST적재자료ClassField, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.default이면
+            만약 AST직계묶음2(자료.값_default, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.db_field이면
+            만약 AST직계묶음2(자료.값_db_field, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료CompareCondition은 (자료: AST적재자료CompareCondition, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            만약 AST직계노드전달(자료.값_left, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.right이면
+            만약 AST직계노드전달(자료.값_right, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료ConcurrentBlock은 (자료: AST적재자료ConcurrentBlock, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            만약 AST직계묶음1(자료.값_body, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료Continue은 (자료: AST적재자료Continue, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료DeadlineBlock은 (자료: AST적재자료DeadlineBlock, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.milliseconds이면
+            만약 AST직계노드전달(자료.값_milliseconds, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.body이면
+            만약 AST직계묶음1(자료.값_body, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료DeferredDefaultExpr은 (자료: AST적재자료DeferredDefaultExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료Define은 (자료: AST적재자료Define, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            만약 AST직계노드전달(자료.값_expr, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료DynamicArrayAppend은 (자료: AST적재자료DynamicArrayAppend, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            만약 AST직계노드전달(자료.값_expr, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료DynamicArrayClear은 (자료: AST적재자료DynamicArrayClear, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료DynamicArrayInsert은 (자료: AST적재자료DynamicArrayInsert, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.target이면
+            만약 AST직계노드전달(자료.값_target, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.expr이면
+            만약 AST직계노드전달(자료.값_expr, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료DynamicArrayPopExpr은 (자료: AST적재자료DynamicArrayPopExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료DynamicArrayRemove은 (자료: AST적재자료DynamicArrayRemove, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.target이면
+            만약 AST직계노드전달(자료.값_target, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료DynamicArrayReserve은 (자료: AST적재자료DynamicArrayReserve, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.capacity이면
+            만약 AST직계노드전달(자료.값_capacity, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료EnumDef은 (자료: AST적재자료EnumDef, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.cases이면
+            만약 AST직계묶음5(자료.값_cases, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료Execute은 (자료: AST적재자료Execute, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.args이면
+            만약 AST직계묶음6(자료.값_args, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.callee이면
+            만약 AST직계묶음2(자료.값_callee, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료ExprStmt은 (자료: AST적재자료ExprStmt, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            만약 AST직계노드전달(자료.값_expr, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료ExtensionDef은 (자료: AST적재자료ExtensionDef, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.methods이면
+            만약 AST직계묶음1(자료.값_methods, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료ExternalGlobal은 (자료: AST적재자료ExternalGlobal, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료FieldAccessExpr은 (자료: AST적재자료FieldAccessExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            만약 AST직계노드전달(자료.값_base, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료FieldTarget은 (자료: AST적재자료FieldTarget, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            만약 AST직계묶음2(자료.값_base, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료FileDataExpr은 (자료: AST적재자료FileDataExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료FilterDefine은 (자료: AST적재자료FilterDefine, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            만약 AST직계노드전달(자료.값_array, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.condition이면
+            만약 AST직계노드전달(자료.값_condition, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료FixedArrayFillExpr은 (자료: AST적재자료FixedArrayFillExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            만약 AST직계노드전달(자료.값_value, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료FloatLiteral은 (자료: AST적재자료FloatLiteral, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료ForEach은 (자료: AST적재자료ForEach, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            만약 AST직계노드전달(자료.값_array, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.body이면
+            만약 AST직계묶음1(자료.값_body, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료Forget은 (자료: AST적재자료Forget, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료FunctionAddressExpr은 (자료: AST적재자료FunctionAddressExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료FunctionDef은 (자료: AST적재자료FunctionDef, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            만약 AST직계묶음0(자료.값_params, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.body이면
+            만약 AST직계묶음1(자료.값_body, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.optimization_body이면
+            만약 AST직계묶음4(자료.값_optimization_body, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료FunctionModifierDef은 (자료: AST적재자료FunctionModifierDef, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            만약 AST직계묶음0(자료.값_params, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.setup이면
+            만약 AST직계묶음1(자료.값_setup, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.finish이면
+            만약 AST직계묶음1(자료.값_finish, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.fail이면
+            만약 AST직계묶음4(자료.값_fail, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료FunctionValueDefine은 (자료: AST적재자료FunctionValueDefine, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            만약 AST직계묶음0(자료.값_params, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.body이면
+            만약 AST직계묶음1(자료.값_body, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료GlobalDefine은 (자료: AST적재자료GlobalDefine, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            만약 AST직계묶음2(자료.값_expr, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료IdentityCompareExpr은 (자료: AST적재자료IdentityCompareExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            만약 AST직계노드전달(자료.값_left, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.right이면
+            만약 AST직계노드전달(자료.값_right, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료If은 (자료: AST적재자료If, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.branches이면
+            만약 AST직계묶음7(자료.값_branches, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.else_body이면
+            만약 AST직계묶음4(자료.값_else_body, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료Import은 (자료: AST적재자료Import, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료IndexAccessExpr은 (자료: AST적재자료IndexAccessExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            만약 AST직계노드전달(자료.값_base, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.index이면
+            만약 AST직계노드전달(자료.값_index, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료IndexTarget은 (자료: AST적재자료IndexTarget, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            만약 AST직계묶음2(자료.값_base, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.index이면
+            만약 AST직계노드전달(자료.값_index, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료IntLiteral은 (자료: AST적재자료IntLiteral, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료LogicalCondition은 (자료: AST적재자료LogicalCondition, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            만약 AST직계노드전달(자료.값_left, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.right이면
+            만약 AST직계노드전달(자료.값_right, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료LoopModifierDef은 (자료: AST적재자료LoopModifierDef, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            만약 AST직계묶음0(자료.값_params, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.setup이면
+            만약 AST직계묶음1(자료.값_setup, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.step이면
+            만약 AST직계묶음1(자료.값_step, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.finish이면
+            만약 AST직계묶음1(자료.값_finish, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료ManualRelease은 (자료: AST적재자료ManualRelease, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료MapDefine은 (자료: AST적재자료MapDefine, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            만약 AST직계노드전달(자료.값_array, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.expr이면
+            만약 AST직계노드전달(자료.값_expr, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료MemoryReadExpr은 (자료: AST적재자료MemoryReadExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            만약 AST직계노드전달(자료.값_base, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.index이면
+            만약 AST직계노드전달(자료.값_index, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료MemoryTarget은 (자료: AST적재자료MemoryTarget, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            만약 AST직계노드전달(자료.값_base, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.index이면
+            만약 AST직계노드전달(자료.값_index, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료ModifierDef은 (자료: AST적재자료ModifierDef, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.hooks이면
+            만약 AST직계묶음8(자료.값_hooks, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료ModuleImport은 (자료: AST적재자료ModuleImport, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료ModuleReexport은 (자료: AST적재자료ModuleReexport, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료MoveDefine은 (자료: AST적재자료MoveDefine, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료NameExpr은 (자료: AST적재자료NameExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료NameTarget은 (자료: AST적재자료NameTarget, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료NotCondition은 (자료: AST적재자료NotCondition, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.condition이면
+            만약 AST직계노드전달(자료.값_condition, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료OffsetMemoryReadExpr은 (자료: AST적재자료OffsetMemoryReadExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.address이면
+            만약 AST직계노드전달(자료.값_address, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료OffsetMemoryTarget은 (자료: AST적재자료OffsetMemoryTarget, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.address이면
+            만약 AST직계노드전달(자료.값_address, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료OptionalBindCondition은 (자료: AST적재자료OptionalBindCondition, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            만약 AST직계노드전달(자료.값_expr, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료OptionalHasValueCondition은 (자료: AST적재자료OptionalHasValueCondition, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            만약 AST직계노드전달(자료.값_expr, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료OptionalNoneExpr은 (자료: AST적재자료OptionalNoneExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료OptionalUnwrapExpr은 (자료: AST적재자료OptionalUnwrapExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            만약 AST직계노드전달(자료.값_expr, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료OverlayBindExpr은 (자료: AST적재자료OverlayBindExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.buffer이면
+            만약 AST직계노드전달(자료.값_buffer, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료Parameter은 (자료: AST적재자료Parameter, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료PinAddress은 (자료: AST적재자료PinAddress, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료PreemptDisableBlock은 (자료: AST적재자료PreemptDisableBlock, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            만약 AST직계묶음1(자료.값_body, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료ReferenceDefine은 (자료: AST적재자료ReferenceDefine, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            만약 AST직계노드전달(자료.값_expr, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료Return은 (자료: AST적재자료Return, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            만약 AST직계묶음2(자료.값_expr, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료SortDefine은 (자료: AST적재자료SortDefine, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            만약 AST직계노드전달(자료.값_array, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.condition이면
+            만약 AST직계묶음2(자료.값_condition, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.key_expr이면
+            만약 AST직계묶음2(자료.값_key_expr, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료SourceLine은 (자료: AST적재자료SourceLine, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료StorageModifierDef은 (자료: AST적재자료StorageModifierDef, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            만약 AST직계묶음0(자료.값_params, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.setup이면
+            만약 AST직계묶음1(자료.값_setup, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.read이면
+            만약 AST직계묶음1(자료.값_read, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.write이면
+            만약 AST직계묶음1(자료.값_write, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.write_params이면
+            만약 AST직계묶음0(자료.값_write_params, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.finish이면
+            만약 AST직계묶음1(자료.값_finish, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.animate이면
+            만약 AST직계묶음4(자료.값_animate, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.animate_params이면
+            만약 AST직계묶음9(자료.값_animate_params, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료StoredBody은 (자료: AST적재자료StoredBody, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.table이면
+            만약 AST직계묶음2(자료.값_table, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료StoredField은 (자료: AST적재자료StoredField, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.db_default이면
+            만약 AST직계묶음2(자료.값_db_default, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료StringLiteral은 (자료: AST적재자료StringLiteral, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료StructDef은 (자료: AST적재자료StructDef, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.field_metadata이면
+            만약 AST직계묶음0(자료.값_field_metadata, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.initializers이면
+            만약 AST직계묶음0(자료.값_initializers, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.member_functions이면
+            만약 AST직계묶음1(자료.값_member_functions, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.class_field_defaults이면
+            만약 AST직계묶음10(자료.값_class_field_defaults, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.payload_enum이면
+            만약 AST직계묶음2(자료.값_payload_enum, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.db_stored_class이면
+            만약 AST직계묶음2(자료.값_db_stored_class, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.class_storage_fields이면
+            만약 AST직계묶음11(자료.값_class_storage_fields, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료StructFieldMetadata은 (자료: AST적재자료StructFieldMetadata, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.storage_modify이면
+            만약 AST직계묶음12(자료.값_storage_modify, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료StructInitExpr은 (자료: AST적재자료StructInitExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.fields이면
+            만약 AST직계묶음13(자료.값_fields, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.base이면
+            만약 AST직계묶음2(자료.값_base, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료StructInitializerAssignment은 (자료: AST적재자료StructInitializerAssignment, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            만약 AST직계노드전달(자료.값_expr, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료StructInitializerDef은 (자료: AST적재자료StructInitializerDef, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            만약 AST직계묶음0(자료.값_params, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.assignments이면
+            만약 AST직계묶음0(자료.값_assignments, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료SurfaceDatabaseBlock은 (자료: AST적재자료SurfaceDatabaseBlock, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            만약 AST직계묶음0(자료.값_lines, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료SurfaceDatabaseStatement은 (자료: AST적재자료SurfaceDatabaseStatement, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료SurfaceDisplayFunctionDef은 (자료: AST적재자료SurfaceDisplayFunctionDef, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            만약 AST직계묶음0(자료.값_lines, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료SurfaceInheritDef은 (자료: AST적재자료SurfaceInheritDef, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료SurfacePreviewDef은 (자료: AST적재자료SurfacePreviewDef, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            만약 AST직계묶음0(자료.값_lines, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료SurfaceRouteBlock은 (자료: AST적재자료SurfaceRouteBlock, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            만약 AST직계묶음0(자료.값_lines, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료SurfaceRouteMount은 (자료: AST적재자료SurfaceRouteMount, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료SurfaceScreenDef은 (자료: AST적재자료SurfaceScreenDef, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            만약 AST직계묶음0(자료.값_lines, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료SurfaceWindowFunctionDef은 (자료: AST적재자료SurfaceWindowFunctionDef, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            만약 AST직계묶음0(자료.값_params, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.lines이면
+            만약 AST직계묶음0(자료.값_lines, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료Switch은 (자료: AST적재자료Switch, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.branches이면
+            만약 AST직계묶음7(자료.값_branches, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.else_body이면
+            만약 AST직계묶음4(자료.값_else_body, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료TakeDefine은 (자료: AST적재자료TakeDefine, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.address이면
+            만약 AST직계노드전달(자료.값_address, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료Throw은 (자료: AST적재자료Throw, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            만약 AST직계노드전달(자료.값_expr, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료TraitDef은 (자료: AST적재자료TraitDef, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.requirements이면
+            만약 AST직계묶음0(자료.값_requirements, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료TraitRequirement은 (자료: AST적재자료TraitRequirement, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            만약 AST직계묶음0(자료.값_params, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료TransferOwnership은 (자료: AST적재자료TransferOwnership, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료TryBlock은 (자료: AST적재자료TryBlock, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            만약 AST직계묶음1(자료.값_body, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.failure_body이면
+            만약 AST직계묶음4(자료.값_failure_body, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.finally_body이면
+            만약 AST직계묶음4(자료.값_finally_body, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료TryExpr은 (자료: AST적재자료TryExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            만약 AST직계노드전달(자료.값_expr, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료TypeSizeExpr은 (자료: AST적재자료TypeSizeExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료UnaryExpr은 (자료: AST적재자료UnaryExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.operand이면
+            만약 AST직계노드전달(자료.값_operand, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료UnsafeBlock은 (자료: AST적재자료UnsafeBlock, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            만약 AST직계묶음1(자료.값_body, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료UnstructuredTaskStart은 (자료: AST적재자료UnstructuredTaskStart, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.call이면
+            만약 AST직계노드전달(자료.값_call, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료While은 (자료: AST적재자료While, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.condition이면
+            만약 AST직계노드전달(자료.값_condition, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.body이면
+            만약 AST직계묶음1(자료.값_body, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료DBFailure은 (자료: AST적재자료DBFailure, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.code이면
+            만약 AST직계노드전달(자료.값_code, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료EnumInitExpr은 (자료: AST적재자료EnumInitExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 AST직계열거초기화(자료.값_초기화, 키, 방문)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료StoredClass은 (자료: AST적재자료StoredClass, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.columns이면
+            만약 AST직계묶음0(자료.값_columns, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료ClassMissingFieldExpr은 (자료: AST적재자료ClassMissingFieldExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료ClosureValueExpr은 (자료: AST적재자료ClosureValueExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료UIAsyncTaskStart은 (자료: AST적재자료UIAsyncTaskStart, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.token이면
+            만약 AST직계노드전달(자료.값_token, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.call이면
+            만약 AST직계노드전달(자료.값_call, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료StoredClassColumn은 (자료: AST적재자료StoredClassColumn, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.default이면
+            만약 AST직계묶음2(자료.값_default, 방문)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료EnumUnreachable은 (자료: AST적재자료EnumUnreachable, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계자료EnumZeroExpr은 (자료: AST적재자료EnumZeroExpr, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    자료.키순서에서 각 키마다
+        다음 반복으로 넘어간다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계열거초기화는 (초기화: AST적재열거초기화내용, 키: AST초안키표기, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    초기화가 구조체(자료)인 경우
+        만약 키.필드 == AST초안필드.fields이면
+            만약 AST직계묶음13(자료.값_fields, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.base이면
+            만약 AST직계묶음2(자료.값_base, 방문)이면
+                참을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    호출(자료)인 경우
+        만약 키.필드 == AST초안필드.args이면
+            만약 AST직계묶음3(자료.값_args, 방문)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.callee이면
+            만약 AST직계묶음2(자료.값_callee, 방문)이면
+                참을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음0은 (값: AST적재노드의 배열, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    값에서 각 원소마다
+        만약 AST직계노드전달(원소, 방문)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음1은 (값: AST적재문장줄의 배열, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    값에서 각 원소마다
+        만약 AST직계묶음14(원소, 방문)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음2은 (값: AST적재노드?, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    만약 값이 있으면
+        AST직계노드전달(값!, 방문)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음3은 (값: AST적재식인자의 배열, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    값에서 각 원소마다
+        만약 AST직계묶음15(원소, 방문)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음4은 (값: AST적재문장줄의 배열?, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    만약 값이 있으면
+        AST직계묶음1(값!, 방문)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음5은 (값: AST적재열거사례의 배열, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    값에서 각 원소마다
+        만약 AST직계묶음16(원소, 방문)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음6은 (값: AST적재호출인자의 배열, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    값에서 각 원소마다
+        만약 AST직계묶음17(원소, 방문)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음7은 (값: AST적재분기의 배열, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    값에서 각 원소마다
+        만약 AST직계묶음18(원소, 방문)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음8은 (값: AST적재훅의 배열, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    값에서 각 원소마다
+        만약 AST직계묶음19(원소, 방문)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음9은 (값: AST적재노드의 배열?, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    만약 값이 있으면
+        AST직계묶음0(값!, 방문)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음10은 (값: AST적재노드?의 배열?, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    만약 값이 있으면
+        AST직계묶음20(값!, 방문)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음11은 (값: AST적재클래스저장필드의 배열?, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    만약 값이 있으면
+        AST직계묶음21(값!, 방문)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음12은 (값: AST적재저장제자리증명?, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    만약 값이 있으면
+        AST직계묶음22(값!, 방문)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음13은 (값: AST적재노드지도, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    값.값들에서 각 원소마다
+        만약 AST직계묶음2(원소, 방문)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음14은 (값: AST적재문장줄, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    만약 AST직계노드전달(값.값_node, 방문)이면
+        참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음15은 (값: AST적재식인자, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    값이 위치(노드)인 경우
+        AST직계노드전달(노드, 방문)를 참거짓으로 반환한다.
+    이름(인자)인 경우
+        AST직계묶음17(인자, 방문)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음16은 (값: AST적재열거사례, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    만약 AST직계묶음2(값.값_value, 방문)이면
+        참을 참거짓으로 반환한다.
+    만약 AST직계묶음0(값.값_params, 방문)이면
+        참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음17은 (값: AST적재호출인자, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    만약 AST직계노드전달(값.값_value, 방문)이면
+        참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음18은 (값: AST적재분기, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    만약 AST직계노드전달(값.값_condition, 방문)이면
+        참을 참거짓으로 반환한다.
+    만약 AST직계묶음1(값.값_body, 방문)이면
+        참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음19은 (값: AST적재훅, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    만약 AST직계묶음1(값.값_body, 방문)이면
+        참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음20은 (값: AST적재노드?의 배열, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    값에서 각 원소마다
+        만약 AST직계묶음2(원소, 방문)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음21은 (값: AST적재클래스저장필드의 배열, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    값에서 각 원소마다
+        만약 AST직계묶음23(원소, 방문)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음22은 (값: AST적재저장제자리증명, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    만약 AST직계묶음1(값.값_write_prefix, 방문)이면
+        참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 AST직계묶음23은 (값: AST적재클래스저장필드, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    만약 AST직계묶음12(값.값_proof, 방문)이면
+        참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+프로젝트 내부 함수 AST적재직계문장방문은 (문장들: AST적재문장줄의 배열, 방문: AST적재노드를 받아 참거짓을 반환)를 받아
+    AST직계묶음1(문장들, 방문)를 참거짓으로 반환한다.
+
+프로젝트 내부 클래스 AST직계자식수집기의
+    프로젝트 내부 변수 값들은 AST적재노드의 배열이다.
+
+프로젝트 내부 함수 AST적재직계자식들은 (노드: AST적재노드)를 받아
+    상수 수집기는 AST직계자식수집기(값들: [])이고, AST직계자식수집기이다.
+    상수 방문은 (자식: AST적재노드)를 받아
+        변수 값들은 수집기.값들이고, AST적재노드의 배열이다.
+        값들에 자식을 추가한다.
+        수집기.값들은 값들이다.
+        거짓을 참거짓으로 반환한다.
+    상수 마침은 AST적재직계자식방문(노드, 방문)이고, 참거짓이다.
+    수집기.값들을 AST적재노드의 배열로 반환한다.
+

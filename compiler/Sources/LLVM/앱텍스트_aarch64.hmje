@@ -170,72 +170,28 @@
 # aarch64_freestanding_memlib_llvm
 함수 aarch64텍스트메모리라이브러리은 (소비하는 줄들: 문자열의 배열)를 받아
     줄들에 ""를 추가한다.
-    줄들에 "define ptr @memset(ptr %dest, i32 %val, i64 %len) noinline optnone {"를 추가한다.
+    줄들에 "define ptr @memset(ptr %dest, i32 %val, i64 %len) naked noinline nounwind {"를 추가한다.
     줄들에 "entry:"를 추가한다.
-    줄들에 "  %v8 = trunc i32 %val to i8"를 추가한다.
-    줄들에 "  br label %cond"를 추가한다.
-    줄들에 "cond:"를 추가한다.
-    줄들에 "  %i = phi i64 [ 0, %entry ], [ %inext, %body ]"를 추가한다.
-    줄들에 "  %c = icmp ult i64 %i, %len"를 추가한다.
-    줄들에 "  br i1 %c, label %body, label %done"를 추가한다.
-    줄들에 "body:"를 추가한다.
-    줄들에 "  %p = getelementptr i8, ptr %dest, i64 %i"를 추가한다.
-    줄들에 "  store i8 %v8, ptr %p"를 추가한다.
-    줄들에 "  %inext = add i64 %i, 1"를 추가한다.
-    줄들에 "  br label %cond"를 추가한다.
-    줄들에 "done:"를 추가한다.
-    줄들에 "  ret ptr %dest"를 추가한다.
+    변수 조각3은 "  call void asm sideeffect \"mov x3, x0\\0A\\09and x1, x1, #255\\0A\\09mov x4, #72340172838076673\\0A\\09mul x4, x1, x4\\0A\\091:\\0A\\09cbz x2, 9f\\0A\\09tst x3, #7\\0A\\09b.eq 2f\\0A\\09strb w1, [x3], #1\\0A\\09sub x2, x2, #1\\0A\\09b 1b\\0A\\092:\\0A\\09cmp x2, #16\\0A\\09b.lo 3f\\0A\\09stp x4, x4, [x3], #16\\0A\\09sub x2, x2, #16\\0A\\09b 2b\\0A\\093:\\0A\\09cbz x2, 9f\\0A\\09strb w1, [x3], #1\\0A\\09sub x2, x2, #1\\0A\\09b 3b\\0A\\099:\\"이고, 문자열이다.
+    조각3은 문자열붙인값(조각3, "0A\\09ret\", \"~{x1},~{x2},~{x3},~{x4},~{x5},~{x6},~{memory}\"()")이다.
+    줄들에 조각3을 추가한다.
+    줄들에 "  unreachable"를 추가한다.
     줄들에 "}"를 추가한다.
     줄들에 ""를 추가한다.
-    줄들에 "define ptr @memcpy(ptr %dest, ptr %src, i64 %len) noinline optnone {"를 추가한다.
+    줄들에 "define ptr @memcpy(ptr %dest, ptr %src, i64 %len) naked noinline nounwind {"를 추가한다.
     줄들에 "entry:"를 추가한다.
-    줄들에 "  br label %cond"를 추가한다.
-    줄들에 "cond:"를 추가한다.
-    줄들에 "  %i = phi i64 [ 0, %entry ], [ %inext, %body ]"를 추가한다.
-    줄들에 "  %c = icmp ult i64 %i, %len"를 추가한다.
-    줄들에 "  br i1 %c, label %body, label %done"를 추가한다.
-    줄들에 "body:"를 추가한다.
-    줄들에 "  %sp = getelementptr i8, ptr %src, i64 %i"를 추가한다.
-    줄들에 "  %b = load i8, ptr %sp"를 추가한다.
-    줄들에 "  %dp = getelementptr i8, ptr %dest, i64 %i"를 추가한다.
-    줄들에 "  store i8 %b, ptr %dp"를 추가한다.
-    줄들에 "  %inext = add i64 %i, 1"를 추가한다.
-    줄들에 "  br label %cond"를 추가한다.
-    줄들에 "done:"를 추가한다.
-    줄들에 "  ret ptr %dest"를 추가한다.
+    변수 조각9은 "  call void asm sideeffect \"mov x3, x0\\0A\\09orr x5, x0, x1\\0A\\09tst x5, #7\\0A\\09b.ne 3f\\0A\\091:\\0A\\09cmp x2, #16\\0A\\09b.lo 2f\\0A\\09ldp x4, x5, [x1], #16\\0A\\09stp x4, x5, [x3], #16\\0A\\09sub x2, x2, #16\\0A\\09b 1b\\0A\\092:\\0A\\09cmp x2, #8\\0A\\09b.lo 3f\\0A\\09ldr x4, [x1], #8\\0A\\09str x4, [x3], #8\\0A\\09sub x2, x2, #8\\0A\\093:\\0A\\09cbz x2, 9f\\0A\\09ldrb w4, [x1], #1\\0A\\09strb w4, [x3], #1\\0A\\09sub x2, x2, #"이고, 문자열이다.
+    조각9은 문자열붙인값(조각9, "1\\0A\\09b 3b\\0A\\099:\\0A\\09ret\", \"~{x1},~{x2},~{x3},~{x4},~{x5},~{x6},~{memory}\"()")이다.
+    줄들에 조각9을 추가한다.
+    줄들에 "  unreachable"를 추가한다.
     줄들에 "}"를 추가한다.
     줄들에 ""를 추가한다.
-    줄들에 "define ptr @memmove(ptr %dest, ptr %src, i64 %len) noinline optnone {"를 추가한다.
+    줄들에 "define ptr @memmove(ptr %dest, ptr %src, i64 %len) naked noinline nounwind {"를 추가한다.
     줄들에 "entry:"를 추가한다.
-    줄들에 "  %d = ptrtoint ptr %dest to i64"를 추가한다.
-    줄들에 "  %s = ptrtoint ptr %src to i64"를 추가한다.
-    줄들에 "  %fwd = icmp ule i64 %d, %s"를 추가한다.
-    줄들에 "  br i1 %fwd, label %fcond, label %bentry"를 추가한다.
-    줄들에 "fcond:"를 추가한다.
-    줄들에 "  %fi = phi i64 [ 0, %entry ], [ %finext, %fbody ]"를 추가한다.
-    줄들에 "  %fc = icmp ult i64 %fi, %len"를 추가한다.
-    줄들에 "  br i1 %fc, label %fbody, label %done"를 추가한다.
-    줄들에 "fbody:"를 추가한다.
-    줄들에 "  %fsp = getelementptr i8, ptr %src, i64 %fi"를 추가한다.
-    줄들에 "  %fb = load i8, ptr %fsp"를 추가한다.
-    줄들에 "  %fdp = getelementptr i8, ptr %dest, i64 %fi"를 추가한다.
-    줄들에 "  store i8 %fb, ptr %fdp"를 추가한다.
-    줄들에 "  %finext = add i64 %fi, 1"를 추가한다.
-    줄들에 "  br label %fcond"를 추가한다.
-    줄들에 "bentry:"를 추가한다.
-    줄들에 "  br label %bcond"를 추가한다.
-    줄들에 "bcond:"를 추가한다.
-    줄들에 "  %bi = phi i64 [ %len, %bentry ], [ %binext, %bbody ]"를 추가한다.
-    줄들에 "  %bc = icmp ugt i64 %bi, 0"를 추가한다.
-    줄들에 "  br i1 %bc, label %bbody, label %done"를 추가한다.
-    줄들에 "bbody:"를 추가한다.
-    줄들에 "  %binext = sub i64 %bi, 1"를 추가한다.
-    줄들에 "  %bsp = getelementptr i8, ptr %src, i64 %binext"를 추가한다.
-    줄들에 "  %bb = load i8, ptr %bsp"를 추가한다.
-    줄들에 "  %bdp = getelementptr i8, ptr %dest, i64 %binext"를 추가한다.
-    줄들에 "  store i8 %bb, ptr %bdp"를 추가한다.
-    줄들에 "  br label %bcond"를 추가한다.
-    줄들에 "done:"를 추가한다.
-    줄들에 "  ret ptr %dest"를 추가한다.
+    변수 조각15은 "  call void asm sideeffect \"mov x3, x0\\0A\\09cmp x0, x1\\0A\\09b.ls 1f\\0A\\09add x6, x1, x2\\0A\\09cmp x0, x6\\0A\\09b.lo 5f\\0A\\091:\\0A\\09orr x5, x0, x1\\0A\\09tst x5, #7\\0A\\09b.ne 3f\\0A\\092:\\0A\\09cmp x2, #8\\0A\\09b.lo 3f\\0A\\09ldr x4, [x1], #8\\0A\\09str x4, [x3], #8\\0A\\09sub x2, x2, #8\\0A\\09b 2b\\0A\\093:\\0A\\09cbz x2, 9f\\0A\\09ldrb w4, [x1], #1\\0A\\09strb w4, [x3], #1\\0A\\09sub x2, x2, #1\\0A\\09b 3b\\0A\\095:\\0A\\09ad"이고, 문자열이다.
+    조각15은 문자열붙인값(조각15, "d x3, x0, x2\\0A\\09add x1, x1, x2\\0A\\09orr x5, x3, x1\\0A\\096:\\0A\\09cbz x2, 9f\\0A\\09tst x5, #7\\0A\\09b.eq 7f\\0A\\09ldrb w4, [x1, #-1]!\\0A\\09strb w4, [x3, #-1]!\\0A\\09sub x2, x2, #1\\0A\\09orr x5, x3, x1\\0A\\09b 6b\\0A\\097:\\0A\\09cmp x2, #8\\0A\\09b.lo 8f\\0A\\09ldr x4, [x1, #-8]!\\0A\\09str x4, [x3, #-8]!\\0A\\09sub x2, x2, #8\\0A\\09b 7b\\0A\\098:\\0A\\09cbz x2, 9f\\0A\\09ldrb w4, [x1, #-1]!\\0A\\09strb w4, [x3, #-1]!\\0A\\09")이다.
+    조각15은 문자열붙인값(조각15, "sub x2, x2, #1\\0A\\09b 8b\\0A\\099:\\0A\\09ret\", \"~{x1},~{x2},~{x3},~{x4},~{x5},~{x6},~{memory}\"()")이다.
+    줄들에 조각15을 추가한다.
+    줄들에 "  unreachable"를 추가한다.
     줄들에 "}"를 추가한다.
     줄들을 문자열의 배열로 반환한다.

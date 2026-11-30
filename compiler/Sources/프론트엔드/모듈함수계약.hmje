@@ -1,33 +1,45 @@
 기반을 가져온다.
 컴파일러AST를 가져온다.
+컴파일러파서모형을 가져온다.
 컴파일러타입검사를 가져온다.
 컴파일러캐시를 가져온다.
 
+# 디스크 형식은 머리 세 줄(형식·도구 지문·payload 지문) 뒤의 native 슬롯
+# payload `AST모듈함수계약`이다. JSON 봉투·payload는 없다.
+프로젝트 내부 전역 상수 모듈함수계약형식은 "훈민정음-모듈함수계약-4"이고, 문자열이다.
+
 # 모듈 적재기가 종료/파일 쓰기 없이 검사할 수 있는 계약 해석 결과다.
-# 실패에는 부분 복원 문서나 본문을 넘기지 않는다.
+# 실패에는 부분 복원 계약이나 본문을 넘기지 않는다. 본문은 정규 native payload다.
 프로젝트 내부 구조체 모듈함수계약해석결과의
     프로젝트 내부 성공은 참거짓이고,
-    프로젝트 내부 문서는 JSON값이고,
+    프로젝트 내부 계약은 AST모듈함수계약?이고,
     프로젝트 내부 본문은 문자열이고,
     프로젝트 내부 오류는 문자열이다.
 
 함수 모듈함수계약해석실패는 (오류: 문자열)를 받아
-    모듈함수계약해석결과(성공: 거짓, 문서: JSON널(), 본문: "", 오류: 오류)를 모듈함수계약해석결과로 반환한다.
+    모듈함수계약해석결과(성공: 거짓, 계약: 없음, 본문: "", 오류: 오류)를 모듈함수계약해석결과로 반환한다.
 
-프로젝트 내부 함수 모듈계약가시성은 (노드: JSON값)를 받아
-    상수 값은 AST필드(노드, "visibility")이고, JSON값이다.
-    만약 값.종류 == JSON종류_문자열이면
-        값.문자열값을 문자열로 반환한다.
-    AST문자열값(AST객체필드(값, "value"))를 문자열로 반환한다.
+프로젝트 내부 함수 모듈계약가시성은 (자료: AST적재자료FunctionDef)를 받아
+    자료.값_visibility.값_value를 문자열로 반환한다.
 
-프로젝트 내부 함수 모듈계약선언ID는 (노드: JSON값, 논리ID: 문자열)를 받아
-    상수 이름은 AST모듈원래이름(AST문자열필드(노드, "name"))이고, 문자열이다.
-    변수 매개들은 []이고, JSON값의 배열이다.
-    상수 원매개들은 AST필드(노드, "params")이고, JSON값이다.
-    원매개들.배열값에서 각 매개마다
-        매개들에 JSON배열값([AST필드(매개, "name"), AST필드(매개, "type_name"), AST필드(매개, "consuming")])를 추가한다.
-    상수 정체는 JSON배열값([JSON문자열값(논리ID), JSON문자열값(이름), JSON배열값(매개들), AST필드(노드, "type_params")])이고, JSON값이다.
-    ("decl-contract-v1:" + 도구캐시열쇠이름(JSON직렬화(정체)))를 문자열로 반환한다.
+# 선언 정체성은 논리 ID·원래 이름·매개(이름, 타입, 소비)·형판 매개의 native 문자열 목록 지문이다.
+프로젝트 내부 함수 모듈계약선언ID는 (자료: AST적재자료FunctionDef, 논리ID: 문자열)를 받아
+    변수 조각들은 [논리ID, AST모듈원래이름(자료.값_name), 문자열로만들기(자료.값_params.길이)]이고, 문자열의 배열이다.
+    자료.값_params에서 각 매개노드마다
+        상수 매개는 AST적재꺼내기Parameter(매개노드)이고, AST적재자료Parameter?이다.
+        만약 매개가 있으면
+            조각들에 매개!.값_name을 추가한다.
+            조각들에 매개!.값_type_name을 추가한다.
+            만약 매개!.값_consuming이면
+                조각들에 "consuming"을 추가한다.
+            아니면
+                조각들에 "borrowed"를 추가한다.
+        아니면
+            조각들에 "?"를 추가한다.
+    조각들에 문자열로만들기(자료.값_type_params.길이)를 추가한다.
+    자료.값_type_params에서 각 형판마다
+        조각들에 형판을 추가한다.
+    ("선언계약3:" + 도구캐시열쇠이름(AST저장지문묶음("선언계약3", 조각들)))를 문자열로 반환한다.
 
 함수 모듈함수계약도구지문유효인가는 (지문: 문자열)를 받아
     만약 지문.길이 != 71 또는 문자열시작하는가(지문, "key-v2-") == 거짓이면
@@ -40,75 +52,150 @@
         번은 번 + 1이다.
     참을 참거짓으로 반환한다.
 
-# 봉투/논리 참조/검사 사실의 기존 검증을 그대로 적용한다.
+프로젝트 내부 함수 모듈함수계약봉투는 (계약: AST모듈함수계약, 도구지문: 문자열)를 받아
+    상수 본문은 AST저장모듈함수계약쓰기(계약)이고, 문자열이다.
+    (모듈함수계약형식 + "\n" + 도구지문 + "\n" + 도구캐시열쇠이름(본문) + "\n" + 본문)를 문자열로 반환한다.
+
+함수 모듈함수계약줄끝은 (본문: 문자열, 시작: 자연수)를 받아
+    변수 번은 시작이고, 자연수이다.
+    상수 길이는 문자열바이트길이(본문)이고, 자연수이다.
+    번 < 길이일 동안
+        만약 자연수(문자열바이트(본문, 번)) == 10이면
+            번을 자연수로 반환한다.
+        번은 번 + 1이다.
+    길이를 자연수로 반환한다.
+
+프로젝트 내부 함수 모듈계약키있나는 (키들: 문자열의 배열, 키: 문자열)를 받아
+    키들에서 각 후보마다
+        만약 후보 == 키이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+# 형판 몸의 줄 문장도 파일 지역 줄로 저장한다. 원본 기준보다 큰 문장 줄만 바꾼다.
+프로젝트 내부 함수 모듈계약지역줄들은 (본문: AST적재문장줄의 배열, 기준: 자연수)를 받아
+    상수 줄바꾸기는 (줄: AST적재줄표기)를 받아
+        상수 값은 자연수64파싱(AST적재줄원문(줄))이고, 자연수?이다.
+        만약 값이 있으면
+            만약 값! > 기준이면
+                AST적재줄표기.원문정수(값: AST적재정수원문(값_raw: 문자열로만들기(값! - 기준)))를 AST적재줄표기로 반환한다.
+        줄을 AST적재줄표기로 반환한다.
+    그릇문자치환문장들(본문, 그릇노드계속바꾸기, 그릇문자그대로, 그릇노드그대로, 줄바꾸기)를 AST적재문장줄의 배열로 반환한다.
+
+# 계약 항목 하나의 구조 확인. 일반 함수는 본문이 없고 반환 타입·의존 귀속·검사
+# 사실을 가지며, 형판은 정의 본문을 가진다. 둘 다 파일 지역 줄을 쓴다.
+함수 모듈함수계약항목오류는 (항목: AST모듈함수계약항목, 논리ID: 문자열)를 받아
+    상수 선택은 AST적재꺼내기FunctionDef(항목.선언)이고, AST적재자료FunctionDef?이다.
+    만약 선택이 없으면
+        "모듈 함수 계약 선언이 불완전합니다"를 문자열로 반환한다.
+    상수 자료는 선택!이고, AST적재자료FunctionDef이다.
+    만약 자료.값_name == "" 또는 항목.ID != 모듈계약선언ID(자료, 논리ID) 또는 적재접근선택문자열(공통값_declaration_id(자료.값_공통)) != 항목.ID 또는 AST키있음(자료.키순서, AST초안필드.declaration_id) == 거짓이면
+        "모듈 함수 계약 선언이 불완전합니다"를 문자열로 반환한다.
+    만약 항목.파일 == "" 또는 항목.파일 != 적재접근선택문자열(공통값_source_path(자료.값_공통))이면
+        "모듈 함수 계약 원본 위치가 불완전합니다"를 문자열로 반환한다.
+    만약 항목.줄 == 0 또는 공통값_source_line_base(자료.값_공통).있음 또는 AST키있음(자료.키순서, AST초안필드.source_line_base) 또는 공통값_source_hash(자료.값_공통).있음 또는 AST키있음(자료.키순서, AST초안필드.source_hash)이면
+        "모듈 함수 계약은 파일 지역 줄을 써야 합니다"를 문자열로 반환한다.
+    항목.호출들에서 각 호출마다
+        만약 호출 == ""이면
+            "모듈 함수 계약 호출 간선이 잘못되었습니다"를 문자열로 반환한다.
+    상수 정렬호출들은 정렬된(항목.호출들)이고, 문자열의 배열이다.
+    변수 호출번은 0이고, 자연수이다.
+    호출번 < 정렬호출들.길이일 동안
+        만약 정렬호출들[호출번] != 항목.호출들[호출번] 또는 (호출번 > 0 그리고 정렬호출들[호출번] == 정렬호출들[호출번 - 1])이면
+            "모듈 함수 계약 호출 간선이 잘못되었습니다"를 문자열로 반환한다.
+        호출번은 호출번 + 1이다.
+    만약 자료.값_type_params.길이 == 0이면
+        만약 AST키있음(자료.키순서, AST초안필드.body) 또는 자료.값_body.길이 != 0이면
+            "모듈 함수 계약에 일반 함수 본문이 들어 있습니다"를 문자열로 반환한다.
+        만약 적재접근선택문자열(자료.값_return_type) == ""이면
+            "모듈 함수 계약에 반환 타입이 없습니다"를 문자열로 반환한다.
+        변수 귀속은 거짓이고, 참거짓이다.
+        만약 자료.값_compiler_module_dependency가 있으면
+            귀속은 자료.값_compiler_module_dependency!이다.
+        만약 귀속 == 거짓 또는 적재접근선택문자열(공통값_dependency_module_id(자료.값_공통)) != 논리ID이면
+            "모듈 함수 계약의 의존 귀속이 잘못되었습니다"를 문자열로 반환한다.
+        만약 자료.값_body_inspection이 없으면
+            "모듈 함수 계약의 검사 사실 또는 논리 대상 참조가 잘못되었습니다"를 문자열로 반환한다.
+    그렇지 않고 자료.값_body.길이 == 0이면
+        "모듈 함수 계약에 형판 본문이 없습니다"를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+# 원본이나 준비 상태 없이 계약 자체를 검사한다. 작성기와 복원기가 같은 본체를 쓴다.
+# 닫힌 환경까지 모두 모은 뒤 사실을 검사하므로 저장 순서가 유효성을 바꾸지 않는다.
+프로젝트 내부 함수 모듈함수계약의미오류는 (계약: AST모듈함수계약)를 받아
+    만약 계약.모듈 == "" 또는 계약.논리ID == ""이면
+        "모듈 함수 계약 구역이 불완전합니다"를 문자열로 반환한다.
+    변수 ID들은 문자열로 참거짓을 찾는 사전이다.
+    변수 환경은 AST검사빈함수환경()이고, AST검사함수환경이다.
+    변수 구역번은 0이고, 자연수이다.
+    구역번 < 2일 동안
+        변수 항목들은 계약.공개들이고, AST모듈함수계약항목의 배열이다.
+        만약 구역번 == 1이면
+            항목들은 계약.닫힌환경이다.
+        항목들에서 각 항목마다
+            상수 오류는 모듈함수계약항목오류(항목, 계약.논리ID)이고, 문자열이다.
+            만약 오류 != ""이면
+                오류를 문자열로 반환한다.
+            만약 사전에서찾기(ID들, 항목.ID, 거짓)이면
+                "모듈 함수 계약 선언 ID가 중복됩니다"를 문자열로 반환한다.
+            ID들에서 항목.ID의 값은 참이다.
+            상수 자료는 AST적재꺼내기FunctionDef(항목.선언)!이고, AST적재자료FunctionDef이다.
+            만약 (구역번 == 0) != (모듈계약가시성(자료) == "public")이면
+                "모듈 함수 계약의 공개 범위가 다릅니다"를 문자열로 반환한다.
+            환경은 AST검사함수환경후보추가(환경, 자료.값_name, AST검사함수서명올리기(자료))이다.
+        구역번은 구역번 + 1이다.
+    구역번은 0이다.
+    구역번 < 2일 동안
+        변수 사실항목들은 계약.공개들이고, AST모듈함수계약항목의 배열이다.
+        만약 구역번 == 1이면
+            사실항목들은 계약.닫힌환경이다.
+        사실항목들에서 각 사실항목마다
+            상수 사실자료는 AST적재꺼내기FunctionDef(사실항목.선언)!이고, AST적재자료FunctionDef이다.
+            만약 사실자료.값_type_params.길이 == 0이면
+                만약 검사함수본문사실유효모형(AST검사함수서명올리기(사실자료), 사실자료.값_body_inspection!, 환경) == 거짓이면
+                    "모듈 함수 계약의 검사 사실 또는 논리 대상 참조가 잘못되었습니다"를 문자열로 반환한다.
+        구역번은 구역번 + 1이다.
+    ""를 문자열로 반환한다.
+
+# 봉투 머리와 정규 native payload를 확인하고 같은 의미 검사 본체를 적용한다.
 프로젝트 내부 함수 모듈함수계약해석은 (내용: 문자열, 도구지문: 문자열)를 받아
     만약 모듈함수계약도구지문유효인가(도구지문) == 거짓이면
         모듈함수계약해석실패("모듈 함수 계약 도구 지문이 잘못되었습니다")를 모듈함수계약해석결과로 반환한다.
-    상수 읽기는 JSON자원제한파싱(내용, 자연수(128), 자연수(4000000))이고, JSON값파스결과이다.
-    만약 읽기.성공 == 거짓 또는 읽기.값.종류 != JSON종류_객체이면
+    상수 길이는 문자열바이트길이(내용)이고, 자연수이다.
+    상수 끝1은 모듈함수계약줄끝(내용, 0)이고, 자연수이다.
+    만약 끝1 >= 길이이면
         모듈함수계약해석실패("모듈 함수 계약 봉투가 잘못되었습니다")를 모듈함수계약해석결과로 반환한다.
-    상수 봉투는 읽기.값이고, JSON값이다.
-    상수 본문은 JSON문자열필드값(봉투, "payload")이고, 문자열이다.
-    만약 봉투.객체키들.길이 != 4 또는 JSON문자열필드값(봉투, "format") != "hmje-module-function-contract-v2" 또는 JSON문자열필드값(봉투, "tool_sha256") != 도구지문 또는 JSON문자열필드값(봉투, "payload_sha256") != 도구캐시열쇠이름(본문)이면
+    상수 끝2는 모듈함수계약줄끝(내용, 끝1 + 1)이고, 자연수이다.
+    만약 끝2 >= 길이이면
+        모듈함수계약해석실패("모듈 함수 계약 봉투가 잘못되었습니다")를 모듈함수계약해석결과로 반환한다.
+    상수 끝3은 모듈함수계약줄끝(내용, 끝2 + 1)이고, 자연수이다.
+    만약 끝3 >= 길이이면
+        모듈함수계약해석실패("모듈 함수 계약 봉투가 잘못되었습니다")를 모듈함수계약해석결과로 반환한다.
+    상수 형식은 문자열바이트부분(내용, 0, 끝1)이고, 문자열이다.
+    상수 본문도구는 문자열바이트부분(내용, 끝1 + 1, 끝2 - 끝1 - 1)이고, 문자열이다.
+    상수 본문지문은 문자열바이트부분(내용, 끝2 + 1, 끝3 - 끝2 - 1)이고, 문자열이다.
+    상수 본문은 문자열바이트부분(내용, 끝3 + 1, 길이 - 끝3 - 1)이고, 문자열이다.
+    만약 형식 != 모듈함수계약형식 또는 본문도구 != 도구지문 또는 본문지문 != 도구캐시열쇠이름(본문)이면
         모듈함수계약해석실패("모듈 함수 계약 형식이나 지문이 다릅니다")를 모듈함수계약해석결과로 반환한다.
-    상수 파스는 JSON자원제한파싱(본문, 자연수(256), 자연수(40000000))이고, JSON값파스결과이다.
-    만약 파스.성공 == 거짓 또는 파스.값.종류 != JSON종류_객체 또는 JSON직렬화(파스.값) != 본문이면
+    상수 읽음은 AST저장모듈함수계약읽기(본문)이고, AST모듈함수계약?이다.
+    만약 읽음이 없으면
         모듈함수계약해석실패("모듈 함수 계약 본문이 잘못되었습니다")를 모듈함수계약해석결과로 반환한다.
-    상수 값은 파스.값이고, JSON값이다.
-    만약 값.객체키들.길이 != 5 또는 JSON문자열필드값(값, "scope") != "function-contract-only" 또는 JSON문자열필드값(값, "module") == "" 또는 JSON문자열필드값(값, "logical_id") == ""이면
-        모듈함수계약해석실패("모듈 함수 계약 구역이 불완전합니다")를 모듈함수계약해석결과로 반환한다.
-    상수 구역들은 ["declarations", "definition_environment"]이고, 문자열의 배열이다.
-    변수 ID들은 []이고, 문자열의 배열이다.
-    변수 복원함수들은 JSON객체값([], [])이고, JSON값이다.
-    구역들에서 각 구역마다
-        상수 선언들은 AST객체필드(값, 구역)이고, JSON값이다.
-        만약 선언들.종류 != JSON종류_배열이면
-            모듈함수계약해석실패("모듈 함수 계약 선언 구역이 없습니다")를 모듈함수계약해석결과로 반환한다.
-        선언들.배열값에서 각 항목마다
-            상수 노드는 AST객체필드(항목, "declaration")이고, JSON값이다.
-            상수 형판은 AST필드(노드, "type_params")이고, JSON값이다.
-            상수 ID는 JSON문자열필드값(항목, "id")이고, 문자열이다.
-            만약 항목.객체키들.길이 != 4 또는 AST종류(노드) != "FunctionDef" 또는 AST문자열필드(노드, "name") == "" 또는 AST필드(노드, "params").종류 != JSON종류_배열 또는 ID != 모듈계약선언ID(노드, JSON문자열필드값(값, "logical_id")) 또는 AST문자열필드(노드, "declaration_id") != ID 또는 AST객체필드(항목, "calls").종류 != JSON종류_배열이면
-                모듈함수계약해석실패("모듈 함수 계약 선언이 불완전합니다")를 모듈함수계약해석결과로 반환한다.
-            상수 위치는 AST객체필드(항목, "origin")이고, JSON값이다.
-            상수 줄은 JSON값을자연수로(AST객체필드(위치, "line"))이고, 자연수?이다.
-            만약 위치.종류 != JSON종류_객체 또는 위치.객체키들.길이 != 2 또는 JSON문자열필드값(위치, "file") != AST문자열필드(노드, "source_path") 또는 줄이 없으면
-                모듈함수계약해석실패("모듈 함수 계약 원본 위치가 불완전합니다")를 모듈함수계약해석결과로 반환한다.
-            만약 줄! == 0 또는 JSON값객체필드(AST객체필드(노드, "fields"), "source_line_base")가 있으면
-                모듈함수계약해석실패("모듈 함수 계약은 파일 지역 줄을 써야 합니다")를 모듈함수계약해석결과로 반환한다.
-            ID들에서 각 앞ID마다
-                만약 앞ID == ID이면
-                    모듈함수계약해석실패("모듈 함수 계약 선언 ID가 중복됩니다")를 모듈함수계약해석결과로 반환한다.
-            ID들에 ID를 추가한다.
-            상수 공개인가는 모듈계약가시성(노드) == "public"이고, 참거짓이다.
-            만약 (구역 == "declarations") != 공개인가이면
-                모듈함수계약해석실패("모듈 함수 계약의 공개 범위가 다릅니다")를 모듈함수계약해석결과로 반환한다.
-            상수 호출들은 AST객체필드(항목, "calls")이고, JSON값이다.
-            호출들.배열값에서 각 호출마다
-                만약 호출.종류 != JSON종류_문자열 또는 호출.문자열값 == ""이면
-                    모듈함수계약해석실패("모듈 함수 계약 호출 간선이 잘못되었습니다")를 모듈함수계약해석결과로 반환한다.
-            만약 형판.종류 != JSON종류_배열 또는 형판.배열값.길이 == 0이면
-                만약 JSON값객체필드(AST객체필드(노드, "fields"), "body")가 있으면
-                    모듈함수계약해석실패("모듈 함수 계약에 일반 함수 본문이 들어 있습니다")를 모듈함수계약해석결과로 반환한다.
-                만약 AST문자열필드(노드, "return_type") == ""이면
-                    모듈함수계약해석실패("모듈 함수 계약에 반환 타입이 없습니다")를 모듈함수계약해석결과로 반환한다.
-                만약 AST필드(노드, "compiler_module_dependency").종류 != JSON종류_참거짓 또는 AST참거짓필드(노드, "compiler_module_dependency") == 거짓 또는 AST문자열필드(노드, "dependency_module_id") != JSON문자열필드값(값, "logical_id")이면
-                    모듈함수계약해석실패("모듈 함수 계약의 의존 귀속이 잘못되었습니다")를 모듈함수계약해석결과로 반환한다.
-            그렇지 않고 AST필드(노드, "body").종류 != JSON종류_배열 또는 AST필드(노드, "body").배열값.길이 == 0이면
-                모듈함수계약해석실패("모듈 함수 계약에 형판 본문이 없습니다")를 모듈함수계약해석결과로 반환한다.
-            상수 이름은 AST문자열필드(노드, "name")이고, 문자열이다.
-            상수 후보들은 AST객체필드(복원함수들, 이름)이고, JSON값이다.
-            변수 새후보들은 후보들.배열값이고, JSON값의 배열이다.
-            새후보들에 노드를 추가한다.
-            복원함수들은 JSON객체필드교체(복원함수들, 이름, JSON배열값(새후보들))이다.
-    # 닫힌 환경까지 모두 읽은 뒤 참조를 검사한다. 저장 순서가 사실의
-    # 유효성을 바꾸지 않으며 일반 구현 본문을 다시 읽지 않는다.
-    구역들에서 각 사실구역마다
-        상수 사실선언들은 AST객체필드(값, 사실구역)이고, JSON값이다.
-        사실선언들.배열값에서 각 사실항목마다
-            상수 사실노드는 AST객체필드(사실항목, "declaration")이고, JSON값이다.
-            상수 사실형판은 AST필드(사실노드, "type_params")이고, JSON값이다.
-            만약 사실형판.종류 != JSON종류_배열 또는 사실형판.배열값.길이 == 0이면
-                만약 검사함수본문사실유효인가(사실노드, AST필드(사실노드, "body_inspection"), 복원함수들) == 거짓이면
-                    모듈함수계약해석실패("모듈 함수 계약의 검사 사실 또는 논리 대상 참조가 잘못되었습니다")를 모듈함수계약해석결과로 반환한다.
-    모듈함수계약해석결과(성공: 참, 문서: 값, 본문: 본문, 오류: "")를 모듈함수계약해석결과로 반환한다.
+    만약 AST저장모듈함수계약쓰기(읽음!) != 본문이면
+        모듈함수계약해석실패("모듈 함수 계약 본문이 정규형이 아닙니다")를 모듈함수계약해석결과로 반환한다.
+    상수 오류는 모듈함수계약의미오류(읽음!)이고, 문자열이다.
+    만약 오류 != ""이면
+        모듈함수계약해석실패(오류)를 모듈함수계약해석결과로 반환한다.
+    모듈함수계약해석결과(성공: 참, 계약: 읽음, 본문: 본문, 오류: "")를 모듈함수계약해석결과로 반환한다.
+
+# 검사 서명은 같은 필드를 가진 FunctionDef/Parameter의 검사용 사본이다. 계약은 닫힌
+# 선언으로 저장하므로 직접 정의 서명을 같은 필드의 닫힌 선언으로 내린다.
+함수 모듈계약매개선언은 (서명: AST검사매개서명)를 받아
+    AST적재만들기Parameter(AST적재자료Parameter(키순서: 서명.키순서, 값_name: 적재접근선택문자열(서명.값_name), 값_type_name: 서명.값_type_name, 값_consuming: 서명.값_consuming, 값_compiler_generated: 서명.값_compiler_generated, 값_sentence_warnings: 서명.값_sentence_warnings, 값_공통: AST적재공통값(값_source_path: 서명.값_source_path, 값_source_line_base: 서명.값_source_line_base, 값_source_hash: 서명.값_source_hash, 값_prepare_owner: 서명.값_prepare_owner, 값_prepare_source_path: 서명.값_prepare_source_path, 값_declaration_id: 서명.값_declaration_id, 값_access_owner: 서명.값_access_owner, 값_access_imports: 서명.값_access_imports, 값_storage_use_owner: 서명.값_storage_use_owner, 값_storage_use_imports: 서명.값_storage_use_imports, 값_nominal_owner: 서명.값_nominal_owner, 값_nominal_key: 서명.값_nominal_key, 값_compiler_generation_phase: 서명.값_compiler_generation_phase, 값_diagnostic_source_path: 서명.값_diagnostic_source_path, 값_diagnostic_source_line: 서명.값_diagnostic_source_line, 값_dependency_module_id: 서명.값_dependency_module_id, 값_dependency_global_storage: 서명.값_dependency_global_storage, 값_reexport_name: 서명.값_reexport_name, 값_compiler_replay: 서명.값_compiler_replay), 값_prepare_shared: 서명.값_prepare_shared, 값_compiler_internal_dependency: 서명.값_compiler_internal_dependency, 값_compiler_module_dependency: 서명.값_compiler_module_dependency, 값_module_renamed: 서명.값_module_renamed, 값_compiler_inferred_context: 서명.값_compiler_inferred_context))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 모듈계약서명선언은 (서명: AST검사함수서명)를 받아
+    변수 매개들은 []이고, AST적재노드의 배열이다.
+    서명.값_params에서 각 매개마다
+        매개들에 모듈계약매개선언(매개)를 추가한다.
+    변수 본문은 []이고, AST적재문장줄의 배열이다.
+    만약 서명.값_body가 있으면
+        본문은 서명.값_body!이다.
+    AST적재자료FunctionDef(키순서: 서명.키순서, 값_name: 적재접근선택문자열(서명.값_name), 값_params: 매개들, 값_body: 본문, 값_return_type: 서명.값_return_type, 값_external_name: 서명.값_external_name, 값_unsafe: 서명.값_unsafe, 값_can_fail: 서명.값_can_fail, 값_type_params: 서명.값_type_params, 값_type_constraints: 서명.값_type_constraints, 값_visibility: 서명.값_visibility, 값_compiler_generated: 서명.값_compiler_generated, 값_is_async: 서명.값_is_async, 값_opaque_trait_name: 서명.값_opaque_trait_name, 값_error_type: 서명.값_error_type, 값_공통: AST적재공통값(값_source_path: 서명.값_source_path, 값_nominal_owner: 서명.값_nominal_owner, 값_nominal_key: 서명.값_nominal_key, 값_source_line_base: 서명.값_source_line_base, 값_source_hash: 서명.값_source_hash, 값_prepare_owner: 서명.값_prepare_owner, 값_prepare_source_path: 서명.값_prepare_source_path, 값_declaration_id: 서명.값_declaration_id, 값_access_owner: 서명.값_access_owner, 값_access_imports: 서명.값_access_imports, 값_storage_use_owner: 서명.값_storage_use_owner, 값_storage_use_imports: 서명.값_storage_use_imports, 값_compiler_generation_phase: 서명.값_compiler_generation_phase, 값_diagnostic_source_path: 서명.값_diagnostic_source_path, 값_diagnostic_source_line: 서명.값_diagnostic_source_line, 값_dependency_module_id: 서명.값_dependency_module_id, 값_dependency_global_storage: 서명.값_dependency_global_storage, 값_reexport_name: 서명.값_reexport_name, 값_compiler_replay: 서명.값_compiler_replay), 값_exported_name: 서명.값_exported_name, 값_exported_thread: 서명.값_exported_thread, 값_function_modifiers: 서명.값_function_modifiers, 값_sentence_warnings: 서명.값_sentence_warnings, 값_prepare_shared: 서명.값_prepare_shared, 값_compiler_internal_dependency: 서명.값_compiler_internal_dependency, 값_compiler_module_dependency: 서명.값_compiler_module_dependency, 값_module_renamed: 서명.값_module_renamed, 값_compiler_inferred_context: 서명.값_compiler_inferred_context, 값_class_owner: 서명.값_class_owner, 값_method_of: 서명.값_method_of, 값_source_declaration_line: 서명.값_source_declaration_line, 값_mutating_receiver: 서명.값_mutating_receiver, 값_extension_method: 서명.값_extension_method, 값_emit_name: 서명.값_emit_name, 값_untyped_failure_output: 서명.값_untyped_failure_output, 값_body_inspection: 서명.값_body_inspection, 값_body_warnings: 서명.값_body_warnings, 값_optimization_body: 서명.값_optimization_body, 값_compiler_closure_hoisted: 서명.값_compiler_closure_hoisted, 값_compiler_generic_specialization: 서명.값_compiler_generic_specialization, 값_specialization_parameters: 서명.값_specialization_parameters, 값_specialization_arguments: 서명.값_specialization_arguments, 값_specialization_constraints: 서명.값_specialization_constraints)를 AST적재자료FunctionDef로 반환한다.

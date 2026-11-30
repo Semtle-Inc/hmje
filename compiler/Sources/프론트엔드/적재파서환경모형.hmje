@@ -1,0 +1,237 @@
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러파서모형을 가져온다.
+컴파일러구문초안을 가져온다.
+
+# 모듈 재귀의 파서 환경은 닫힌 행이다. 규칙 지문은 닫힌 규칙 요약이며 다시 파싱하지 않는다.
+프로젝트 내부 구조체 적재파서환경항목의
+    프로젝트 내부 행은 AST적재문장줄?이고,
+    프로젝트 내부 이름은 문자열이고,
+    프로젝트 내부 타입은 문자열?이고,
+    프로젝트 내부 정의는 참거짓이고,
+    프로젝트 내부 규칙은 참거짓이고,
+    프로젝트 내부 지문줄은 자연수이고,
+    프로젝트 내부 지문문구는 문자열이다.
+
+함수 적재파서환경합치기는 (앞: 적재파서환경항목의 배열, 뒤: 적재파서환경항목의 배열)를 받아
+    변수 결과는 앞이고, 적재파서환경항목의 배열이다.
+    뒤에서 각 항목마다
+        결과에 항목을 추가한다.
+    결과를 적재파서환경항목의 배열로 반환한다.
+
+함수 적재파서환경만들기는 (행: AST적재문장줄, 이름: 문자열, 정의: 참거짓, 규칙: 참거짓, 지문문구: 문자열)를 받아
+    변수 타입은 없음이고, 문자열?이다.
+    상수 선언은 AST적재꺼내기Define(행.값_node)이고, AST적재자료Define?이다.
+    만약 선언이 있으면
+        타입은 선언!.값_type_name이다.
+    변수 줄은 0이고, 자연수이다.
+    상수 줄선택은 자연수64파싱(AST적재줄원문(행.값_line))이고, 자연수?이다.
+    만약 줄선택이 있으면
+        줄은 줄선택!이다.
+    적재파서환경항목(행: 행, 이름: 이름, 타입: 타입, 정의: 정의, 규칙: 규칙, 지문줄: 줄, 지문문구: 지문문구)를 적재파서환경항목으로 반환한다.
+
+# 이미 닫힌 모듈 선언에는 wire 해독이나 재직렬화를 적용하지 않는다.
+함수 적재파서환경요약모형은 (요약: AST적재문장줄의 배열)를 받아
+    변수 결과는 []이고, 적재파서환경항목의 배열이다.
+    요약에서 각 문장마다
+        상수 정보이름은 적재노드이름(문장.값_node)이고, 문자열이다.
+        상수 정보종류는 적재노드종류(문장.값_node)이고, AST적재종류이다.
+        상수 규칙은 규칙정의종류인가(적재종류이름(문장.값_node))이고, 참거짓이다.
+        만약 규칙이면
+            결과에 적재파서환경만들기(문장, 정보이름, 거짓, 참, 규칙지문원문모형([문장]))를 추가한다.
+        그렇지 않고 정보종류 == AST적재종류.Define 또는 정보이름 == "__합쳐받기"이면
+            결과에 적재파서환경만들기(문장, 정보이름, 정보종류 == AST적재종류.Define, 거짓, "")를 추가한다.
+    결과를 적재파서환경항목의 배열로 반환한다.
+
+함수 적재파서환경초안은 (항목들: 적재파서환경항목의 배열)를 받아
+    변수 환경은 문장초안빈환경()이고, 문장초안환경이다.
+    변수 규칙들은 []이고, AST적재문장줄의 배열이다.
+    항목들에서 각 항목마다
+        만약 항목.이름 == "__합쳐받기"이면
+            환경.합쳐받기는 참이다.
+        만약 항목.정의이면
+            환경.타입들에 문장초안이름타입(이름: 항목.이름, 타입: 항목.타입)을 추가한다.
+        만약 항목.규칙이면
+            규칙들에 항목.행!을 추가한다.
+    초안환경규칙올리기(환경, 규칙들)를 문장초안환경결과로 반환한다.
+
+함수 소스문장파싱환경모형은 (소스: 문자열, 시작줄: 자연수, 항목들: 적재파서환경항목의 배열)를 받아
+    상수 읽기는 적재파서환경초안(항목들)이고, 문장초안환경결과이다.
+    읽기가 읽음(환경)인 경우
+        파서출력변환(초안소스문장파싱줄부터환경(소스, 시작줄, 환경))을 AST소스파싱결과로 반환한다.
+    오류(이유)인 경우
+        AST소스파싱결과.문법오류(위치: 0, 오류들: [], 오류: 이유)를 AST소스파싱결과로 반환한다.
+    AST소스파싱결과.문법오류(위치: 0, 오류들: [], 오류: "내부 오류: 파서 환경")를 AST소스파싱결과로 반환한다.
+
+함수 적재파서환경이름은 (노드: AST파서노드)를 받아
+    상수 내용은 노드.내용이고, AST파서내용이다.
+    내용이 그룹0(묶음)인 경우
+        적재파서환경이름그룹0(묶음)을 문자열로 반환한다.
+    그룹1(묶음)인 경우
+        적재파서환경이름그룹1(묶음)을 문자열로 반환한다.
+    그룹2(묶음)인 경우
+        적재파서환경이름그룹2(묶음)을 문자열로 반환한다.
+    그룹3(묶음)인 경우
+        적재파서환경이름그룹3(묶음)을 문자열로 반환한다.
+    그룹4(묶음)인 경우
+        적재파서환경이름그룹4(묶음)을 문자열로 반환한다.
+    그룹5(묶음)인 경우
+        적재파서환경이름그룹5(묶음)을 문자열로 반환한다.
+    그룹6(묶음)인 경우
+        적재파서환경이름그룹6(묶음)을 문자열로 반환한다.
+    그룹7(묶음)인 경우
+        적재파서환경이름그룹7(묶음)을 문자열로 반환한다.
+    그룹8(묶음)인 경우
+        적재파서환경이름그룹8(묶음)을 문자열로 반환한다.
+    그룹9(묶음)인 경우
+        적재파서환경이름그룹9(묶음)을 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 적재파서환경이름그룹0은 (묶음: AST파서묶음0)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류0이다.
+    내용이 AddressOfExpr(키순서, 값_name, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    BlockInheritedDecl(키순서, 값_name, 값_type_name, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    BlockModifierParam(키순서, 값_name, 값_type_name, 값_default, 값_renamed_from, 값_event_value_parameter, 값_event_connector, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    그 밖의 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 적재파서환경이름그룹1은 (묶음: AST파서묶음1)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류1이다.
+    내용이 BorrowDefine(키순서, 값_name, 값_address, 값_type_name, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    CallExpr(키순서, 값_name, 값_args, 값_compiler_generated, 값_natural, 값_subject_value, 값_deprecated, 값_module_qualifier, 값_method_call, 값_wait_statement, 값_named_args, 값_sentence_warnings, 값_표현식위치)인 경우
+        값_name을 문자열로 반환한다.
+    ClassDef(키순서, 값_name, 값_visibility, 값_modifiers, 값_type_params, 값_type_constraints, 값_fields, 값_methods, 값_init_body, 값_deinit_body, 값_db_body, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    그 밖의 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 적재파서환경이름그룹2은 (묶음: AST파서묶음2)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류2이다.
+    내용이 ClassField(키순서, 값_name, 값_type_name, 값_default, 값_mutability, 값_weak, 값_modifier_words, 값_visibility, 값_line, 값_db_field, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    Define(키순서, 값_mutable, 값_name, 값_type_name, 값_expr, 값_retain_borrowed_owner, 값_compiler_generated, 값_storage_phrase, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    DynamicArrayAppend(키순서, 값_name, 값_expr, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    DynamicArrayClear(키순서, 값_name, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    DynamicArrayPopExpr(키순서, 값_name, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    그 밖의 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 적재파서환경이름그룹3은 (묶음: AST파서묶음3)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류3이다.
+    내용이 DynamicArrayReserve(키순서, 값_name, 값_capacity, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    EnumDef(키순서, 값_name, 값_base_type, 값_cases, 값_visibility, 값_deprecated_block, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    Execute(키순서, 값_name, 값_args, 값_is_try, 값_module_qualifier, 값_method_call, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    ExtensionDef(키순서, 값_name, 값_methods, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    ExternalGlobal(키순서, 값_name, 값_type_name, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    FilterDefine(키순서, 값_mutable, 값_name, 값_array, 값_item_name, 값_position_name, 값_condition, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    그 밖의 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 적재파서환경이름그룹4은 (묶음: AST파서묶음4)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류4이다.
+    내용이 Forget(키순서, 값_name, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    FunctionAddressExpr(키순서, 값_name, 값_entry_param_types, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    FunctionDef(키순서, 값_name, 값_params, 값_body, 값_return_type, 값_external_name, 값_unsafe, 값_can_fail, 값_type_params, 값_type_constraints, 값_visibility, 값_compiler_generated, 값_is_async, 값_opaque_trait_name, 값_error_type, 값_source_path, 값_nominal_owner, 값_nominal_key, 값_exported_name, 값_exported_thread, 값_function_modifiers, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    FunctionValueDefine(키순서, 값_mutable, 값_name, 값_function_name, 값_params, 값_return_type, 값_body, 값_compiler_generated, 값_is_async, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    GlobalDefine(키순서, 값_mutable, 값_name, 값_type_name, 값_expr, 값_section, 값_alignment, 값_visibility, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    그 밖의 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 적재파서환경이름그룹5은 (묶음: AST파서묶음5)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류5이다.
+    내용이 ManualRelease(키순서, 값_name, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    MapDefine(키순서, 값_mutable, 값_name, 값_array, 값_item_name, 값_expr, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    MoveDefine(키순서, 값_source, 값_name, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    NameExpr(키순서, 값_name, 값_compiler_generated, 값_module_qualifier, 값_sentence_warnings, 값_표현식위치)인 경우
+        값_name을 문자열로 반환한다.
+    그 밖의 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 적재파서환경이름그룹6은 (묶음: AST파서묶음6)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류6이다.
+    내용이 NameTarget(키순서, 값_name, 값_module_qualifier, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    OptionalBindCondition(키순서, 값_expr, 값_name, 값_narrowed, 값_deprecated, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    Parameter(키순서, 값_name, 값_type_name, 값_consuming, 값_compiler_generated, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    PinAddress(키순서, 값_name, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    그 밖의 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 적재파서환경이름그룹7은 (묶음: AST파서묶음7)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류7이다.
+    내용이 ReferenceDefine(키순서, 값_name, 값_expr, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    SortDefine(키순서, 값_mutable, 값_name, 값_array, 값_left_name, 값_right_name, 값_condition, 값_item_name, 값_key_expr, 값_descending, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    StructDef(키순서, 값_name, 값_fields, 값_packed, 값_endian, 값_type_params, 값_type_constraints, 값_visibility, 값_field_metadata, 값_initializers, 값_member_functions, 값_compiler_generated, 값_compiler_generated_fields, 값_sentence_warnings, 값_modifier_words)인 경우
+        값_name을 문자열로 반환한다.
+    StructFieldMetadata(키순서, 값_name, 값_type_name, 값_visibility, 값_mutability, 값_line, 값_modifier_words, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    StructInitExpr(키순서, 값_name, 값_fields, 값_unsafe, 값_base, 값_compiler_generated, 값_module_qualifier, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    그 밖의 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 적재파서환경이름그룹8은 (묶음: AST파서묶음8)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류8이다.
+    내용이 SurfaceDisplayFunctionDef(키순서, 값_name, 값_header, 값_lines, 값_visibility, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    SurfaceInheritDef(키순서, 값_name, 값_init, 값_type_name, 값_visibility, 값_legacy, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    SurfacePreviewDef(키순서, 값_name, 값_lines, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    SurfaceScreenDef(키순서, 값_name, 값_lines, 값_visibility, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    SurfaceWindowFunctionDef(키순서, 값_name, 값_header, 값_params, 값_lines, 값_visibility, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    TakeDefine(키순서, 값_name, 값_address, 값_type_name, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    그 밖의 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 적재파서환경이름그룹9은 (묶음: AST파서묶음9)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류9이다.
+    내용이 TraitDef(키순서, 값_name, 값_self_type, 값_supertraits, 값_associated_types, 값_associated_type_bounds, 값_requirements, 값_visibility, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    TraitRequirement(키순서, 값_name, 값_params, 값_return_type, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    TransferOwnership(키순서, 값_name, 값_target, 값_sentence_warnings)인 경우
+        값_name을 문자열로 반환한다.
+    그 밖의 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+

@@ -1,0 +1,118 @@
+컴파일러파서모형을 가져온다.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+
+# 표현식 보조·payload 열거·특성 비교·원소 빌림이 닫힌 AST를 읽고 만들 때 쓰는 도우미.
+# 예전 동적 필드 읽기와 같은 기본값(문자열 "", 노드 없음)을 지킨다.
+
+# payload 패턴 조건의 (주어, 패턴) 쌍. 예전 동적 AST에서 이름 인자는 [label, node]
+# 배열이라 종류·이름이 없었으므로 그 자리는 없음으로 둔다.
+프로젝트 내부 구조체 HMIR적재열거조건쌍의
+    주어는 AST적재노드?이고,
+    패턴은 AST적재노드?이다.
+
+# 진단에 옮길 수 있는 짧은 식 표기(이름·필드 사슬·정수·참거짓). 그 밖은 빈 문자열.
+# AST/조사.hmje의 자연같음식표기와 같은 규칙이다.
+함수 HMIR적재자연같음식표기는 (노드: AST적재노드?)를 받아
+    상수 종류는 AST적재선택종류(노드)이고, AST적재종류이다.
+    만약 종류 == AST적재종류.NameExpr이면
+        AST적재꺼내기NameExpr(노드!)!.값_name을 문자열로 반환한다.
+    만약 종류 == AST적재종류.FieldAccessExpr이면
+        상수 자료는 AST적재꺼내기FieldAccessExpr(노드!)!이고, AST적재자료FieldAccessExpr이다.
+        상수 바탕은 HMIR적재자연같음식표기(자료.값_base)이고, 문자열이다.
+        만약 문자열바이트길이(바탕) == 0이면
+            ""를 문자열로 반환한다.
+        "\(바탕).\(자료.값_field)"를 문자열로 반환한다.
+    만약 종류 == AST적재종류.BoolLiteral이면
+        만약 AST적재꺼내기BoolLiteral(노드!)!.값_value이면
+            "참"을 문자열로 반환한다.
+        "거짓"을 문자열로 반환한다.
+    만약 종류 == AST적재종류.IntLiteral이면
+        AST적재꺼내기IntLiteral(노드!)!.값_value.값_raw를 문자열로 반환한다.
+    만약 종류 == AST적재종류.StringLiteral이면
+        상수 글값은 AST적재꺼내기StringLiteral(노드!)!.값_value이고, 문자열이다.
+        만약 문자열바이트찾기(글값, "\"")가 없으면
+            만약 문자열바이트찾기(글값, "\\")가 없으면
+                "\"\(글값)\""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+# 예전 동적 name 문자열 필드 읽기. EnumInitExpr은 안쪽 호출·구조체 모양이
+# 펼쳐져 있었으므로 안쪽 이름을 읽는다.
+함수 HMIR적재열거속이름은 (노드: AST적재노드?)를 받아
+    만약 AST적재선택종류(노드) == AST적재종류.EnumInitExpr이면
+        상수 내용은 AST적재꺼내기EnumInitExpr(노드!)!.값_초기화이고, AST적재열거초기화내용이다.
+        내용이 구조체(자료)인 경우
+            자료.값_name을 문자열로 반환한다.
+        호출(자료)인 경우
+            자료.값_name을 문자열로 반환한다.
+    AST적재읽기_name(노드)를 문자열로 반환한다.
+
+# 예전 동적 fields 값이 객체였는가. StructInitExpr(EnumInitExpr 안쪽
+# 구조체 포함)만 필드 지도를 가진다. 그 밖은 없음(예전 객체 아님)이다.
+함수 HMIR적재열거속필드지도는 (노드: AST적재노드?)를 받아
+    상수 종류는 AST적재선택종류(노드)이고, AST적재종류이다.
+    만약 종류 == AST적재종류.StructInitExpr이면
+        AST적재꺼내기StructInitExpr(노드!)!.값_fields를 AST적재노드지도?로 반환한다.
+    만약 종류 == AST적재종류.EnumInitExpr이면
+        상수 내용은 AST적재꺼내기EnumInitExpr(노드!)!.값_초기화이고, AST적재열거초기화내용이다.
+        내용이 구조체(자료)인 경우
+            자료.값_fields를 AST적재노드지도?로 반환한다.
+        호출(자료)인 경우
+            없음을 AST적재노드지도?로 반환한다.
+    없음을 AST적재노드지도?로 반환한다.
+
+# 예전 동적 args 목록의 원소를 벗기지 않고 본 것. 위치 인자는 식,
+# 이름 인자(예전 [label, node] 배열)는 종류·이름이 없었으므로 없음이다.
+함수 HMIR적재열거속인자원식들은 (노드: AST적재노드?)를 받아
+    변수 인자들은 []이고, AST적재식인자의 배열이다.
+    만약 AST적재선택종류(노드) == AST적재종류.EnumInitExpr이면
+        상수 내용은 AST적재꺼내기EnumInitExpr(노드!)!.값_초기화이고, AST적재열거초기화내용이다.
+        내용이 구조체(자료)인 경우
+            인자들은 []이다.
+        호출(자료)인 경우
+            인자들은 자료.값_args이다.
+    아니면
+        인자들은 HMIR적재호출식인자들(노드)이다.
+    변수 결과는 []이고, AST적재노드?의 배열이다.
+    인자들에서 각 인자마다
+        결과에 HMIR적재위치인자식(인자)를 추가한다.
+    결과를 AST적재노드?의 배열로 반환한다.
+
+# If·Switch 사본의 branches를 바꾼다(예전 HMIRpayload필드교체(노드, "branches", …)).
+# 원본 노드는 바꾸지 않는다. If·Switch가 아니면 받은 노드를 그대로 돌려준다.
+함수 HMIR적재분기가지교체는 (노드: AST적재노드?, 가지들: AST적재분기의 배열)를 받아
+    상수 종류는 AST적재선택종류(노드)이고, AST적재종류이다.
+    만약 종류 == AST적재종류.If이면
+        변수 자료는 AST적재꺼내기If(노드!)!이고, AST적재자료If이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.branches)이다.
+        자료.값_branches는 가지들이다.
+        AST적재만들기If(자료)를 AST적재노드?로 반환한다.
+    만약 종류 == AST적재종류.Switch이면
+        변수 자료는 AST적재꺼내기Switch(노드!)!이고, AST적재자료Switch이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.branches)이다.
+        자료.값_branches는 가지들이다.
+        AST적재만들기Switch(자료)를 AST적재노드?로 반환한다.
+    노드를 AST적재노드?로 반환한다.
+
+# If·Switch 사본의 else_body를 바꾼다(예전 HMIRpayload필드교체(노드, "else_body", …)).
+함수 HMIR적재분기아니면교체는 (노드: AST적재노드?, 몸통: AST적재문장줄의 배열)를 받아
+    상수 종류는 AST적재선택종류(노드)이고, AST적재종류이다.
+    만약 종류 == AST적재종류.If이면
+        변수 자료는 AST적재꺼내기If(노드!)!이고, AST적재자료If이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.else_body)이다.
+        자료.값_else_body는 몸통이다.
+        AST적재만들기If(자료)를 AST적재노드?로 반환한다.
+    만약 종류 == AST적재종류.Switch이면
+        변수 자료는 AST적재꺼내기Switch(노드!)!이고, AST적재자료Switch이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.else_body)이다.
+        자료.값_else_body는 몸통이다.
+        AST적재만들기Switch(자료)를 AST적재노드?로 반환한다.
+    노드를 AST적재노드?로 반환한다.
+
+# 예전 합성 {"kind": "EnumUnreachable", "fields": {"compiler_generated": true}}.
+함수 HMIR적재합성열거도달불가는
+    AST적재만들기EnumUnreachable(AST적재자료EnumUnreachable(키순서: [AST초안키(AST초안필드.compiler_generated)], 값_compiler_generated: 참, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))을 AST적재노드로 반환한다.
+
+# 예전 합성 줄 값 {"integer": "@현재줄"}.
+함수 HMIR적재현재줄표기는 (상태: HMIR생성상태)를 받아
+    AST적재줄표기.원문정수(값: AST적재정수원문(값_raw: HMIR심볼타입(상태, "@현재줄")))를 AST적재줄표기로 반환한다.

@@ -1,0 +1,108 @@
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러파서모형을 가져온다.
+
+구조체 경고몸통모형의
+    문장들은 AST적재문장줄의 배열이다.
+
+함수 표지경고안몸통들모형은 (노드: AST적재노드)를 받아
+    변수 결과들은 []이고, 경고몸통모형의 배열이다.
+    상수 선택BlockModifierDef은 AST적재꺼내기BlockModifierDef(노드)이고, AST적재자료BlockModifierDef?이다.
+    만약 선택BlockModifierDef가 있으면
+        상수 자료는 선택BlockModifierDef!이고, AST적재자료BlockModifierDef이다.
+        자료.키순서에서 각 키마다
+            만약 키.필드 == AST초안필드.body이면
+                결과들에 경고몸통모형(문장들: 자료.값_body)를 추가한다.
+        결과들을 경고몸통모형의 배열로 반환한다.
+    상수 선택ConcurrentBlock은 AST적재꺼내기ConcurrentBlock(노드)이고, AST적재자료ConcurrentBlock?이다.
+    만약 선택ConcurrentBlock가 있으면
+        상수 자료는 선택ConcurrentBlock!이고, AST적재자료ConcurrentBlock이다.
+        자료.키순서에서 각 키마다
+            만약 키.필드 == AST초안필드.body이면
+                결과들에 경고몸통모형(문장들: 자료.값_body)를 추가한다.
+        결과들을 경고몸통모형의 배열로 반환한다.
+    상수 선택DeadlineBlock은 AST적재꺼내기DeadlineBlock(노드)이고, AST적재자료DeadlineBlock?이다.
+    만약 선택DeadlineBlock가 있으면
+        상수 자료는 선택DeadlineBlock!이고, AST적재자료DeadlineBlock이다.
+        자료.키순서에서 각 키마다
+            만약 키.필드 == AST초안필드.body이면
+                결과들에 경고몸통모형(문장들: 자료.값_body)를 추가한다.
+        결과들을 경고몸통모형의 배열로 반환한다.
+    상수 선택ForEach은 AST적재꺼내기ForEach(노드)이고, AST적재자료ForEach?이다.
+    만약 선택ForEach가 있으면
+        상수 자료는 선택ForEach!이고, AST적재자료ForEach이다.
+        자료.키순서에서 각 키마다
+            만약 키.필드 == AST초안필드.body이면
+                결과들에 경고몸통모형(문장들: 자료.값_body)를 추가한다.
+        결과들을 경고몸통모형의 배열로 반환한다.
+    상수 선택FunctionDef은 AST적재꺼내기FunctionDef(노드)이고, AST적재자료FunctionDef?이다.
+    만약 선택FunctionDef가 있으면
+        상수 자료는 선택FunctionDef!이고, AST적재자료FunctionDef이다.
+        자료.키순서에서 각 키마다
+            만약 키.필드 == AST초안필드.body이면
+                결과들에 경고몸통모형(문장들: 자료.값_body)를 추가한다.
+        결과들을 경고몸통모형의 배열로 반환한다.
+    상수 선택FunctionValueDefine은 AST적재꺼내기FunctionValueDefine(노드)이고, AST적재자료FunctionValueDefine?이다.
+    만약 선택FunctionValueDefine가 있으면
+        상수 자료는 선택FunctionValueDefine!이고, AST적재자료FunctionValueDefine이다.
+        자료.키순서에서 각 키마다
+            만약 키.필드 == AST초안필드.body이면
+                결과들에 경고몸통모형(문장들: 자료.값_body)를 추가한다.
+        결과들을 경고몸통모형의 배열로 반환한다.
+    상수 선택If은 AST적재꺼내기If(노드)이고, AST적재자료If?이다.
+    만약 선택If가 있으면
+        상수 자료는 선택If!이고, AST적재자료If이다.
+        자료.키순서에서 각 키마다
+            만약 키.필드 == AST초안필드.branches이면
+                자료.값_branches에서 각 가지마다
+                    결과들에 경고몸통모형(문장들: 가지.값_body)를 추가한다.
+            그렇지 않고 키.필드 == AST초안필드.else_body이면
+                만약 자료.값_else_body가 있으면
+                    결과들에 경고몸통모형(문장들: 자료.값_else_body!)를 추가한다.
+        결과들을 경고몸통모형의 배열로 반환한다.
+    상수 선택PreemptDisableBlock은 AST적재꺼내기PreemptDisableBlock(노드)이고, AST적재자료PreemptDisableBlock?이다.
+    만약 선택PreemptDisableBlock가 있으면
+        상수 자료는 선택PreemptDisableBlock!이고, AST적재자료PreemptDisableBlock이다.
+        자료.키순서에서 각 키마다
+            만약 키.필드 == AST초안필드.body이면
+                결과들에 경고몸통모형(문장들: 자료.값_body)를 추가한다.
+        결과들을 경고몸통모형의 배열로 반환한다.
+    상수 선택Switch은 AST적재꺼내기Switch(노드)이고, AST적재자료Switch?이다.
+    만약 선택Switch가 있으면
+        상수 자료는 선택Switch!이고, AST적재자료Switch이다.
+        자료.키순서에서 각 키마다
+            만약 키.필드 == AST초안필드.branches이면
+                자료.값_branches에서 각 가지마다
+                    결과들에 경고몸통모형(문장들: 가지.값_body)를 추가한다.
+            그렇지 않고 키.필드 == AST초안필드.else_body이면
+                만약 자료.값_else_body가 있으면
+                    결과들에 경고몸통모형(문장들: 자료.값_else_body!)를 추가한다.
+        결과들을 경고몸통모형의 배열로 반환한다.
+    상수 선택TryBlock은 AST적재꺼내기TryBlock(노드)이고, AST적재자료TryBlock?이다.
+    만약 선택TryBlock가 있으면
+        상수 자료는 선택TryBlock!이고, AST적재자료TryBlock이다.
+        자료.키순서에서 각 키마다
+            만약 키.필드 == AST초안필드.body이면
+                결과들에 경고몸통모형(문장들: 자료.값_body)를 추가한다.
+            그렇지 않고 키.필드 == AST초안필드.failure_body이면
+                만약 자료.값_failure_body가 있으면
+                    결과들에 경고몸통모형(문장들: 자료.값_failure_body!)를 추가한다.
+            그렇지 않고 키.필드 == AST초안필드.finally_body이면
+                만약 자료.값_finally_body가 있으면
+                    결과들에 경고몸통모형(문장들: 자료.값_finally_body!)를 추가한다.
+        결과들을 경고몸통모형의 배열로 반환한다.
+    상수 선택UnsafeBlock은 AST적재꺼내기UnsafeBlock(노드)이고, AST적재자료UnsafeBlock?이다.
+    만약 선택UnsafeBlock가 있으면
+        상수 자료는 선택UnsafeBlock!이고, AST적재자료UnsafeBlock이다.
+        자료.키순서에서 각 키마다
+            만약 키.필드 == AST초안필드.body이면
+                결과들에 경고몸통모형(문장들: 자료.값_body)를 추가한다.
+        결과들을 경고몸통모형의 배열로 반환한다.
+    상수 선택While은 AST적재꺼내기While(노드)이고, AST적재자료While?이다.
+    만약 선택While가 있으면
+        상수 자료는 선택While!이고, AST적재자료While이다.
+        자료.키순서에서 각 키마다
+            만약 키.필드 == AST초안필드.body이면
+                결과들에 경고몸통모형(문장들: 자료.값_body)를 추가한다.
+        결과들을 경고몸통모형의 배열로 반환한다.
+    결과들을 경고몸통모형의 배열로 반환한다.

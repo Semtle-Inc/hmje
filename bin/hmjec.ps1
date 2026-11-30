@@ -10,6 +10,17 @@ function Fail([string]$Message) { throw $Message }
 function NativePath([string]$Value) {
     return [IO.Path]::GetFullPath($Value).Replace('\', '/')
 }
+# Windows PowerShell 5.1의 New-Item·Test-Path·Remove-Item은 260자(폴더는 248자)를 넘는 경로에서
+# "경로의 일부를 찾을 수 없습니다"로 실패하거나 거짓을 돌려준다(LongPathsEnabled 정책이 꺼진 기본값).
+# 깊은 체크아웃의 --cache-dir·출력·작업 폴더는 그 한도를 넘으므로 .NET에 \\?\ 확장 경로로 넘긴다.
+function ExtendedPath([string]$Value, [switch]$Always) {
+    $full = [IO.Path]::GetFullPath($Value).Replace('/', '\')
+    if ((!$Always -and $full.Length -lt 248) -or $full.StartsWith('\\?\') -or $full.StartsWith('\\.\')) { return $full }
+    if ($full.StartsWith('\\')) { return '\\?\UNC\' + $full.Substring(2) }
+    return '\\?\' + $full
+}
+function EnsureDirectory([string]$Value) { [void][IO.Directory]::CreateDirectory((ExtendedPath $Value)) }
+function FileExists([string]$Value) { return [IO.File]::Exists((ExtendedPath $Value)) }
 function RunNative([string]$Program, [string[]]$NativeArguments) {
     & $Program @NativeArguments
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -55,6 +66,7 @@ try {
         Write-Output '사용법: hmjec --project ROOT --artifact NAME --target windows-exe -o OUTPUT [--cache-dir DIR] [--jobs N]'
         Write-Output '       hmjec --target windows-exe|windows-llvm-ir|android-llvm-ir|android-exe|android-apk SOURCE -o OUTPUT [--target-arch aarch64|x86_64]'
         Write-Output '       hmjec --platform-libraries   (함께 설치된 플랫폼 라이브러리와 고정 커밋을 보여 줍니다. 프로젝트 빌드에는 --verbose를 줄 수 있습니다)'
+        Write-Output '       --sanitize=address: Windows에서 지원하지 않습니다'
         Write-Output '       -g 또는 --profile development: HMJE 원문 DWARF, O0 (Windows: lld 링크)'
         Write-Output '       hmjec --환경점검             (clang·MSVC·Windows SDK 설치 상태를 한국어로 알려 줍니다. --doctor도 같습니다)'
         exit 0
@@ -127,17 +139,21 @@ try {
     $targetArch = ''; $noCache = $false; $measure = $false; $dumpDeps = $false
     $buildProfile = ''
     $compilerToolBuild = $false
-    $defines = @(); $jobs = ''; $extra = @(); $cacheExplicit = $false
+    $defines = @(); $jobs = ''; $extra = @(); $cacheExplicit = $false; $cacheGc = $false
     $cacheOffFlag = [regex]::Unescape('--\uCE90\uC2DC\uB044\uAE30')
+    $cacheGcFlag = [regex]::Unescape('--\uCE90\uC2DC\uC815\uB9AC')
     $measureFlag = [regex]::Unescape('--\uACC4\uCE21')
     $verboseFlag = [regex]::Unescape('--\uC790\uC138\uD788')
     for ($i = 0; $i -lt $CommandArguments.Count; $i++) {
         $arg = $CommandArguments[$i]
         if ($arg -eq $cacheOffFlag) { $noCache = $true; continue }
+        if ($arg -eq $cacheGcFlag) { $cacheGc = $true; continue }
         if ($arg -eq $measureFlag) { $measure = $true; continue }
         if ($arg -eq $verboseFlag -or $arg -eq '--verbose' -or $arg -eq '-v') { $env:HMJE_PROJECT_VERBOSE = '1'; continue }
         switch ($arg) {
             '-g' { $buildProfile = 'development'; break }
+            { $_ -ceq '--sanitize=address' } { Fail '--sanitize=address는 Windows에서 지원하지 않습니다'; break }
+            { $_ -ceq '--sanitize' -or $_ -clike '--sanitize=*' } { Fail '--sanitize의 지원 값은 address입니다(--sanitize=address)'; break }
             '--profile' { $buildProfile = NeedValue $i $arg; if ($buildProfile -notin @('development', 'release')) { Fail '--profile에는 development 또는 release가 필요합니다' }; $i++; break }
             { $_ -in '--dependency-warnings', '--의존경고보기' } { $env:HMJE_DEPENDENCY_WARNINGS = '1'; break }
             '--diagnostics-format' { $format = NeedValue $i $arg; if ($format -ne 'json') { Fail '--diagnostics-format에는 json이 필요합니다' }; $env:HMJE_DIAGNOSTICS_FORMAT = $format; $i++; break }
@@ -164,6 +180,7 @@ try {
             '-j' { $jobs = NeedValue $i $arg; $i++; break }
             '--define' { $defines += (NeedValue $i $arg); $i++; break }
             '--no-cache' { $noCache = $true; break }
+            '--cache-gc' { $cacheGc = $true; break }
             '--trusted-compiler-build' { $compilerToolBuild = $true; break }
             '--dump-deps' { $dumpDeps = $true; break }
             '--llvm-ir' { $extra += @($arg, (NativePath (NeedValue $i $arg))); $i++; break }
@@ -177,6 +194,10 @@ try {
         }
     }
     if (!$target -or !$output) { Fail '--target과 -o가 필요합니다' }
+    # 개발 프로필은 모든 HMJE 함수에 프레임 포인터를 둔다(compiler/docs/debug-info.md).
+    # HMJE_FRAME_POINTERS를 직접 준 값(0 포함)이 이긴다. 출시 프로필은 바꾸지 않는다.
+    # 검사는 코드를 만들지 않으므로 켜지 않는다(사전 게시 요약의 의미 옵션이 프로필로 갈리지 않게).
+    if ($buildProfile -eq 'development' -and $env:HMJE_CHECK_ONLY -ne '1' -and -not (Test-Path Env:HMJE_FRAME_POINTERS)) { $env:HMJE_FRAME_POINTERS = '1' }
     if ($target -notin @('windows-exe', 'windows-llvm-ir', 'android-llvm-ir', 'android-exe', 'android-apk')) { Fail "Windows에서 지원하지 않는 타깃입니다: $target (hmjec --help)" }
     if ($targetArch -and $targetArch -notin @('aarch64', 'x86_64', 'arm64')) { Fail "지원하지 않는 아키텍처입니다: $targetArch (aarch64 또는 x86_64)" }
     if ($targetArch -eq 'arm64') { $targetArch = 'aarch64' }
@@ -220,14 +241,14 @@ try {
     }
     $output = NativePath $output
     $outputParent = Split-Path -Parent $output
-    New-Item -ItemType Directory -Force -Path $outputParent | Out-Null
-    New-Item -ItemType Directory -Force -Path $cache | Out-Null
+    EnsureDirectory $outputParent
+    EnsureDirectory $cache
     if ($cacheExplicit -or !$env:HMJE_PARSE_CACHE) { $env:HMJE_PARSE_CACHE = "$cache/parse" }
     $env:HMJE_CACHE_ROOT = "$cache/products"
     $env:HMJE_COMPILER_HOST_FILES = if ($compilerToolBuild) { '1' } else { '' }
-    New-Item -ItemType Directory -Force -Path $env:HMJE_PARSE_CACHE | Out-Null
-    New-Item -ItemType Directory -Force -Path $env:HMJE_CACHE_ROOT | Out-Null
-    if (!$noCache -and $env:HMJE_CACHE_GC -ne 'off' -and !$cacheExplicit) {
+    EnsureDirectory $env:HMJE_PARSE_CACHE
+    EnsureDirectory $env:HMJE_CACHE_ROOT
+    if (!$noCache -and $env:HMJE_CACHE_GC -ne 'off' -and (!$cacheExplicit -or $cacheGc)) {
         & (Join-Path $PSScriptRoot 'hmje-cache.ps1') $cache -Automatic
     }
     if ($projectMode) {
@@ -239,9 +260,9 @@ try {
             if (!(Test-Path -LiteralPath $compilerSupport -PathType Leaf)) { Fail '컴파일러 프로젝트에 호스트 지원 파일(host_support_windows.c)이 없습니다' }
             $env:HMJE_HOST_SUPPORT = $compilerSupport
         }
-        if (!(Test-Path -LiteralPath "$projectRoot/Project.hmjep" -PathType Leaf)) { Fail 'Project.hmjep 파일이 없습니다' }
+        if (!(FileExists "$projectRoot/Project.hmjep")) { Fail 'Project.hmjep 파일이 없습니다' }
         $scratch = NativePath (Join-Path $cache ("invocation.$PID.$([guid]::NewGuid().ToString('N'))"))
-        New-Item -ItemType Directory -Path $scratch | Out-Null
+        EnsureDirectory $scratch
         $env:HMJE_PROJECT_SCRATCH = $scratch
         $env:HMJE_PROJECT_SOURCE_ID = "$projectRoot|$artifact|$target|$targetArch"
         $env:HMJE_PROJECT_SOURCE_PATH = "$scratch/entry.hmje"
@@ -256,24 +277,25 @@ try {
             if ($buildProfile) { $call += @('--profile', $buildProfile) }
             $call += $extra
             RunNative $projectCoordinator $call
-            if (!$dumpDeps -and $env:HMJE_CHECK_ONLY -ne '1' -and !(Test-Path -LiteralPath $output -PathType Leaf)) { Fail "컴파일러가 성공했다고 했지만 출력 파일이 없습니다: $output" }
+            if (!$dumpDeps -and $env:HMJE_CHECK_ONLY -ne '1' -and !(FileExists $output)) { Fail "컴파일러가 성공했다고 했지만 출력 파일이 없습니다: $output" }
         } finally {
             if ($env:HMJE_KEEP_TEMP -eq '1') {
                 [Console]::Error.WriteLine("HMJE_KEEP_TEMP=1: $scratch")
             } else {
-                Remove-Item -LiteralPath $scratch -Recurse -Force -ErrorAction SilentlyContinue
+                # 짧은 작업 폴더 안에도 260자를 넘는 파일이 생기므로 지울 때는 늘 확장 경로로 걷는다.
+                try { [IO.Directory]::Delete((ExtendedPath $scratch -Always), $true) } catch { }
             }
         }
     } else {
         if (!$source) { Fail '소스 파일이 필요합니다' }
         $source = NativePath $source
-        if (!(Test-Path -LiteralPath $source -PathType Leaf)) { Fail "소스 파일이 없습니다: $source" }
+        if (!(FileExists $source)) { Fail "소스 파일이 없습니다: $source" }
         $env:HMJE_BUILD_HOST_ARCH = $targetArch
         $kind = if ($target -eq 'windows-exe') { 'windows-exe' } elseif ($target -eq 'android-llvm-ir') { 'android-llvm' } elseif ($android) { $target } else { 'llvm' }
         $base = "$root/compiler/Sources/" + [regex]::Unescape('\uC900\uBE44') + '/' + [regex]::Unescape('\uAE30\uBCF8\uB3D9\uC801\uBC30\uC5F4') + '.hmje'
         $hostSupport = if ($env:HMJE_HOST_SUPPORT) { $env:HMJE_HOST_SUPPORT } else { "$root/compiler/runtime/host_app_windows.c" }
         foreach ($required in @($frontend, $backend, $product, $base, $hostSupport)) {
-            if (!(Test-Path -LiteralPath $required -PathType Leaf)) { Fail "설치된 컴파일러 파일이 없습니다: $required (툴체인을 다시 설치하세요)" }
+            if (!(FileExists $required)) { Fail "설치된 컴파일러 파일이 없습니다: $required (툴체인을 다시 설치하세요)" }
         }
         $call = @($frontend, $backend, $source, $libraryRoot, $platform, $base,
                   $env:HMJE_CACHE_ROOT, $output, $triple, $kind, $root, $hostSupport,
@@ -286,7 +308,7 @@ try {
         if ($buildProfile) { $call += @('--profile', $buildProfile) }
         $call += $extra
         RunNative $product $call
-        if (!$dumpDeps -and $env:HMJE_CHECK_ONLY -ne '1' -and !(Test-Path -LiteralPath $output -PathType Leaf)) { Fail "컴파일러가 성공했다고 했지만 출력 파일이 없습니다: $output" }
+        if (!$dumpDeps -and $env:HMJE_CHECK_ONLY -ne '1' -and !(FileExists $output)) { Fail "컴파일러가 성공했다고 했지만 출력 파일이 없습니다: $output" }
     }
 } catch {
     [Console]::Error.WriteLine("hmjec: 오류: $($_.Exception.Message)")

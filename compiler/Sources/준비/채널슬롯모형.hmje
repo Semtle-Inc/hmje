@@ -1,0 +1,347 @@
+# 생성물: tools/loaded-ast/generate_channel.py.
+기반을 가져온다.
+컴파일러파서모형을 가져온다.
+
+함수 준비채널이름식모형은 (이름: 문자열)를 받아
+    AST적재만들기NameExpr(AST적재자료NameExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.compiler_generated)], 값_name: 이름, 값_compiler_generated: 참, 값_module_qualifier: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_move_global: 없음))를 AST적재노드로 반환한다.
+
+함수 준비채널호출식모형은 (이름: 문자열, 인자들: AST적재노드의 배열)를 받아
+    AST적재만들기CallExpr(AST적재자료CallExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args), AST초안키(AST초안필드.compiler_generated)], 값_name: 이름, 값_args: 표면모형위치인자들(인자들), 값_compiler_generated: 참, 값_natural: 없음, 값_subject_value: 없음, 값_deprecated: 없음, 값_module_qualifier: 없음, 값_method_call: 없음, 값_wait_statement: 없음, 값_named_args: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_class_construct: 없음, 값_callee: 없음, 값_compiler_discarded_result: 없음))를 AST적재노드로 반환한다.
+
+함수 준비채널대기식모형은 (호출: AST적재노드)를 받아
+    AST적재만들기AwaitExpr(AST적재자료AwaitExpr(키순서: [AST초안키(AST초안필드.call)], 값_call: 호출, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 준비채널본문식모형은 (식: AST적재노드)를 받아
+    AST적재만들기ExprStmt(AST적재자료ExprStmt(키순서: [AST초안키(AST초안필드.expr)], 값_expr: 식, 값_deprecated_bare_call: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 준비채널정의모형은 (이름: 문자열, 타입: 문자열, 식: AST적재노드)를 받아
+    AST적재만들기Define(AST적재자료Define(키순서: [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.retain_borrowed_owner), AST초안키(AST초안필드.compiler_generated)], 값_mutable: 거짓, 값_name: 이름, 값_type_name: 타입, 값_expr: 식, 값_retain_borrowed_owner: 거짓, 값_compiler_generated: 참, 값_storage_phrase: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_storage_move: 없음, 값_compiler_storage_projection: 없음))를 AST적재노드로 반환한다.
+
+함수 준비채널크기식모형은 (크기: 자연수)를 받아
+    AST적재만들기IntLiteral(AST적재자료IntLiteral(키순서: [AST초안키(AST초안필드.value)], 값_value: AST적재정수원문(값_raw: 문자열로만들기(크기)), 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 준비채널변환식모형은 (식: AST적재노드)를 받아
+    AST적재만들기CastExpr(AST적재자료CastExpr(키순서: [AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.compiler_generated)], 값_type_name: "자연수64", 값_expr: 식, 값_compiler_generated: 참, 값_source_cast_line: 없음, 값_source_cast_column: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))를 AST적재노드로 반환한다.
+
+함수 준비채널끝점식모형은 (이름: 문자열, 제어블록: AST적재노드)를 받아
+    AST적재만들기StructInitExpr(AST적재자료StructInitExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.fields), AST초안키(AST초안필드.unsafe), AST초안키(AST초안필드.base), AST초안키(AST초안필드.compiler_generated)], 값_name: 이름, 값_fields: 준비채널제어블록지도모형(제어블록), 값_unsafe: 거짓, 값_base: 없음, 값_compiler_generated: 참, 값_module_qualifier: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))를 AST적재노드로 반환한다.
+
+함수 준비채널제어블록지도모형은 (노드: AST적재노드)를 받아
+    상수 선택은 노드이고, AST적재노드?이다.
+    AST적재노드지도(순서: ["제어블록"], 값들: [선택])를 AST적재노드지도로 반환한다.
+
+함수 준비채널머리모형은 (노드: AST적재노드)를 받아
+    상수 머리종류는 AST검사노드종류(노드)이고, AST적재종류이다.
+    만약 머리종류 == AST적재종류.BlockModifierDef이면
+        상수 선택BlockModifierDef는 AST적재꺼내기BlockModifierDef(노드)이고, AST적재자료BlockModifierDef?이다.
+        만약 선택BlockModifierDef가 있으면
+            변수 자료는 선택BlockModifierDef!이고, AST적재자료BlockModifierDef이다.
+            자료.값_body는 []이다.
+            AST적재만들기BlockModifierDef(자료)를 AST적재노드로 반환한다.
+    만약 머리종류 == AST적재종류.ConcurrentBlock이면
+        상수 선택ConcurrentBlock는 AST적재꺼내기ConcurrentBlock(노드)이고, AST적재자료ConcurrentBlock?이다.
+        만약 선택ConcurrentBlock가 있으면
+            변수 자료는 선택ConcurrentBlock!이고, AST적재자료ConcurrentBlock이다.
+            자료.값_body는 []이다.
+            AST적재만들기ConcurrentBlock(자료)를 AST적재노드로 반환한다.
+    만약 머리종류 == AST적재종류.DeadlineBlock이면
+        상수 선택DeadlineBlock는 AST적재꺼내기DeadlineBlock(노드)이고, AST적재자료DeadlineBlock?이다.
+        만약 선택DeadlineBlock가 있으면
+            변수 자료는 선택DeadlineBlock!이고, AST적재자료DeadlineBlock이다.
+            자료.값_body는 []이다.
+            AST적재만들기DeadlineBlock(자료)를 AST적재노드로 반환한다.
+    만약 머리종류 == AST적재종류.ForEach이면
+        상수 선택ForEach는 AST적재꺼내기ForEach(노드)이고, AST적재자료ForEach?이다.
+        만약 선택ForEach가 있으면
+            변수 자료는 선택ForEach!이고, AST적재자료ForEach이다.
+            자료.값_body는 []이다.
+            AST적재만들기ForEach(자료)를 AST적재노드로 반환한다.
+    만약 머리종류 == AST적재종류.FunctionDef이면
+        상수 선택FunctionDef는 AST적재꺼내기FunctionDef(노드)이고, AST적재자료FunctionDef?이다.
+        만약 선택FunctionDef가 있으면
+            변수 자료는 선택FunctionDef!이고, AST적재자료FunctionDef이다.
+            자료.값_body는 []이다.
+            AST적재만들기FunctionDef(자료)를 AST적재노드로 반환한다.
+    만약 머리종류 == AST적재종류.FunctionValueDefine이면
+        상수 선택FunctionValueDefine는 AST적재꺼내기FunctionValueDefine(노드)이고, AST적재자료FunctionValueDefine?이다.
+        만약 선택FunctionValueDefine가 있으면
+            변수 자료는 선택FunctionValueDefine!이고, AST적재자료FunctionValueDefine이다.
+            자료.값_body는 []이다.
+            AST적재만들기FunctionValueDefine(자료)를 AST적재노드로 반환한다.
+    만약 머리종류 == AST적재종류.If이면
+        상수 선택If는 AST적재꺼내기If(노드)이고, AST적재자료If?이다.
+        만약 선택If가 있으면
+            변수 자료는 선택If!이고, AST적재자료If이다.
+            변수 가지들은 []이고, AST적재분기의 배열이다.
+            자료.값_branches에서 각 가지마다
+                가지들에 AST적재분기(값_condition: 가지.값_condition, 값_body: [])를 추가한다.
+            자료.값_branches는 가지들이다.
+            자료.값_else_body는 없음이다.
+            AST적재만들기If(자료)를 AST적재노드로 반환한다.
+    만약 머리종류 == AST적재종류.PreemptDisableBlock이면
+        상수 선택PreemptDisableBlock는 AST적재꺼내기PreemptDisableBlock(노드)이고, AST적재자료PreemptDisableBlock?이다.
+        만약 선택PreemptDisableBlock가 있으면
+            변수 자료는 선택PreemptDisableBlock!이고, AST적재자료PreemptDisableBlock이다.
+            자료.값_body는 []이다.
+            AST적재만들기PreemptDisableBlock(자료)를 AST적재노드로 반환한다.
+    만약 머리종류 == AST적재종류.Switch이면
+        상수 선택Switch는 AST적재꺼내기Switch(노드)이고, AST적재자료Switch?이다.
+        만약 선택Switch가 있으면
+            변수 자료는 선택Switch!이고, AST적재자료Switch이다.
+            변수 가지들은 []이고, AST적재분기의 배열이다.
+            자료.값_branches에서 각 가지마다
+                가지들에 AST적재분기(값_condition: 가지.값_condition, 값_body: [])를 추가한다.
+            자료.값_branches는 가지들이다.
+            자료.값_else_body는 없음이다.
+            AST적재만들기Switch(자료)를 AST적재노드로 반환한다.
+    만약 머리종류 == AST적재종류.TryBlock이면
+        상수 선택TryBlock는 AST적재꺼내기TryBlock(노드)이고, AST적재자료TryBlock?이다.
+        만약 선택TryBlock가 있으면
+            변수 자료는 선택TryBlock!이고, AST적재자료TryBlock이다.
+            자료.값_body는 []이다.
+            자료.값_failure_body는 없음이다.
+            자료.값_finally_body는 없음이다.
+            AST적재만들기TryBlock(자료)를 AST적재노드로 반환한다.
+    만약 머리종류 == AST적재종류.UnsafeBlock이면
+        상수 선택UnsafeBlock는 AST적재꺼내기UnsafeBlock(노드)이고, AST적재자료UnsafeBlock?이다.
+        만약 선택UnsafeBlock가 있으면
+            변수 자료는 선택UnsafeBlock!이고, AST적재자료UnsafeBlock이다.
+            자료.값_body는 []이다.
+            AST적재만들기UnsafeBlock(자료)를 AST적재노드로 반환한다.
+    만약 머리종류 == AST적재종류.While이면
+        상수 선택While는 AST적재꺼내기While(노드)이고, AST적재자료While?이다.
+        만약 선택While가 있으면
+            변수 자료는 선택While!이고, AST적재자료While이다.
+            자료.값_body는 []이다.
+            AST적재만들기While(자료)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 준비채널제어모형은 (노드: AST적재노드, 줄: 자연수, 문맥: 준비채널문맥, 입력타입들: 문자열의 배열, 입력줄들: 자연수의 배열, 입력기록들: 문자열의 배열)를 받아
+    상수 머리종류는 AST검사노드종류(노드)이고, AST적재종류이다.
+    만약 머리종류 == AST적재종류.If이면
+        상수 선택If는 AST적재꺼내기If(노드)이고, AST적재자료If?이다.
+        만약 선택If가 있으면
+            변수 자료는 선택If!이고, AST적재자료If이다.
+            변수 타입들은 입력타입들이고, 문자열의 배열이다.
+            변수 줄들은 입력줄들이고, 자연수의 배열이다.
+            변수 기록들은 입력기록들이고, 문자열의 배열이다.
+            변수 가지들은 []이고, AST적재분기의 배열이다.
+            자료.값_branches에서 각 가지마다
+                상수 결과는 준비채널블록낮추기모형(가지.값_body, 문맥, 타입들, 줄들, 기록들)이고, 준비채널블록모형결과이다.
+                만약 결과.성공 == 거짓이면
+                    결과를 준비채널블록모형결과?로 반환한다.
+                타입들은 결과.사용타입들이다.
+                줄들은 결과.사용줄들이다.
+                기록들은 결과.스레드기록들이다.
+                가지들에 AST적재분기(값_condition: 준비채널표현식낮추기모형(가지.값_condition, 문맥), 값_body: 결과.문장들)를 추가한다.
+            자료.값_branches는 가지들이다.
+            만약 자료.값_else_body이 있으면
+                상수 결과는 준비채널블록낮추기모형(자료.값_else_body!, 문맥, 타입들, 줄들, 기록들)이고, 준비채널블록모형결과이다.
+                만약 결과.성공 == 거짓이면
+                    결과를 준비채널블록모형결과?로 반환한다.
+                타입들은 결과.사용타입들이다.
+                줄들은 결과.사용줄들이다.
+                기록들은 결과.스레드기록들이다.
+                자료.값_else_body는 결과.문장들이다.
+            준비채널블록모형결과(성공: 참, 문장들: [표면모형줄(줄, AST적재만들기If(자료))], 사용타입들: 타입들, 사용줄들: 줄들, 스레드기록들: 기록들, 오류: "")를 준비채널블록모형결과?로 반환한다.
+    만약 머리종류 == AST적재종류.Switch이면
+        상수 선택Switch는 AST적재꺼내기Switch(노드)이고, AST적재자료Switch?이다.
+        만약 선택Switch가 있으면
+            변수 자료는 선택Switch!이고, AST적재자료Switch이다.
+            변수 타입들은 입력타입들이고, 문자열의 배열이다.
+            변수 줄들은 입력줄들이고, 자연수의 배열이다.
+            변수 기록들은 입력기록들이고, 문자열의 배열이다.
+            변수 가지들은 []이고, AST적재분기의 배열이다.
+            자료.값_branches에서 각 가지마다
+                상수 결과는 준비채널블록낮추기모형(가지.값_body, 문맥, 타입들, 줄들, 기록들)이고, 준비채널블록모형결과이다.
+                만약 결과.성공 == 거짓이면
+                    결과를 준비채널블록모형결과?로 반환한다.
+                타입들은 결과.사용타입들이다.
+                줄들은 결과.사용줄들이다.
+                기록들은 결과.스레드기록들이다.
+                가지들에 AST적재분기(값_condition: 준비채널표현식낮추기모형(가지.값_condition, 문맥), 값_body: 결과.문장들)를 추가한다.
+            자료.값_branches는 가지들이다.
+            만약 자료.값_else_body이 있으면
+                상수 결과는 준비채널블록낮추기모형(자료.값_else_body!, 문맥, 타입들, 줄들, 기록들)이고, 준비채널블록모형결과이다.
+                만약 결과.성공 == 거짓이면
+                    결과를 준비채널블록모형결과?로 반환한다.
+                타입들은 결과.사용타입들이다.
+                줄들은 결과.사용줄들이다.
+                기록들은 결과.스레드기록들이다.
+                자료.값_else_body는 결과.문장들이다.
+            준비채널블록모형결과(성공: 참, 문장들: [표면모형줄(줄, AST적재만들기Switch(자료))], 사용타입들: 타입들, 사용줄들: 줄들, 스레드기록들: 기록들, 오류: "")를 준비채널블록모형결과?로 반환한다.
+    만약 머리종류 == AST적재종류.While이면
+        상수 선택While는 AST적재꺼내기While(노드)이고, AST적재자료While?이다.
+        만약 선택While가 있으면
+            변수 자료는 선택While!이고, AST적재자료While이다.
+            변수 타입들은 입력타입들이고, 문자열의 배열이다.
+            변수 줄들은 입력줄들이고, 자연수의 배열이다.
+            변수 기록들은 입력기록들이고, 문자열의 배열이다.
+            상수 결과는 준비채널블록낮추기모형(자료.값_body, 문맥, 타입들, 줄들, 기록들)이고, 준비채널블록모형결과이다.
+            만약 결과.성공 == 거짓이면
+                결과를 준비채널블록모형결과?로 반환한다.
+            타입들은 결과.사용타입들이다.
+            줄들은 결과.사용줄들이다.
+            기록들은 결과.스레드기록들이다.
+            자료.키순서는 AST키보장(자료.키순서, AST초안필드.body)이다.
+            자료.값_body는 결과.문장들이다.
+            자료.값_condition는 준비채널표현식낮추기모형(자료.값_condition, 문맥)이다.
+            준비채널블록모형결과(성공: 참, 문장들: [표면모형줄(줄, AST적재만들기While(자료))], 사용타입들: 타입들, 사용줄들: 줄들, 스레드기록들: 기록들, 오류: "")를 준비채널블록모형결과?로 반환한다.
+    만약 머리종류 == AST적재종류.ForEach이면
+        상수 선택ForEach는 AST적재꺼내기ForEach(노드)이고, AST적재자료ForEach?이다.
+        만약 선택ForEach가 있으면
+            변수 자료는 선택ForEach!이고, AST적재자료ForEach이다.
+            변수 타입들은 입력타입들이고, 문자열의 배열이다.
+            변수 줄들은 입력줄들이고, 자연수의 배열이다.
+            변수 기록들은 입력기록들이고, 문자열의 배열이다.
+            상수 결과는 준비채널블록낮추기모형(자료.값_body, 문맥, 타입들, 줄들, 기록들)이고, 준비채널블록모형결과이다.
+            만약 결과.성공 == 거짓이면
+                결과를 준비채널블록모형결과?로 반환한다.
+            타입들은 결과.사용타입들이다.
+            줄들은 결과.사용줄들이다.
+            기록들은 결과.스레드기록들이다.
+            자료.키순서는 AST키보장(자료.키순서, AST초안필드.body)이다.
+            자료.값_body는 결과.문장들이다.
+            자료.값_array는 준비채널표현식낮추기모형(자료.값_array, 문맥)이다.
+            준비채널블록모형결과(성공: 참, 문장들: [표면모형줄(줄, AST적재만들기ForEach(자료))], 사용타입들: 타입들, 사용줄들: 줄들, 스레드기록들: 기록들, 오류: "")를 준비채널블록모형결과?로 반환한다.
+    만약 머리종류 == AST적재종류.UnsafeBlock이면
+        상수 선택UnsafeBlock는 AST적재꺼내기UnsafeBlock(노드)이고, AST적재자료UnsafeBlock?이다.
+        만약 선택UnsafeBlock가 있으면
+            변수 자료는 선택UnsafeBlock!이고, AST적재자료UnsafeBlock이다.
+            변수 타입들은 입력타입들이고, 문자열의 배열이다.
+            변수 줄들은 입력줄들이고, 자연수의 배열이다.
+            변수 기록들은 입력기록들이고, 문자열의 배열이다.
+            상수 결과는 준비채널블록낮추기모형(자료.값_body, 문맥, 타입들, 줄들, 기록들)이고, 준비채널블록모형결과이다.
+            만약 결과.성공 == 거짓이면
+                결과를 준비채널블록모형결과?로 반환한다.
+            타입들은 결과.사용타입들이다.
+            줄들은 결과.사용줄들이다.
+            기록들은 결과.스레드기록들이다.
+            자료.키순서는 AST키보장(자료.키순서, AST초안필드.body)이다.
+            자료.값_body는 결과.문장들이다.
+            준비채널블록모형결과(성공: 참, 문장들: [표면모형줄(줄, AST적재만들기UnsafeBlock(자료))], 사용타입들: 타입들, 사용줄들: 줄들, 스레드기록들: 기록들, 오류: "")를 준비채널블록모형결과?로 반환한다.
+    만약 머리종류 == AST적재종류.PreemptDisableBlock이면
+        상수 선택PreemptDisableBlock는 AST적재꺼내기PreemptDisableBlock(노드)이고, AST적재자료PreemptDisableBlock?이다.
+        만약 선택PreemptDisableBlock가 있으면
+            변수 자료는 선택PreemptDisableBlock!이고, AST적재자료PreemptDisableBlock이다.
+            변수 타입들은 입력타입들이고, 문자열의 배열이다.
+            변수 줄들은 입력줄들이고, 자연수의 배열이다.
+            변수 기록들은 입력기록들이고, 문자열의 배열이다.
+            상수 결과는 준비채널블록낮추기모형(자료.값_body, 문맥, 타입들, 줄들, 기록들)이고, 준비채널블록모형결과이다.
+            만약 결과.성공 == 거짓이면
+                결과를 준비채널블록모형결과?로 반환한다.
+            타입들은 결과.사용타입들이다.
+            줄들은 결과.사용줄들이다.
+            기록들은 결과.스레드기록들이다.
+            자료.키순서는 AST키보장(자료.키순서, AST초안필드.body)이다.
+            자료.값_body는 결과.문장들이다.
+            준비채널블록모형결과(성공: 참, 문장들: [표면모형줄(줄, AST적재만들기PreemptDisableBlock(자료))], 사용타입들: 타입들, 사용줄들: 줄들, 스레드기록들: 기록들, 오류: "")를 준비채널블록모형결과?로 반환한다.
+    만약 머리종류 == AST적재종류.ConcurrentBlock이면
+        상수 선택ConcurrentBlock는 AST적재꺼내기ConcurrentBlock(노드)이고, AST적재자료ConcurrentBlock?이다.
+        만약 선택ConcurrentBlock가 있으면
+            변수 자료는 선택ConcurrentBlock!이고, AST적재자료ConcurrentBlock이다.
+            변수 타입들은 입력타입들이고, 문자열의 배열이다.
+            변수 줄들은 입력줄들이고, 자연수의 배열이다.
+            변수 기록들은 입력기록들이고, 문자열의 배열이다.
+            상수 결과는 준비채널블록낮추기모형(자료.값_body, 문맥, 타입들, 줄들, 기록들)이고, 준비채널블록모형결과이다.
+            만약 결과.성공 == 거짓이면
+                결과를 준비채널블록모형결과?로 반환한다.
+            타입들은 결과.사용타입들이다.
+            줄들은 결과.사용줄들이다.
+            기록들은 결과.스레드기록들이다.
+            자료.키순서는 AST키보장(자료.키순서, AST초안필드.body)이다.
+            자료.값_body는 결과.문장들이다.
+            준비채널블록모형결과(성공: 참, 문장들: [표면모형줄(줄, AST적재만들기ConcurrentBlock(자료))], 사용타입들: 타입들, 사용줄들: 줄들, 스레드기록들: 기록들, 오류: "")를 준비채널블록모형결과?로 반환한다.
+    만약 머리종류 == AST적재종류.DeadlineBlock이면
+        상수 선택DeadlineBlock는 AST적재꺼내기DeadlineBlock(노드)이고, AST적재자료DeadlineBlock?이다.
+        만약 선택DeadlineBlock가 있으면
+            변수 자료는 선택DeadlineBlock!이고, AST적재자료DeadlineBlock이다.
+            변수 타입들은 입력타입들이고, 문자열의 배열이다.
+            변수 줄들은 입력줄들이고, 자연수의 배열이다.
+            변수 기록들은 입력기록들이고, 문자열의 배열이다.
+            상수 결과는 준비채널블록낮추기모형(자료.값_body, 문맥, 타입들, 줄들, 기록들)이고, 준비채널블록모형결과이다.
+            만약 결과.성공 == 거짓이면
+                결과를 준비채널블록모형결과?로 반환한다.
+            타입들은 결과.사용타입들이다.
+            줄들은 결과.사용줄들이다.
+            기록들은 결과.스레드기록들이다.
+            자료.키순서는 AST키보장(자료.키순서, AST초안필드.body)이다.
+            자료.값_body는 결과.문장들이다.
+            준비채널블록모형결과(성공: 참, 문장들: [표면모형줄(줄, AST적재만들기DeadlineBlock(자료))], 사용타입들: 타입들, 사용줄들: 줄들, 스레드기록들: 기록들, 오류: "")를 준비채널블록모형결과?로 반환한다.
+    만약 머리종류 == AST적재종류.TryBlock이면
+        상수 선택TryBlock는 AST적재꺼내기TryBlock(노드)이고, AST적재자료TryBlock?이다.
+        만약 선택TryBlock가 있으면
+            변수 자료는 선택TryBlock!이고, AST적재자료TryBlock이다.
+            변수 타입들은 입력타입들이고, 문자열의 배열이다.
+            변수 줄들은 입력줄들이고, 자연수의 배열이다.
+            변수 기록들은 입력기록들이고, 문자열의 배열이다.
+            상수 결과는 준비채널블록낮추기모형(자료.값_body, 문맥, 타입들, 줄들, 기록들)이고, 준비채널블록모형결과이다.
+            만약 결과.성공 == 거짓이면
+                결과를 준비채널블록모형결과?로 반환한다.
+            타입들은 결과.사용타입들이다.
+            줄들은 결과.사용줄들이다.
+            기록들은 결과.스레드기록들이다.
+            자료.키순서는 AST키보장(자료.키순서, AST초안필드.body)이다.
+            자료.값_body는 결과.문장들이다.
+            만약 자료.값_failure_body이 있으면
+                상수 결과는 준비채널블록낮추기모형(자료.값_failure_body!, 문맥, 타입들, 줄들, 기록들)이고, 준비채널블록모형결과이다.
+                만약 결과.성공 == 거짓이면
+                    결과를 준비채널블록모형결과?로 반환한다.
+                타입들은 결과.사용타입들이다.
+                줄들은 결과.사용줄들이다.
+                기록들은 결과.스레드기록들이다.
+                자료.값_failure_body는 결과.문장들이다.
+            만약 자료.값_finally_body이 있으면
+                상수 결과는 준비채널블록낮추기모형(자료.값_finally_body!, 문맥, 타입들, 줄들, 기록들)이고, 준비채널블록모형결과이다.
+                만약 결과.성공 == 거짓이면
+                    결과를 준비채널블록모형결과?로 반환한다.
+                타입들은 결과.사용타입들이다.
+                줄들은 결과.사용줄들이다.
+                기록들은 결과.스레드기록들이다.
+                자료.값_finally_body는 결과.문장들이다.
+            준비채널블록모형결과(성공: 참, 문장들: [표면모형줄(줄, AST적재만들기TryBlock(자료))], 사용타입들: 타입들, 사용줄들: 줄들, 스레드기록들: 기록들, 오류: "")를 준비채널블록모형결과?로 반환한다.
+    없음을 준비채널블록모형결과?로 반환한다.
+
+함수 준비채널송신식낮추기모형은 (노드: AST적재노드, 문맥: 준비채널문맥)를 받아
+    상수 머리종류는 AST검사노드종류(노드)이고, AST적재종류이다.
+    만약 머리종류 == AST적재종류.ChannelTrySendExpr이면
+        상수 선택ChannelTrySendExpr는 AST적재꺼내기ChannelTrySendExpr(노드)이고, AST적재자료ChannelTrySendExpr?이다.
+        만약 선택ChannelTrySendExpr가 있으면
+            상수 자료는 선택ChannelTrySendExpr!이고, AST적재자료ChannelTrySendExpr이다.
+            상수 끝점은 준비채널문맥찾기(문맥, 적재노드이름(자료.값_sender))이고, 준비채널타입이다.
+            만약 끝점.인식함 그리고 끝점.역할 == "sender"이면
+                상수 값식은 준비채널표현식낮추기모형(자료.값_value, 문맥)이고, AST적재노드이다.
+                상수 송신식은 준비채널표현식낮추기모형(자료.값_sender, 문맥)이고, AST적재노드이다.
+                상수 호출은 준비채널호출식모형(준비채널이름(끝점.원소, "try_send"), [송신식, 값식])이고, AST적재노드이다.
+                호출을 AST적재노드?로 반환한다.
+    만약 머리종류 == AST적재종류.ChannelAsyncSendExpr이면
+        상수 선택ChannelAsyncSendExpr는 AST적재꺼내기ChannelAsyncSendExpr(노드)이고, AST적재자료ChannelAsyncSendExpr?이다.
+        만약 선택ChannelAsyncSendExpr가 있으면
+            상수 자료는 선택ChannelAsyncSendExpr!이고, AST적재자료ChannelAsyncSendExpr이다.
+            상수 끝점은 준비채널문맥찾기(문맥, 적재노드이름(자료.값_sender))이고, 준비채널타입이다.
+            만약 끝점.인식함 그리고 끝점.역할 == "sender"이면
+                상수 값식은 준비채널표현식낮추기모형(자료.값_value, 문맥)이고, AST적재노드이다.
+                상수 송신식은 준비채널표현식낮추기모형(자료.값_sender, 문맥)이고, AST적재노드이다.
+                상수 호출은 준비채널호출식모형(준비채널이름(끝점.원소, "async_send"), [송신식, 값식])이고, AST적재노드이다.
+                준비채널대기식모형(호출)을 AST적재노드?로 반환한다.
+    없음을 AST적재노드?로 반환한다.
+
+함수 준비채널수신식낮추기모형은 (노드: AST적재노드, 문맥: 준비채널문맥)를 받아
+    상수 머리종류는 AST검사노드종류(노드)이고, AST적재종류이다.
+    만약 머리종류 == AST적재종류.ChannelReceiveExpr이면
+        상수 선택ChannelReceiveExpr는 AST적재꺼내기ChannelReceiveExpr(노드)이고, AST적재자료ChannelReceiveExpr?이다.
+        만약 선택ChannelReceiveExpr가 있으면
+            상수 자료는 선택ChannelReceiveExpr!이고, AST적재자료ChannelReceiveExpr이다.
+            상수 끝점은 준비채널문맥찾기(문맥, 적재노드이름(자료.값_receiver))이고, 준비채널타입이다.
+            만약 끝점.인식함 그리고 끝점.역할 == "receiver"이면
+                상수 호출은 준비채널호출식모형(준비채널이름(끝점.원소, "receive"), [준비채널표현식낮추기모형(자료.값_receiver, 문맥)])이고, AST적재노드이다.
+                호출을 AST적재노드?로 반환한다.
+    만약 머리종류 == AST적재종류.ChannelAsyncReceiveExpr이면
+        상수 선택ChannelAsyncReceiveExpr는 AST적재꺼내기ChannelAsyncReceiveExpr(노드)이고, AST적재자료ChannelAsyncReceiveExpr?이다.
+        만약 선택ChannelAsyncReceiveExpr가 있으면
+            상수 자료는 선택ChannelAsyncReceiveExpr!이고, AST적재자료ChannelAsyncReceiveExpr이다.
+            상수 끝점은 준비채널문맥찾기(문맥, 적재노드이름(자료.값_receiver))이고, 준비채널타입이다.
+            만약 끝점.인식함 그리고 끝점.역할 == "receiver"이면
+                상수 호출은 준비채널호출식모형(준비채널이름(끝점.원소, "async_receive"), [준비채널표현식낮추기모형(자료.값_receiver, 문맥)])이고, AST적재노드이다.
+                준비채널대기식모형(호출)을 AST적재노드?로 반환한다.
+    없음을 AST적재노드?로 반환한다.

@@ -41,6 +41,7 @@
 #include <shellapi.h>
 #include <imm.h>
 #include <d3d11.h>
+#include <dxgi1_3.h>
 #include <dwmapi.h>
 #include <wincodec.h>
 #include <math.h>
@@ -102,17 +103,22 @@ typedef struct hmje_windows_window {
     u64 id;
     u64 kind;
     HWND hwnd;
+    HCURSOR pointer_shape;
     struct AxWin *ax;
     BOOL ready, closed, resize_pending, closing, shown, primary, had_saved_frame, key_active;
+    BOOL center_unsaved;
+    u64 min_width, min_height;
     u64 acked_width, acked_height;
     u64 width, height, pitch;
     u64 scale_fixed; /* v4: 16.16 pixels per logical point */
     u64 scale; /* 정수 표면 배율(픽셀/포인트) — 모니터 DPI에서 반올림, 최소 1 */
     unsigned char *backbuffer; /* canonical 0x00RRGGBB, LE u32/px, malloc */
     IDXGISwapChain *swapchain;
+    HANDLE frame_latency;
+    BOOL frame_ready;
     ID3D11Texture2D *backbuffer_tex;   /* 스왑체인 소유, DEFAULT usage */
     ID3D11Texture2D *staging_tex;      /* CPU 쓰기용, STAGING usage */
-    BOOL has_presented_frame, repaint_pending;
+    BOOL has_presented_frame, repaint_pending, present_pending;
     hmje_pointer_ring pointer_samples;
     hmje_legacy_input_ring legacy_input;
     WCHAR pending_high_surrogate;
@@ -153,6 +159,7 @@ static u64 g_next_window_id = 1;
 #define g_staging_tex (HMJE_WIN->staging_tex)
 #define g_has_presented_frame (HMJE_WIN->has_presented_frame)
 #define g_repaint_pending (HMJE_WIN->repaint_pending)
+#define g_present_pending (HMJE_WIN->present_pending)
 #define g_pointer_samples (HMJE_WIN->pointer_samples)
 #define g_legacy_input (HMJE_WIN->legacy_input)
 #define g_pending_high_surrogate (HMJE_WIN->pending_high_surrogate)
@@ -1186,12 +1193,24 @@ static LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 }
 
 static LRESULT window_proc_routed(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
+    if (msg == WM_SETCURSOR && LOWORD(lparam) == HTCLIENT && HMJE_WIN->pointer_shape &&
+        GetForegroundWindow() == hwnd) {
+        SetCursor(HMJE_WIN->pointer_shape);
+        return TRUE;
+    }
     switch (msg) {
+    case WM_SYSCOMMAND:
+        /* Alt/F10 must not park a menu-less UI in DefWindowProc's modal menu
+         * loop. It stops the HMJE input consumer until a click/Escape dismisses
+         * it, although Windows can still deliver cursor and close messages.
+         * Keep the system menu (Alt+Space), Alt+F4 and real menus unchanged. */
+        if ((wparam & 0xfff0) == SC_KEYMENU && lparam != VK_SPACE && GetMenu(hwnd) == NULL) return 0;
+        return DefWindowProcW(hwnd, msg, wparam, lparam);
     case WM_GETOBJECT:
         if ((LONG)lparam == UiaRootObjectId) return ax_get_object(hwnd, wparam, lparam);
         return DefWindowProcW(hwnd, msg, wparam, lparam);
     case WM_GETMINMAXINFO: {
-        RECT minimum = {0, 0, hmje_dpi_pixel(MIN_CLIENT_WIDTH), hmje_dpi_pixel(MIN_CLIENT_HEIGHT)};
+        RECT minimum = {0, 0, hmje_dpi_pixel((LONG)(HMJE_WIN->min_width ?: MIN_CLIENT_WIDTH)), hmje_dpi_pixel((LONG)(HMJE_WIN->min_height ?: MIN_CLIENT_HEIGHT))};
         hmje_adjust_rect_for_dpi(&minimum, WS_OVERLAPPEDWINDOW, 0, hmje_window_dpi(hwnd));
         MINMAXINFO *limits = (MINMAXINFO *)lparam;
         limits->ptMinTrackSize.x = minimum.right - minimum.left;
@@ -1341,6 +1360,9 @@ static LRESULT window_proc_routed(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpa
         handle_native_pointer(msg, wparam);
         return 0;
     case WM_CLOSE:
+        /* A real system menu can also own a nested pump. Let the HMJE loop
+         * consume this close request even when Alt+Space's menu is still open. */
+        EndMenu();
         /* 닫기 단추·Alt+F4. 창 사건을 아는 앱은 닫기 요청을 받아 거부할 수 있고,
          * 창은 앱이 루프를 끝낼 때(UI_WINDOW_OP_FINISH) 부순다. */
         if (g_window_events_aware && hmje_window_for_hwnd(hwnd) != NULL) {
@@ -1377,7 +1399,7 @@ static LRESULT window_proc_routed(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpa
 static BOOL init_d3d11(void) {
     DXGI_SWAP_CHAIN_DESC desc;
     memset(&desc, 0, sizeof(desc));
-    desc.BufferCount = 1;
+    desc.BufferCount = 2;
     desc.BufferDesc.Width = (UINT)g_width;
     desc.BufferDesc.Height = (UINT)g_height;
     desc.BufferDesc.Format = DXGI_FORMAT_B8G8R8A8_UNORM;
@@ -1391,7 +1413,8 @@ static BOOL init_d3d11(void) {
     /* This presenter is event-driven, including idle restore paints. Retain
      * the committed backbuffer across presentation instead of DISCARD's
      * undefined contents when DWM re-exposes the restored window. */
-    desc.SwapEffect = DXGI_SWAP_EFFECT_SEQUENTIAL;
+    desc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL;
+    desc.Flags = DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT;
 
     D3D_FEATURE_LEVEL feature_levels[] = {
         D3D_FEATURE_LEVEL_11_0,
@@ -1443,6 +1466,19 @@ static BOOL init_d3d11(void) {
     }
 
 buffers:
+    /* Flip + a per-swapchain queue cap: never block the application thread
+     * waiting for DWM/VM display pacing. Zero-time polling also covers restore. */
+    {
+        IDXGISwapChain2 *latency = NULL;
+        HRESULT limited = IDXGISwapChain_QueryInterface(g_swapchain, &IID_IDXGISwapChain2, (void **)&latency);
+        if (SUCCEEDED(limited)) limited = IDXGISwapChain2_SetMaximumFrameLatency(latency, 1);
+        if (SUCCEEDED(limited)) HMJE_WIN->frame_latency = IDXGISwapChain2_GetFrameLatencyWaitableObject(latency);
+        if (latency) IDXGISwapChain2_Release(latency);
+        if (FAILED(limited) || !HMJE_WIN->frame_latency) {
+            fprintf(stderr, "windows-surface: waitable flip swapchain failed, hr=0x%08lx\n", (unsigned long)limited);
+            return FALSE;
+        }
+    }
     hr = IDXGISwapChain_GetBuffer(g_swapchain, 0, &IID_ID3D11Texture2D, (void **)&g_backbuffer_tex);
     if (FAILED(hr)) {
         fprintf(stderr, "windows-surface: GetBuffer failed, hr=0x%08lx\n", (unsigned long)hr);
@@ -1510,7 +1546,7 @@ static BOOL resize_surface(void) {
     if (g_backbuffer_tex) ID3D11Texture2D_Release(g_backbuffer_tex);
     g_backbuffer_tex = NULL;
     hr = IDXGISwapChain_ResizeBuffers(g_swapchain, 0, (UINT)width, (UINT)height,
-                                     DXGI_FORMAT_UNKNOWN, 0);
+                                     DXGI_FORMAT_UNKNOWN, DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT);
     if (FAILED(hr)) {
         (void)IDXGISwapChain_GetBuffer(g_swapchain, 0, &IID_ID3D11Texture2D,
                                        (void **)&g_backbuffer_tex);
@@ -1630,6 +1666,7 @@ static hmje_windows_window *create_window(u64 kind, u64 width, u64 height, BOOL 
     window->kind = kind == 0 ? 1 : kind;
     window->primary = primary;
     hmje_windows_window *previous = g_win;
+    window->center_unsaved = !primary && !positioned && previous && previous->closing;
     g_win = window;
     if (width == 0) width = DEFAULT_WIDTH;
     if (height == 0) height = DEFAULT_HEIGHT;
@@ -1644,6 +1681,18 @@ static hmje_windows_window *create_window(u64 kind, u64 width, u64 height, BOOL 
     hmje_adjust_rect_for_dpi(&rect, style, 0, hmje_window_dpi(NULL));
     int outer_w = rect.right - rect.left, outer_h = rect.bottom - rect.top;
     int left = CW_USEDEFAULT, top = CW_USEDEFAULT;
+    if (primary && !positioned) {
+        MONITORINFO source = {sizeof(source)};
+        if (GetMonitorInfoW(MonitorFromPoint((POINT){0, 0}, MONITOR_DEFAULTTOPRIMARY), &source)) {
+            left = source.rcWork.left + 32; top = source.rcWork.top + 32;
+        }
+    }
+    if (!primary && !positioned && previous && previous->hwnd) {
+        MONITORINFO source = {sizeof(source)};
+        if (GetMonitorInfoW(MonitorFromWindow(previous->hwnd, MONITOR_DEFAULTTONEAREST), &source)) {
+            left = source.rcWork.left + 32; top = source.rcWork.top + 32;
+        }
+    }
     if (positioned) {
         left = (int)x;
         top = (int)y;
@@ -1787,15 +1836,11 @@ static void pump_window_surface(void) {
     (void)resize_surface();
     /* Present outside window_proc to avoid re-entering the D3D presenter while
      * it dispatches Win32 messages. A restored idle app needs no new HMJE draw. */
-    if (g_repaint_pending && g_has_presented_frame && !g_closed && !IsIconic(g_hwnd)) {
+    if ((g_present_pending || (g_repaint_pending && g_has_presented_frame)) &&
+        !g_closed && !IsIconic(g_hwnd)) {
         g_repaint_pending = FALSE;
-        /* Restore can report S_OK from Present before DWM has re-exposed its
-         * surface. Wait for that compositor transition, then publish the
-         * retained frame once; no periodic redraw or pending-blit upload. */
-        HRESULT flush_result = DwmFlush();
-        if (FAILED(flush_result))
-            fprintf(stderr, "windows-surface: DwmFlush failed, hr=0x%08lx\n",
-                    (unsigned long)flush_result);
+        /* Never wait for DWM on the application/input thread. Retained staging
+         * remains valid until a later submission replaces it. */
         (void)present_staging_frame();
     }
 }
@@ -1875,14 +1920,28 @@ static i64 present_staging_frame(void) {
     if (g_device == NULL || g_staging_tex == NULL || g_backbuffer_tex == NULL) {
         return HMJE_WINDOWS_ENOSYS_LOCAL;
     }
+    if (!HMJE_WIN->frame_ready) {
+        DWORD ready = WaitForSingleObject(HMJE_WIN->frame_latency, 0);
+        if (ready == WAIT_TIMEOUT) { g_present_pending = TRUE; return 2; }
+        if (ready != WAIT_OBJECT_0) return HMJE_WINDOWS_ENOSYS_LOCAL;
+        HMJE_WIN->frame_ready = TRUE;
+    }
     ID3D11DeviceContext_CopyResource(g_context, (ID3D11Resource *)g_backbuffer_tex,
                                       (ID3D11Resource *)g_staging_tex);
-    HRESULT hr = IDXGISwapChain_Present(g_swapchain, 1, 0);
+    HRESULT hr = IDXGISwapChain_Present(g_swapchain, 1, DXGI_PRESENT_DO_NOT_WAIT);
+    if (hr == DXGI_ERROR_WAS_STILL_DRAWING) {
+        g_present_pending = TRUE;
+        return 2; /* Accepted into retained staging; not submitted to DXGI yet. */
+    }
+    if (SUCCEEDED(hr)) HMJE_WIN->frame_ready = FALSE;
+    g_present_pending = FALSE;
     if (hr == DXGI_STATUS_OCCLUDED) g_repaint_pending = TRUE;
     if (FAILED(hr)) {
         fprintf(stderr, "windows-surface: Present failed, hr=0x%08lx\n", (unsigned long)hr);
         return HMJE_WINDOWS_ENOSYS_LOCAL;
     }
+    if (hr == DXGI_STATUS_OCCLUDED) { g_present_pending = TRUE; return 2; }
+    g_has_presented_frame = TRUE;
     selftest_after_present();
     return 1;
 }
@@ -1906,7 +1965,7 @@ static i64 present_d3d11(void) {
 
     g_repaint_pending = FALSE;
     i64 result = present_staging_frame();
-    if (result > 0) {
+    if (result == 1) {
         g_has_presented_frame = TRUE;
     }
     return result;
@@ -2004,9 +2063,15 @@ static void destroy_window(hmje_windows_window *window) {
     g_win = window;
     window->closing = TRUE;
     hmje_d3d_resize_invalidate();
+    /* Only closing a video window waits for outstanding sample leases. Normal
+     * END/resize invalidation must never add a per-frame GPU wait. */
+    if (g_d3d_video_pending) hmje_d3d_video_collect(1);
     for (int i = 0; i < 2; i++) hmje_d3d_surface_release(&g_d3d_target[i]);
     if (g_backbuffer_tex) ID3D11Texture2D_Release(g_backbuffer_tex);
     if (g_staging_tex) ID3D11Texture2D_Release(g_staging_tex);
+    if (HMJE_WIN->frame_latency) CloseHandle(HMJE_WIN->frame_latency);
+    HMJE_WIN->frame_latency = NULL;
+    HMJE_WIN->frame_ready = FALSE;
     if (g_swapchain) IDXGISwapChain_Release(g_swapchain);
     g_backbuffer_tex = NULL;
     g_staging_tex = NULL;
@@ -2199,6 +2264,18 @@ static i64 window_primitive_window_state(i64 argument1, i64 argument2) {
         (g_selftest_active ? g_front_window == window : window->key_active) ? 1 : 2;
 }
 
+static i64 window_primitive_visible_frame(i64 address, i64 length) {
+    if (!address || length < 32) return -22;
+    MONITORINFO monitor = {sizeof(monitor)};
+    if (!GetMonitorInfoW(MonitorFromWindow(g_hwnd, MONITOR_DEFAULTTOPRIMARY), &monitor)) return -5;
+    UINT dpi = g_hwnd ? hmje_window_dpi(g_hwnd) : 96;
+    i64 *out = (i64 *)(uintptr_t)address;
+    out[0] = MulDiv(monitor.rcWork.left, 96, dpi); out[1] = MulDiv(monitor.rcWork.top, 96, dpi);
+    out[2] = MulDiv(monitor.rcWork.right - monitor.rcWork.left, 96, dpi);
+    out[3] = MulDiv(monitor.rcWork.bottom - monitor.rcWork.top, 96, dpi);
+    return 0;
+}
+
 static i64 window_primitive_fit_content(i64 argument1, i64 argument2) {
     (void)argument2;
     /* FIT_CONTENT */
@@ -2210,7 +2287,10 @@ static i64 window_primitive_fit_content(i64 argument1, i64 argument2) {
     if (size[0] == 2 || size[1] == 2) style |= WS_THICKFRAME | WS_MAXIMIZEBOX;
     else style &= ~(WS_THICKFRAME | WS_MAXIMIZEBOX);
     SetWindowLongPtrW(g_hwnd, GWL_STYLE, style);
-    if (g_win->had_saved_frame && (size[0] == 2 || size[1] == 2)) return 0;
+    if (argument2 >= 64) {
+        g_win->min_width = size[6] ? size[6] : 320;
+        g_win->min_height = size[7] ? size[7] : 240;
+    }
     RECT current = {0}; GetClientRect(g_hwnd, &current);
     int width = current.right, height = current.bottom;
     MONITORINFO monitor = {sizeof(monitor)};
@@ -2218,14 +2298,24 @@ static i64 window_primitive_fit_content(i64 argument1, i64 argument2) {
     RECT work = monitor.rcWork;
     if (size[0] != 2 && size[2]) width = (int)hmje_dpi_pixel((LONG)size[2]);
     if (size[1] != 2 && size[3]) height = (int)hmje_dpi_pixel((LONG)size[3]);
+    if (size[0] == 2 || size[1] == 2) {
+        if (!g_win->had_saved_frame) {
+            if (size[0] == 2) width = argument2 >= 64 && size[4] ? hmje_dpi_pixel((LONG)min(size[4], (u64)MulDiv(work.right - work.left, 96, hmje_window_dpi(g_hwnd)))) : work.right - work.left;
+            if (size[1] == 2) height = argument2 >= 64 && size[5] ? hmje_dpi_pixel((LONG)min(size[5], (u64)MulDiv(work.bottom - work.top, 96, hmje_window_dpi(g_hwnd)))) : work.bottom - work.top;
+        }
+        width = max(width, hmje_dpi_pixel((LONG)(g_win->min_width ? g_win->min_width : 320)));
+        height = max(height, hmje_dpi_pixel((LONG)(g_win->min_height ? g_win->min_height : 240)));
+    }
     if (width < 1) width = 1;
     if (height < 1) height = 1;
     RECT wanted = {0, 0, width, height};
     hmje_adjust_rect_for_dpi(&wanted, (DWORD)style, (DWORD)GetWindowLongPtrW(g_hwnd, GWL_EXSTYLE), hmje_window_dpi(g_hwnd));
     int outer_w = wanted.right - wanted.left, outer_h = wanted.bottom - wanted.top;
     RECT old; GetWindowRect(g_hwnd, &old);
-    int x = g_win->primary && !g_win->had_saved_frame ? work.left + (work.right - work.left - outer_w) / 2 : old.left;
-    int y = g_win->primary && !g_win->had_saved_frame ? work.top + (work.bottom - work.top - outer_h) / 2 : old.top;
+    BOOL center = (g_win->primary || g_win->center_unsaved) && !g_win->had_saved_frame;
+    g_win->center_unsaved = FALSE;
+    int x = center ? work.left + (work.right - work.left - outer_w) / 2 : old.left;
+    int y = center ? work.top + (work.bottom - work.top - outer_h) / 2 : old.top;
     RECT bounded = {x, y, x + outer_w, y + outer_h};
     hmje_constrain_window_frame(&bounded);
     SetWindowPos(g_hwnd, NULL, bounded.left, bounded.top, bounded.right - bounded.left,
@@ -2331,6 +2421,33 @@ static i64 window_native_release(i64 a, i64 b) {
     (void)b; destroy_window(hmje_window_for_id((u64)a)); return 0;
 }
 
+/* Win32 standard resources omit grab/grabbing. These masks belong to the host ABI. */
+static HCURSOR window_hand_cursor(int closed) {
+    static HCURSOR cursors[2];
+    static const unsigned char and_masks[2][32] = {{0xf9,0xff,0xf8,0x93,0xf8,0x3,0xf8,0x2,0xf8,0x0,0x98,0x0,0x8,0x0,0x80,0x0,0xc0,0x0,0xe0,0x0,0xe0,0x1,0xf0,0x1,0xf0,0x3,0xf8,0x3,0xf8,0x7,0xff,0xff}, {0xff,0xff,0xff,0xff,0xff,0xff,0xf8,0x7,0xf0,0x3,0xe0,0x1,0xc0,0x0,0xc0,0x0,0xe0,0x0,0xe0,0x0,0xf0,0x1,0xf0,0x1,0xf8,0x3,0xf8,0x3,0xf8,0x7,0xff,0xff}};
+    static const unsigned char xor_masks[2][32] = {{0x0,0x0,0x2,0x0,0x2,0x48,0x2,0x48,0x2,0x49,0x2,0x49,0x63,0xff,0x33,0xff,0x1f,0xfe,0xf,0xfe,0xf,0xfc,0x7,0xfc,0x7,0xf8,0x3,0xf8,0x0,0x0,0x0,0x0}, {0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x6,0xd8,0xe,0xdc,0x1f,0xfe,0x1f,0xfe,0xf,0xfe,0xf,0xfe,0x7,0xfc,0x7,0xfc,0x3,0xf8,0x3,0xf8,0x0,0x0,0x0,0x0}};
+    if (!cursors[closed]) cursors[closed] = CreateCursor(NULL, 7, 7, 16, 16,
+        and_masks[closed], xor_masks[closed]);
+    return cursors[closed];
+}
+
+static i64 window_primitive_pointer_shape(i64 window_id, i64 shape) {
+    hmje_windows_window *window = window_id ? hmje_window_for_id((u64)window_id) : g_win;
+    if (!window || !window->hwnd || shape < 1 || shape > 7) return -22;
+    unsigned names[] = {0, 32512, 32649, 32513, 32644, 32645};
+    HCURSOR cursor = shape >= 6 ? window_hand_cursor(shape == 7) :
+        LoadCursorW(NULL, MAKEINTRESOURCEW(names[shape]));
+    if (!cursor) return -38;
+    if (window->pointer_shape != cursor) {
+        window->pointer_shape = cursor;
+        POINT point; RECT client;
+        GetCursorPos(&point); ScreenToClient(window->hwnd, &point);
+        GetClientRect(window->hwnd, &client);
+        if (GetForegroundWindow() == window->hwnd && PtInRect(&client, point)) SetCursor(cursor);
+    }
+    return 0;
+}
+
 static const hmje_window_primitive *window_primitives(void) {
     static const hmje_window_primitive primitives[HMJE_WINDOW_NATIVE_SLOTS] = {
         [0] = window_primitive_query,
@@ -2366,6 +2483,8 @@ static const hmje_window_primitive *window_primitives(void) {
         [32] = window_native_block,
         [33] = window_native_release,
         [34] = window_native_zero,
+        [35] = window_primitive_pointer_shape,
+        [36] = window_primitive_visible_frame,
     };
     return primitives;
 }

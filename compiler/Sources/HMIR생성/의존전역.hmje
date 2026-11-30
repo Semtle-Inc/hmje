@@ -1,3 +1,4 @@
+컴파일러파서모형을 가져온다.
 기반을 가져온다.
 컴파일러AST를 가져온다.
 
@@ -23,17 +24,40 @@
 
 # 복원된 전역 계약은 초기식 없이 실제 저장 ABI를 전달한다. 읽기 전용
 # 검사는 원래 mutable 표지를 쓰며, 실행 초기화 상수의 저장은 global이다.
-프로젝트 내부 함수 HMIR의존전역표시있나는 (노드: JSON값)를 받아
-    (AST널인가(AST필드(노드, "compiler_module_dependency")) == 거짓 또는 AST널인가(AST필드(노드, "dependency_module_id")) == 거짓 또는 AST널인가(AST필드(노드, "dependency_global_storage")) == 거짓)를 참거짓으로 반환한다.
+# 예전 판정은 세 필드 중 하나가 널이 아닌가였다. 닫힌 GlobalDefine에서는
+# 키순서에 키가 있고 값 슬롯이 있을 때가 그 경우다.
+프로젝트 내부 함수 HMIR의존전역표시있나는 (노드: AST적재노드?)를 받아
+    만약 노드가 없으면
+        거짓을 참거짓으로 반환한다.
+    상수 전역선택은 AST적재꺼내기GlobalDefine(노드!)이고, AST적재자료GlobalDefine?이다.
+    만약 전역선택이 없으면
+        # 호출자는 GlobalDefine만 넘긴다. 다른 종류는 공통 슬롯 reader로 근사한다.
+        (AST적재읽기_compiler_module_dependency(노드) 또는 AST적재읽기_dependency_module_id(노드) != "" 또는 AST적재읽기_dependency_global_storage(노드) != "")를 참거짓으로 반환한다.
+    상수 전역은 전역선택!이고, AST적재자료GlobalDefine이다.
+    상수 키들은 전역.키순서이고, AST초안키표기의 배열이다.
+    만약 AST키있음(키들, AST초안필드.compiler_module_dependency) 그리고 전역.값_compiler_module_dependency가 있으면
+        참을 참거짓으로 반환한다.
+    만약 AST키있음(키들, AST초안필드.dependency_module_id) 그리고 공통값_dependency_module_id(전역.값_공통)가 있으면
+        참을 참거짓으로 반환한다.
+    (AST키있음(키들, AST초안필드.dependency_global_storage) 그리고 공통값_dependency_global_storage(전역.값_공통).있음)를 참거짓으로 반환한다.
 
-프로젝트 내부 함수 HMIR의존전역선언은 (상태: HMIR생성상태, 노드: JSON값)를 받아
-    상수 표시는 AST필드(노드, "compiler_module_dependency")이고, JSON값이다.
-    상수 변경은 AST필드(노드, "mutable")이고, JSON값이다.
-    상수 저장은 AST문자열필드(노드, "dependency_global_storage")이고, 문자열이다.
-    상수 이름은 AST문자열필드(노드, "name")이고, 문자열이다.
-    상수 타입은 AST문자열필드(노드, "type_name")이고, 문자열이다.
-    상수 코드이름은 AST문자열필드(노드, "global_emit_name")이고, 문자열이다.
-    만약 표시.종류 != JSON종류_참거짓 또는 표시.논리값 == 거짓 또는 변경.종류 != JSON종류_참거짓 또는 AST문자열필드(노드, "dependency_module_id") == "" 또는 AST문자열필드(노드, "declaration_id") == ""이면
+프로젝트 내부 함수 HMIR의존전역선언은 (상태: HMIR생성상태, 노드: AST적재노드?)를 받아
+    변수 전역선택은 없음이고, AST적재자료GlobalDefine?이다.
+    만약 노드가 있으면
+        전역선택은 AST적재꺼내기GlobalDefine(노드!)이다.
+    만약 전역선택이 없으면
+        HMIR실패(상태, "의존 전역 계약의 표시·모듈·선언 정체성이 불완전합니다")를 HMIR생성상태로 반환한다.
+    상수 전역은 전역선택!이고, AST적재자료GlobalDefine이다.
+    상수 키들은 전역.키순서이고, AST초안키표기의 배열이다.
+    # 표시는 참거짓 참이어야 하고, mutable은 참거짓 키가 있어야 한다.
+    상수 표시참은 AST키있음(키들, AST초안필드.compiler_module_dependency) 그리고 HMIR저장선택참(전역.값_compiler_module_dependency)이고, 참거짓이다.
+    상수 변경있음은 AST키있음(키들, AST초안필드.mutable)이고, 참거짓이다.
+    상수 변경은 전역.값_mutable이고, 참거짓이다.
+    상수 저장은 HMIR서명선택문자열값(공통값_dependency_global_storage(전역.값_공통))이고, 문자열이다.
+    상수 이름은 전역.값_name이고, 문자열이다.
+    상수 타입은 전역.값_type_name이고, 문자열이다.
+    상수 코드이름은 HMIR서명선택문자열값(전역.값_global_emit_name)이고, 문자열이다.
+    만약 표시참 == 거짓 또는 변경있음 == 거짓 또는 HMIR서명선택문자열값(공통값_dependency_module_id(전역.값_공통)) == "" 또는 HMIR서명선택문자열값(공통값_declaration_id(전역.값_공통)) == ""이면
         HMIR실패(상태, "의존 전역 계약의 표시·모듈·선언 정체성이 불완전합니다")를 HMIR생성상태로 반환한다.
     만약 이름 == "" 또는 타입 == "" 또는 코드이름 == ""이면
         HMIR실패(상태, "의존 전역 계약의 이름·타입·코드 이름이 필요합니다")를 HMIR생성상태로 반환한다.
@@ -41,26 +65,24 @@
         HMIR실패(상태, "의존 전역 계약의 이름·타입·코드 이름에 HMIR 구분자를 쓸 수 없습니다")를 HMIR생성상태로 반환한다.
     만약 저장 != "constant" 그리고 저장 != "global"이면
         HMIR실패(상태, "의존 전역 계약의 저장 종별이 잘못되었습니다")를 HMIR생성상태로 반환한다.
-    만약 변경.논리값 그리고 저장 == "constant"이면
+    만약 변경 그리고 저장 == "constant"이면
         HMIR실패(상태, "변경 가능한 의존 전역에 상수 저장 종별을 쓸 수 없습니다")를 HMIR생성상태로 반환한다.
-    상수 실행표지는 JSON값객체필드(AST객체필드(노드, "fields"), "dependency_runtime_initializer")이고, JSON값?이다.
-    만약 실행표지가 있으면
-        만약 실행표지!.종류 != JSON종류_참거짓이면
+    # 키가 있으나 값이 없으면 예전의 널 표지(참거짓 아님)와 같다.
+    만약 AST키있음(키들, AST초안필드.dependency_runtime_initializer)이면
+        만약 전역.값_dependency_runtime_initializer가 없으면
             HMIR실패(상태, "의존 전역의 런타임 초기화 표지가 잘못되었습니다")를 HMIR생성상태로 반환한다.
-        만약 실행표지!.논리값 그리고 저장 != "global"이면
+        만약 전역.값_dependency_runtime_initializer! 그리고 저장 != "global"이면
             HMIR실패(상태, "런타임 초기화 의존 전역은 global 저장이 필요합니다")를 HMIR생성상태로 반환한다.
-    만약 JSON값객체필드(AST객체필드(노드, "fields"), "expr")가 있으면
+    만약 AST키있음(키들, AST초안필드.expr)이면
         HMIR실패(상태, "의존 전역 계약에는 초기식 필드가 없어야 합니다")를 HMIR생성상태로 반환한다.
-    상수 섹션은 AST필드(노드, "section")이고, JSON값이다.
-    상수 정렬은 AST필드(노드, "alignment")이고, JSON값이다.
     변수 속성은 "코드이름 '\(코드이름)'"이고, 문자열이다.
-    만약 AST널인가(섹션) == 거짓이면
-        만약 섹션.종류 != JSON종류_문자열 또는 HMIR의존전역섹션유효인가(섹션.문자열값) == 거짓이면
+    만약 전역.값_section이 있으면
+        만약 HMIR의존전역섹션유효인가(전역.값_section!) == 거짓이면
             HMIR실패(상태, "의존 전역 계약의 섹션 속성이 잘못되었습니다")를 HMIR생성상태로 반환한다.
-        속성은 속성 + ", 섹션 '\(섹션.문자열값)'"이다.
-    만약 AST널인가(정렬) == 거짓이면
-        상수 값은 AST태그문자열(정렬, "integer")이고, 문자열이다.
-        만약 정렬.종류 != JSON종류_객체 또는 정렬.객체키들.길이 != 1 또는 HMIR의존전역정렬유효인가(값) == 거짓이면
+        속성은 속성 + ", 섹션 '\(전역.값_section!)'"이다.
+    만약 전역.값_alignment가 있으면
+        상수 값은 전역.값_alignment!.값_raw이고, 문자열이다.
+        만약 HMIR의존전역정렬유효인가(값) == 거짓이면
             HMIR실패(상태, "의존 전역 계약의 정렬 속성이 잘못되었습니다")를 HMIR생성상태로 반환한다.
         속성은 속성 + ", 정렬 " + 값이다.
     변수 머리는 "  의존전역상수 "이고, 문자열이다.

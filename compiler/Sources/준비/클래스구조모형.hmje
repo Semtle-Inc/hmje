@@ -1,0 +1,92 @@
+# 생성물: tools/loaded-ast/generate_class_layout.py. 손으로 고치지 않는다.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러파서모형을 가져온다.
+컴파일러타입표기를 가져온다.
+
+함수 닫힌클래스필드메타는 (이름: 문자열, 타입: 문자열, 가시성: 문자열, 가변성: 문자열)를 받아
+    AST적재만들기StructFieldMetadata(AST적재자료StructFieldMetadata(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.mutability)], 값_name: 이름, 값_type_name: 타입숫자표기정규화(타입), 값_visibility: AST적재열거원문(값_enum: "Visibility", 값_value: 가시성), 값_mutability: 가변성, 값_line: 없음, 값_modifier_words: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_storage_phrase: 없음, 값_storage_type: 없음, 값_storage_read: 없음, 값_storage_write: 없음, 값_storage_init: 없음, 값_storage_registry_key: 없음, 값_storage_modify: 없음))을 AST적재노드로 반환한다.
+
+함수 닫힌클래스구조체자료는 (이름: 문자열, 키들: 문자열의 배열, 타입들: 문자열의 배열, 메타들: AST적재노드의 배열, 가시성: 문자열)를 받아
+    상수 노드는 준비생성구조체노드모형(이름, AST적재문자지도(순서: 키들, 값들: 타입들), AST적재열거원문(값_enum: "Visibility", 값_value: 가시성), 메타들)이고, AST적재노드이다.
+    AST적재꺼내기StructDef(노드)!을 AST적재자료StructDef로 반환한다.
+
+함수 닫힌클래스구조출처는 (원자료: AST적재자료StructDef, 정보: 닫힌클래스정보)를 받아
+    변수 자료는 원자료이고, AST적재자료StructDef이다.
+    자료.값_공통은 공통바꾼_source_path(자료.값_공통, 정보.원본경로)이다.
+    자료.값_공통은 공통바꾼_source_line_base(자료.값_공통, 정보.줄기준)이다.
+    자료.값_class_owner는 정보.이름이다.
+    자료.키순서는 AST키보장(AST키보장(AST키보장(자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.class_owner)이다.
+    자료를 AST적재자료StructDef로 반환한다.
+
+함수 닫힌클래스함수출처는 (원자료: AST적재자료FunctionDef, 정보: 닫힌클래스정보)를 받아
+    변수 자료는 원자료이고, AST적재자료FunctionDef이다.
+    자료.값_공통은 공통바꾼_source_path(자료.값_공통, 정보.원본경로)이다.
+    자료.값_공통은 공통바꾼_source_line_base(자료.값_공통, 정보.줄기준)이다.
+    자료.값_class_owner는 정보.이름이다.
+    자료.키순서는 AST키보장(AST키보장(AST키보장(자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.class_owner)이다.
+    자료를 AST적재자료FunctionDef로 반환한다.
+
+함수 닫힌클래스수식어메타붙이기는 (원자료: AST적재자료StructDef, 정보: 닫힌클래스정보, 타입수식어이름들: 문자열의 배열, 필드수식어들: AST적재필드수식어의 배열)를 받아
+    변수 자료는 원자료이고, AST적재자료StructDef이다.
+    만약 정보.수식어번호들.길이 > 0이면
+        자료.값_type_modifiers는 타입수식어이름들이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.type_modifiers)이다.
+    만약 필드수식어들.길이 > 0이면
+        자료.값_field_modifiers는 필드수식어들이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.field_modifiers)이다.
+    만약 정보.UI전용이면
+        자료.값_class_ui_only는 참이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.class_ui_only)이다.
+    만약 정보.관찰이면
+        자료.값_class_observed는 참이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.class_observed)이다.
+    만약 정보.동기화이면
+        자료.값_class_synchronized는 참이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.class_synchronized)이다.
+    변수 이름들은 []이고, 문자열의 배열이다.
+    변수 기본값들은 []이고, AST적재노드?의 배열이다.
+    변수 약한들은 []이고, 참거짓의 배열이다.
+    정보.필드들에서 각 필드마다
+        이름들에 필드.이름을 추가한다.
+        기본값들에 필드.기본값을 추가한다.
+        약한들에 필드.약한가를 추가한다.
+    자료.값_class_field_names는 이름들이다.
+    자료.키순서는 AST키보장(자료.키순서, AST초안필드.class_field_names)이다.
+    자료.값_class_field_defaults는 기본값들이다.
+    자료.키순서는 AST키보장(자료.키순서, AST초안필드.class_field_defaults)이다.
+    자료.값_class_field_weak는 약한들이다.
+    자료.키순서는 AST키보장(자료.키순서, AST초안필드.class_field_weak)이다.
+    자료를 AST적재자료StructDef로 반환한다.
+
+함수 닫힌클래스구조체들은 (정보: 닫힌클래스정보, 타입수식어이름들: 문자열의 배열, 필드수식어들: AST적재필드수식어의 배열, 저장변경필드들: AST적재클래스저장필드의 배열)를 받아
+    변수 결과들은 []이고, AST적재문장줄의 배열이다.
+    변수 손메타들은 [닫힌클래스필드메타("__객체", "주소", "file", "const")]이고, AST적재노드의 배열이다.
+    변수 저장키들은 []이고, 문자열의 배열이다.
+    변수 저장타입들은 []이고, 문자열의 배열이다.
+    변수 저장메타들은 []이고, AST적재노드의 배열이다.
+    정보.필드들에서 각 필드마다
+        손메타들에 닫힌클래스필드메타(필드.이름, 필드.타입, 필드.가시성, 필드.가변성)를 추가한다.
+        저장키들에 필드.이름을 추가한다.
+        저장타입들에 닫힌클래스저장타입(필드)을 추가한다.
+        저장메타들에 닫힌클래스필드메타(필드.이름, 닫힌클래스저장타입(필드), "file", "var")를 추가한다.
+    만약 저장키들.길이 == 0이면
+        저장키들에 "__비어있음"을 추가한다.
+        저장타입들에 "참거짓"을 추가한다.
+        저장메타들에 닫힌클래스필드메타("__비어있음", "참거짓", "file", "var")를 추가한다.
+    변수 손잡이는 닫힌클래스구조체자료(정보.이름, ["__객체"], ["주소"], 손메타들, 정보.가시성)이고, AST적재자료StructDef이다.
+    손잡이.값_class_handle는 참이다.
+    손잡이.키순서는 AST키보장(손잡이.키순서, AST초안필드.class_handle)이다.
+    손잡이.값_class_shareable는 정보.공유가능이다.
+    손잡이.키순서는 AST키보장(손잡이.키순서, AST초안필드.class_shareable)이다.
+    손잡이는 닫힌클래스수식어메타붙이기(손잡이, 정보, 타입수식어이름들, 필드수식어들)이다.
+    만약 저장변경필드들.길이 > 0이면
+        손잡이.값_class_storage_fields는 저장변경필드들이다.
+        손잡이.키순서는 AST키보장(손잡이.키순서, AST초안필드.class_storage_fields)이다.
+    상수 줄은 AST적재줄표기.원문정수(값: AST적재정수원문(값_raw: 문자열로만들기(정보.줄)))이고, AST적재줄표기이다.
+    결과들에 AST적재문장줄(값_line: 줄, 값_node: AST적재만들기StructDef(닫힌클래스구조출처(손잡이, 정보)))를 추가한다.
+    상수 저장자료는 닫힌클래스구조체자료(문자열붙인값(정보.이름, "__저장"), 저장키들, 저장타입들, 저장메타들, 정보.가시성)이고, AST적재자료StructDef이다.
+    결과들에 AST적재문장줄(값_line: 줄, 값_node: AST적재만들기StructDef(닫힌클래스구조출처(저장자료, 정보)))를 추가한다.
+    상수 약한자료는 닫힌클래스구조체자료(문자열붙인값(정보.이름, "__약한참조"), ["__약한객체"], ["주소"], [닫힌클래스필드메타("__약한객체", "주소", "file", "const")], 정보.가시성)이고, AST적재자료StructDef이다.
+    결과들에 AST적재문장줄(값_line: 줄, 값_node: AST적재만들기StructDef(닫힌클래스구조출처(약한자료, 정보)))를 추가한다.
+    결과들을 AST적재문장줄의 배열로 반환한다.

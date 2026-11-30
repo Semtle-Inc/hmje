@@ -5,14 +5,14 @@ HMJE는 **한국어 문법을 쓰는 정적 타입 컴파일 언어**입니다. 
 백엔드는 **LLVM**이며, **clang을 드라이버로 사용**해 운영체제별 네이티브
 실행 파일을 만듭니다.
 
-**1.0.0-beta.2**은 두 번째 공개 Beta입니다. 문법·API·배포 계약은 안정화 중이며
-다음 Beta에서 호환성이 바뀔 수 있습니다. [알려진 제한과 릴리스 노트](RELEASE_NOTES-1.0.0-beta.2.md)를
+**1.0.0-beta.3**은 세 번째 공개 Beta입니다. 문법·API·배포 계약은 안정화 중이며
+다음 Beta에서 호환성이 바뀔 수 있습니다. [알려진 제한과 릴리스 노트](RELEASE_NOTES-1.0.0-beta.3.md)를
 확인하십시오. 훈민정음 IDE도 HMJE로 작성했지만 **IDE 본체 소스는 비공개**이며
-바이너리는 [Beta 2 릴리스](https://github.com/Semtle-Inc/hmje/releases/tag/v1.0.0-beta.2)에서 제공합니다.
+바이너리는 [Beta 3 릴리스](https://github.com/Semtle-Inc/hmje/releases/tag/v1.0.0-beta.3)에서 제공합니다.
 
 ## 버전 및 소스
 
-이 저장소는 **HMJE 1.0.0-beta.2 · 빌드 `2026102606`**의 컴파일러·런타임·SDK 소스를 제공합니다. 릴리스 날짜는 **2026-10-27**입니다.
+이 저장소는 **HMJE 1.0.0-beta.3 · 빌드 `2026112903`**의 컴파일러·런타임·SDK 소스를 제공합니다. 릴리스 날짜는 **2026-11-30**입니다.
 
 구성요소별 원본 버전과 배포 소스의 차이는 [소스 출처](SOURCES.md), 확인한 환경과 결과는 [검증 결과](docs/publication-status.md)에서 확인할 수 있습니다.
 
@@ -22,11 +22,11 @@ HMJE는 **한국어 문법을 쓰는 정적 타입 컴파일 언어**입니다. 
 
 | 호스트 | ARM64 | x86_64 / x64 |
 | --- | --- | --- |
-| macOS 14 이상 | [DMG](https://github.com/Semtle-Inc/hmje/releases/download/v1.0.0-beta.2/Hunmin-1.0.0-beta.2-2026102606-macos-arm64.dmg) | [DMG](https://github.com/Semtle-Inc/hmje/releases/download/v1.0.0-beta.2/Hunmin-1.0.0-beta.2-2026102606-macos-x86_64.dmg) |
-| Windows 11 | [ZIP](https://github.com/Semtle-Inc/hmje/releases/download/v1.0.0-beta.2/Hunmin-1.0.0-beta.2-2026102606-windows-arm64.zip) | [ZIP](https://github.com/Semtle-Inc/hmje/releases/download/v1.0.0-beta.2/Hunmin-1.0.0-beta.2-2026102606-windows-x64.zip) |
-| Linux | [tar.gz](https://github.com/Semtle-Inc/hmje/releases/download/v1.0.0-beta.2/Hunmin-1.0.0-beta.2-2026102606-linux-arm64.tar.gz) | [tar.gz](https://github.com/Semtle-Inc/hmje/releases/download/v1.0.0-beta.2/Hunmin-1.0.0-beta.2-2026102606-linux-x86_64.tar.gz) |
+| macOS 14 이상 | [DMG](https://github.com/Semtle-Inc/hmje/releases/download/v1.0.0-beta.3/Hunmin-1.0.0-beta.3-2026112903-macos-arm64.dmg) | [DMG](https://github.com/Semtle-Inc/hmje/releases/download/v1.0.0-beta.3/Hunmin-1.0.0-beta.3-2026112903-macos-x86_64.dmg) |
+| Windows 11 | [ZIP](https://github.com/Semtle-Inc/hmje/releases/download/v1.0.0-beta.3/Hunmin-1.0.0-beta.3-2026112903-windows-arm64.zip) | [ZIP](https://github.com/Semtle-Inc/hmje/releases/download/v1.0.0-beta.3/Hunmin-1.0.0-beta.3-2026112903-windows-x86_64.zip) |
+| Linux | [tar.gz](https://github.com/Semtle-Inc/hmje/releases/download/v1.0.0-beta.3/Hunmin-1.0.0-beta.3-2026112903-linux-arm64.tar.gz) | [tar.gz](https://github.com/Semtle-Inc/hmje/releases/download/v1.0.0-beta.3/Hunmin-1.0.0-beta.3-2026112903-linux-x86_64.tar.gz) |
 
-파일 무결성 확인에는 릴리스의 [SHA256SUMS](https://github.com/Semtle-Inc/hmje/releases/download/v1.0.0-beta.2/SHA256SUMS)를 사용합니다.
+파일 무결성 확인에는 릴리스의 [SHA256SUMS](https://github.com/Semtle-Inc/hmje/releases/download/v1.0.0-beta.3/SHA256SUMS)를 사용합니다.
 
 HMJE 앱을 빌드하는 데 필요한 운영체제 개발 도구와 SDK는 별도로 설치합니다.
 
@@ -37,7 +37,7 @@ HMJE 앱을 빌드하는 데 필요한 운영체제 개발 도구와 SDK는 별�
 | Linux | glibc 2.38 이상(Ubuntu 24.04·Debian 13·Fedora 39 이상), clang, OpenSSL 3 개발 헤더, libX11 개발 헤더, X11 또는 XWayland |
 | Android | Android SDK·NDK·JDK(Android Studio). Linux arm64 호스트는 지원하지 않습니다 |
 
-설치 명령과 증상별 해결 방법은 [릴리스 노트의 설치 전 준비물](RELEASE_NOTES-1.0.0-beta.2.md#4-플랫폼과-설치)에
+설치 명령과 증상별 해결 방법은 [릴리스 노트의 설치 전 준비물](RELEASE_NOTES-1.0.0-beta.3.md#6-플랫폼별)에
 있습니다. 지원 표는 모든 플랫폼 API의 동작이 같다는 뜻은 아닙니다.
 
 ## 첫 프로그램
@@ -65,7 +65,7 @@ hmjec.exe --target windows-exe examples/hello.hmje -o hello.exe
 
 ## 예제
 
-아래 예제의 전체 소스는 `examples/`에 있습니다. Beta 2 소스에서 빌드한 툴체인으로 컴파일을 확인했습니다. 화면 예제의 검증 범위는 앱 빌드입니다.
+아래 예제의 전체 소스는 `examples/`에 있습니다. Beta 3 소스에서 빌드한 툴체인으로 컴파일을 확인했습니다. 화면 예제의 검증 범위는 앱 빌드입니다.
 
 ### 타입과 이름 붙인 호출
 
@@ -227,5 +227,6 @@ IDE 패키지에 들어 있는 아이콘 글꼴·디자인 자료·이미지는 
 
 ## 알려진 문제
 
-[Beta 2 릴리스 노트의 알려진 문제와 아직 지원하지 않는 것](RELEASE_NOTES-1.0.0-beta.2.md#8-알려진-문제와-아직-지원하지-않는-것)을 기준으로 합니다.
+[Beta 3 릴리스 노트의 알려진 문제와 아직 지원하지 않는 것](RELEASE_NOTES-1.0.0-beta.3.md#8-알려진-문제와-아직-지원하지-않는-것)을 기준으로 합니다.
+macOS 패키지의 미리 컴파일한 SDK는 Xcode 27.1의 clang으로 만들었습니다. Xcode 27.1이 아닌 Mac에서는 프로젝트마다 첫 개발 빌드가 한 번 더 걸리고(SDK를 다시 만듦), 다음 빌드부터는 다시 만든 것을 씁니다.
 Windows에서 빌드하려면 LLVM의 `clang.exe`와 MSVC Build Tools(Windows SDK)가 필요하며 패키지에는 포함되지 않습니다.

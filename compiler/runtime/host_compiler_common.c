@@ -94,6 +94,90 @@ int64_t hmje_compiler_exit_now(int64_t code) {
     return 0;
 }
 
+/* Check-result cache capture (검사결과캐시.hmje). Before forking the checking
+ * child the parent points fd 1/2 at two files and keeps close-on-exec copies of
+ * its own descriptors; right after fork the parent restores them (`end`) and the
+ * child drops the copies (`drop`), so only the child's output - including any
+ * worker it spawns - lands in the files. Fork-less hosts report -1 and the check
+ * runs uncached. */
+#if !defined(_WIN32)
+static int hmje_capture_saved_out = -1;
+static int hmje_capture_saved_err = -1;
+
+static char *hmje_capture_path(uint64_t address, uint64_t length) {
+    if (!address || length == 0 || length > 4096) return NULL;
+    char *path = (char *)malloc((size_t)length + 1);
+    if (!path) return NULL;
+    memcpy(path, (const void *)(uintptr_t)address, (size_t)length);
+    path[length] = 0;
+    return path;
+}
+#endif
+
+int64_t hmje_compiler_capture_begin(uint64_t out_address, uint64_t out_length,
+                                    uint64_t err_address, uint64_t err_length) {
+#if defined(_WIN32)
+    (void)out_address; (void)out_length; (void)err_address; (void)err_length;
+    return -1;
+#else
+    if (hmje_capture_saved_out >= 0 || hmje_capture_saved_err >= 0) return -EBUSY;
+    char *out_path = hmje_capture_path(out_address, out_length);
+    char *err_path = hmje_capture_path(err_address, err_length);
+    int out_file = -1, err_file = -1, saved_out = -1, saved_err = -1;
+    int64_t status = 0;
+    if (!out_path || !err_path) { status = -EINVAL; goto done; }
+    fflush(NULL);
+    out_file = open(out_path, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0600);
+    err_file = open(err_path, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0600);
+    saved_out = fcntl(1, F_DUPFD_CLOEXEC, 3);
+    saved_err = fcntl(2, F_DUPFD_CLOEXEC, 3);
+    if (out_file < 0 || err_file < 0 || saved_out < 0 || saved_err < 0) { status = -(errno ? errno : EIO); goto done; }
+    if (dup2(out_file, 1) < 0) { status = -(errno ? errno : EIO); goto done; }
+    if (dup2(err_file, 2) < 0) {
+        status = -(errno ? errno : EIO);
+        (void)dup2(saved_out, 1);
+        goto done;
+    }
+    hmje_capture_saved_out = saved_out;
+    hmje_capture_saved_err = saved_err;
+    saved_out = saved_err = -1;
+done:
+    if (out_file >= 0) close(out_file);
+    if (err_file >= 0) close(err_file);
+    if (saved_out >= 0) close(saved_out);
+    if (saved_err >= 0) close(saved_err);
+    free(out_path);
+    free(err_path);
+    return status;
+#endif
+}
+
+int64_t hmje_compiler_capture_end(void) {
+#if defined(_WIN32)
+    return -1;
+#else
+    if (hmje_capture_saved_out < 0 || hmje_capture_saved_err < 0) return -EINVAL;
+    fflush(NULL);
+    int64_t status = 0;
+    if (dup2(hmje_capture_saved_out, 1) < 0 || dup2(hmje_capture_saved_err, 2) < 0) status = -(errno ? errno : EIO);
+    close(hmje_capture_saved_out);
+    close(hmje_capture_saved_err);
+    hmje_capture_saved_out = hmje_capture_saved_err = -1;
+    return status;
+#endif
+}
+
+int64_t hmje_compiler_capture_drop(void) {
+#if defined(_WIN32)
+    return -1;
+#else
+    if (hmje_capture_saved_out >= 0) close(hmje_capture_saved_out);
+    if (hmje_capture_saved_err >= 0) close(hmje_capture_saved_err);
+    hmje_capture_saved_out = hmje_capture_saved_err = -1;
+    return 0;
+#endif
+}
+
 /* Rewrite every `@str.<n>` outside "..." as `@str.<n + offset>`. Returns the
  * output length; writes only when it fits in capacity (call with capacity 0
  * to size the buffer). */
@@ -472,4 +556,47 @@ int64_t hmje_compiler_dep_end(uint64_t output, uint64_t capacity) {
     uint64_t copy = frame->length < capacity ? frame->length : capacity;
     if (copy && output) memcpy((void *)(uintptr_t)output, frame->data, copy);
     return (int64_t)frame->length;
+}
+
+/* Appends already-recorded bytes ("<kind><name>\n"...) to the innermost frame.
+ * Worker threads keep their own frames (the stack is thread-local); the thread
+ * that owns the enclosing frame merges a finished worker frame with this. */
+int64_t hmje_compiler_dep_merge(uint64_t address, uint64_t length) {
+    if (hmje_compiler_dep_lost) return -1;
+    if (hmje_compiler_dep_depth == 0) return 0;
+    hmje_compiler_dep_frame *frame = &hmje_compiler_dep_frames[hmje_compiler_dep_depth - 1];
+    if (frame->length == UINT64_MAX) return -1;
+    if (length && hmje_compiler_dep_append(frame, (const char *)(uintptr_t)address, length) != 0) {
+        frame->length = UINT64_MAX;
+        return -1;
+    }
+    return 0;
+}
+
+/* 1 when a frame is open on this thread (lookups are being recorded). Callers
+ * use it to skip building a composite record name when nobody listens. */
+int64_t hmje_compiler_dep_active(void) {
+    return (!hmje_compiler_dep_lost && hmje_compiler_dep_depth > 0) ? 1 : 0;
+}
+
+/* Marks the innermost frame incomplete (a merged worker frame was). */
+int64_t hmje_compiler_dep_poison(void) {
+    if (hmje_compiler_dep_lost || hmje_compiler_dep_depth == 0) return -1;
+    hmje_compiler_dep_frames[hmje_compiler_dep_depth - 1].length = UINT64_MAX;
+    return 0;
+}
+
+/* Pops the innermost frame without merging it into the enclosing one. The
+ * caller replaces the dropped fine-grained reads by one coarser dependency
+ * it records itself (e.g. a whole list). */
+int64_t hmje_compiler_dep_drop(void) {
+    if (hmje_compiler_dep_lost) {
+        hmje_compiler_dep_lost -= 1;
+        if (hmje_compiler_dep_depth > 0)
+            hmje_compiler_dep_frames[hmje_compiler_dep_depth - 1].length = UINT64_MAX;
+        return -1;
+    }
+    if (hmje_compiler_dep_depth == 0) return -1;
+    hmje_compiler_dep_depth -= 1;
+    return 0;
 }

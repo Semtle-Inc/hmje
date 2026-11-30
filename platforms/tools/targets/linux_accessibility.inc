@@ -264,6 +264,7 @@ static int ax_bus_changed(AxNode *a,AxNode *b) {
     return memcmp(a->r,b->r,10*sizeof(uint64_t)) || memcmp(a->r+14,b->r+14,4*sizeof(uint64_t)) || strcmp(a->name,b->name) || strcmp(a->value,b->value);
 }
 i64 hmje_posix_ui_accessibility(i64 operation,i64 address,i64 length) {
+    if(operation==5) return -38; /* Preference query must not initialize AT-SPI. */
     if(operation==0) return ax_bus_init()?1:-38;
     if(operation==3) return ax_bus_init()?1:-38;
     if(!ax_bus_init()) return -38;

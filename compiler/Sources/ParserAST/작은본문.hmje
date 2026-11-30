@@ -1,0 +1,266 @@
+# 생성물: tools/loaded-ast/typecheck/generate_small_body.py.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+
+함수 검사작은본문식비용은 (노드: AST적재노드, 이름들: 문자열의 배열, 깊이: 자연수)를 받아
+    만약 깊이 > 32이면
+        정수(-1)를 정수로 반환한다.
+
+    상수 선택NameExpr은 AST적재꺼내기NameExpr(노드)이고, AST적재자료NameExpr?이다.
+    만약 선택NameExpr이 있으면
+        상수 자료는 선택NameExpr!이고, AST적재자료NameExpr이다.
+
+        만약 AST작은본문이름있나(이름들, 자료.값_name)이면
+            정수(1)를 정수로 반환한다.
+        정수(-1)를 정수로 반환한다.
+
+    상수 선택IntLiteral은 AST적재꺼내기IntLiteral(노드)이고, AST적재자료IntLiteral?이다.
+    만약 선택IntLiteral이 있으면
+        상수 자료는 선택IntLiteral!이고, AST적재자료IntLiteral이다.
+
+        정수(1)를 정수로 반환한다.
+
+    상수 선택FloatLiteral은 AST적재꺼내기FloatLiteral(노드)이고, AST적재자료FloatLiteral?이다.
+    만약 선택FloatLiteral이 있으면
+        상수 자료는 선택FloatLiteral!이고, AST적재자료FloatLiteral이다.
+
+        정수(1)를 정수로 반환한다.
+
+    상수 선택BoolLiteral은 AST적재꺼내기BoolLiteral(노드)이고, AST적재자료BoolLiteral?이다.
+    만약 선택BoolLiteral이 있으면
+        상수 자료는 선택BoolLiteral!이고, AST적재자료BoolLiteral이다.
+
+        정수(1)를 정수로 반환한다.
+
+    상수 선택BinaryExpr은 AST적재꺼내기BinaryExpr(노드)이고, AST적재자료BinaryExpr?이다.
+    만약 선택BinaryExpr이 있으면
+        상수 자료는 선택BinaryExpr!이고, AST적재자료BinaryExpr이다.
+
+        상수 왼쪽은 검사작은본문식비용(자료.값_left, 이름들, 깊이 + 1)이고, 정수이다.
+        상수 오른쪽은 검사작은본문식비용(자료.값_right, 이름들, 깊이 + 1)이고, 정수이다.
+        만약 왼쪽 < 0 또는 오른쪽 < 0이면
+            정수(-1)를 정수로 반환한다.
+        정수(1) + 왼쪽 + 오른쪽을 정수로 반환한다.
+
+    상수 선택CompareCondition은 AST적재꺼내기CompareCondition(노드)이고, AST적재자료CompareCondition?이다.
+    만약 선택CompareCondition이 있으면
+        상수 자료는 선택CompareCondition!이고, AST적재자료CompareCondition이다.
+
+        상수 왼쪽은 검사작은본문식비용(자료.값_left, 이름들, 깊이 + 1)이고, 정수이다.
+        상수 오른쪽은 검사작은본문식비용(자료.값_right, 이름들, 깊이 + 1)이고, 정수이다.
+        만약 왼쪽 < 0 또는 오른쪽 < 0이면
+            정수(-1)를 정수로 반환한다.
+        정수(1) + 왼쪽 + 오른쪽을 정수로 반환한다.
+
+    상수 선택LogicalCondition은 AST적재꺼내기LogicalCondition(노드)이고, AST적재자료LogicalCondition?이다.
+    만약 선택LogicalCondition이 있으면
+        상수 자료는 선택LogicalCondition!이고, AST적재자료LogicalCondition이다.
+
+        상수 왼쪽은 검사작은본문식비용(자료.값_left, 이름들, 깊이 + 1)이고, 정수이다.
+        상수 오른쪽은 검사작은본문식비용(자료.값_right, 이름들, 깊이 + 1)이고, 정수이다.
+        만약 왼쪽 < 0 또는 오른쪽 < 0이면
+            정수(-1)를 정수로 반환한다.
+        정수(1) + 왼쪽 + 오른쪽을 정수로 반환한다.
+
+    상수 선택CastExpr은 AST적재꺼내기CastExpr(노드)이고, AST적재자료CastExpr?이다.
+    만약 선택CastExpr이 있으면
+        상수 자료는 선택CastExpr!이고, AST적재자료CastExpr이다.
+
+        만약 AST작은본문값타입(자료.값_type_name) == 거짓이면
+            정수(-1)를 정수로 반환한다.
+
+        상수 비용은 검사작은본문식비용(자료.값_expr, 이름들, 깊이 + 1)이고, 정수이다.
+        만약 비용 >= 0이면
+            비용 + 정수(1)을 정수로 반환한다.
+        정수(-1)를 정수로 반환한다.
+
+    상수 선택UnaryExpr은 AST적재꺼내기UnaryExpr(노드)이고, AST적재자료UnaryExpr?이다.
+    만약 선택UnaryExpr이 있으면
+        상수 자료는 선택UnaryExpr!이고, AST적재자료UnaryExpr이다.
+
+        상수 비용은 검사작은본문식비용(자료.값_operand, 이름들, 깊이 + 1)이고, 정수이다.
+        만약 비용 >= 0이면
+            비용 + 정수(1)을 정수로 반환한다.
+        정수(-1)를 정수로 반환한다.
+
+    상수 선택NotCondition은 AST적재꺼내기NotCondition(노드)이고, AST적재자료NotCondition?이다.
+    만약 선택NotCondition이 있으면
+        상수 자료는 선택NotCondition!이고, AST적재자료NotCondition이다.
+
+        상수 비용은 검사작은본문식비용(자료.값_condition, 이름들, 깊이 + 1)이고, 정수이다.
+        만약 비용 >= 0이면
+            비용 + 정수(1)을 정수로 반환한다.
+        정수(-1)를 정수로 반환한다.
+
+    상수 선택BoolExprCondition은 AST적재꺼내기BoolExprCondition(노드)이고, AST적재자료BoolExprCondition?이다.
+    만약 선택BoolExprCondition이 있으면
+        상수 자료는 선택BoolExprCondition!이고, AST적재자료BoolExprCondition이다.
+
+        상수 비용은 검사작은본문식비용(자료.값_expr, 이름들, 깊이 + 1)이고, 정수이다.
+        만약 비용 >= 0이면
+            비용 + 정수(1)을 정수로 반환한다.
+        정수(-1)를 정수로 반환한다.
+
+    정수(-1)를 정수로 반환한다.
+
+함수 검사작은본문위험이름들은 (몸: AST적재문장줄의 배열, 바깥: 문자열의 배열)를 받아
+    변수 이름들은 바깥이고, 문자열의 배열이다.
+    몸에서 각 문장마다
+        상수 정의는 AST적재꺼내기Define(문장.값_node)이고, AST적재자료Define?이다.
+        상수 위험은 AST적재꺼내기UnsafeBlock(문장.값_node)이고, AST적재자료UnsafeBlock?이다.
+        만약 정의가 있으면
+            이름들에 정의!.값_name을 추가한다.
+        그렇지 않고 위험이 있으면
+            이름들은 검사작은본문위험이름들(위험!.값_body, 이름들)이다.
+    이름들을 문자열의 배열로 반환한다.
+
+함수 검사작은본문블록비용은 (몸: AST적재문장줄의 배열, 바깥이름들: 문자열의 배열, 깊이: 자연수)를 받아
+    만약 깊이 > 32이면
+        정수(-1)를 정수로 반환한다.
+    변수 이름들은 바깥이름들이고, 문자열의 배열이다.
+    변수 비용은 정수(0)이고, 정수이다.
+    몸에서 각 문장마다
+        상수 노드는 문장.값_node이고, AST적재노드이다.
+        변수 추가는 정수(-1)이고, 정수이다.
+
+        상수 선택Return은 AST적재꺼내기Return(노드)이고, AST적재자료Return?이다.
+
+        상수 선택Define은 AST적재꺼내기Define(노드)이고, AST적재자료Define?이다.
+
+        상수 선택Assign은 AST적재꺼내기Assign(노드)이고, AST적재자료Assign?이다.
+
+        상수 선택ExprStmt은 AST적재꺼내기ExprStmt(노드)이고, AST적재자료ExprStmt?이다.
+
+        상수 선택If은 AST적재꺼내기If(노드)이고, AST적재자료If?이다.
+
+        상수 선택UnsafeBlock은 AST적재꺼내기UnsafeBlock(노드)이고, AST적재자료UnsafeBlock?이다.
+
+        상수 선택While은 AST적재꺼내기While(노드)이고, AST적재자료While?이다.
+
+        상수 선택Break은 AST적재꺼내기Break(노드)이고, AST적재자료Break?이다.
+
+        상수 선택Continue은 AST적재꺼내기Continue(노드)이고, AST적재자료Continue?이다.
+
+        만약 선택Return이 있으면
+            상수 자료는 선택Return!이고, AST적재자료Return이다.
+
+            상수 타입은 AST작은본문선택문자(자료.값_type_name)이고, 문자열이다.
+            만약 타입 != "" 그리고 AST작은본문값타입(타입) == 거짓이면
+                정수(-1)를 정수로 반환한다.
+
+            만약 자료.값_expr이 있으면
+                추가는 검사작은본문식비용(자료.값_expr!, 이름들, 깊이 + 1)이다.
+            아니면
+                추가는 정수(0)이다.
+
+        그렇지 않고 선택Define이 있으면
+            상수 자료는 선택Define!이고, AST적재자료Define이다.
+
+            상수 타입은 AST작은본문선택문자(자료.값_type_name)이고, 문자열이다.
+            만약 타입 != "" 그리고 AST작은본문값타입(타입) == 거짓이면
+                정수(-1)를 정수로 반환한다.
+
+            추가는 검사작은본문식비용(자료.값_expr, 이름들, 깊이 + 1)이다.
+
+            이름들에 자료.값_name을 추가한다.
+
+        그렇지 않고 선택Assign이 있으면
+            상수 자료는 선택Assign!이고, AST적재자료Assign이다.
+
+            추가는 검사작은본문식비용(자료.값_expr, 이름들, 깊이 + 1)이다.
+
+            상수 대상은 AST적재꺼내기NameTarget(자료.값_target)이고, AST적재자료NameTarget?이다.
+            만약 대상이 없으면
+                정수(-1)를 정수로 반환한다.
+            만약 AST작은본문이름있나(이름들, 대상!.값_name) == 거짓이면
+                정수(-1)를 정수로 반환한다.
+
+        그렇지 않고 선택ExprStmt이 있으면
+            상수 자료는 선택ExprStmt!이고, AST적재자료ExprStmt이다.
+
+            추가는 검사작은본문식비용(자료.값_expr, 이름들, 깊이 + 1)이다.
+
+        그렇지 않고 선택If이 있으면
+            상수 자료는 선택If!이고, AST적재자료If이다.
+
+            추가는 정수(0)이다.
+            자료.값_branches에서 각 갈래마다
+                상수 조건은 검사작은본문식비용(갈래.값_condition, 이름들, 깊이 + 1)이고, 정수이다.
+                상수 안은 검사작은본문블록비용(갈래.값_body, 이름들, 깊이 + 1)이고, 정수이다.
+                만약 조건 < 0 또는 안 < 0이면
+                    정수(-1)를 정수로 반환한다.
+                추가는 추가 + 조건 + 안이다.
+            만약 자료.값_else_body가 있으면
+                상수 안은 검사작은본문블록비용(자료.값_else_body!, 이름들, 깊이 + 1)이고, 정수이다.
+                만약 안 < 0이면
+                    정수(-1)를 정수로 반환한다.
+                추가는 추가 + 안이다.
+
+        그렇지 않고 선택UnsafeBlock이 있으면
+            상수 자료는 선택UnsafeBlock!이고, AST적재자료UnsafeBlock이다.
+
+            추가는 검사작은본문블록비용(자료.값_body, 이름들, 깊이 + 1)이다.
+            만약 추가 >= 0이면
+                이름들은 검사작은본문위험이름들(자료.값_body, 이름들)이다.
+
+        그렇지 않고 선택While이 있으면
+            상수 자료는 선택While!이고, AST적재자료While이다.
+
+            상수 조건은 검사작은본문식비용(자료.값_condition, 이름들, 깊이 + 1)이고, 정수이다.
+            상수 안은 검사작은본문블록비용(자료.값_body, 이름들, 깊이 + 1)이고, 정수이다.
+            만약 조건 >= 0 그리고 안 >= 0이면
+                추가는 조건 + 안이다.
+
+        그렇지 않고 선택Break이 있으면
+            상수 자료는 선택Break!이고, AST적재자료Break이다.
+
+            추가는 정수(0)이다.
+
+        그렇지 않고 선택Continue이 있으면
+            상수 자료는 선택Continue!이고, AST적재자료Continue이다.
+
+            추가는 정수(0)이다.
+
+        만약 추가 < 0이면
+            정수(-1)를 정수로 반환한다.
+        비용은 비용 + 추가이다.
+        만약 비용 > 15이면
+            정수(-1)를 정수로 반환한다.
+    비용을 정수로 반환한다.
+
+프로젝트 내부 함수 검사작은본문허용인가는 (정의: AST검사함수서명)를 받아
+    만약 정의.종류 != AST검사함수종류.직접정의 또는 AST작은본문선택문자(정의.값_declaration_id) == "" 또는 AST작은본문선택문자(정의.값_source_path) == ""이면
+        거짓을 참거짓으로 반환한다.
+    만약 정의.값_visibility.값_value != "public" 또는 AST작은본문선택논리(정의.값_compiler_generic_specialization) 또는 정의.값_compiler_generated이면
+        거짓을 참거짓으로 반환한다.
+    만약 정의.값_type_params.길이 != 0 또는 정의.값_is_async 또는 정의.값_can_fail 또는 AST작은본문선택문자(정의.값_error_type) != "" 또는 정의.값_external_name이 있으면
+        거짓을 참거짓으로 반환한다.
+    상수 반환은 AST작은본문선택문자(정의.값_return_type)이고, 문자열이다.
+    만약 반환 != "" 그리고 AST작은본문값타입(반환) == 거짓이면
+        거짓을 참거짓으로 반환한다.
+    변수 이름들은 []이고, 문자열의 배열이다.
+    정의.값_params에서 각 매개마다
+        만약 AST작은본문값타입(매개.값_type_name) == 거짓 또는 매개.값_consuming이면
+            거짓을 참거짓으로 반환한다.
+        이름들에 AST작은본문선택문자(매개.값_name)을 추가한다.
+    만약 정의.값_body가 없으면
+        거짓을 참거짓으로 반환한다.
+    상수 몸은 정의.값_body!이고, AST적재문장줄의 배열이다.
+    만약 몸.길이 == 0 또는 검사작은본문블록비용(몸, 이름들, 0) < 0이면
+        거짓을 참거짓으로 반환한다.
+    상수 선택은 환경변수("HMJE_INTERNAL_SMALL_BODIES")이고, 문자열?이다.
+    만약 선택이 있으면
+        만약 선택! == "off"이면
+            거짓을 참거짓으로 반환한다.
+    검사문구문장들크기(몸) <= 4096을 참거짓으로 반환한다.
+
+함수 AST작은본문선택문자는 (값: 문자열?)를 받아
+    만약 값이 있으면
+        값!을 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 AST작은본문선택논리는 (값: 참거짓?)를 받아
+    만약 값이 있으면
+        값!을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+

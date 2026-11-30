@@ -1,5 +1,5 @@
 # HmjeUI 모듈: 태스크 스케줄러 — 타이머·틱·취소
-HmjeGraphics를 가져온다.
+# HmjeGraphics 이름을 쓰지 않는 코어 후보라 가져오지 않는다(docs/web-renderer-readiness.md).
 "ui_animation.hmje"를 가져온다.
 
 # ── 설계 개요 ────────────────────────────────────────────────────────────────

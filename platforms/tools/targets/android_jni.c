@@ -66,6 +66,7 @@ typedef unsigned long long u64;
 
 /* hmje가 방출한 진입점. tools/targets/android.py가 LLVM IR 텍스트에서 @main →
  * @hmje_app_main 으로 링크 전에 미리 바꿔둔다(lower_llvm.py는 안 건드림). */
+#include "host_stdout.h"
 extern int hmje_app_main(void);
 /* G6 UI identity is optional compiler-generated HMJE runtime policy. */
 void (*__hmje_external_ui_start)(void);
@@ -413,28 +414,44 @@ static int present_gles(void) {
 /* AAsset handles are not POSIX FDs. Keep them beyond the entire int FD domain. */
 #define ASSET_HANDLE_BASE INT64_C(0x100000000)
 static AAsset *g_open_assets[MAX_OPEN_ASSETS];
+/* 글꼴·자원은 여러 스레드에서 열고 닫는다. 칸 배정·조회·회수를 잠금 하나로
+ * 묶어 같은 칸을 두 번 내주거나 같은 AAsset을 두 번 닫지 않게 한다. */
+static pthread_mutex_t g_open_assets_lock = PTHREAD_MUTEX_INITIALIZER;
 
 static i64 asset_table_insert(AAsset *asset) {
+    i64 handle = HMJE_ANDROID_ENOSYS;
+    pthread_mutex_lock(&g_open_assets_lock);
     for (int i = 0; i < MAX_OPEN_ASSETS; i++) {
         if (g_open_assets[i] == NULL) {
             g_open_assets[i] = asset;
-            return ASSET_HANDLE_BASE + i;
+            handle = ASSET_HANDLE_BASE + i;
+            break;
         }
     }
-    return HMJE_ANDROID_ENOSYS;
+    pthread_mutex_unlock(&g_open_assets_lock);
+    return handle;
 }
 
 static AAsset *asset_table_lookup(i64 handle) {
     if (handle < ASSET_HANDLE_BASE || handle >= ASSET_HANDLE_BASE + MAX_OPEN_ASSETS) {
         return NULL;
     }
-    return g_open_assets[handle - ASSET_HANDLE_BASE];
+    pthread_mutex_lock(&g_open_assets_lock);
+    AAsset *asset = g_open_assets[handle - ASSET_HANDLE_BASE];
+    pthread_mutex_unlock(&g_open_assets_lock);
+    return asset;
 }
 
-static void asset_table_remove(i64 handle) {
-    if (handle >= ASSET_HANDLE_BASE && handle < ASSET_HANDLE_BASE + MAX_OPEN_ASSETS) {
-        g_open_assets[handle - ASSET_HANDLE_BASE] = NULL;
+/* 칸을 비우고 그 칸의 AAsset을 돌려준다(없으면 NULL). 닫기는 이것으로만 한다. */
+static AAsset *asset_table_take(i64 handle) {
+    if (handle < ASSET_HANDLE_BASE || handle >= ASSET_HANDLE_BASE + MAX_OPEN_ASSETS) {
+        return NULL;
     }
+    pthread_mutex_lock(&g_open_assets_lock);
+    AAsset *asset = g_open_assets[handle - ASSET_HANDLE_BASE];
+    g_open_assets[handle - ASSET_HANDLE_BASE] = NULL;
+    pthread_mutex_unlock(&g_open_assets_lock);
+    return asset;
 }
 
 #include "android_bundle_file.inc"
@@ -551,9 +568,8 @@ i64 hmje_android_asset_stat(i64 handle, i64 out_addr, i64 out_len) {
 
 i64 hmje_android_asset_close(i64 handle) {
     if (handle >= ASSET_HANDLE_BASE && handle < ASSET_HANDLE_BASE + MAX_OPEN_ASSETS) {
-        AAsset *asset = asset_table_lookup(handle);
+        AAsset *asset = asset_table_take(handle);
         if (asset == NULL) return -EBADF;
-        asset_table_remove(handle);
         AAsset_close(asset);
         return 0;
     }
@@ -815,6 +831,7 @@ static void *hmje_thread_entry(void *arg) {
     LOGI("hmje thread starting hmje_app_main()");
     if (__hmje_external_ui_start) __hmje_external_ui_start();
     hmje_app_main();
+    hmje_host_stdout_flush();
     return NULL;
 }
 

@@ -6,6 +6,7 @@
 #                                   레지스트리 → winget 사용자 설치 → Visual Studio 번들 clang 순서.
 #   Find-HmjeVisualStudio $Arch     C++ 도구가 있는 Visual Studio/Build Tools 설치 경로(vswhere).
 #   Find-HmjeWindowsSdk $Arch       Windows Kits 10의 SDK 버전(헤더 um\windows.h + 라이브러리 um\<arch>\kernel32.lib).
+#   Find-HmjeEnvironmentSdk         INCLUDE·LIB 환경 변수가 C 런타임과 SDK를 모두 가리키면 위 둘 대신 그것을 쓴다.
 #   Test-HmjePrerequisites $Arch    위 셋을 한꺼번에 보고 빠진 것의 목록(이름, 해결 명령)을 돌려준다.
 #   Format-HmjePrerequisiteReport   빠진 것을 한국어 안내(정확한 설치 명령 포함) 줄들로 만든다.
 #   Invoke-HmjeDoctor $Arch         hmjec --환경점검. 출력만 하고 종료 코드는 $global:HmjeDoctorExit에 둔다.
@@ -62,6 +63,24 @@ function Find-HmjeWindowsSdk([string]$Arch) {
     return $null
 }
 
+# INCLUDE·LIB가 주어지면 그걸 쓴다: 두 환경 변수가 C 런타임(vcruntime.h·libcmt.lib)과 Windows SDK
+# (windows.h·kernel32.lib)를 모두 가리키면 Visual Studio·Windows Kits 탐지 대신 그 경로를 쓴다.
+# clang은 INCLUDE를, lld-link는 LIB를 직접 읽는다(xwin 사본이나 개발자 명령 창의 환경).
+function Find-HmjeEnvironmentSdk {
+    if (!$env:INCLUDE -or !$env:LIB) { return $null }
+    $includes = @($env:INCLUDE -split ';' | Where-Object { $_ })
+    $libraries = @($env:LIB -split ';' | Where-Object { $_ })
+    foreach ($need in @(@{ Dirs = $includes; Name = 'windows.h' }, @{ Dirs = $includes; Name = 'vcruntime.h' },
+                        @{ Dirs = $libraries; Name = 'kernel32.lib' }, @{ Dirs = $libraries; Name = 'libcmt.lib' })) {
+        $found = $false
+        foreach ($directory in $need.Dirs) {
+            if (Test-Path -LiteralPath (Join-Path $directory $need.Name) -PathType Leaf) { $found = $true; break }
+        }
+        if (!$found) { return $null }
+    }
+    return 'INCLUDE·LIB 환경 변수'
+}
+
 function Find-HmjeClang {
     # 이미 알려 준 위치가 살아 있으면 그것이 우선이다.
     if ($env:HMJE_WINDOWS_CLANG -and (Test-Path -LiteralPath $env:HMJE_WINDOWS_CLANG -PathType Leaf)) {
@@ -113,7 +132,8 @@ function Test-HmjePrerequisites([string]$Arch, [bool]$NeedLink = $true) {
     $studio = $null
     $sdk = $null
     if ($NeedLink) {
-        $studio = Find-HmjeVisualStudio $Arch
+        $environmentSdk = Find-HmjeEnvironmentSdk
+        $studio = if ($environmentSdk) { $environmentSdk } else { Find-HmjeVisualStudio $Arch }
         if (!$studio) {
             $workload = 'winget install Microsoft.VisualStudio.2022.BuildTools --override "--quiet --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"'
             if ($Arch -eq 'aarch64') {
@@ -125,7 +145,7 @@ function Test-HmjePrerequisites([string]$Arch, [bool]$NeedLink = $true) {
                 Fix = $workload
             }
         }
-        $sdk = Find-HmjeWindowsSdk $Arch
+        $sdk = if ($environmentSdk) { $environmentSdk } else { Find-HmjeWindowsSdk $Arch }
         if (!$sdk) {
             $missing += [pscustomobject]@{
                 Name = 'Windows SDK(Windows Kits 10)'

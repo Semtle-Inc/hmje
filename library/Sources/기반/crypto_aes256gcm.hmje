@@ -1,3 +1,5 @@
+"crypto_wipe.hmje"를 가져온다.
+
 # Portable AES-256-GCM: fixed 32-byte key, 12-byte nonce, full 16-byte tag.
 # AES-128 APIs remain unchanged. No heap allocation; caller owns buffers/workspace.
 # These scalar helpers avoid secret-indexed tables and source secret-bit branches.
@@ -291,11 +293,9 @@
         5을 자연수로 반환한다.
     0을 자연수로 반환한다.
 
+# 보통의 바이트 쓰기는 죽은 쓰기로 지워질 수 있어 비밀바이트지우기를 쓴다.
 위험 함수 AES256GCM작업지우기는 (작업: 주소)를 받아
-    변수 위치는 0이고, 자연수이다.
-    위치 < AES256GCM작업공간크기일 동안
-        작업 + 위치에서 자연수8 값은 0이다.
-        위치는 위치 + 1이다.
+    비밀바이트지우기를 (대상: 작업, 길이: AES256GCM작업공간크기)로 실행한다.
 
 # Both public operations use the same checked request. Tag length is exactly 16;
 # seal writes it, open reads it. Empty plaintext succeeds with 처리길이=0.

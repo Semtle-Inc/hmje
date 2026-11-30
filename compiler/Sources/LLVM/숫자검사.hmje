@@ -6,6 +6,17 @@
 프로젝트 내부 전역 변수 LLVM숫자검사모드는 "trap"이고, 문자열이다.
 프로젝트 내부 전역 변수 LLVM숫자위치켬은 거짓이고, 참거짓이다.
 프로젝트 내부 전역 변수 LLVM숫자위치스레드지역은 참이고, 참거짓이다.
+# Darwin(macOS·iOS) 출시 빌드: 위치 기록의 스레드 지역 주소를 `llvm.threadlocal.address`로 구한다.
+# 전역을 상수 주소로 쓰면 Darwin 백엔드가 쓰는 블록마다 TLV 호출(blr)을 다시 만들어 루프 밖으로
+# 나가지 못한다. 내장으로 구하면 같은 함수 안에서 합치고 루프 밖으로 올린다. 기록 지점과 값은
+# 그대로라 오류 위치는 같다. 비동기 함수는 중단 뒤 다른 스레드에서 이어질 수 있어 상수 주소를 쓴다.
+프로젝트 내부 전역 변수 LLVM숫자위치주소내장은 거짓이고, 참거짓이다.
+# 위치 맥락을 읽지도 쓰지도 않는 이 모듈 함수(생성된 필드 접근자 같은 잎)의 LLVM 심볼.
+# 이 함수들을 부르는 호출 앞에는 위치를 기록하지 않고, 호출 뒤 기록도 유효하게 둔다.
+프로젝트 내부 전역 변수 LLVM맥락없는함수들은 문자열의 집합이다.
+# 출시 빌드에서 위치 기록을 빼 둔 라이브러리 파일이 이 프로그램에 실제로 있는가. 있을 때만
+# 숫자 오류 안내 문구가 붙는다(없으면 생성 LLVM은 문구 도입 전과 바이트 단위로 같다).
+프로젝트 내부 전역 변수 LLVM라이브러리위치제외있음은 거짓이고, 참거짓이다.
 # 런타임 오류 위치에 쓰는 소스 뿌리. 생성 코드에는 절대 경로를 넣지 않고 이 뿌리 아래의
 # 상대 경로(또는 표준·의존 라이브러리의 논리 이름)만 넣는다.
 프로젝트 내부 전역 변수 LLVM소스뿌리들은 []이고, 문자열의 배열이다.
@@ -41,11 +52,11 @@
         "-9223372036854775808"를 문자열로 반환한다.
     "0"를 문자열로 반환한다.
 
-함수 LLVM숫자서문은 (입력: 문자열의 배열)를 받아
+함수 LLVM숫자서문은 (입력: 문자열의 배열, 런타임쓰기심볼: 문자열)를 받아
     변수 줄들은 입력이고, 문자열의 배열이다.
     # 실수→정수 범위 검사는 소수 부분을 버린 값으로 한다. x86 기본 CPU에서
     # llvm.trunc는 libc trunc 호출이 될 수 있으므로 IEEE 비트를 직접 마스킹한다.
-    줄들에 "define internal double @__hmje_trunc_f64(double %x) alwaysinline {"를 추가한다.
+    줄들에 "define internal double @__hmje_trunc_f64(double %x) alwaysinline\(LLVM주소검사속성()) {"를 추가한다.
     줄들에 "entry:"를 추가한다.
     줄들에 "  %bits = bitcast double %x to i64"를 추가한다.
     줄들에 "  %shifted = lshr i64 %bits, 52"를 추가한다.
@@ -69,19 +80,22 @@
     줄들에 "  ret double %integral"를 추가한다.
     줄들에 "}"를 추가한다.
     상수 숫자진단은 "HMJE-E0501: 런타임 오류: 숫자 연산·변환 또는 인덱스가 허용 범위를 벗어났습니다.\n"이고, 문자열이다.
-    상수 숫자진단리터럴은 JSON직렬화(JSON문자열값(숫자진단))이고, 문자열이다.
+    상수 숫자진단리터럴은 LLVM문구인용(숫자진단)이고, 문자열이다.
     # 이 상수의 주소는 아래 위치 진단 선택에 쓰인다. unnamed_addr이면
     # ThinLTO가 주소 정체성을 버려 전체/객체 링크의 안내 문구가 달라진다.
     줄들에 "@__hmje_numeric_message = private constant [\(숫자진단.길이) x i8] c\"\(리터럴이스케이프(숫자진단리터럴))\""를 추가한다.
     # 위치가 붙을 때는 값 범위를 확인하라는 안내까지 같은 문장에 이어 낸다.
-    상수 위치진단은 "HMJE-E0501: 런타임 오류: 숫자 연산·변환 또는 인덱스가 허용 범위를 벗어났습니다. 값의 범위와 배열 길이를 확인하세요.\n"이고, 문자열이다.
-    상수 위치진단리터럴은 JSON직렬화(JSON문자열값(위치진단))이고, 문자열이다.
+    # 출시 빌드는 라이브러리 안의 오류를 마지막 앱 위치로 찍을 수 있어 그 사실을 한 문장 덧붙인다.
+    변수 위치진단은 "HMJE-E0501: 런타임 오류: 숫자 연산·변환 또는 인덱스가 허용 범위를 벗어났습니다. 값의 범위와 배열 길이를 확인하세요.\n"이고, 문자열이다.
+    만약 LLVM라이브러리위치제외있음이면
+        위치진단은 "HMJE-E0501: 런타임 오류: 숫자 연산·변환 또는 인덱스가 허용 범위를 벗어났습니다. 값의 범위와 배열 길이를 확인하세요. 라이브러리 안에서 난 오류일 수 있습니다. 정확한 위치는 개발 빌드(-g)에서 확인하세요.\n"이다.
+    상수 위치진단리터럴은 LLVM문구인용(위치진단)이고, 문자열이다.
     줄들에 "@__hmje_numeric_message_located = private unnamed_addr constant [\(위치진단.길이) x i8] c\"\(리터럴이스케이프(위치진단리터럴))\""를 추가한다.
     만약 LLVM런타임오류출력가능이면
-        줄들에 "declare i64 @hmje_arch_syscall3(i64, i64, i64, i64)"를 추가한다.
+        줄들에 "declare i64 @\(런타임쓰기심볼)(i64, i64, i64, i64)"를 추가한다.
     # 위치 `파일:줄: `은 오류가 실제로 날 때만 만든다. 파일 이름은 NUL로 끝나는 상수 하나뿐이고
     # 줄 번호는 정수로 받아 여기서 10진수로 찍는다(호출 지점마다 문자열 상수를 만들지 않는다).
-    줄들에 "define internal void @__hmje_runtime_error_at(i64 %file, i64 %line, i64 %address, i64 %length) cold noreturn {"를 추가한다.
+    줄들에 "define internal void @__hmje_runtime_error_at(i64 %file, i64 %line, i64 %address, i64 %length) cold noreturn\(LLVM주소검사속성()) {"를 추가한다.
     줄들에 "entry:"를 추가한다.
     만약 LLVM런타임오류출력가능이면
         줄들에 "  %digits = alloca [24 x i8]"를 추가한다.
@@ -100,7 +114,7 @@
         줄들에 "  %more = icmp ne i8 %char, 0"를 추가한다.
         줄들에 "  br i1 %more, label %measure, label %measured"를 추가한다.
         줄들에 "measured:"를 추가한다.
-        줄들에 "  %wfile = call i64 @hmje_arch_syscall3(i64 1, i64 2, i64 %file, i64 %index)"를 추가한다.
+        줄들에 "  %wfile = call i64 @\(런타임쓰기심볼)(i64 1, i64 2, i64 %file, i64 %index)"를 추가한다.
         줄들에 "  %spaceptr = getelementptr i8, i8* %base, i64 23"를 추가한다.
         줄들에 "  store i8 32, i8* %spaceptr"를 추가한다.
         줄들에 "  %colonptr = getelementptr i8, i8* %base, i64 22"를 추가한다.
@@ -125,22 +139,22 @@
         줄들에 "  %baseint = ptrtoint i8* %base to i64"를 추가한다.
         줄들에 "  %startaddr = add i64 %baseint, %start"를 추가한다.
         줄들에 "  %startlen = sub i64 24, %start"를 추가한다.
-        줄들에 "  %wline = call i64 @hmje_arch_syscall3(i64 1, i64 2, i64 %startaddr, i64 %startlen)"를 추가한다.
+        줄들에 "  %wline = call i64 @\(런타임쓰기심볼)(i64 1, i64 2, i64 %startaddr, i64 %startlen)"를 추가한다.
         줄들에 "  %isnumeric = icmp eq i64 %address, ptrtoint ([\(숫자진단.길이) x i8]* @__hmje_numeric_message to i64)"를 추가한다.
         줄들에 "  %messageaddr = select i1 %isnumeric, i64 ptrtoint ([\(위치진단.길이) x i8]* @__hmje_numeric_message_located to i64), i64 %address"를 추가한다.
         줄들에 "  %messagelen = select i1 %isnumeric, i64 \(위치진단.길이), i64 %length"를 추가한다.
-        줄들에 "  %wlocated = call i64 @hmje_arch_syscall3(i64 1, i64 2, i64 %messageaddr, i64 %messagelen)"를 추가한다.
+        줄들에 "  %wlocated = call i64 @\(런타임쓰기심볼)(i64 1, i64 2, i64 %messageaddr, i64 %messagelen)"를 추가한다.
         줄들에 "  br label %trap"를 추가한다.
         줄들에 "plain:"를 추가한다.
         # 기존 표준 시스템 호출 ABI의 쓰기(1)를 쓴다. 새 C 래퍼가 없다.
-        줄들에 "  %wplain = call i64 @hmje_arch_syscall3(i64 1, i64 2, i64 %address, i64 %length)"를 추가한다.
+        줄들에 "  %wplain = call i64 @\(런타임쓰기심볼)(i64 1, i64 2, i64 %address, i64 %length)"를 추가한다.
         줄들에 "  br label %trap"를 추가한다.
         줄들에 "trap:"를 추가한다.
     줄들에 "  call void @llvm.trap()"를 추가한다.
     줄들에 "  unreachable"를 추가한다.
     줄들에 "}"를 추가한다.
     # 호출 지점이 오류 위치를 직접 넘기는 검사(없음 강제 추출). 숫자 검사는 아래 스레드별 맥락을 쓴다.
-    줄들에 "define internal void @__hmje_runtime_guard_at(i1 %ok, i64 %file, i64 %line, i64 %address, i64 %length) alwaysinline {"를 추가한다.
+    줄들에 "define internal void @__hmje_runtime_guard_at(i1 %ok, i64 %file, i64 %line, i64 %address, i64 %length) alwaysinline\(LLVM주소검사속성()) {"를 추가한다.
     줄들에 "  br i1 %ok, label %done, label %trap"를 추가한다.
     줄들에 "trap:"를 추가한다.
     줄들에 "  call void @__hmje_runtime_error_at(i64 %file, i64 %line, i64 %address, i64 %length)"를 추가한다.
@@ -151,7 +165,9 @@
     만약 LLVM숫자위치켬 그리고 LLVM숫자위치스레드지역이면
         # 파일과 줄을 한 스레드 로컬에 두어 호출 지점마다 스레드 로컬 주소를 한 번만 구한다.
         줄들에 "@__hmje_numeric_site = internal thread_local global [2 x i64] zeroinitializer"를 추가한다.
-    줄들에 "define internal void @__hmje_runtime_error(i64 %address, i64 %length) cold noreturn {"를 추가한다.
+        만약 LLVM숫자위치주소내장이면
+            줄들에 "declare ptr @llvm.threadlocal.address.p0(ptr)"를 추가한다.
+    줄들에 "define internal void @__hmje_runtime_error(i64 %address, i64 %length) cold noreturn\(LLVM주소검사속성()) {"를 추가한다.
     만약 LLVM숫자위치켬 그리고 LLVM숫자위치스레드지역이면
         # 위치는 오류 경로에서만 읽는다. 검사가 통과하는 핫 경로에는 적재가 없다.
         줄들에 "  %context_file = load i64, i64* getelementptr ([2 x i64], [2 x i64]* @__hmje_numeric_site, i64 0, i64 0)"를 추가한다.
@@ -161,7 +177,7 @@
         줄들에 "  call void @__hmje_runtime_error_at(i64 0, i64 0, i64 %address, i64 %length)"를 추가한다.
     줄들에 "  unreachable"를 추가한다.
     줄들에 "}"를 추가한다.
-    줄들에 "define internal void @__hmje_runtime_guard(i1 %ok, i64 %address, i64 %length) alwaysinline {"를 추가한다.
+    줄들에 "define internal void @__hmje_runtime_guard(i1 %ok, i64 %address, i64 %length) alwaysinline\(LLVM주소검사속성()) {"를 추가한다.
     줄들에 "  br i1 %ok, label %done, label %trap"를 추가한다.
     줄들에 "trap:"를 추가한다.
     줄들에 "  call void @__hmje_runtime_error(i64 %address, i64 %length)"를 추가한다.
@@ -169,7 +185,7 @@
     줄들에 "done:"를 추가한다.
     줄들에 "  ret void"를 추가한다.
     줄들에 "}"를 추가한다.
-    줄들에 "define internal void @__hmje_numeric_guard(i1 %ok) alwaysinline {"를 추가한다.
+    줄들에 "define internal void @__hmje_numeric_guard(i1 %ok) alwaysinline\(LLVM주소검사속성()) {"를 추가한다.
     줄들에 "  call void @__hmje_runtime_guard(i1 %ok, i64 ptrtoint ([\(숫자진단.길이) x i8]* @__hmje_numeric_message to i64), i64 \(숫자진단.길이))"를 추가한다.
     줄들에 "  ret void"를 추가한다.
     줄들에 "}"를 추가한다.
@@ -184,7 +200,7 @@
         산술들에서 각 연산마다
             상수 내장은 "llvm.\(부호)\(연산).with.overflow.\(LL)"이고, 문자열이다.
             줄들에 "declare { \(LL), i1 } @\(내장)(\(LL), \(LL))"를 추가한다.
-            줄들에 "define internal \(LL) @__hmje_checked_\(연산)_\(타입)(\(LL) %a, \(LL) %b) alwaysinline {"를 추가한다.
+            줄들에 "define internal \(LL) @__hmje_checked_\(연산)_\(타입)(\(LL) %a, \(LL) %b) alwaysinline\(LLVM주소검사속성()) {"를 추가한다.
             줄들에 "entry:"를 추가한다.
             줄들에 "  %pair = call { \(LL), i1 } @\(내장)(\(LL) %a, \(LL) %b)"를 추가한다.
             줄들에 "  %value = extractvalue { \(LL), i1 } %pair, 0"를 추가한다.
@@ -194,7 +210,7 @@
             줄들에 "  ret \(LL) %value"를 추가한다.
             줄들에 "}"를 추가한다.
         나눗셈들에서 각 연산마다
-            줄들에 "define internal \(LL) @__hmje_checked_\(연산)_\(타입)(\(LL) %a, \(LL) %b) alwaysinline {"를 추가한다.
+            줄들에 "define internal \(LL) @__hmje_checked_\(연산)_\(타입)(\(LL) %a, \(LL) %b) alwaysinline\(LLVM주소검사속성()) {"를 추가한다.
             줄들에 "entry:"를 추가한다.
             줄들에 "  %nonzero = icmp ne \(LL) %b, 0"를 추가한다.
             줄들에 "  call void @__hmje_numeric_guard(i1 %nonzero)"를 추가한다.
@@ -216,7 +232,7 @@
             줄들에 "}"를 추가한다.
         만약 부호 == "s"이면
             # 위험 작업에서도 0 나눗셈은 막고, 최솟값 / -1만 같은 비트열로 감싼다.
-            줄들에 "define internal \(LL) @__hmje_wrapped_div_\(타입)(\(LL) %a, \(LL) %b) alwaysinline {"를 추가한다.
+            줄들에 "define internal \(LL) @__hmje_wrapped_div_\(타입)(\(LL) %a, \(LL) %b) alwaysinline\(LLVM주소검사속성()) {"를 추가한다.
             줄들에 "entry:"를 추가한다.
             줄들에 "  %nonzero = icmp ne \(LL) %b, 0"를 추가한다.
             줄들에 "  call void @__hmje_numeric_guard(i1 %nonzero)"를 추가한다.
@@ -238,7 +254,7 @@
             만약 문자열시작하는가(줄, "define ")이면
                 안검사함수는 LLVM위치인자검사함수인가(줄)이다.
                 만약 안검사함수이면
-                    줄들[번]은 문자열바꾸기(줄, ") alwaysinline {", ", i64 %file, i64 %line) alwaysinline {")이다.
+                    줄들[번]은 문자열바꾸기(줄, ") alwaysinline ", ", i64 %file, i64 %line) alwaysinline ")이다.
             그렇지 않고 안검사함수이면
                 줄들[번]은 LLVM검사위치호출줄(줄, "%file", "%line")이다.
             번은 번 + 1이다.
@@ -252,7 +268,7 @@
             만약 원 == 결이면
                 다음 반복으로 넘어간다.
             상수 원LL은 스칼라LLVM타입(원)이고, 문자열이다.
-            줄들에 "define internal void @__hmje_range_\(원)_\(결)(\(원LL) %x) alwaysinline {"를 추가한다.
+            줄들에 "define internal void @__hmje_range_\(원)_\(결)(\(원LL) %x) alwaysinline\(LLVM주소검사속성()) {"를 추가한다.
             줄들에 "entry:"를 추가한다.
             만약 문자열시작하는가(결, "f")이면
                 # 정수→실수 및 실수32→실수는 모든 유한 입력이 범위 안이다.
@@ -347,7 +363,7 @@
 
 # 오류 위치용 파일 이름 상수. NUL로 끝나서 실행 중에 길이를 잰다.
 프로젝트 내부 함수 LLVM소스파일전역은 (표시이름: 문자열, 이름: 문자열)를 받아
-    상수 리터럴은 JSON직렬화(JSON문자열값(표시이름))이고, 문자열이다.
+    상수 리터럴은 LLVM문구인용(표시이름)이고, 문자열이다.
     상수 길이는 리터럴길이(리터럴) + 1이고, 자연수이다.
     "\(이름) = private unnamed_addr constant [\(길이) x i8] c\"\(리터럴이스케이프(리터럴))\\00\""를 문자열로 반환한다.
 
@@ -483,8 +499,18 @@
 # 호출 줄이 오류 위치 맥락(스레드별 파일·줄)을 어떻게 쓰는지. 0은 맥락과 무관(LLVM 내장,
 # 위치를 직접 받는 검사), 1은 맥락을 읽기만 하는 인라인 검사, 2는 맥락을 읽을 수 있고
 # 다른 코드(사용자 함수·콜백·비동기)를 돌려 맥락을 바꿀 수 있는 호출이다.
+# 호출 앞의 위치 기록(파일·줄 두 칸 저장). `주소`가 비어 있으면 스레드 지역 전역을 상수 주소로
+# 쓰고, 아니면 이미 구한 스레드 지역 주소(`llvm.threadlocal.address` 결과) `주소`에 쓴다.
+프로젝트 내부 함수 LLVM위치기록줄들은 (파일인자: 문자열, 줄번호: 문자열, 주소: 문자열)를 받아
+    만약 문자열바이트길이(주소) == 0이면
+        "  store i64 \(파일인자), i64* getelementptr ([2 x i64], [2 x i64]* @__hmje_numeric_site, i64 0, i64 0)\n  store i64 \(줄번호), i64* getelementptr ([2 x i64], [2 x i64]* @__hmje_numeric_site, i64 0, i64 1)"를 문자열로 반환한다.
+    "  \(주소) = call ptr @llvm.threadlocal.address.p0(ptr @__hmje_numeric_site)\n  store i64 \(파일인자), ptr \(주소)\n  \(주소).line = getelementptr inbounds [2 x i64], ptr \(주소), i64 0, i64 1\n  store i64 \(줄번호), ptr \(주소).line"를 문자열로 반환한다.
+
 프로젝트 내부 함수 LLVM호출맥락종류는 (줄: 문자열)를 받아
     만약 문자열바이트찾기(줄, "@__hmje_at_")가 있으면
+        0을 자연수로 반환한다.
+    상수 피호출은 LLVM호출대상심볼(줄)이고, 문자열이다.
+    만약 문자열바이트길이(피호출) > 0 그리고 집합에있는가(LLVM맥락없는함수들, 피호출)이면
         0을 자연수로 반환한다.
     만약 문자열바이트찾기(줄, "@llvm.")가 있으면
         0을 자연수로 반환한다.
@@ -493,6 +519,62 @@
     만약 문자열바이트찾기(줄, "@__hmje_")가 있으면
         1을 자연수로 반환한다.
     2를 자연수로 반환한다.
+
+# `call … @이름(` 꼴 호출 줄의 직접 호출 대상 심볼. 간접 호출(`%`)이나 다른 꼴이면 "".
+프로젝트 내부 함수 LLVM호출대상심볼은 (줄: 문자열)를 받아
+    상수 호출자리는 문자열바이트찾기(줄, "call ")이고, 자연수?이다.
+    만약 호출자리가 없으면
+        ""를 문자열로 반환한다.
+    상수 뒤는 문자열바이트부분(줄, 호출자리!, 문자열바이트길이(줄) - 호출자리!)이고, 문자열이다.
+    상수 골뱅이는 문자열바이트찾기(뒤, " @")이고, 자연수?이다.
+    만약 골뱅이가 없으면
+        ""를 문자열로 반환한다.
+    상수 이름부는 문자열바이트부분(뒤, 골뱅이! + 2, 문자열바이트길이(뒤) - 골뱅이! - 2)이고, 문자열이다.
+    상수 여는자리는 문자열바이트찾기(이름부, "(")이고, 자연수?이다.
+    만약 여는자리가 없으면
+        ""를 문자열로 반환한다.
+    문자열바이트부분(이름부, 0, 여는자리!)를 문자열로 반환한다.
+
+# 몸의 HMIR 명령이 모두 LLVM 호출 없이 낮아지는 꼴(지역·매개 읽기와 쓰기, 필드·오프셋 읽기,
+# 상수, 위험 구역 안의 산술, 빌림·소유 표지, 반환)인 함수를 고른다. 생성된 클래스 필드 접근자가
+# 이 꼴이다. 판정이 틀리면 그 함수를 낮출 때 맥락 호출이 나와 백엔드가 내부 오류로 멈춘다.
+프로젝트 내부 함수 LLVM맥락없는몸인가는 (텍스트들: 문자열의 배열, 시작지표: 자연수)를 받아
+    변수 위험깊이는 0이고, 자연수이다.
+    변수 번은 시작지표 + 1이고, 자연수이다.
+    번 < 텍스트들.길이일 동안
+        상수 줄은 텍스트들[번]이고, 문자열이다.
+        만약 줄 == "함수끝"이면
+            참을 참거짓으로 반환한다.
+        변수 허용은 거짓이고, 참거짓이다.
+        만약 문자열바이트길이(줄) == 0 또는 줄 == "원본범위시작" 또는 줄 == "원본범위끝"이면
+            허용은 참이다.
+        그렇지 않고 줄 == "위험구역"이면
+            위험깊이는 위험깊이 + 1이다.
+            허용은 참이다.
+        그렇지 않고 줄 == "위험구역끝"이면
+            만약 위험깊이 > 0이면
+                위험깊이는 위험깊이 - 1이다.
+            허용은 참이다.
+        그렇지 않고 문자열시작하는가(줄, "원본위치 ") 또는 문자열시작하는가(줄, "빌림시작 ") 또는 문자열시작하는가(줄, "빌림끝 ") 또는 문자열시작하는가(줄, "소유권잊음 ")이면
+            허용은 참이다.
+        그렇지 않고 줄 == "반환" 또는 문자열시작하는가(줄, "반환 %")이면
+            허용은 참이다.
+        그렇지 않고 문자열시작하는가(줄, "쓰기 ") 또는 문자열시작하는가(줄, "포인터쓰기 오프셋 ")이면
+            허용은 참이다.
+        그렇지 않고 (문자열시작하는가(줄, "변수 ") 또는 문자열시작하는가(줄, "상수 ")) 그리고 문자열포함하는가(줄, " = %") 그리고 문자열포함하는가(줄, "(") == 거짓이면
+            허용은 참이다.
+        그렇지 않고 문자열시작하는가(줄, "%")이면
+            상수 등호는 문자열바이트찾기(줄, " = ")이고, 자연수?이다.
+            만약 등호가 있으면
+                상수 몸통은 문자열바이트부분(줄, 등호! + 3, 문자열바이트길이(줄) - 등호! - 3)이고, 문자열이다.
+                만약 문자열시작하는가(몸통, "읽기 ") 또는 문자열시작하는가(몸통, "필드읽기 ") 또는 문자열시작하는가(몸통, "상수값 ") 또는 문자열시작하는가(몸통, "오프셋읽기 ")이면
+                    허용은 참이다.
+                그렇지 않고 위험깊이 > 0 그리고 문자열시작하는가(몸통, "더하기 ")이면
+                    허용은 참이다.
+        만약 허용 == 거짓이면
+            거짓을 참거짓으로 반환한다.
+        번은 번 + 1이다.
+    거짓을 참거짓으로 반환한다.
 
 # 인용한 진단 리터럴 `"<파일>:<줄>: <문구>"`에서 위치 접두가 끝나는 `: `의 자리.
 # `:<숫자>: ` 꼴이 처음 나오는 곳이다. 없으면 없음.
@@ -536,6 +618,11 @@
 
 # 실제 낮춤과 출처 계획은 같은 위치 정책과 파일 순서를 사용한다.
 프로젝트 내부 함수 LLVM숫자출처위치허용인가는 (파일: 문자열)를 받아
+    # 개발 프로필(-g, LLVM디버그정보켬)에서는 라이브러리(표준·설치된 플랫폼 라이브러리) 파일도 위치를
+    # 기록한다. 표시 이름은 LLVM소스표시이름이 정하는 상대 이름이라 절대 경로가 들어가지 않는다.
+    # 출시 프로필은 라이브러리를 기록에서 빼 실행 파일 크기를 늘리지 않는다(마지막 앱 위치가 찍힌다).
+    만약 LLVM디버그정보켬이면
+        LLVM숫자위치켬을 참거짓으로 반환한다.
     (LLVM숫자위치켬 그리고 문자열바이트찾기(파일, "/library/").있음 == 거짓 그리고 문자열바이트찾기(파일, "/platform-libraries/").있음 == 거짓)를 참거짓으로 반환한다.
 
 프로젝트 내부 함수 LLVM원본위치파일목록은 (텍스트들: 문자열의 배열)를 받아
@@ -553,11 +640,19 @@
     파일들을 문자열의 배열로 반환한다.
 
 프로젝트 내부 함수 LLVM소스출처계획은 (텍스트들: 문자열의 배열)를 받아
-    변수 파일계획들은 []이고, JSON값의 배열이다.
+    # 고정 모양의 외부 계획 문서다. 바이트는 예전 JSON 직렬화와 같다.
+    변수 계획은 "{\"format\":\"hmje-code-origin-plan-v1\",\"files\":["이고, 문자열이다.
     상수 위치파일들은 LLVM원본위치파일목록(텍스트들)이고, 문자열의 배열이다.
+    변수 번은 0이고, 자연수이다.
     위치파일들에서 각 파일마다
-        파일계획들에 JSON배열값([JSON문자열값(파일), JSON문자열값(LLVM소스표시이름(파일)), JSON참거짓값(LLVM숫자출처위치허용인가(파일))])을 추가한다.
-    JSON직렬화(JSON객체값(["format", "files"], [JSON문자열값("hmje-code-origin-plan-v1"), JSON배열값(파일계획들)]))를 문자열로 반환한다.
+        만약 번 > 0이면
+            계획은 문자열붙이기(계획, ",")이다.
+        변수 허용은 "false"이고, 문자열이다.
+        만약 LLVM숫자출처위치허용인가(파일)이면
+            허용은 "true"이다.
+        계획은 문자열붙이기(계획, "[\(LLVM문구인용(파일)),\(LLVM문구인용(LLVM소스표시이름(파일))),\(허용)]")이다.
+        번은 번 + 1이다.
+    문자열붙인값(계획, "]}")을 문자열로 반환한다.
 
 # 호출자 위치가 알려진 검사는 파일·줄을 SSA 값으로 받는다. 인라인 뒤 검사가
 # 사라지면 위치도 사라진다. 라이브러리의 호출자 위치 상속에는 기존 TLS 검사를 쓴다.
@@ -573,7 +668,7 @@
         만약 문자열시작하는가(줄, "define ")이면
             복제는 LLVM위치인자검사함수인가(줄)이다.
             만약 복제이면
-                결과에 LLVM직접위치검사이름(문자열바꾸기(줄, ") alwaysinline {", ", i64 %file, i64 %line) alwaysinline {"))를 추가한다.
+                결과에 LLVM직접위치검사이름(문자열바꾸기(줄, ") alwaysinline ", ", i64 %file, i64 %line) alwaysinline "))를 추가한다.
         그렇지 않고 복제이면
             결과에 LLVM직접위치검사이름(LLVM검사위치호출줄(줄, "%file", "%line"))를 추가한다.
             만약 줄 == "}"이면

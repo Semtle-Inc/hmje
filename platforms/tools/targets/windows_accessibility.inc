@@ -249,6 +249,11 @@ static void ax_win_notify(AxWin *h,AxSnapshot *old,AxSnapshot *next) {
     if(topology) { AxProvider *root=ax_provider(h,0);if(root) { UiaRaiseStructureChangedEvent(&root->simple,StructureChangeType_ChildrenInvalidated,NULL,0);ax_release(root); } }
 }
 i64 hmje_windows_ui_accessibility(i64 operation,i64 address,i64 length) {
+    if(operation==5) {
+        BOOL enabled=TRUE;
+        return SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION,0,&enabled,0)
+            ? (enabled ? 0 : 1) : -38;
+    }
     if(operation==0) return 1;
     if(operation==3) return 1; /* A UIA client may connect after the first publish. */
     if(!g_win || g_win->closed) return -22;

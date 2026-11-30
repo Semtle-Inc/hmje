@@ -1,0 +1,182 @@
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러파서모형을 가져온다.
+
+함수 UI이벤트대상바탕모형은 (대상: AST적재노드)를 받아
+    상수 필드는 AST적재꺼내기FieldTarget(대상)이고, AST적재자료FieldTarget?이다.
+    만약 필드가 있으면
+        필드!.값_base를 AST적재노드?로 반환한다.
+    상수 첨자는 AST적재꺼내기IndexTarget(대상)이고, AST적재자료IndexTarget?이다.
+    만약 첨자가 있으면
+        첨자!.값_base를 AST적재노드?로 반환한다.
+    없음을 AST적재노드?로 반환한다.
+
+함수 UI대상뿌리바꾸기모형은 (대상: AST적재노드, 새이름: 문자열)를 받아
+    상수 필드선택은 AST적재꺼내기FieldTarget(대상)이고, AST적재자료FieldTarget?이다.
+    만약 필드선택이 있으면
+        변수 자료는 필드선택!이고, AST적재자료FieldTarget이다.
+        만약 AST키있음(자료.키순서, AST초안필드.base)이면
+            만약 자료.값_base가 있으면
+                자료.값_base는 UI대상뿌리바꾸기모형(자료.값_base!, 새이름)이다.
+            아니면
+                자료.값_base는 표면모형이름대상(새이름)이다.
+        AST적재만들기FieldTarget(자료)를 AST적재노드로 반환한다.
+    표면모형이름대상(새이름)을 AST적재노드로 반환한다.
+
+함수 UI이벤트대상바탕교체모형은 (대상: AST적재노드, 바탕: AST적재노드?)를 받아
+    상수 필드선택은 AST적재꺼내기FieldTarget(대상)이고, AST적재자료FieldTarget?이다.
+    만약 필드선택이 있으면
+        변수 자료는 필드선택!이고, AST적재자료FieldTarget이다.
+        만약 AST키있음(자료.키순서, AST초안필드.base)이면
+            자료.값_base는 바탕이다.
+        AST적재만들기FieldTarget(자료)를 AST적재노드로 반환한다.
+    상수 첨자선택은 AST적재꺼내기IndexTarget(대상)이고, AST적재자료IndexTarget?이다.
+    만약 첨자선택이 있으면
+        변수 자료는 첨자선택!이고, AST적재자료IndexTarget이다.
+        만약 AST키있음(자료.키순서, AST초안필드.base)이면
+            자료.값_base는 바탕이다.
+        AST적재만들기IndexTarget(자료)를 AST적재노드로 반환한다.
+    대상을 AST적재노드로 반환한다.
+
+함수 UI값필드대상바꾸기모형은 (대상: AST적재노드)를 받아
+    상수 종류는 적재노드종류(대상)이고, AST적재종류이다.
+    만약 종류 == AST적재종류.FieldTarget 또는 종류 == AST적재종류.IndexTarget이면
+        상수 바탕은 UI이벤트대상바탕모형(대상)이고, AST적재노드?이다.
+        만약 바탕이 있으면
+            상수 이름은 AST적재꺼내기NameTarget(바탕!)이고, AST적재자료NameTarget?이다.
+            만약 이름이 있으면
+                만약 UI추적쓰기이름찾기(UI현재값필드들, 이름!.값_name)이 있으면
+                    상수 화면바탕은 UI이벤트필드대상모형(표면모형이름대상("__화면값"), 이름!.값_name)이고, AST적재노드이다.
+                    UI이벤트대상바탕교체모형(대상, 화면바탕)을 AST적재노드로 반환한다.
+            UI이벤트대상바탕교체모형(대상, UI값필드대상바꾸기모형(바탕!))를 AST적재노드로 반환한다.
+    대상을 AST적재노드로 반환한다.
+
+함수 UI추적쓰기줄들모형은 (문장들: AST적재문장줄의 배열, 기본줄: 자연수, 쓰기: UI이벤트쓰기모형)를 받아
+    변수 결과들은 []이고, AST적재문장줄의 배열이다.
+    문장들에서 각 문장마다
+        UI추적쓰기줄모형(문장, 기본줄, 쓰기)에서 각 새문장마다
+            결과들에 새문장을 추가한다.
+    결과들을 AST적재문장줄의 배열로 반환한다.
+
+함수 UI추적쓰기줄모형은 (문장: AST적재문장줄, 기본줄: 자연수, 쓰기: UI이벤트쓰기모형)를 받아
+    상수 줄은 UI함수줄번호모형(문장, 기본줄)이고, 자연수이다.
+    변수 노드는 문장.값_node이고, AST적재노드이다.
+    상수 원대입은 AST적재꺼내기Assign(노드)이고, AST적재자료Assign?이다.
+    만약 원대입이 있으면
+        상수 대상은 원대입!.값_target이고, AST적재노드이다.
+        만약 AST적재꺼내기FieldTarget(대상)이 있으면
+            상수 뿌리는 UI대상뿌리이름모형(대상)이고, 문자열이다.
+            만약 UI추적쓰기이름찾기(쓰기.이름들, 뿌리)가 있으면
+                변수 현재는 대상이고, AST적재노드이다.
+                변수 종류는 적재노드종류(현재)이고, AST적재종류이다.
+                종류 == AST적재종류.FieldTarget 또는 종류 == AST적재종류.IndexTarget일 동안
+                    만약 종류 == AST적재종류.IndexTarget이면
+                        변수 자료는 원대입!이고, AST적재자료Assign이다.
+                        자료.값_assignment_error는 "\(UI저장소유말()) 배열의 원소 필드는 직접 바꿀 수 없습니다. 원소를 꺼내 고친 뒤 다시 넣으세요."이다.
+                        자료.키순서는 AST키보장(자료.키순서, AST초안필드.assignment_error)이다.
+                        [표면모형줄(줄, AST적재만들기Assign(자료))]를 AST적재문장줄의 배열로 반환한다.
+                    상수 바탕은 UI이벤트대상바탕모형(현재)이고, AST적재노드?이다.
+                    만약 바탕이 없으면
+                        반복을 종료한다.
+                    현재는 바탕!이다.
+                    종류는 적재노드종류(현재)이다.
+    만약 UI현재값필드들.길이 > 0 그리고 원대입.있음이면
+        변수 자료는 원대입!이고, AST적재자료Assign이다.
+        자료.값_target는 UI값필드대상바꾸기모형(자료.값_target)이다.
+        노드는 AST적재만들기Assign(자료)이다.
+    상수 대입은 AST적재꺼내기Assign(노드)이고, AST적재자료Assign?이다.
+    만약 대입이 있으면
+        상수 대상은 대입!.값_target이고, AST적재노드이다.
+        만약 AST적재꺼내기FieldTarget(대상)이 있으면
+            상수 뿌리는 UI대상뿌리이름모형(대상)이고, 문자열이다.
+            상수 찾기는 UI추적쓰기이름찾기(쓰기.이름들, 뿌리)이고, 자연수?이다.
+            만약 찾기가 있으면
+                상수 번은 찾기!이고, 자연수이다.
+                상수 임시는 "__ui_추적필드" + 문자열로만들기(줄)이고, 문자열이다.
+                상수 읽기식은 표면모형호출(쓰기.읽기함수들[번], [쓰기.상자식들[번]])이고, AST적재노드이다.
+                변수 자료는 대입!이고, AST적재자료Assign이다.
+                자료.값_target는 UI대상뿌리바꾸기모형(대상, 임시)이다.
+                상수 되쓰기는 표면모형식문(표면모형호출(쓰기.함수들[번], [쓰기.상자식들[번], 표면모형이름(임시)]))이고, AST적재노드이다.
+                [표면모형줄(줄, UI함수추적임시모형(임시, 읽기식)), 표면모형줄(줄, AST적재만들기Assign(자료)), 표면모형줄(줄, 되쓰기)]를 AST적재문장줄의 배열로 반환한다.
+    상수 추가는 AST적재꺼내기DynamicArrayAppend(노드)이고, AST적재자료DynamicArrayAppend?이다.
+    만약 추가가 있으면
+        상수 찾기는 UI추적쓰기이름찾기(쓰기.이름들, 추가!.값_name)이고, 자연수?이다.
+        만약 찾기가 있으면
+            상수 번은 찾기!이고, 자연수이다.
+            상수 임시는 "__ui_추적추가" + 문자열로만들기(줄)이고, 문자열이다.
+            상수 읽기식은 표면모형호출(쓰기.읽기함수들[번], [쓰기.상자식들[번]])이고, AST적재노드이다.
+            변수 자료는 추가!이고, AST적재자료DynamicArrayAppend이다.
+            자료.값_name는 임시이다.
+            상수 되쓰기는 표면모형식문(표면모형호출(쓰기.함수들[번], [쓰기.상자식들[번], 표면모형이름(임시)]))이고, AST적재노드이다.
+            [표면모형줄(줄, UI함수추적임시모형(임시, 읽기식)), 표면모형줄(줄, AST적재만들기DynamicArrayAppend(자료)), 표면모형줄(줄, 되쓰기)]를 AST적재문장줄의 배열로 반환한다.
+    [표면모형줄(줄, UI추적쓰기노드모형(노드, 줄, 쓰기))]를 AST적재문장줄의 배열로 반환한다.
+
+함수 UI추적쓰기노드모형은 (노드: AST적재노드, 줄: 자연수, 쓰기: UI이벤트쓰기모형)를 받아
+    상수 대입은 AST적재꺼내기Assign(노드)이고, AST적재자료Assign?이다.
+    만약 대입이 있으면
+        상수 대상은 AST적재꺼내기NameTarget(대입!.값_target)이고, AST적재자료NameTarget?이다.
+        만약 대상이 있으면
+            상수 찾기는 UI추적쓰기이름찾기(쓰기.이름들, 대상!.값_name)이고, 자연수?이다.
+            만약 찾기가 있으면
+                상수 번은 찾기!이고, 자연수이다.
+                표면모형식문(표면모형호출(쓰기.함수들[번], [쓰기.상자식들[번], 대입!.값_expr]))을 AST적재노드로 반환한다.
+        노드를 AST적재노드로 반환한다.
+    상수 갈림은 AST적재꺼내기If(노드)이고, AST적재자료If?이다.
+    만약 갈림이 있으면
+        변수 자료는 갈림!이고, AST적재자료If이다.
+        변수 가지들은 []이고, AST적재분기의 배열이다.
+        자료.값_branches에서 각 가지마다
+            가지들에 AST적재분기(값_condition: 가지.값_condition, 값_body: UI추적쓰기줄들모형(가지.값_body, 줄, 쓰기))를 추가한다.
+        자료.값_branches는 가지들이다.
+        만약 자료.값_else_body가 있으면
+            자료.값_else_body는 UI추적쓰기줄들모형(자료.값_else_body!, 줄, 쓰기)이다.
+        AST적재만들기If(자료)를 AST적재노드로 반환한다.
+    상수 시도는 AST적재꺼내기TryBlock(노드)이고, AST적재자료TryBlock?이다.
+    만약 시도가 있으면
+        변수 자료는 시도!이고, AST적재자료TryBlock이다.
+        자료.값_body는 UI추적쓰기줄들모형(자료.값_body, 줄, 쓰기)이다.
+        만약 자료.값_failure_body가 있으면
+            자료.값_failure_body는 UI추적쓰기줄들모형(자료.값_failure_body!, 줄, 쓰기)이다.
+        만약 자료.값_finally_body가 있으면
+            자료.값_finally_body는 UI추적쓰기줄들모형(자료.값_finally_body!, 줄, 쓰기)이다.
+        AST적재만들기TryBlock(자료)를 AST적재노드로 반환한다.
+    UI추적쓰기몸통노드모형(노드, 줄, 쓰기)를 AST적재노드로 반환한다.
+
+함수 UI추적쓰기몸통노드모형은 (노드: AST적재노드, 줄: 자연수, 쓰기: UI이벤트쓰기모형)를 받아
+    상수 선택While은 AST적재꺼내기While(노드)이고, AST적재자료While?이다.
+    만약 선택While이 있으면
+        변수 자료는 선택While!이고, AST적재자료While이다.
+        만약 AST키있음(자료.키순서, AST초안필드.body)이면
+            자료.값_body는 UI추적쓰기줄들모형(자료.값_body, 줄, 쓰기)이다.
+        AST적재만들기While(자료)를 AST적재노드로 반환한다.
+    상수 선택ForEach은 AST적재꺼내기ForEach(노드)이고, AST적재자료ForEach?이다.
+    만약 선택ForEach이 있으면
+        변수 자료는 선택ForEach!이고, AST적재자료ForEach이다.
+        만약 AST키있음(자료.키순서, AST초안필드.body)이면
+            자료.값_body는 UI추적쓰기줄들모형(자료.값_body, 줄, 쓰기)이다.
+        AST적재만들기ForEach(자료)를 AST적재노드로 반환한다.
+    상수 선택UnsafeBlock은 AST적재꺼내기UnsafeBlock(노드)이고, AST적재자료UnsafeBlock?이다.
+    만약 선택UnsafeBlock이 있으면
+        변수 자료는 선택UnsafeBlock!이고, AST적재자료UnsafeBlock이다.
+        만약 AST키있음(자료.키순서, AST초안필드.body)이면
+            자료.값_body는 UI추적쓰기줄들모형(자료.값_body, 줄, 쓰기)이다.
+        AST적재만들기UnsafeBlock(자료)를 AST적재노드로 반환한다.
+    상수 선택ConcurrentBlock은 AST적재꺼내기ConcurrentBlock(노드)이고, AST적재자료ConcurrentBlock?이다.
+    만약 선택ConcurrentBlock이 있으면
+        변수 자료는 선택ConcurrentBlock!이고, AST적재자료ConcurrentBlock이다.
+        만약 AST키있음(자료.키순서, AST초안필드.body)이면
+            자료.값_body는 UI추적쓰기줄들모형(자료.값_body, 줄, 쓰기)이다.
+        AST적재만들기ConcurrentBlock(자료)를 AST적재노드로 반환한다.
+    상수 선택FunctionValueDefine은 AST적재꺼내기FunctionValueDefine(노드)이고, AST적재자료FunctionValueDefine?이다.
+    만약 선택FunctionValueDefine이 있으면
+        변수 자료는 선택FunctionValueDefine!이고, AST적재자료FunctionValueDefine이다.
+        만약 AST키있음(자료.키순서, AST초안필드.body)이면
+            자료.값_body는 UI추적쓰기줄들모형(자료.값_body, 줄, 쓰기)이다.
+        AST적재만들기FunctionValueDefine(자료)를 AST적재노드로 반환한다.
+    상수 선택FunctionDef은 AST적재꺼내기FunctionDef(노드)이고, AST적재자료FunctionDef?이다.
+    만약 선택FunctionDef이 있으면
+        변수 자료는 선택FunctionDef!이고, AST적재자료FunctionDef이다.
+        만약 AST키있음(자료.키순서, AST초안필드.body)이면
+            자료.값_body는 UI추적쓰기줄들모형(자료.값_body, 줄, 쓰기)이다.
+        AST적재만들기FunctionDef(자료)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.

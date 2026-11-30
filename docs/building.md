@@ -17,9 +17,9 @@ iOS 대상과 Metal 원본(hmje-sem, hmje-llm)에는 Xcode가 필요합니다.
 Linux는 clang, OpenSSL 3 개발 헤더, libX11 개발 헤더가 필요하고 Release 툴체인은
 glibc 2.38 이상에서 실행됩니다(Ubuntu/Debian: `sudo apt install clang build-essential libssl-dev libx11-dev`,
 Fedora: `sudo dnf install clang gcc openssl-devel libX11-devel`). 운영체제별 준비물은
-[릴리스 노트](../RELEASE_NOTES-1.0.0-beta.2.md#4-플랫폼과-설치)에 정리되어 있습니다.
+[릴리스 노트](../RELEASE_NOTES-1.0.0-beta.3.md#6-플랫폼별)에 정리되어 있습니다.
 
-[Beta 2 릴리스](https://github.com/Semtle-Inc/hmje/releases/tag/v1.0.0-beta.2)의 툴체인을 원하는 별도 폴더에 설치하고 그 경로를 `RELEASE_PREFIX`로
+[Beta 3 릴리스](https://github.com/Semtle-Inc/hmje/releases/tag/v1.0.0-beta.3)의 툴체인을 원하는 별도 폴더에 설치하고 그 경로를 `RELEASE_PREFIX`로
 지정합니다. 기존 설치에 덮어쓰지 않습니다. 아래는 저장소 루트에서 실행합니다.
 
 ```sh
@@ -61,5 +61,5 @@ Windows에서는 `.hmje` 예제를 `--target windows-exe`로 각각 빌드·실�
 
 ## 알려진 문제
 
-[Beta 2 릴리스 노트의 알려진 문제와 아직 지원하지 않는 것](../RELEASE_NOTES-1.0.0-beta.2.md#8-알려진-문제와-아직-지원하지-않는-것)을 기준으로 합니다.
+[Beta 3 릴리스 노트의 알려진 문제와 아직 지원하지 않는 것](../RELEASE_NOTES-1.0.0-beta.3.md#8-알려진-문제와-아직-지원하지-않는-것)을 기준으로 합니다.
 Windows에서 빌드하려면 LLVM의 `clang.exe`와 MSVC Build Tools(Windows SDK)가 필요하며 패키지에는 포함되지 않습니다.

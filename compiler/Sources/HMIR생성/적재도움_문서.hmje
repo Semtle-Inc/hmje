@@ -1,0 +1,15 @@
+컴파일러파서모형을 가져온다.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+
+# 이름 인자는 예전 [label, node] 배열이라 리터럴 종류 판정에 걸리지 않았다.
+함수 HMIR적재문서위치인자는 (인자: AST적재식인자)를 받아
+    인자가 위치(식)인 경우
+        식을 AST적재노드?로 반환한다.
+    이름(자료)인 경우
+        없음을 AST적재노드?로 반환한다.
+    없음을 AST적재노드?로 반환한다.
+
+# 예전 합성 BoolLiteral {"value": 값, "unused": 널}. 닫힌 모형에 unused 슬롯은 없다.
+함수 HMIR적재문서논리리터럴은 (값: 참거짓)를 받아
+    AST적재만들기BoolLiteral(AST적재자료BoolLiteral(키순서: [AST초안키(AST초안필드.value)], 값_value: 값, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.

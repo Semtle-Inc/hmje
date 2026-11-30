@@ -1,0 +1,33 @@
+컴파일러파서모형을 가져온다.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+
+# 제어 흐름·정리·시도 낮추기가 닫힌 AST와 끝맥락 스택을 다룰 때 쓰는 도우미.
+
+# 끝맥락 스택의 바깥(예전 JSON 연결 목록의 parent). 마지막 원소를 뺀 앞부분이다.
+# 빈 스택이면 빈 스택(예전 JSON 널)이다.
+함수 HMIR적재끝맥락바깥들은 (맥락들: HMIR본문끝맥락의 배열)를 받아
+    변수 결과는 []이고, HMIR본문끝맥락의 배열이다.
+    만약 맥락들.길이 == 0이면
+        결과를 HMIR본문끝맥락의 배열로 반환한다.
+    상수 끝은 맥락들.길이 - 1이고, 자연수이다.
+    변수 번은 0이고, 자연수이다.
+    번 < 끝일 동안
+        결과에 맥락들[번]을 추가한다.
+        번은 번 + 1이다.
+    결과를 HMIR본문끝맥락의 배열로 반환한다.
+
+# 키 순서가 name·type_name·expr인 Define(예전 3키 합성 노드). 나머지는 기본값이다.
+함수 HMIR적재합성정의이름타입식은 (이름: 문자열, 타입: 문자열, 식: AST적재노드)를 받아
+    AST적재만들기Define(AST적재자료Define(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr)], 값_mutable: 거짓, 값_name: 이름, 값_type_name: 타입, 값_expr: 식, 값_retain_borrowed_owner: 거짓, 값_compiler_generated: 거짓, 값_storage_phrase: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_storage_move: 없음, 값_compiler_storage_projection: 없음))를 AST적재노드로 반환한다.
+
+# `슬롯.실패값` 읽기 식(예전 FieldAccessExpr{base: NameExpr{name}, field} 합성).
+함수 HMIR적재슬롯실패값읽기식은 (슬롯: 문자열)를 받아
+    AST합성FieldAccessExpr_base_field(AST합성NameExpr_name(슬롯), "실패값")를 AST적재노드로 반환한다.
+
+# 위치 인자의 식. 이름 인자는 예전 표현에서 [label, node] 배열이라 종류가 없었다.
+함수 HMIR적재위치인자식은 (인자: AST적재식인자)를 받아
+    인자가 위치(식)인 경우
+        식을 AST적재노드?로 반환한다.
+    이름(자료)인 경우
+        없음을 AST적재노드?로 반환한다.

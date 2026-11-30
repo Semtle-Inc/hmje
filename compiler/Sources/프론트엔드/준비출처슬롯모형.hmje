@@ -1,0 +1,2716 @@
+# 생성물: tools/loaded-ast/generate_prepared_origin.py.
+기반을 가져온다.
+컴파일러파서모형을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러캐시를 가져온다.
+
+구조체 적재준비출처변경의
+    준비주인은 문자열이고,
+    준비파일은 문자열이고,
+    공유는 참거짓이고,
+    ID는 문자열이고,
+    접근주인은 문자열?이고,
+    접근가져옴은 문자열?이고,
+    코드이름은 문자열?이고,
+    전역코드이름은 문자열?이다.
+
+함수 적재준비출처슬롯은 (노드: AST적재노드, 변경: 적재준비출처변경)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        적재준비출처그룹0(묶음, 변경)를 AST적재노드로 반환한다.
+    그룹1(묶음)인 경우
+        적재준비출처그룹1(묶음, 변경)를 AST적재노드로 반환한다.
+    그룹2(묶음)인 경우
+        적재준비출처그룹2(묶음, 변경)를 AST적재노드로 반환한다.
+    그룹3(묶음)인 경우
+        적재준비출처그룹3(묶음, 변경)를 AST적재노드로 반환한다.
+    그룹4(묶음)인 경우
+        적재준비출처그룹4(묶음, 변경)를 AST적재노드로 반환한다.
+    그룹5(묶음)인 경우
+        적재준비출처그룹5(묶음, 변경)를 AST적재노드로 반환한다.
+    그룹6(묶음)인 경우
+        적재준비출처그룹6(묶음, 변경)를 AST적재노드로 반환한다.
+    그룹7(묶음)인 경우
+        적재준비출처그룹7(묶음, 변경)를 AST적재노드로 반환한다.
+    그룹8(묶음)인 경우
+        적재준비출처그룹8(묶음, 변경)를 AST적재노드로 반환한다.
+    그룹9(묶음)인 경우
+        적재준비출처그룹9(묶음, 변경)를 AST적재노드로 반환한다.
+    그룹10(묶음)인 경우
+        적재준비출처그룹10(묶음, 변경)를 AST적재노드로 반환한다.
+
+함수 적재준비출처그룹0은 (묶음: AST적재묶음0, 변경: 적재준비출처변경)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류0이다.
+    내용이 AddressOfExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료AddressOfExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기AddressOfExpr(새자료)를 AST적재노드로 반환한다.
+    ArrayBufferViewExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료ArrayBufferViewExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기ArrayBufferViewExpr(새자료)를 AST적재노드로 반환한다.
+    ArrayLiteral(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료ArrayLiteral이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기ArrayLiteral(새자료)를 AST적재노드로 반환한다.
+    Assign(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료Assign이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기Assign(새자료)를 AST적재노드로 반환한다.
+    AsyncRootRun(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료AsyncRootRun이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기AsyncRootRun(새자료)를 AST적재노드로 반환한다.
+    AwaitExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료AwaitExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기AwaitExpr(새자료)를 AST적재노드로 반환한다.
+    BinaryExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료BinaryExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기BinaryExpr(새자료)를 AST적재노드로 반환한다.
+    BlockInheritedDecl(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료BlockInheritedDecl이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기BlockInheritedDecl(새자료)를 AST적재노드로 반환한다.
+    BlockModifierDef(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료BlockModifierDef이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기BlockModifierDef(새자료)를 AST적재노드로 반환한다.
+    BlockModifierParam(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료BlockModifierParam이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기BlockModifierParam(새자료)를 AST적재노드로 반환한다.
+    BoolExprCondition(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료BoolExprCondition이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기BoolExprCondition(새자료)를 AST적재노드로 반환한다.
+    BoolLiteral(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료BoolLiteral이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기BoolLiteral(새자료)를 AST적재노드로 반환한다.
+
+함수 적재준비출처그룹1은 (묶음: AST적재묶음1, 변경: 적재준비출처변경)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류1이다.
+    내용이 BorrowDefine(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료BorrowDefine이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기BorrowDefine(새자료)를 AST적재노드로 반환한다.
+    Break(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료Break이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기Break(새자료)를 AST적재노드로 반환한다.
+    CallExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료CallExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기CallExpr(새자료)를 AST적재노드로 반환한다.
+    CastExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료CastExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기CastExpr(새자료)를 AST적재노드로 반환한다.
+    ChannelAsyncReceiveExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기ChannelAsyncReceiveExpr(새자료)를 AST적재노드로 반환한다.
+    ChannelAsyncSendExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기ChannelAsyncSendExpr(새자료)를 AST적재노드로 반환한다.
+    ChannelClose(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료ChannelClose이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기ChannelClose(새자료)를 AST적재노드로 반환한다.
+    ChannelCreate(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료ChannelCreate이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기ChannelCreate(새자료)를 AST적재노드로 반환한다.
+    ChannelReceiveExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료ChannelReceiveExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기ChannelReceiveExpr(새자료)를 AST적재노드로 반환한다.
+    ChannelSend(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료ChannelSend이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기ChannelSend(새자료)를 AST적재노드로 반환한다.
+    ChannelTrySendExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료ChannelTrySendExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기ChannelTrySendExpr(새자료)를 AST적재노드로 반환한다.
+    ClassDef(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료ClassDef이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기ClassDef(새자료)를 AST적재노드로 반환한다.
+
+함수 적재준비출처그룹2은 (묶음: AST적재묶음2, 변경: 적재준비출처변경)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류2이다.
+    내용이 ClassField(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료ClassField이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기ClassField(새자료)를 AST적재노드로 반환한다.
+    CompareCondition(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료CompareCondition이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기CompareCondition(새자료)를 AST적재노드로 반환한다.
+    ConcurrentBlock(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료ConcurrentBlock이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기ConcurrentBlock(새자료)를 AST적재노드로 반환한다.
+    Continue(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료Continue이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기Continue(새자료)를 AST적재노드로 반환한다.
+    DeadlineBlock(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료DeadlineBlock이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기DeadlineBlock(새자료)를 AST적재노드로 반환한다.
+    DeferredDefaultExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료DeferredDefaultExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기DeferredDefaultExpr(새자료)를 AST적재노드로 반환한다.
+    Define(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료Define이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기Define(새자료)를 AST적재노드로 반환한다.
+    DynamicArrayAppend(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료DynamicArrayAppend이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기DynamicArrayAppend(새자료)를 AST적재노드로 반환한다.
+    DynamicArrayClear(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료DynamicArrayClear이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기DynamicArrayClear(새자료)를 AST적재노드로 반환한다.
+    DynamicArrayInsert(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료DynamicArrayInsert이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기DynamicArrayInsert(새자료)를 AST적재노드로 반환한다.
+    DynamicArrayPopExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료DynamicArrayPopExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기DynamicArrayPopExpr(새자료)를 AST적재노드로 반환한다.
+    DynamicArrayRemove(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료DynamicArrayRemove이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기DynamicArrayRemove(새자료)를 AST적재노드로 반환한다.
+
+함수 적재준비출처그룹3은 (묶음: AST적재묶음3, 변경: 적재준비출처변경)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류3이다.
+    내용이 DynamicArrayReserve(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료DynamicArrayReserve이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기DynamicArrayReserve(새자료)를 AST적재노드로 반환한다.
+    EnumDef(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료EnumDef이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기EnumDef(새자료)를 AST적재노드로 반환한다.
+    Execute(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료Execute이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기Execute(새자료)를 AST적재노드로 반환한다.
+    ExprStmt(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료ExprStmt이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기ExprStmt(새자료)를 AST적재노드로 반환한다.
+    ExtensionDef(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료ExtensionDef이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기ExtensionDef(새자료)를 AST적재노드로 반환한다.
+    ExternalGlobal(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료ExternalGlobal이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기ExternalGlobal(새자료)를 AST적재노드로 반환한다.
+    FieldAccessExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료FieldAccessExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기FieldAccessExpr(새자료)를 AST적재노드로 반환한다.
+    FieldTarget(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료FieldTarget이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기FieldTarget(새자료)를 AST적재노드로 반환한다.
+    FileDataExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료FileDataExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기FileDataExpr(새자료)를 AST적재노드로 반환한다.
+    FilterDefine(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료FilterDefine이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기FilterDefine(새자료)를 AST적재노드로 반환한다.
+    FixedArrayFillExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료FixedArrayFillExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기FixedArrayFillExpr(새자료)를 AST적재노드로 반환한다.
+    FloatLiteral(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료FloatLiteral이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기FloatLiteral(새자료)를 AST적재노드로 반환한다.
+
+함수 적재준비출처그룹4은 (묶음: AST적재묶음4, 변경: 적재준비출처변경)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류4이다.
+    내용이 ForEach(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료ForEach이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기ForEach(새자료)를 AST적재노드로 반환한다.
+    Forget(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료Forget이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기Forget(새자료)를 AST적재노드로 반환한다.
+    FunctionAddressExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료FunctionAddressExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기FunctionAddressExpr(새자료)를 AST적재노드로 반환한다.
+    FunctionDef(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료FunctionDef이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        만약 변경.코드이름이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.emit_name)이다.
+            새자료.값_emit_name는 변경.코드이름!이다.
+        AST적재만들기FunctionDef(새자료)를 AST적재노드로 반환한다.
+    FunctionModifierDef(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료FunctionModifierDef이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기FunctionModifierDef(새자료)를 AST적재노드로 반환한다.
+    FunctionValueDefine(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료FunctionValueDefine이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기FunctionValueDefine(새자료)를 AST적재노드로 반환한다.
+    GlobalDefine(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료GlobalDefine이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        만약 변경.전역코드이름이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.global_emit_name)이다.
+            새자료.값_global_emit_name는 변경.전역코드이름!이다.
+        AST적재만들기GlobalDefine(새자료)를 AST적재노드로 반환한다.
+    IdentityCompareExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료IdentityCompareExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기IdentityCompareExpr(새자료)를 AST적재노드로 반환한다.
+    If(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료If이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기If(새자료)를 AST적재노드로 반환한다.
+    Import(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료Import이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기Import(새자료)를 AST적재노드로 반환한다.
+    IndexAccessExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료IndexAccessExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기IndexAccessExpr(새자료)를 AST적재노드로 반환한다.
+    IndexTarget(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료IndexTarget이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기IndexTarget(새자료)를 AST적재노드로 반환한다.
+
+함수 적재준비출처그룹5은 (묶음: AST적재묶음5, 변경: 적재준비출처변경)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류5이다.
+    내용이 IntLiteral(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료IntLiteral이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기IntLiteral(새자료)를 AST적재노드로 반환한다.
+    LogicalCondition(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료LogicalCondition이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기LogicalCondition(새자료)를 AST적재노드로 반환한다.
+    LoopModifierDef(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료LoopModifierDef이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기LoopModifierDef(새자료)를 AST적재노드로 반환한다.
+    ManualRelease(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료ManualRelease이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기ManualRelease(새자료)를 AST적재노드로 반환한다.
+    MapDefine(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료MapDefine이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기MapDefine(새자료)를 AST적재노드로 반환한다.
+    MemoryReadExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료MemoryReadExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기MemoryReadExpr(새자료)를 AST적재노드로 반환한다.
+    MemoryTarget(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료MemoryTarget이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기MemoryTarget(새자료)를 AST적재노드로 반환한다.
+    ModifierDef(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료ModifierDef이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기ModifierDef(새자료)를 AST적재노드로 반환한다.
+    ModuleImport(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료ModuleImport이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기ModuleImport(새자료)를 AST적재노드로 반환한다.
+    ModuleReexport(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료ModuleReexport이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기ModuleReexport(새자료)를 AST적재노드로 반환한다.
+    MoveDefine(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료MoveDefine이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기MoveDefine(새자료)를 AST적재노드로 반환한다.
+    NameExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료NameExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기NameExpr(새자료)를 AST적재노드로 반환한다.
+
+함수 적재준비출처그룹6은 (묶음: AST적재묶음6, 변경: 적재준비출처변경)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류6이다.
+    내용이 NameTarget(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료NameTarget이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기NameTarget(새자료)를 AST적재노드로 반환한다.
+    NotCondition(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료NotCondition이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기NotCondition(새자료)를 AST적재노드로 반환한다.
+    OffsetMemoryReadExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기OffsetMemoryReadExpr(새자료)를 AST적재노드로 반환한다.
+    OffsetMemoryTarget(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료OffsetMemoryTarget이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기OffsetMemoryTarget(새자료)를 AST적재노드로 반환한다.
+    OptionalBindCondition(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료OptionalBindCondition이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기OptionalBindCondition(새자료)를 AST적재노드로 반환한다.
+    OptionalHasValueCondition(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료OptionalHasValueCondition이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기OptionalHasValueCondition(새자료)를 AST적재노드로 반환한다.
+    OptionalNoneExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료OptionalNoneExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기OptionalNoneExpr(새자료)를 AST적재노드로 반환한다.
+    OptionalUnwrapExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료OptionalUnwrapExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기OptionalUnwrapExpr(새자료)를 AST적재노드로 반환한다.
+    OverlayBindExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료OverlayBindExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기OverlayBindExpr(새자료)를 AST적재노드로 반환한다.
+    Parameter(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료Parameter이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기Parameter(새자료)를 AST적재노드로 반환한다.
+    PinAddress(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료PinAddress이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기PinAddress(새자료)를 AST적재노드로 반환한다.
+    PreemptDisableBlock(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료PreemptDisableBlock이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기PreemptDisableBlock(새자료)를 AST적재노드로 반환한다.
+
+함수 적재준비출처그룹7은 (묶음: AST적재묶음7, 변경: 적재준비출처변경)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류7이다.
+    내용이 ReferenceDefine(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료ReferenceDefine이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기ReferenceDefine(새자료)를 AST적재노드로 반환한다.
+    Return(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료Return이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기Return(새자료)를 AST적재노드로 반환한다.
+    SortDefine(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료SortDefine이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기SortDefine(새자료)를 AST적재노드로 반환한다.
+    SourceLine(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료SourceLine이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기SourceLine(새자료)를 AST적재노드로 반환한다.
+    StorageModifierDef(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료StorageModifierDef이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기StorageModifierDef(새자료)를 AST적재노드로 반환한다.
+    StoredBody(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료StoredBody이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기StoredBody(새자료)를 AST적재노드로 반환한다.
+    StoredField(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료StoredField이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기StoredField(새자료)를 AST적재노드로 반환한다.
+    StringLiteral(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료StringLiteral이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기StringLiteral(새자료)를 AST적재노드로 반환한다.
+    StructDef(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료StructDef이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기StructDef(새자료)를 AST적재노드로 반환한다.
+    StructFieldMetadata(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료StructFieldMetadata이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기StructFieldMetadata(새자료)를 AST적재노드로 반환한다.
+    StructInitExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료StructInitExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기StructInitExpr(새자료)를 AST적재노드로 반환한다.
+    StructInitializerAssignment(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료StructInitializerAssignment이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기StructInitializerAssignment(새자료)를 AST적재노드로 반환한다.
+
+함수 적재준비출처그룹8은 (묶음: AST적재묶음8, 변경: 적재준비출처변경)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류8이다.
+    내용이 StructInitializerDef(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료StructInitializerDef이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기StructInitializerDef(새자료)를 AST적재노드로 반환한다.
+    SurfaceDatabaseBlock(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기SurfaceDatabaseBlock(새자료)를 AST적재노드로 반환한다.
+    SurfaceDatabaseStatement(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기SurfaceDatabaseStatement(새자료)를 AST적재노드로 반환한다.
+    SurfaceDisplayFunctionDef(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기SurfaceDisplayFunctionDef(새자료)를 AST적재노드로 반환한다.
+    SurfaceInheritDef(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료SurfaceInheritDef이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기SurfaceInheritDef(새자료)를 AST적재노드로 반환한다.
+    SurfacePreviewDef(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료SurfacePreviewDef이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기SurfacePreviewDef(새자료)를 AST적재노드로 반환한다.
+    SurfaceRouteBlock(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료SurfaceRouteBlock이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기SurfaceRouteBlock(새자료)를 AST적재노드로 반환한다.
+    SurfaceRouteMount(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료SurfaceRouteMount이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기SurfaceRouteMount(새자료)를 AST적재노드로 반환한다.
+    SurfaceScreenDef(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료SurfaceScreenDef이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기SurfaceScreenDef(새자료)를 AST적재노드로 반환한다.
+    SurfaceWindowFunctionDef(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기SurfaceWindowFunctionDef(새자료)를 AST적재노드로 반환한다.
+    Switch(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료Switch이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기Switch(새자료)를 AST적재노드로 반환한다.
+    TakeDefine(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료TakeDefine이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기TakeDefine(새자료)를 AST적재노드로 반환한다.
+
+함수 적재준비출처그룹9은 (묶음: AST적재묶음9, 변경: 적재준비출처변경)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류9이다.
+    내용이 Throw(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료Throw이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기Throw(새자료)를 AST적재노드로 반환한다.
+    TraitDef(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료TraitDef이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기TraitDef(새자료)를 AST적재노드로 반환한다.
+    TraitRequirement(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료TraitRequirement이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기TraitRequirement(새자료)를 AST적재노드로 반환한다.
+    TransferOwnership(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료TransferOwnership이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기TransferOwnership(새자료)를 AST적재노드로 반환한다.
+    TryBlock(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료TryBlock이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기TryBlock(새자료)를 AST적재노드로 반환한다.
+    TryExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료TryExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기TryExpr(새자료)를 AST적재노드로 반환한다.
+    TypeSizeExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료TypeSizeExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기TypeSizeExpr(새자료)를 AST적재노드로 반환한다.
+    UnaryExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료UnaryExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기UnaryExpr(새자료)를 AST적재노드로 반환한다.
+    UnsafeBlock(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료UnsafeBlock이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기UnsafeBlock(새자료)를 AST적재노드로 반환한다.
+    UnstructuredTaskStart(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료UnstructuredTaskStart이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기UnstructuredTaskStart(새자료)를 AST적재노드로 반환한다.
+    While(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료While이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기While(새자료)를 AST적재노드로 반환한다.
+
+함수 적재준비출처그룹10은 (묶음: AST적재묶음10, 변경: 적재준비출처변경)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류10이다.
+    내용이 DBFailure(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료DBFailure이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기DBFailure(새자료)를 AST적재노드로 반환한다.
+    EnumInitExpr(자료보관)인 경우
+        상수 원래는 자료보관.자료이고, AST적재자료EnumInitExpr이다.
+        변수 초기화는 원래.값_초기화이고, AST적재열거초기화내용이다.
+        초기화가 구조체(자료)인 경우
+            상수 바뀜은 적재준비출처슬롯(AST적재만들기StructInitExpr(자료), 변경)이고, AST적재노드이다.
+            초기화는 AST적재열거초기화내용.구조체(AST적재꺼내기StructInitExpr(바뀜)!)이다.
+        호출(자료)인 경우
+            상수 바뀜은 적재준비출처슬롯(AST적재만들기CallExpr(자료), 변경)이고, AST적재노드이다.
+            초기화는 AST적재열거초기화내용.호출(AST적재꺼내기CallExpr(바뀜)!)이다.
+        변수 키들은 원래.키순서이고, AST초안키표기의 배열이다.
+        키들은 AST키보장(키들, AST초안필드.prepare_owner)이다.
+        키들은 AST키보장(키들, AST초안필드.prepare_source_path)이다.
+        키들은 AST키보장(키들, AST초안필드.prepare_shared)이다.
+        키들은 AST키보장(키들, AST초안필드.declaration_id)이다.
+        만약 변경.접근주인이 있으면
+            키들은 AST키보장(키들, AST초안필드.access_owner)이다.
+        만약 변경.접근가져옴이 있으면
+            키들은 AST키보장(키들, AST초안필드.access_imports)이다.
+        AST적재만들기EnumInitExpr(AST적재자료EnumInitExpr(키순서: 키들, 값_enum_name: 원래.값_enum_name, 값_초기화: 초기화))를 AST적재노드로 반환한다.
+    StoredClass(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료StoredClass이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기StoredClass(새자료)를 AST적재노드로 반환한다.
+    ClassMissingFieldExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료ClassMissingFieldExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기ClassMissingFieldExpr(새자료)를 AST적재노드로 반환한다.
+    ClosureValueExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료ClosureValueExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기ClosureValueExpr(새자료)를 AST적재노드로 반환한다.
+    UIAsyncTaskStart(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료UIAsyncTaskStart이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기UIAsyncTaskStart(새자료)를 AST적재노드로 반환한다.
+    StoredClassColumn(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료StoredClassColumn이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기StoredClassColumn(새자료)를 AST적재노드로 반환한다.
+    EnumUnreachable(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료EnumUnreachable이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기EnumUnreachable(새자료)를 AST적재노드로 반환한다.
+    EnumZeroExpr(자료보관)인 경우
+        변수 새자료는 자료보관.자료이고, AST적재자료EnumZeroExpr이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_owner)이다.
+        새자료.값_공통은 공통바꾼_prepare_owner(새자료.값_공통, 변경.준비주인)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_source_path)이다.
+        새자료.값_공통은 공통바꾼_prepare_source_path(새자료.값_공통, 변경.준비파일)이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.prepare_shared)이다.
+        새자료.값_prepare_shared는 변경.공유이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.declaration_id)이다.
+        새자료.값_공통은 공통바꾼_declaration_id(새자료.값_공통, 변경.ID)이다.
+        만약 변경.접근주인이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_owner)이다.
+            새자료.값_공통은 공통바꾼_access_owner(새자료.값_공통, 변경.접근주인!)이다.
+        만약 변경.접근가져옴이 있으면
+            새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.access_imports)이다.
+            새자료.값_공통은 공통바꾼_access_imports(새자료.값_공통, 변경.접근가져옴!)이다.
+        AST적재만들기EnumZeroExpr(새자료)를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 적재준비선언식별자는 (노드: AST적재노드, 주인: 문자열, 파일: 문자열)를 받아
+    상수 정보가시성은 적재노드가시성(노드)이고, 문자열이다.
+    상수 영역은 모듈출처논리영역(주인, 파일, 정보가시성 == "file" 또는 정보가시성 == "type")이고, 문자열이다.
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        적재준비ID그룹0(묶음, 영역)를 문자열로 반환한다.
+    그룹1(묶음)인 경우
+        적재준비ID그룹1(묶음, 영역)를 문자열로 반환한다.
+    그룹2(묶음)인 경우
+        적재준비ID그룹2(묶음, 영역)를 문자열로 반환한다.
+    그룹3(묶음)인 경우
+        적재준비ID그룹3(묶음, 영역)를 문자열로 반환한다.
+    그룹4(묶음)인 경우
+        적재준비ID그룹4(묶음, 영역)를 문자열로 반환한다.
+    그룹5(묶음)인 경우
+        적재준비ID그룹5(묶음, 영역)를 문자열로 반환한다.
+    그룹6(묶음)인 경우
+        적재준비ID그룹6(묶음, 영역)를 문자열로 반환한다.
+    그룹7(묶음)인 경우
+        적재준비ID그룹7(묶음, 영역)를 문자열로 반환한다.
+    그룹8(묶음)인 경우
+        적재준비ID그룹8(묶음, 영역)를 문자열로 반환한다.
+    그룹9(묶음)인 경우
+        적재준비ID그룹9(묶음, 영역)를 문자열로 반환한다.
+    그룹10(묶음)인 경우
+        적재준비ID그룹10(묶음, 영역)를 문자열로 반환한다.
+
+함수 적재준비ID지문은 (종류: 문자열, 이름: 문자열, 매개들: AST적재노드의 배열, 영역: 문자열)를 받아
+    변수 결과는 해시에자연수64섞기(해시에자연수64섞기(해시씨앗, JSON종류_배열), 자연수(4))이고, 자연수이다.
+    결과는 적재등록문자지문(결과, 영역)이다.
+    결과는 적재등록문자지문(결과, 종류)이다.
+    # 공유 형판의 특수화는 선언 영역에 모듈이 없다. 원소 타입의 안정 이름이 두 특수화를 구별한다.
+    변수 선언이름은 AST모듈원래이름(이름)이고, 문자열이다.
+    만약 영역 == "shared"이면
+        선언이름은 이름이다.
+    결과는 적재등록문자지문(결과, 선언이름)이다.
+    결과는 해시에자연수64섞기(해시에자연수64섞기(결과, JSON종류_배열), 매개들.길이)이다.
+    매개들에서 각 매개마다
+        결과는 적재등록매개지문(결과, 매개)이다.
+    ("decl-v1:" + 문자열로만들기(결과))를 문자열로 반환한다.
+
+함수 적재준비ID그룹0은 (묶음: AST적재묶음0, 영역: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류0이다.
+    내용이 AddressOfExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AddressOfExpr이다.
+        적재준비ID지문("AddressOfExpr", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    ArrayBufferViewExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayBufferViewExpr이다.
+        적재준비ID지문("ArrayBufferViewExpr", "", [], 영역)를 문자열로 반환한다.
+    ArrayLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayLiteral이다.
+        적재준비ID지문("ArrayLiteral", "", [], 영역)를 문자열로 반환한다.
+    Assign(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Assign이다.
+        적재준비ID지문("Assign", "", [], 영역)를 문자열로 반환한다.
+    AsyncRootRun(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AsyncRootRun이다.
+        적재준비ID지문("AsyncRootRun", "", [], 영역)를 문자열로 반환한다.
+    AwaitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AwaitExpr이다.
+        적재준비ID지문("AwaitExpr", "", [], 영역)를 문자열로 반환한다.
+    BinaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BinaryExpr이다.
+        적재준비ID지문("BinaryExpr", "", [], 영역)를 문자열로 반환한다.
+    BlockInheritedDecl(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockInheritedDecl이다.
+        적재준비ID지문("BlockInheritedDecl", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    BlockModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierDef이다.
+        적재준비ID지문("BlockModifierDef", 자료.값_phrase, 자료.값_params, 영역)를 문자열로 반환한다.
+    BlockModifierParam(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierParam이다.
+        적재준비ID지문("BlockModifierParam", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    BoolExprCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolExprCondition이다.
+        적재준비ID지문("BoolExprCondition", "", [], 영역)를 문자열로 반환한다.
+    BoolLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolLiteral이다.
+        적재준비ID지문("BoolLiteral", "", [], 영역)를 문자열로 반환한다.
+
+함수 적재준비ID그룹1은 (묶음: AST적재묶음1, 영역: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류1이다.
+    내용이 BorrowDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BorrowDefine이다.
+        적재준비ID지문("BorrowDefine", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    Break(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Break이다.
+        적재준비ID지문("Break", "", [], 영역)를 문자열로 반환한다.
+    CallExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CallExpr이다.
+        적재준비ID지문("CallExpr", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    CastExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CastExpr이다.
+        적재준비ID지문("CastExpr", "", [], 영역)를 문자열로 반환한다.
+    ChannelAsyncReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        적재준비ID지문("ChannelAsyncReceiveExpr", "", [], 영역)를 문자열로 반환한다.
+    ChannelAsyncSendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        적재준비ID지문("ChannelAsyncSendExpr", "", [], 영역)를 문자열로 반환한다.
+    ChannelClose(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelClose이다.
+        적재준비ID지문("ChannelClose", "", [], 영역)를 문자열로 반환한다.
+    ChannelCreate(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelCreate이다.
+        적재준비ID지문("ChannelCreate", "", [], 영역)를 문자열로 반환한다.
+    ChannelReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelReceiveExpr이다.
+        적재준비ID지문("ChannelReceiveExpr", "", [], 영역)를 문자열로 반환한다.
+    ChannelSend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelSend이다.
+        적재준비ID지문("ChannelSend", "", [], 영역)를 문자열로 반환한다.
+    ChannelTrySendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelTrySendExpr이다.
+        적재준비ID지문("ChannelTrySendExpr", "", [], 영역)를 문자열로 반환한다.
+    ClassDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassDef이다.
+        적재준비ID지문("ClassDef", 자료.값_name, [], 영역)를 문자열로 반환한다.
+
+함수 적재준비ID그룹2은 (묶음: AST적재묶음2, 영역: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류2이다.
+    내용이 ClassField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassField이다.
+        적재준비ID지문("ClassField", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    CompareCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CompareCondition이다.
+        적재준비ID지문("CompareCondition", "", [], 영역)를 문자열로 반환한다.
+    ConcurrentBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ConcurrentBlock이다.
+        적재준비ID지문("ConcurrentBlock", "", [], 영역)를 문자열로 반환한다.
+    Continue(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Continue이다.
+        적재준비ID지문("Continue", "", [], 영역)를 문자열로 반환한다.
+    DeadlineBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeadlineBlock이다.
+        적재준비ID지문("DeadlineBlock", "", [], 영역)를 문자열로 반환한다.
+    DeferredDefaultExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeferredDefaultExpr이다.
+        적재준비ID지문("DeferredDefaultExpr", "", [], 영역)를 문자열로 반환한다.
+    Define(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Define이다.
+        적재준비ID지문("Define", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    DynamicArrayAppend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayAppend이다.
+        적재준비ID지문("DynamicArrayAppend", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    DynamicArrayClear(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayClear이다.
+        적재준비ID지문("DynamicArrayClear", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    DynamicArrayInsert(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayInsert이다.
+        적재준비ID지문("DynamicArrayInsert", "", [], 영역)를 문자열로 반환한다.
+    DynamicArrayPopExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayPopExpr이다.
+        적재준비ID지문("DynamicArrayPopExpr", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    DynamicArrayRemove(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayRemove이다.
+        적재준비ID지문("DynamicArrayRemove", "", [], 영역)를 문자열로 반환한다.
+
+함수 적재준비ID그룹3은 (묶음: AST적재묶음3, 영역: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류3이다.
+    내용이 DynamicArrayReserve(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayReserve이다.
+        적재준비ID지문("DynamicArrayReserve", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    EnumDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumDef이다.
+        적재준비ID지문("EnumDef", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    Execute(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Execute이다.
+        적재준비ID지문("Execute", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    ExprStmt(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExprStmt이다.
+        적재준비ID지문("ExprStmt", "", [], 영역)를 문자열로 반환한다.
+    ExtensionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExtensionDef이다.
+        적재준비ID지문("ExtensionDef", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    ExternalGlobal(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExternalGlobal이다.
+        적재준비ID지문("ExternalGlobal", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    FieldAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldAccessExpr이다.
+        적재준비ID지문("FieldAccessExpr", "", [], 영역)를 문자열로 반환한다.
+    FieldTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldTarget이다.
+        적재준비ID지문("FieldTarget", "", [], 영역)를 문자열로 반환한다.
+    FileDataExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FileDataExpr이다.
+        적재준비ID지문("FileDataExpr", "", [], 영역)를 문자열로 반환한다.
+    FilterDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FilterDefine이다.
+        적재준비ID지문("FilterDefine", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    FixedArrayFillExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FixedArrayFillExpr이다.
+        적재준비ID지문("FixedArrayFillExpr", "", [], 영역)를 문자열로 반환한다.
+    FloatLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FloatLiteral이다.
+        적재준비ID지문("FloatLiteral", "", [], 영역)를 문자열로 반환한다.
+
+함수 적재준비ID그룹4은 (묶음: AST적재묶음4, 영역: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류4이다.
+    내용이 ForEach(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ForEach이다.
+        적재준비ID지문("ForEach", "", [], 영역)를 문자열로 반환한다.
+    Forget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Forget이다.
+        적재준비ID지문("Forget", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    FunctionAddressExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionAddressExpr이다.
+        적재준비ID지문("FunctionAddressExpr", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    FunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionDef이다.
+        적재준비ID지문("FunctionDef", 자료.값_name, 자료.값_params, 영역)를 문자열로 반환한다.
+    FunctionModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionModifierDef이다.
+        적재준비ID지문("FunctionModifierDef", 자료.값_phrase, 자료.값_params, 영역)를 문자열로 반환한다.
+    FunctionValueDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionValueDefine이다.
+        적재준비ID지문("FunctionValueDefine", 자료.값_name, 자료.값_params, 영역)를 문자열로 반환한다.
+    GlobalDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료GlobalDefine이다.
+        적재준비ID지문("GlobalDefine", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    IdentityCompareExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IdentityCompareExpr이다.
+        적재준비ID지문("IdentityCompareExpr", "", [], 영역)를 문자열로 반환한다.
+    If(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료If이다.
+        적재준비ID지문("If", "", [], 영역)를 문자열로 반환한다.
+    Import(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Import이다.
+        적재준비ID지문("Import", "", [], 영역)를 문자열로 반환한다.
+    IndexAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexAccessExpr이다.
+        적재준비ID지문("IndexAccessExpr", "", [], 영역)를 문자열로 반환한다.
+    IndexTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexTarget이다.
+        적재준비ID지문("IndexTarget", "", [], 영역)를 문자열로 반환한다.
+
+함수 적재준비ID그룹5은 (묶음: AST적재묶음5, 영역: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류5이다.
+    내용이 IntLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IntLiteral이다.
+        적재준비ID지문("IntLiteral", "", [], 영역)를 문자열로 반환한다.
+    LogicalCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LogicalCondition이다.
+        적재준비ID지문("LogicalCondition", "", [], 영역)를 문자열로 반환한다.
+    LoopModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LoopModifierDef이다.
+        적재준비ID지문("LoopModifierDef", 자료.값_phrase, 자료.값_params, 영역)를 문자열로 반환한다.
+    ManualRelease(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ManualRelease이다.
+        적재준비ID지문("ManualRelease", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    MapDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MapDefine이다.
+        적재준비ID지문("MapDefine", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    MemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryReadExpr이다.
+        적재준비ID지문("MemoryReadExpr", "", [], 영역)를 문자열로 반환한다.
+    MemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryTarget이다.
+        적재준비ID지문("MemoryTarget", "", [], 영역)를 문자열로 반환한다.
+    ModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModifierDef이다.
+        적재준비ID지문("ModifierDef", 자료.값_phrase, [], 영역)를 문자열로 반환한다.
+    ModuleImport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleImport이다.
+        적재준비ID지문("ModuleImport", "", [], 영역)를 문자열로 반환한다.
+    ModuleReexport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleReexport이다.
+        적재준비ID지문("ModuleReexport", "", [], 영역)를 문자열로 반환한다.
+    MoveDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MoveDefine이다.
+        적재준비ID지문("MoveDefine", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    NameExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameExpr이다.
+        적재준비ID지문("NameExpr", 자료.값_name, [], 영역)를 문자열로 반환한다.
+
+함수 적재준비ID그룹6은 (묶음: AST적재묶음6, 영역: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류6이다.
+    내용이 NameTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameTarget이다.
+        적재준비ID지문("NameTarget", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    NotCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NotCondition이다.
+        적재준비ID지문("NotCondition", "", [], 영역)를 문자열로 반환한다.
+    OffsetMemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        적재준비ID지문("OffsetMemoryReadExpr", "", [], 영역)를 문자열로 반환한다.
+    OffsetMemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryTarget이다.
+        적재준비ID지문("OffsetMemoryTarget", "", [], 영역)를 문자열로 반환한다.
+    OptionalBindCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalBindCondition이다.
+        적재준비ID지문("OptionalBindCondition", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    OptionalHasValueCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalHasValueCondition이다.
+        적재준비ID지문("OptionalHasValueCondition", "", [], 영역)를 문자열로 반환한다.
+    OptionalNoneExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalNoneExpr이다.
+        적재준비ID지문("OptionalNoneExpr", "", [], 영역)를 문자열로 반환한다.
+    OptionalUnwrapExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalUnwrapExpr이다.
+        적재준비ID지문("OptionalUnwrapExpr", "", [], 영역)를 문자열로 반환한다.
+    OverlayBindExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OverlayBindExpr이다.
+        적재준비ID지문("OverlayBindExpr", "", [], 영역)를 문자열로 반환한다.
+    Parameter(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Parameter이다.
+        적재준비ID지문("Parameter", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    PinAddress(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PinAddress이다.
+        적재준비ID지문("PinAddress", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    PreemptDisableBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PreemptDisableBlock이다.
+        적재준비ID지문("PreemptDisableBlock", "", [], 영역)를 문자열로 반환한다.
+
+함수 적재준비ID그룹7은 (묶음: AST적재묶음7, 영역: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류7이다.
+    내용이 ReferenceDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ReferenceDefine이다.
+        적재준비ID지문("ReferenceDefine", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    Return(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Return이다.
+        적재준비ID지문("Return", "", [], 영역)를 문자열로 반환한다.
+    SortDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SortDefine이다.
+        적재준비ID지문("SortDefine", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    SourceLine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SourceLine이다.
+        적재준비ID지문("SourceLine", "", [], 영역)를 문자열로 반환한다.
+    StorageModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StorageModifierDef이다.
+        적재준비ID지문("StorageModifierDef", 자료.값_phrase, 자료.값_params, 영역)를 문자열로 반환한다.
+    StoredBody(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredBody이다.
+        적재준비ID지문("StoredBody", "", [], 영역)를 문자열로 반환한다.
+    StoredField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredField이다.
+        적재준비ID지문("StoredField", "", [], 영역)를 문자열로 반환한다.
+    StringLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StringLiteral이다.
+        적재준비ID지문("StringLiteral", "", [], 영역)를 문자열로 반환한다.
+    StructDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructDef이다.
+        적재준비ID지문("StructDef", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    StructFieldMetadata(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructFieldMetadata이다.
+        적재준비ID지문("StructFieldMetadata", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    StructInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitExpr이다.
+        적재준비ID지문("StructInitExpr", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    StructInitializerAssignment(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerAssignment이다.
+        적재준비ID지문("StructInitializerAssignment", "", [], 영역)를 문자열로 반환한다.
+
+함수 적재준비ID그룹8은 (묶음: AST적재묶음8, 영역: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류8이다.
+    내용이 StructInitializerDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerDef이다.
+        적재준비ID지문("StructInitializerDef", "", 자료.값_params, 영역)를 문자열로 반환한다.
+    SurfaceDatabaseBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        적재준비ID지문("SurfaceDatabaseBlock", "", [], 영역)를 문자열로 반환한다.
+    SurfaceDatabaseStatement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        적재준비ID지문("SurfaceDatabaseStatement", "", [], 영역)를 문자열로 반환한다.
+    SurfaceDisplayFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        적재준비ID지문("SurfaceDisplayFunctionDef", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    SurfaceInheritDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceInheritDef이다.
+        적재준비ID지문("SurfaceInheritDef", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    SurfacePreviewDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfacePreviewDef이다.
+        적재준비ID지문("SurfacePreviewDef", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    SurfaceRouteBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteBlock이다.
+        적재준비ID지문("SurfaceRouteBlock", "", [], 영역)를 문자열로 반환한다.
+    SurfaceRouteMount(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteMount이다.
+        적재준비ID지문("SurfaceRouteMount", "", [], 영역)를 문자열로 반환한다.
+    SurfaceScreenDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceScreenDef이다.
+        적재준비ID지문("SurfaceScreenDef", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    SurfaceWindowFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        적재준비ID지문("SurfaceWindowFunctionDef", 자료.값_name, 자료.값_params, 영역)를 문자열로 반환한다.
+    Switch(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Switch이다.
+        적재준비ID지문("Switch", "", [], 영역)를 문자열로 반환한다.
+    TakeDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TakeDefine이다.
+        적재준비ID지문("TakeDefine", 자료.값_name, [], 영역)를 문자열로 반환한다.
+
+함수 적재준비ID그룹9은 (묶음: AST적재묶음9, 영역: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류9이다.
+    내용이 Throw(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Throw이다.
+        적재준비ID지문("Throw", "", [], 영역)를 문자열로 반환한다.
+    TraitDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitDef이다.
+        적재준비ID지문("TraitDef", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    TraitRequirement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitRequirement이다.
+        적재준비ID지문("TraitRequirement", 자료.값_name, 자료.값_params, 영역)를 문자열로 반환한다.
+    TransferOwnership(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TransferOwnership이다.
+        적재준비ID지문("TransferOwnership", 자료.값_name, [], 영역)를 문자열로 반환한다.
+    TryBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryBlock이다.
+        적재준비ID지문("TryBlock", "", [], 영역)를 문자열로 반환한다.
+    TryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryExpr이다.
+        적재준비ID지문("TryExpr", "", [], 영역)를 문자열로 반환한다.
+    TypeSizeExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TypeSizeExpr이다.
+        적재준비ID지문("TypeSizeExpr", "", [], 영역)를 문자열로 반환한다.
+    UnaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnaryExpr이다.
+        적재준비ID지문("UnaryExpr", "", [], 영역)를 문자열로 반환한다.
+    UnsafeBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnsafeBlock이다.
+        적재준비ID지문("UnsafeBlock", "", [], 영역)를 문자열로 반환한다.
+    UnstructuredTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnstructuredTaskStart이다.
+        적재준비ID지문("UnstructuredTaskStart", "", [], 영역)를 문자열로 반환한다.
+    While(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료While이다.
+        적재준비ID지문("While", "", [], 영역)를 문자열로 반환한다.
+
+함수 적재준비ID그룹10은 (묶음: AST적재묶음10, 영역: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류10이다.
+    내용이 DBFailure(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DBFailure이다.
+        적재준비ID지문("DBFailure", "", [], 영역)를 문자열로 반환한다.
+    EnumInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumInitExpr이다.
+        적재준비ID지문("EnumInitExpr", "", [], 영역)를 문자열로 반환한다.
+    StoredClass(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClass이다.
+        적재준비ID지문("StoredClass", "", [], 영역)를 문자열로 반환한다.
+    ClassMissingFieldExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassMissingFieldExpr이다.
+        적재준비ID지문("ClassMissingFieldExpr", "", [], 영역)를 문자열로 반환한다.
+    ClosureValueExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClosureValueExpr이다.
+        적재준비ID지문("ClosureValueExpr", "", [], 영역)를 문자열로 반환한다.
+    UIAsyncTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UIAsyncTaskStart이다.
+        적재준비ID지문("UIAsyncTaskStart", "", [], 영역)를 문자열로 반환한다.
+    StoredClassColumn(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClassColumn이다.
+        적재준비ID지문("StoredClassColumn", "", [], 영역)를 문자열로 반환한다.
+    EnumUnreachable(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumUnreachable이다.
+        적재준비ID지문("EnumUnreachable", "", [], 영역)를 문자열로 반환한다.
+    EnumZeroExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumZeroExpr이다.
+        적재준비ID지문("EnumZeroExpr", "", [], 영역)를 문자열로 반환한다.
+

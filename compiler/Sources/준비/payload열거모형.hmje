@@ -1,0 +1,84 @@
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러파서모형을 가져온다.
+
+함수 닫힌payload있는가는 (자료: AST적재자료EnumDef)를 받아
+    자료.값_cases에서 각 사례마다
+        만약 사례.값_params.길이 > 0이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 닫힌payload구조는 (원노드: AST적재노드, 자료: AST적재자료EnumDef)를 받아
+    변수 필드이름들은 ["__열거표지"]이고, 문자열의 배열이다.
+    변수 필드타입들은 [타입숫자표기정규화("자연수")]이고, 문자열의 배열이다.
+    자료.값_cases에서 각 사례마다
+        사례.값_params에서 각 매개마다
+            상수 선택은 AST적재꺼내기Parameter(매개)이고, AST적재자료Parameter?이다.
+            만약 선택이 있으면
+                상수 이름은 "__종류_\(사례.값_name)_\(선택!.값_name)"이고, 문자열이다.
+                필드이름들에 이름을 추가한다.
+                필드타입들에 타입숫자표기정규화(선택!.값_type_name)을 추가한다.
+    변수 키들은 [AST초안키(AST초안필드.name), AST초안키(AST초안필드.fields), AST초안키(AST초안필드.packed), AST초안키(AST초안필드.endian), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.field_metadata), AST초안키(AST초안필드.initializers), AST초안키(AST초안필드.member_functions), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.compiler_generated_fields), AST초안키(AST초안필드.payload_enum)]이고, AST초안키표기의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 문자열시작하는가(AST초안필드문자열(키.필드), "source_") 또는 문자열시작하는가(AST초안필드문자열(키.필드), "access_") 또는 문자열시작하는가(AST초안필드문자열(키.필드), "nominal_")이면
+            키들에 키를 추가한다.
+    AST적재만들기StructDef(AST적재자료StructDef(키순서: 키들, 값_name: 자료.값_name, 값_fields: AST적재문자지도(순서: 필드이름들, 값들: 필드타입들), 값_packed: 거짓, 값_endian: 없음, 값_type_params: [], 값_type_constraints: [], 값_visibility: 자료.값_visibility, 값_field_metadata: [], 값_initializers: [], 값_member_functions: [], 값_compiler_generated: 참, 값_compiler_generated_fields: [], 값_sentence_warnings: 없음, 값_modifier_words: 없음, 값_공통: AST적재공통값(값_source_path: 공통값_source_path(자료.값_공통), 값_source_line_base: 공통값_source_line_base(자료.값_공통), 값_source_hash: 공통값_source_hash(자료.값_공통), 값_prepare_owner: 없음, 값_prepare_source_path: 없음, 값_declaration_id: 없음, 값_access_owner: 공통값_access_owner(자료.값_공통), 값_access_imports: 공통값_access_imports(자료.값_공통), 값_storage_use_owner: 없음, 값_storage_use_imports: 없음, 값_nominal_owner: 공통값_nominal_owner(자료.값_공통), 값_nominal_key: 공통값_nominal_key(자료.값_공통), 값_compiler_generation_phase: 없음, 값_diagnostic_source_path: 없음, 값_diagnostic_source_line: 없음, 값_dependency_module_id: 없음, 값_dependency_global_storage: 없음, 값_reexport_name: 없음, 값_compiler_replay: 없음), 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_class_owner: 없음, 값_class_handle: 없음, 값_class_shareable: 없음, 값_class_observed: 없음, 값_class_ui_only: 없음, 값_class_synchronized: 없음, 값_c_layout: 없음, 값_class_field_names: 없음, 값_class_field_defaults: 없음, 값_class_field_weak: 없음, 값_payload_enum: 원노드, 값_db_stored_class: 없음, 값_field_modifiers: 없음, 값_type_modifiers: 없음, 값_class_storage_fields: 없음, 값_generic_base: 없음, 값_generic_arguments: 없음, 값_specialization_parameters: 없음, 값_specialization_arguments: 없음, 값_specialization_constraints: 없음, 값_compiler_ui_requires_body_replay: 없음))를 AST적재노드로 반환한다.
+
+함수 닫힌payload한정식은 (노드: AST적재노드, 이름들: 문자열의 배열)를 받아
+    만약 AST적재꺼내기EnumDef(노드)가 있으면
+        노드를 AST적재노드로 반환한다.
+    변수 결과는 노드이고, AST적재노드이다.
+    상수 구조선택은 AST적재꺼내기StructInitExpr(노드)이고, AST적재자료StructInitExpr?이다.
+    만약 구조선택이 있으면
+        만약 구조선택!.값_module_qualifier가 있으면
+            상수 이름은 구조선택!.값_module_qualifier!이고, 문자열이다.
+            만약 준비열거이름있는가(이름들, 이름)이면
+                결과는 닫힌payload구조생성식(구조선택!, 이름)이다.
+    상수 호출선택은 AST적재꺼내기CallExpr(노드)이고, AST적재자료CallExpr?이다.
+    만약 호출선택이 있으면
+        만약 호출선택!.값_module_qualifier가 있으면
+            상수 이름은 호출선택!.값_module_qualifier!이고, 문자열이다.
+            만약 준비열거이름있는가(이름들, 이름)이면
+                결과는 닫힌payload호출생성식(호출선택!, 이름)이다.
+    상수 자식바꾸기는 (자식: AST적재노드)를 받아
+        닫힌payload한정식(자식, 이름들)을 AST적재노드로 반환한다.
+    적재자식유지바꾸기(결과, 자식바꾸기)를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 준비payload열거문장들모형은 (문장들: AST적재문장줄의 배열)를 받아
+    변수 이름들은 []이고, 문자열의 배열이다.
+    문장들에서 각 문장마다
+        상수 선택은 AST적재꺼내기EnumDef(문장.값_node)이고, AST적재자료EnumDef?이다.
+        만약 선택이 있으면
+            만약 닫힌payload있는가(선택!)이면
+                이름들에 선택!.값_name을 추가한다.
+    만약 이름들.길이 == 0이면
+        문장들을 AST적재문장줄의 배열로 반환한다.
+    변수 결과들은 []이고, AST적재문장줄의 배열이다.
+    문장들에서 각 문장마다
+        변수 노드는 닫힌payload한정식(문장.값_node, 이름들)이고, AST적재노드이다.
+        상수 선택은 AST적재꺼내기EnumDef(노드)이고, AST적재자료EnumDef?이다.
+        만약 선택이 있으면
+            만약 닫힌payload있는가(선택!)이면
+                노드는 닫힌payload구조(노드, 선택!)이다.
+        결과들에 AST적재문장줄(값_line: 문장.값_line, 값_node: 노드)를 추가한다.
+    결과들을 AST적재문장줄의 배열로 반환한다.
+
+함수 닫힌payload구조생성식은 (자료: AST적재자료StructInitExpr, 이름: 문자열)를 받아
+    변수 새자료는 자료이고, AST적재자료StructInitExpr이다.
+    새자료.값_module_qualifier는 ""이다.
+    변수 키들은 자료.키순서이고, AST초안키표기의 배열이다.
+    키들에 AST초안키(AST초안필드.enum_name)를 추가한다.
+    만약 AST키있음(키들, AST초안필드.module_qualifier) == 거짓이면
+        키들에 AST초안키(AST초안필드.module_qualifier)를 추가한다.
+    새자료.키순서는 자료.키순서이다.
+    AST적재만들기EnumInitExpr(AST적재자료EnumInitExpr(키순서: 키들, 값_enum_name: 이름, 값_초기화: AST적재열거초기화내용.구조체(자료: 새자료)))를 AST적재노드로 반환한다.
+
+함수 닫힌payload호출생성식은 (자료: AST적재자료CallExpr, 이름: 문자열)를 받아
+    변수 새자료는 자료이고, AST적재자료CallExpr이다.
+    새자료.값_module_qualifier는 ""이다.
+    변수 키들은 자료.키순서이고, AST초안키표기의 배열이다.
+    키들에 AST초안키(AST초안필드.enum_name)를 추가한다.
+    만약 AST키있음(키들, AST초안필드.module_qualifier) == 거짓이면
+        키들에 AST초안키(AST초안필드.module_qualifier)를 추가한다.
+    새자료.키순서는 자료.키순서이다.
+    AST적재만들기EnumInitExpr(AST적재자료EnumInitExpr(키순서: 키들, 값_enum_name: 이름, 값_초기화: AST적재열거초기화내용.호출(자료: 새자료)))를 AST적재노드로 반환한다.

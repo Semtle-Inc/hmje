@@ -1,0 +1,18 @@
+기반을 가져온다.
+컴파일러구문초안을 가져온다.
+컴파일러파서모형을 가져온다.
+
+함수 배열초안거르기는 (가변: 참거짓, 이름: 문자열, 배열: AST초안노드?, 항목: 문자열, 조건: AST초안노드?, 위치: 문자열?)를 받아
+    변수 키순서는 [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.array), AST초안키(AST초안필드.item_name), AST초안키(AST초안필드.condition)]이고, AST초안키표기의 배열이다.
+    만약 위치가 있으면
+        키순서에 AST초안키(AST초안필드.position_name)을 추가한다.
+    상수 자료는 AST초안자료FilterDefine(키순서: 키순서, 값_mutable: 가변, 값_name: 이름, 값_array: 배열, 값_item_name: 항목, 값_position_name: 위치, 값_condition: 조건, 값_sentence_warnings: 없음)이고, AST초안자료FilterDefine이다.
+    AST초안만들기FilterDefine(자료)를 AST초안노드?로 반환한다.
+
+함수 배열초안바꾸기는 (가변: 참거짓, 이름: 문자열, 배열: AST초안노드?, 항목: 문자열, 식: AST초안노드?)를 받아
+    상수 자료는 AST초안자료MapDefine(키순서: [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.array), AST초안키(AST초안필드.item_name), AST초안키(AST초안필드.expr)], 값_mutable: 가변, 값_name: 이름, 값_array: 배열, 값_item_name: 항목, 값_expr: 식, 값_sentence_warnings: 없음)이고, AST초안자료MapDefine이다.
+    AST초안만들기MapDefine(자료)를 AST초안노드?로 반환한다.
+
+함수 배열초안정렬은 (가변: 참거짓, 이름: 문자열, 배열: AST초안노드?, 왼쪽: 문자열?, 오른쪽: 문자열?, 조건: AST초안노드?, 항목: 문자열?, 키: AST초안노드?, 내림차순: 참거짓)를 받아
+    상수 자료는 AST초안자료SortDefine(키순서: [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.array), AST초안키(AST초안필드.left_name), AST초안키(AST초안필드.right_name), AST초안키(AST초안필드.condition), AST초안키(AST초안필드.item_name), AST초안키(AST초안필드.key_expr), AST초안키(AST초안필드.descending)], 값_mutable: 가변, 값_name: 이름, 값_array: 배열, 값_left_name: 왼쪽, 값_right_name: 오른쪽, 값_condition: 조건, 값_item_name: 항목, 값_key_expr: 키, 값_descending: 내림차순, 값_sentence_warnings: 없음)이고, AST초안자료SortDefine이다.
+    AST초안만들기SortDefine(자료)를 AST초안노드?로 반환한다.

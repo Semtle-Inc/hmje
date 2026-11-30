@@ -1,0 +1,54 @@
+# 생성물: tools/loaded-ast/generate_condition_parser.py. 손으로 고치지 않는다.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러구문초안을 가져온다.
+컴파일러타입표기를 가져온다.
+컴파일러파서모형을 가져온다.
+
+함수 조건식생성CompareCondition1은 (left: AST초안노드?, op: 문자열, right: AST초안노드?)를 받아
+    AST초안만들기CompareCondition(AST초안자료CompareCondition(키순서: [AST초안키(AST초안필드.left), AST초안키(AST초안필드.op), AST초안키(AST초안필드.right)], 값_left: left, 값_op: op, 값_right: right, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 조건식생성BoolExprCondition2은 (expr: AST초안노드?)를 받아
+    AST초안만들기BoolExprCondition(AST초안자료BoolExprCondition(키순서: [AST초안키(AST초안필드.expr)], 값_expr: expr, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 조건식생성CallExpr3은 (name: 문자열, args: AST초안식인자의 배열, compiler_generated: 참거짓, natural: 참거짓)를 받아
+    AST초안만들기CallExpr(AST초안자료CallExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.natural)], 값_name: name, 값_args: args, 값_compiler_generated: compiler_generated, 값_natural: natural, 값_subject_value: 없음, 값_deprecated: 없음, 값_module_qualifier: 없음, 값_method_call: 없음, 값_wait_statement: 없음, 값_named_args: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.
+
+함수 조건식생성CallExpr4은 (name: 문자열, args: AST초안식인자의 배열, compiler_generated: 참거짓, natural: 참거짓, subject_value: 참거짓)를 받아
+    AST초안만들기CallExpr(AST초안자료CallExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.natural), AST초안키(AST초안필드.subject_value)], 값_name: name, 값_args: args, 값_compiler_generated: compiler_generated, 값_natural: natural, 값_subject_value: subject_value, 값_deprecated: 없음, 값_module_qualifier: 없음, 값_method_call: 없음, 값_wait_statement: 없음, 값_named_args: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.
+
+함수 조건식생성CallExpr5은 (name: 문자열, args: AST초안식인자의 배열, compiler_generated: 참거짓, natural: 참거짓, deprecated: 문자열)를 받아
+    AST초안만들기CallExpr(AST초안자료CallExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.natural), AST초안키(AST초안필드.deprecated)], 값_name: name, 값_args: args, 값_compiler_generated: compiler_generated, 값_natural: natural, 값_subject_value: 없음, 값_deprecated: deprecated, 값_module_qualifier: 없음, 값_method_call: 없음, 값_wait_statement: 없음, 값_named_args: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.
+
+함수 조건식생성IdentityCompareExpr6은 (left: AST초안노드?, right: AST초안노드?, negate: 참거짓)를 받아
+    AST초안만들기IdentityCompareExpr(AST초안자료IdentityCompareExpr(키순서: [AST초안키(AST초안필드.left), AST초안키(AST초안필드.right), AST초안키(AST초안필드.negate)], 값_left: left, 값_right: right, 값_negate: negate, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 조건식생성NotCondition7은 (condition: AST초안노드?)를 받아
+    AST초안만들기NotCondition(AST초안자료NotCondition(키순서: [AST초안키(AST초안필드.condition)], 값_condition: condition, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 조건식생성BinaryExpr8은 (left: AST초안노드?, op: 문자열, right: AST초안노드?)를 받아
+    AST초안만들기BinaryExpr(AST초안자료BinaryExpr(키순서: [AST초안키(AST초안필드.left), AST초안키(AST초안필드.op), AST초안키(AST초안필드.right)], 값_left: left, 값_op: op, 값_right: right, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.
+
+함수 조건식생성BoolLiteral9은 (value: 참거짓)를 받아
+    AST초안만들기BoolLiteral(AST초안자료BoolLiteral(키순서: [AST초안키(AST초안필드.value)], 값_value: value, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 조건식생성OptionalBindCondition11은 (expr: AST초안노드?, name: 문자열, deprecated: 문자열)를 받아
+    AST초안만들기OptionalBindCondition(AST초안자료OptionalBindCondition(키순서: [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.name), AST초안키(AST초안필드.deprecated)], 값_expr: expr, 값_name: name, 값_narrowed: 없음, 값_deprecated: deprecated, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 조건식생성NameExpr12은 (name: 문자열)를 받아
+    AST초안만들기NameExpr(AST초안자료NameExpr(키순서: [AST초안키(AST초안필드.name)], 값_name: name, 값_compiler_generated: 없음, 값_module_qualifier: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.
+
+함수 조건식생성CallExpr13은 (name: 문자열, args: AST초안식인자의 배열)를 받아
+    AST초안만들기CallExpr(AST초안자료CallExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args)], 값_name: name, 값_args: args, 값_compiler_generated: 없음, 값_natural: 없음, 값_subject_value: 없음, 값_deprecated: 없음, 값_module_qualifier: 없음, 값_method_call: 없음, 값_wait_statement: 없음, 값_named_args: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.
+
+함수 조건식생성CallExpr14은 (name: 문자열, args: AST초안식인자의 배열, compiler_generated: 참거짓)를 받아
+    AST초안만들기CallExpr(AST초안자료CallExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args), AST초안키(AST초안필드.compiler_generated)], 값_name: name, 값_args: args, 값_compiler_generated: compiler_generated, 값_natural: 없음, 값_subject_value: 없음, 값_deprecated: 없음, 값_module_qualifier: 없음, 값_method_call: 없음, 값_wait_statement: 없음, 값_named_args: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.
+
+함수 조건식생성OptionalHasValueCondition15은 (expr: AST초안노드?, has_value: 참거짓)를 받아
+    AST초안만들기OptionalHasValueCondition(AST초안자료OptionalHasValueCondition(키순서: [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.has_value)], 값_expr: expr, 값_has_value: has_value, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 조건식생성FieldAccessExpr16은 (base: AST초안노드?, field: 문자열)를 받아
+    AST초안만들기FieldAccessExpr(AST초안자료FieldAccessExpr(키순서: [AST초안키(AST초안필드.base), AST초안키(AST초안필드.field)], 값_base: base, 값_field: field, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.
+
+함수 조건식생성NameExpr17은 (name: 문자열, compiler_generated: 참거짓)를 받아
+    AST초안만들기NameExpr(AST초안자료NameExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.compiler_generated)], 값_name: name, 값_compiler_generated: compiler_generated, 값_module_qualifier: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음))를 AST초안노드로 반환한다.

@@ -25,7 +25,7 @@ UI 색상 이름은 hmje-ui `Sources/HmjeGraphics/graphics/color_table.hmje`의 
 
 `library/Sources/표준/시스템/커널ABI.hmje`(표준 내부)와 `library/Sources/운영체제/계약.hmje`(공개 계약 상수)가 syscall 번호와 공개 구조체 값의 기준입니다. semtleOS의 dispatcher와 드라이버는 이 ABI를 구현하고, 앱 쪽 wrapper는 표준의 시스템 호출 계층(`프로젝트 내부`)과 `운영체제` 모듈의 공개 API입니다. 자유 실행 커널 대상은 컴파일러가 두 파일을 직접 싣습니다. 어느 한쪽만 변경한 상태로 릴리스하지 않습니다.
 
-2026-09-25부터 `library/kernel/api`와 `library/runtime/user`의 사용자 API는 상대 import namespace가 아닙니다. 예전 경로를 가져오면 컴파일러가 새 모듈을 알려 주는 오류를 냅니다([라이브러리 안내](../library/README.md)).
+Beta 1부터 `library/kernel/api`와 `library/runtime/user`의 사용자 API는 상대 import namespace가 아닙니다. 예전 경로를 가져오면 컴파일러가 새 모듈을 알려 주는 오류를 냅니다([라이브러리 안내](../library/README.md)).
 
 ## 데스크톱 창 닫기 이유 (계약 2)
 

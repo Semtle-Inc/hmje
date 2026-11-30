@@ -209,8 +209,17 @@ public final class AndroidJvmPackager {
     static void archive(Path destination,Map<String,byte[]> entries) throws IOException {
         try(ZipOutputStream out=new ZipOutputStream(Files.newOutputStream(destination))){for(Map.Entry<String,byte[]> e:entries.entrySet()){ZipEntry z=new ZipEntry(e.getKey());z.setTime(0);if(e.getKey().equals("resources.arsc")){CRC32 crc=new CRC32();crc.update(e.getValue());z.setMethod(ZipEntry.STORED);z.setSize(e.getValue().length);z.setCompressedSize(e.getValue().length);z.setCrc(crc.getValue());}out.putNextEntry(z);out.write(e.getValue());out.closeEntry();}}
     }
+    // Android 36.1 is a minor platform release; minCompileSdk compares the major API.
+    static int platformApi(Path platform) {
+        String name=platform.getParent().getFileName().toString();
+        if(!name.matches("android-[0-9]+(\\.[0-9]+)?"))fail("올바르지 않은 platform API: "+name);
+        String[] version=name.substring(8).split("\\.");
+        int major=number(version[0],"platform API");
+        if(version.length==2)number(version[1],"platform minor API");
+        return major;
+    }
     void build(Path plan,Path manifest,Path platform,String aapt2,String d8,int minSdk,int targetSdk,List<Path> appJava) throws Exception {
-        int compileSdk=number(platform.getParent().getFileName().toString().replaceFirst("^android-",""),"platform API");
+        int compileSdk=platformApi(platform);
         plan(plan);checkD8(d8);Path merged=manifest(manifest,minSdk,targetSdk,compileSdk),generated=work.resolve("generated"),classesDir=work.resolve("classes"),dex=work.getParent().resolve("dex");
         // The coordinator's own res/ (next to the manifest) carries app resources such as
         // the FileProvider path list; link it with the dependency resources so manifest

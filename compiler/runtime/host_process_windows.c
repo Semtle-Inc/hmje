@@ -11,6 +11,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <wchar.h>
+#include "../../platforms/tools/targets/host_stdout.h"
 #include "windows_host_path.h"
 #include "host_files.h"
 
@@ -23,6 +24,10 @@ struct hmje_child {
     HANDLE job;
     int64_t id;
     int waiting;
+    /* Signal number delivered by hmje_host_process_(group_)signal. Windows has
+     * no signal death: status reports kind 2 with this number once the child is
+     * gone, and wait returns 128 + signal (the exit code we terminate with). */
+    int64_t signalled;
 };
 
 static SRWLOCK hmje_child_lock = SRWLOCK_INIT;
@@ -269,7 +274,9 @@ static wchar_t *hmje_argument_wide(uint64_t address, uint64_t length) {
 }
 
 /* Inverse of the Microsoft CRT / CommandLineToArgvW backslash-quote rule.
- * Every argument is quoted, including argv[0] and empty arguments. */
+ * An argument is quoted only when it is empty or holds a space, tab, line feed,
+ * vertical tab or double quote; any other argument is written verbatim, so
+ * receivers that do not use CRT parsing (cmd /c) see it unchanged. */
 static wchar_t *hmje_command_line(wchar_t **argv, uint64_t argc) {
     int64_t units = hmje_policy_windows_line((uintptr_t)argv, argc, 0, 0, 0);
     if (units < 0) return NULL;
@@ -369,6 +376,7 @@ static int64_t hmje_register_child(HANDLE process, HANDLE job) {
     child->job = job;
     child->id = (int64_t)InterlockedIncrement64(&hmje_next_child);
     child->waiting = 0;
+    child->signalled = 0;
     AcquireSRWLockExclusive(&hmje_child_lock);
     child->next = hmje_children;
     hmje_children = child;
@@ -449,7 +457,11 @@ int64_t hmje_host_process_start(uint64_t argv_pairs, uint64_t argc) {
     STARTUPINFOW startup = {0};
     PROCESS_INFORMATION info = {0};
     startup.cb = sizeof(startup);
-    if (!CreateProcessW(application, line, NULL, NULL, FALSE, 0,
+    /* A GUI-subsystem parent has no console: without CREATE_NO_WINDOW a console
+     * child opens its own visible window. Console parents keep sharing theirs. */
+    DWORD flags = GetConsoleWindow() ? 0 : CREATE_NO_WINDOW;
+    hmje_host_stdout_flush();
+    if (!CreateProcessW(application, line, NULL, NULL, FALSE, flags,
                         NULL, NULL, &startup, &info)) {
         status = hmje_process_error(GetLastError());
     } else {
@@ -533,6 +545,7 @@ int64_t hmje_host_process_pipe_start_config(
         if (!GetConsoleWindow()) flags |= CREATE_NO_WINDOW;
         if (hmje_child_option(environment_pairs, environment_count,
                               "HMJE_HOST_PROCESS_IDLE=1")) flags |= IDLE_PRIORITY_CLASS;
+        hmje_host_stdout_flush();
         if (!CreateProcessW(application, line, NULL, NULL, TRUE, flags,
                             environment, cwd, &startup.StartupInfo, &info)) {
             status = hmje_process_error(GetLastError());
@@ -644,19 +657,92 @@ int64_t hmje_host_process_run(uint64_t argv_pairs, uint64_t argc) {
     return child < 0 ? child : hmje_host_process_wait(child);
 }
 
+/* Non-blocking, non-reaping status like POSIX waitid(WNOHANG|WNOWAIT):
+ * status[0]: 0 running, 1 exited, 2 signal (terminated through
+ * hmje_host_process_*signal, or STATUS_CONTROL_C_EXIT); status[1]: exit code or
+ * signal number. The child stays registered until hmje_host_process_wait. */
 int64_t hmje_host_process_status(int64_t child_id, uint64_t result_address) {
-    (void)child_id; (void)result_address;
-    return -120; /* ERROR_CALL_NOT_IMPLEMENTED, signed host error */
+    if (child_id <= 0 || !result_address) return -EINVAL;
+    AcquireSRWLockShared(&hmje_child_lock);
+    struct hmje_child *child = hmje_children;
+    while (child && child->id != child_id) child = child->next;
+    if (!child) {
+        ReleaseSRWLockShared(&hmje_child_lock);
+        return -ECHILD;
+    }
+    int64_t *result = (int64_t *)(uintptr_t)result_address;
+    int64_t status = 0;
+    DWORD waited = WaitForSingleObject(child->process, 0);
+    if (waited == WAIT_TIMEOUT) {
+        result[0] = 0;
+        result[1] = 0;
+    } else if (waited == WAIT_OBJECT_0) {
+        DWORD code = 0;
+        int64_t signalled = InterlockedCompareExchange64(&child->signalled, 0, 0);
+        if (!GetExitCodeProcess(child->process, &code)) {
+            status = hmje_process_error(GetLastError());
+        } else if (signalled) {
+            result[0] = 2;
+            result[1] = signalled;
+        } else if (code == 0xC000013AUL) { /* STATUS_CONTROL_C_EXIT */
+            result[0] = 2;
+            result[1] = 2;
+        } else {
+            result[0] = 1;
+            result[1] = (int64_t)code;
+        }
+    } else {
+        status = hmje_process_error(GetLastError());
+    }
+    ReleaseSRWLockShared(&hmje_child_lock);
+    return status;
+}
+
+/* POSIX signal numbers. TERM(15)·KILL(9) end the child (group: its whole job
+ * tree, like kill(-pgid)) with exit code 128 + signal. INT(2) cannot be
+ * delivered: captured children share the parent's console process group (so a
+ * console Ctrl+C reaches the tree) or have no console at all, and
+ * GenerateConsoleCtrlEvent can only address a CREATE_NEW_PROCESS_GROUP leader;
+ * a group id that is not one reaches every process on the console, the caller
+ * included. It returns -ENOSYS(-38) like other signals Windows has no
+ * equivalent for. A child started without a job (PTY) ends alone. */
+static int64_t hmje_process_signal_common(int64_t child_id, int64_t signal_number, int group) {
+    if (child_id <= 0 || signal_number <= 0 || signal_number >= 64) return -EINVAL;
+    if (signal_number != 9 && signal_number != 15) return -38;
+    hmje_host_stdout_flush();
+    AcquireSRWLockShared(&hmje_child_lock);
+    struct hmje_child *child = hmje_children;
+    while (child && child->id != child_id) child = child->next;
+    int64_t status = -ESRCH;
+    if (child) {
+        UINT code = (UINT)(128 + signal_number);
+        /* Already gone: report like kill() on a zombie (success, no effect). */
+        if (WaitForSingleObject(child->process, 0) == WAIT_OBJECT_0) {
+            status = 0;
+        } else {
+            InterlockedCompareExchange64(&child->signalled, signal_number, 0);
+            BOOL done = group && child->job ? TerminateJobObject(child->job, code)
+                                            : TerminateProcess(child->process, code);
+            if (done) status = 0;
+            else {
+                DWORD error = GetLastError();
+                /* Lost the race with a natural exit. */
+                status = WaitForSingleObject(child->process, 0) == WAIT_OBJECT_0
+                         ? 0 : hmje_process_error(error);
+                if (status) InterlockedExchange64(&child->signalled, 0);
+            }
+        }
+    }
+    ReleaseSRWLockShared(&hmje_child_lock);
+    return status;
 }
 
 int64_t hmje_host_process_group_signal(int64_t child_id, int64_t signal_number) {
-    (void)child_id; (void)signal_number;
-    return -120;
+    return hmje_process_signal_common(child_id, signal_number, 1);
 }
 
 int64_t hmje_host_process_signal(int64_t child_id, int64_t signal_number) {
-    (void)child_id; (void)signal_number;
-    return -120;
+    return hmje_process_signal_common(child_id, signal_number, 0);
 }
 
 int64_t hmje_host_process_pty_start_config(uint64_t argv_pairs, uint64_t argc,
@@ -713,6 +799,7 @@ int64_t hmje_host_process_pty_start_config(uint64_t argv_pairs, uint64_t argc,
         startup.StartupInfo.hStdOutput = INVALID_HANDLE_VALUE;
         startup.StartupInfo.hStdError = INVALID_HANDLE_VALUE;
         startup.lpAttributeList = attributes;
+        hmje_host_stdout_flush();
         if (!CreateProcessW(application, line, NULL, NULL, FALSE,
             EXTENDED_STARTUPINFO_PRESENT | CREATE_UNICODE_ENVIRONMENT,
             environment, cwd, &startup.StartupInfo, &info)) status = hmje_process_error(GetLastError());

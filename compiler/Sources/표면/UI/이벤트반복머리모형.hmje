@@ -1,0 +1,38 @@
+# 생성물: tools/loaded-ast/ui-functions/generate_wrap.py.
+기반을 가져온다.
+컴파일러파서모형을 가져온다.
+
+프로젝트 내부 구조체 UI이벤트반복머리모형의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_array은 AST적재노드이고,
+    프로젝트 내부 값_item_name은 문자열이고,
+    프로젝트 내부 값_position_name은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_source_path은 문자열?이고,
+    프로젝트 내부 값_source_line_base은 문자열?이고,
+    프로젝트 내부 값_source_hash은 문자열?이고,
+    프로젝트 내부 값_prepare_owner은 문자열?이고,
+    프로젝트 내부 값_prepare_source_path은 문자열?이고,
+    프로젝트 내부 값_declaration_id은 문자열?이고,
+    프로젝트 내부 값_access_owner은 문자열?이고,
+    프로젝트 내부 값_access_imports은 문자열?이고,
+    프로젝트 내부 값_storage_use_owner은 문자열?이고,
+    프로젝트 내부 값_storage_use_imports은 문자열?이고,
+    프로젝트 내부 값_nominal_owner은 문자열?이고,
+    프로젝트 내부 값_nominal_key은 문자열?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_generation_phase은 문자열?이고,
+    프로젝트 내부 값_diagnostic_source_path은 문자열?이고,
+    프로젝트 내부 값_diagnostic_source_line은 문자열?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_dependency_module_id은 문자열?이고,
+    프로젝트 내부 값_dependency_global_storage은 문자열?이고,
+    프로젝트 내부 값_reexport_name은 문자열?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_compiler_replay은 AST적재선언재생?이다.
+
+함수 UI이벤트반복머리뽑기는 (자료: AST적재자료ForEach)를 받아
+    UI이벤트반복머리모형(키순서: 자료.키순서, 값_array: 자료.값_array, 값_item_name: 자료.값_item_name, 값_position_name: 자료.값_position_name, 값_sentence_warnings: 자료.값_sentence_warnings, 값_source_path: 공통값_source_path(자료.값_공통), 값_source_line_base: 공통값_source_line_base(자료.값_공통), 값_source_hash: 공통값_source_hash(자료.값_공통), 값_prepare_owner: 공통값_prepare_owner(자료.값_공통), 값_prepare_source_path: 공통값_prepare_source_path(자료.값_공통), 값_declaration_id: 공통값_declaration_id(자료.값_공통), 값_access_owner: 공통값_access_owner(자료.값_공통), 값_access_imports: 공통값_access_imports(자료.값_공통), 값_storage_use_owner: 공통값_storage_use_owner(자료.값_공통), 값_storage_use_imports: 공통값_storage_use_imports(자료.값_공통), 값_nominal_owner: 공통값_nominal_owner(자료.값_공통), 값_nominal_key: 공통값_nominal_key(자료.값_공통), 값_prepare_shared: 자료.값_prepare_shared, 값_compiler_internal_dependency: 자료.값_compiler_internal_dependency, 값_compiler_generation_phase: 공통값_compiler_generation_phase(자료.값_공통), 값_diagnostic_source_path: 공통값_diagnostic_source_path(자료.값_공통), 값_diagnostic_source_line: 공통값_diagnostic_source_line(자료.값_공통), 값_compiler_module_dependency: 자료.값_compiler_module_dependency, 값_dependency_module_id: 공통값_dependency_module_id(자료.값_공통), 값_dependency_global_storage: 공통값_dependency_global_storage(자료.값_공통), 값_reexport_name: 공통값_reexport_name(자료.값_공통), 값_module_renamed: 자료.값_module_renamed, 값_compiler_inferred_context: 자료.값_compiler_inferred_context, 값_compiler_generated: 자료.값_compiler_generated, 값_compiler_replay: 공통값_compiler_replay(자료.값_공통))를 UI이벤트반복머리모형으로 반환한다.

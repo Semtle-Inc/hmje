@@ -1,0 +1,3090 @@
+# 생성물: tools/loaded-ast/generate_context_children.py.
+기반을 가져온다.
+컴파일러파서모형을 가져온다.
+
+함수 적재문맥노드바뀜은 (예전노드: AST적재노드, 새노드: AST적재노드)를 받아
+    만약 예전노드와 새노드가 같은 객체가 아니면
+        참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+프로젝트 내부 함수 적재문맥자식바꾸기는 (노드: AST적재노드, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        적재문맥자식그룹0(노드, 묶음, 줄, 바꾸기)를 AST적재노드로 반환한다.
+    그룹1(묶음)인 경우
+        적재문맥자식그룹1(노드, 묶음, 줄, 바꾸기)를 AST적재노드로 반환한다.
+    그룹2(묶음)인 경우
+        적재문맥자식그룹2(노드, 묶음, 줄, 바꾸기)를 AST적재노드로 반환한다.
+    그룹3(묶음)인 경우
+        적재문맥자식그룹3(노드, 묶음, 줄, 바꾸기)를 AST적재노드로 반환한다.
+    그룹4(묶음)인 경우
+        적재문맥자식그룹4(노드, 묶음, 줄, 바꾸기)를 AST적재노드로 반환한다.
+    그룹5(묶음)인 경우
+        적재문맥자식그룹5(노드, 묶음, 줄, 바꾸기)를 AST적재노드로 반환한다.
+    그룹6(묶음)인 경우
+        적재문맥자식그룹6(노드, 묶음, 줄, 바꾸기)를 AST적재노드로 반환한다.
+    그룹7(묶음)인 경우
+        적재문맥자식그룹7(노드, 묶음, 줄, 바꾸기)를 AST적재노드로 반환한다.
+    그룹8(묶음)인 경우
+        적재문맥자식그룹8(노드, 묶음, 줄, 바꾸기)를 AST적재노드로 반환한다.
+    그룹9(묶음)인 경우
+        적재문맥자식그룹9(노드, 묶음, 줄, 바꾸기)를 AST적재노드로 반환한다.
+    그룹10(묶음)인 경우
+        적재문맥자식그룹10(노드, 묶음, 줄, 바꾸기)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 적재문맥자식그룹0은 (노드: AST적재노드, 묶음: AST적재묶음0, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류0이다.
+    내용이 AddressOfExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료AddressOfExpr이다.
+        상수 부분은 적재문맥자식자료AddressOfExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과AddressOfExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기AddressOfExpr(부분.값)를 AST적재노드로 반환한다.
+    ArrayBufferViewExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ArrayBufferViewExpr이다.
+        상수 부분은 적재문맥자식자료ArrayBufferViewExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과ArrayBufferViewExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기ArrayBufferViewExpr(부분.값)를 AST적재노드로 반환한다.
+    ArrayLiteral(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ArrayLiteral이다.
+        상수 부분은 적재문맥자식자료ArrayLiteral(자료, 줄, 바꾸기)이고, 적재문맥자료결과ArrayLiteral이다.
+        만약 부분.바뀜이면
+            AST적재만들기ArrayLiteral(부분.값)를 AST적재노드로 반환한다.
+    Assign(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Assign이다.
+        상수 부분은 적재문맥자식자료Assign(자료, 줄, 바꾸기)이고, 적재문맥자료결과Assign이다.
+        만약 부분.바뀜이면
+            AST적재만들기Assign(부분.값)를 AST적재노드로 반환한다.
+    AsyncRootRun(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료AsyncRootRun이다.
+        상수 부분은 적재문맥자식자료AsyncRootRun(자료, 줄, 바꾸기)이고, 적재문맥자료결과AsyncRootRun이다.
+        만약 부분.바뀜이면
+            AST적재만들기AsyncRootRun(부분.값)를 AST적재노드로 반환한다.
+    AwaitExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료AwaitExpr이다.
+        상수 부분은 적재문맥자식자료AwaitExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과AwaitExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기AwaitExpr(부분.값)를 AST적재노드로 반환한다.
+    BinaryExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료BinaryExpr이다.
+        상수 부분은 적재문맥자식자료BinaryExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과BinaryExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기BinaryExpr(부분.값)를 AST적재노드로 반환한다.
+    BlockInheritedDecl(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료BlockInheritedDecl이다.
+        상수 부분은 적재문맥자식자료BlockInheritedDecl(자료, 줄, 바꾸기)이고, 적재문맥자료결과BlockInheritedDecl이다.
+        만약 부분.바뀜이면
+            AST적재만들기BlockInheritedDecl(부분.값)를 AST적재노드로 반환한다.
+    BlockModifierDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료BlockModifierDef이다.
+        상수 부분은 적재문맥자식자료BlockModifierDef(자료, 줄, 바꾸기)이고, 적재문맥자료결과BlockModifierDef이다.
+        만약 부분.바뀜이면
+            AST적재만들기BlockModifierDef(부분.값)를 AST적재노드로 반환한다.
+    BlockModifierParam(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료BlockModifierParam이다.
+        상수 부분은 적재문맥자식자료BlockModifierParam(자료, 줄, 바꾸기)이고, 적재문맥자료결과BlockModifierParam이다.
+        만약 부분.바뀜이면
+            AST적재만들기BlockModifierParam(부분.값)를 AST적재노드로 반환한다.
+    BoolExprCondition(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료BoolExprCondition이다.
+        상수 부분은 적재문맥자식자료BoolExprCondition(자료, 줄, 바꾸기)이고, 적재문맥자료결과BoolExprCondition이다.
+        만약 부분.바뀜이면
+            AST적재만들기BoolExprCondition(부분.값)를 AST적재노드로 반환한다.
+    BoolLiteral(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료BoolLiteral이다.
+        상수 부분은 적재문맥자식자료BoolLiteral(자료, 줄, 바꾸기)이고, 적재문맥자료결과BoolLiteral이다.
+        만약 부분.바뀜이면
+            AST적재만들기BoolLiteral(부분.값)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 적재문맥자식그룹1은 (노드: AST적재노드, 묶음: AST적재묶음1, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류1이다.
+    내용이 BorrowDefine(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료BorrowDefine이다.
+        상수 부분은 적재문맥자식자료BorrowDefine(자료, 줄, 바꾸기)이고, 적재문맥자료결과BorrowDefine이다.
+        만약 부분.바뀜이면
+            AST적재만들기BorrowDefine(부분.값)를 AST적재노드로 반환한다.
+    Break(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Break이다.
+        상수 부분은 적재문맥자식자료Break(자료, 줄, 바꾸기)이고, 적재문맥자료결과Break이다.
+        만약 부분.바뀜이면
+            AST적재만들기Break(부분.값)를 AST적재노드로 반환한다.
+    CallExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료CallExpr이다.
+        상수 부분은 적재문맥자식자료CallExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과CallExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기CallExpr(부분.값)를 AST적재노드로 반환한다.
+    CastExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료CastExpr이다.
+        상수 부분은 적재문맥자식자료CastExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과CastExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기CastExpr(부분.값)를 AST적재노드로 반환한다.
+    ChannelAsyncReceiveExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        상수 부분은 적재문맥자식자료ChannelAsyncReceiveExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과ChannelAsyncReceiveExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기ChannelAsyncReceiveExpr(부분.값)를 AST적재노드로 반환한다.
+    ChannelAsyncSendExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        상수 부분은 적재문맥자식자료ChannelAsyncSendExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과ChannelAsyncSendExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기ChannelAsyncSendExpr(부분.값)를 AST적재노드로 반환한다.
+    ChannelClose(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ChannelClose이다.
+        상수 부분은 적재문맥자식자료ChannelClose(자료, 줄, 바꾸기)이고, 적재문맥자료결과ChannelClose이다.
+        만약 부분.바뀜이면
+            AST적재만들기ChannelClose(부분.값)를 AST적재노드로 반환한다.
+    ChannelCreate(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ChannelCreate이다.
+        상수 부분은 적재문맥자식자료ChannelCreate(자료, 줄, 바꾸기)이고, 적재문맥자료결과ChannelCreate이다.
+        만약 부분.바뀜이면
+            AST적재만들기ChannelCreate(부분.값)를 AST적재노드로 반환한다.
+    ChannelReceiveExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ChannelReceiveExpr이다.
+        상수 부분은 적재문맥자식자료ChannelReceiveExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과ChannelReceiveExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기ChannelReceiveExpr(부분.값)를 AST적재노드로 반환한다.
+    ChannelSend(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ChannelSend이다.
+        상수 부분은 적재문맥자식자료ChannelSend(자료, 줄, 바꾸기)이고, 적재문맥자료결과ChannelSend이다.
+        만약 부분.바뀜이면
+            AST적재만들기ChannelSend(부분.값)를 AST적재노드로 반환한다.
+    ChannelTrySendExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ChannelTrySendExpr이다.
+        상수 부분은 적재문맥자식자료ChannelTrySendExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과ChannelTrySendExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기ChannelTrySendExpr(부분.값)를 AST적재노드로 반환한다.
+    ClassDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ClassDef이다.
+        상수 부분은 적재문맥자식자료ClassDef(자료, 줄, 바꾸기)이고, 적재문맥자료결과ClassDef이다.
+        만약 부분.바뀜이면
+            AST적재만들기ClassDef(부분.값)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 적재문맥자식그룹2은 (노드: AST적재노드, 묶음: AST적재묶음2, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류2이다.
+    내용이 ClassField(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ClassField이다.
+        상수 부분은 적재문맥자식자료ClassField(자료, 줄, 바꾸기)이고, 적재문맥자료결과ClassField이다.
+        만약 부분.바뀜이면
+            AST적재만들기ClassField(부분.값)를 AST적재노드로 반환한다.
+    CompareCondition(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료CompareCondition이다.
+        상수 부분은 적재문맥자식자료CompareCondition(자료, 줄, 바꾸기)이고, 적재문맥자료결과CompareCondition이다.
+        만약 부분.바뀜이면
+            AST적재만들기CompareCondition(부분.값)를 AST적재노드로 반환한다.
+    ConcurrentBlock(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ConcurrentBlock이다.
+        상수 부분은 적재문맥자식자료ConcurrentBlock(자료, 줄, 바꾸기)이고, 적재문맥자료결과ConcurrentBlock이다.
+        만약 부분.바뀜이면
+            AST적재만들기ConcurrentBlock(부분.값)를 AST적재노드로 반환한다.
+    Continue(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Continue이다.
+        상수 부분은 적재문맥자식자료Continue(자료, 줄, 바꾸기)이고, 적재문맥자료결과Continue이다.
+        만약 부분.바뀜이면
+            AST적재만들기Continue(부분.값)를 AST적재노드로 반환한다.
+    DeadlineBlock(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료DeadlineBlock이다.
+        상수 부분은 적재문맥자식자료DeadlineBlock(자료, 줄, 바꾸기)이고, 적재문맥자료결과DeadlineBlock이다.
+        만약 부분.바뀜이면
+            AST적재만들기DeadlineBlock(부분.값)를 AST적재노드로 반환한다.
+    DeferredDefaultExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료DeferredDefaultExpr이다.
+        상수 부분은 적재문맥자식자료DeferredDefaultExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과DeferredDefaultExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기DeferredDefaultExpr(부분.값)를 AST적재노드로 반환한다.
+    Define(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Define이다.
+        상수 부분은 적재문맥자식자료Define(자료, 줄, 바꾸기)이고, 적재문맥자료결과Define이다.
+        만약 부분.바뀜이면
+            AST적재만들기Define(부분.값)를 AST적재노드로 반환한다.
+    DynamicArrayAppend(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료DynamicArrayAppend이다.
+        상수 부분은 적재문맥자식자료DynamicArrayAppend(자료, 줄, 바꾸기)이고, 적재문맥자료결과DynamicArrayAppend이다.
+        만약 부분.바뀜이면
+            AST적재만들기DynamicArrayAppend(부분.값)를 AST적재노드로 반환한다.
+    DynamicArrayClear(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료DynamicArrayClear이다.
+        상수 부분은 적재문맥자식자료DynamicArrayClear(자료, 줄, 바꾸기)이고, 적재문맥자료결과DynamicArrayClear이다.
+        만약 부분.바뀜이면
+            AST적재만들기DynamicArrayClear(부분.값)를 AST적재노드로 반환한다.
+    DynamicArrayInsert(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료DynamicArrayInsert이다.
+        상수 부분은 적재문맥자식자료DynamicArrayInsert(자료, 줄, 바꾸기)이고, 적재문맥자료결과DynamicArrayInsert이다.
+        만약 부분.바뀜이면
+            AST적재만들기DynamicArrayInsert(부분.값)를 AST적재노드로 반환한다.
+    DynamicArrayPopExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료DynamicArrayPopExpr이다.
+        상수 부분은 적재문맥자식자료DynamicArrayPopExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과DynamicArrayPopExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기DynamicArrayPopExpr(부분.값)를 AST적재노드로 반환한다.
+    DynamicArrayRemove(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료DynamicArrayRemove이다.
+        상수 부분은 적재문맥자식자료DynamicArrayRemove(자료, 줄, 바꾸기)이고, 적재문맥자료결과DynamicArrayRemove이다.
+        만약 부분.바뀜이면
+            AST적재만들기DynamicArrayRemove(부분.값)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 적재문맥자식그룹3은 (노드: AST적재노드, 묶음: AST적재묶음3, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류3이다.
+    내용이 DynamicArrayReserve(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료DynamicArrayReserve이다.
+        상수 부분은 적재문맥자식자료DynamicArrayReserve(자료, 줄, 바꾸기)이고, 적재문맥자료결과DynamicArrayReserve이다.
+        만약 부분.바뀜이면
+            AST적재만들기DynamicArrayReserve(부분.값)를 AST적재노드로 반환한다.
+    EnumDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료EnumDef이다.
+        상수 부분은 적재문맥자식자료EnumDef(자료, 줄, 바꾸기)이고, 적재문맥자료결과EnumDef이다.
+        만약 부분.바뀜이면
+            AST적재만들기EnumDef(부분.값)를 AST적재노드로 반환한다.
+    Execute(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Execute이다.
+        상수 부분은 적재문맥자식자료Execute(자료, 줄, 바꾸기)이고, 적재문맥자료결과Execute이다.
+        만약 부분.바뀜이면
+            AST적재만들기Execute(부분.값)를 AST적재노드로 반환한다.
+    ExprStmt(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ExprStmt이다.
+        상수 부분은 적재문맥자식자료ExprStmt(자료, 줄, 바꾸기)이고, 적재문맥자료결과ExprStmt이다.
+        만약 부분.바뀜이면
+            AST적재만들기ExprStmt(부분.값)를 AST적재노드로 반환한다.
+    ExtensionDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ExtensionDef이다.
+        상수 부분은 적재문맥자식자료ExtensionDef(자료, 줄, 바꾸기)이고, 적재문맥자료결과ExtensionDef이다.
+        만약 부분.바뀜이면
+            AST적재만들기ExtensionDef(부분.값)를 AST적재노드로 반환한다.
+    ExternalGlobal(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ExternalGlobal이다.
+        상수 부분은 적재문맥자식자료ExternalGlobal(자료, 줄, 바꾸기)이고, 적재문맥자료결과ExternalGlobal이다.
+        만약 부분.바뀜이면
+            AST적재만들기ExternalGlobal(부분.값)를 AST적재노드로 반환한다.
+    FieldAccessExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료FieldAccessExpr이다.
+        상수 부분은 적재문맥자식자료FieldAccessExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과FieldAccessExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기FieldAccessExpr(부분.값)를 AST적재노드로 반환한다.
+    FieldTarget(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료FieldTarget이다.
+        상수 부분은 적재문맥자식자료FieldTarget(자료, 줄, 바꾸기)이고, 적재문맥자료결과FieldTarget이다.
+        만약 부분.바뀜이면
+            AST적재만들기FieldTarget(부분.값)를 AST적재노드로 반환한다.
+    FileDataExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료FileDataExpr이다.
+        상수 부분은 적재문맥자식자료FileDataExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과FileDataExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기FileDataExpr(부분.값)를 AST적재노드로 반환한다.
+    FilterDefine(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료FilterDefine이다.
+        상수 부분은 적재문맥자식자료FilterDefine(자료, 줄, 바꾸기)이고, 적재문맥자료결과FilterDefine이다.
+        만약 부분.바뀜이면
+            AST적재만들기FilterDefine(부분.값)를 AST적재노드로 반환한다.
+    FixedArrayFillExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료FixedArrayFillExpr이다.
+        상수 부분은 적재문맥자식자료FixedArrayFillExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과FixedArrayFillExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기FixedArrayFillExpr(부분.값)를 AST적재노드로 반환한다.
+    FloatLiteral(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료FloatLiteral이다.
+        상수 부분은 적재문맥자식자료FloatLiteral(자료, 줄, 바꾸기)이고, 적재문맥자료결과FloatLiteral이다.
+        만약 부분.바뀜이면
+            AST적재만들기FloatLiteral(부분.값)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 적재문맥자식그룹4은 (노드: AST적재노드, 묶음: AST적재묶음4, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류4이다.
+    내용이 ForEach(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ForEach이다.
+        상수 부분은 적재문맥자식자료ForEach(자료, 줄, 바꾸기)이고, 적재문맥자료결과ForEach이다.
+        만약 부분.바뀜이면
+            AST적재만들기ForEach(부분.값)를 AST적재노드로 반환한다.
+    Forget(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Forget이다.
+        상수 부분은 적재문맥자식자료Forget(자료, 줄, 바꾸기)이고, 적재문맥자료결과Forget이다.
+        만약 부분.바뀜이면
+            AST적재만들기Forget(부분.값)를 AST적재노드로 반환한다.
+    FunctionAddressExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료FunctionAddressExpr이다.
+        상수 부분은 적재문맥자식자료FunctionAddressExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과FunctionAddressExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기FunctionAddressExpr(부분.값)를 AST적재노드로 반환한다.
+    FunctionDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료FunctionDef이다.
+        상수 부분은 적재문맥자식자료FunctionDef(자료, 줄, 바꾸기)이고, 적재문맥자료결과FunctionDef이다.
+        만약 부분.바뀜이면
+            AST적재만들기FunctionDef(부분.값)를 AST적재노드로 반환한다.
+    FunctionModifierDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료FunctionModifierDef이다.
+        상수 부분은 적재문맥자식자료FunctionModifierDef(자료, 줄, 바꾸기)이고, 적재문맥자료결과FunctionModifierDef이다.
+        만약 부분.바뀜이면
+            AST적재만들기FunctionModifierDef(부분.값)를 AST적재노드로 반환한다.
+    FunctionValueDefine(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료FunctionValueDefine이다.
+        상수 부분은 적재문맥자식자료FunctionValueDefine(자료, 줄, 바꾸기)이고, 적재문맥자료결과FunctionValueDefine이다.
+        만약 부분.바뀜이면
+            AST적재만들기FunctionValueDefine(부분.값)를 AST적재노드로 반환한다.
+    GlobalDefine(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료GlobalDefine이다.
+        상수 부분은 적재문맥자식자료GlobalDefine(자료, 줄, 바꾸기)이고, 적재문맥자료결과GlobalDefine이다.
+        만약 부분.바뀜이면
+            AST적재만들기GlobalDefine(부분.값)를 AST적재노드로 반환한다.
+    IdentityCompareExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료IdentityCompareExpr이다.
+        상수 부분은 적재문맥자식자료IdentityCompareExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과IdentityCompareExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기IdentityCompareExpr(부분.값)를 AST적재노드로 반환한다.
+    If(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료If이다.
+        상수 부분은 적재문맥자식자료If(자료, 줄, 바꾸기)이고, 적재문맥자료결과If이다.
+        만약 부분.바뀜이면
+            AST적재만들기If(부분.값)를 AST적재노드로 반환한다.
+    Import(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Import이다.
+        상수 부분은 적재문맥자식자료Import(자료, 줄, 바꾸기)이고, 적재문맥자료결과Import이다.
+        만약 부분.바뀜이면
+            AST적재만들기Import(부분.값)를 AST적재노드로 반환한다.
+    IndexAccessExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료IndexAccessExpr이다.
+        상수 부분은 적재문맥자식자료IndexAccessExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과IndexAccessExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기IndexAccessExpr(부분.값)를 AST적재노드로 반환한다.
+    IndexTarget(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료IndexTarget이다.
+        상수 부분은 적재문맥자식자료IndexTarget(자료, 줄, 바꾸기)이고, 적재문맥자료결과IndexTarget이다.
+        만약 부분.바뀜이면
+            AST적재만들기IndexTarget(부분.값)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 적재문맥자식그룹5은 (노드: AST적재노드, 묶음: AST적재묶음5, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류5이다.
+    내용이 IntLiteral(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료IntLiteral이다.
+        상수 부분은 적재문맥자식자료IntLiteral(자료, 줄, 바꾸기)이고, 적재문맥자료결과IntLiteral이다.
+        만약 부분.바뀜이면
+            AST적재만들기IntLiteral(부분.값)를 AST적재노드로 반환한다.
+    LogicalCondition(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료LogicalCondition이다.
+        상수 부분은 적재문맥자식자료LogicalCondition(자료, 줄, 바꾸기)이고, 적재문맥자료결과LogicalCondition이다.
+        만약 부분.바뀜이면
+            AST적재만들기LogicalCondition(부분.값)를 AST적재노드로 반환한다.
+    LoopModifierDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료LoopModifierDef이다.
+        상수 부분은 적재문맥자식자료LoopModifierDef(자료, 줄, 바꾸기)이고, 적재문맥자료결과LoopModifierDef이다.
+        만약 부분.바뀜이면
+            AST적재만들기LoopModifierDef(부분.값)를 AST적재노드로 반환한다.
+    ManualRelease(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ManualRelease이다.
+        상수 부분은 적재문맥자식자료ManualRelease(자료, 줄, 바꾸기)이고, 적재문맥자료결과ManualRelease이다.
+        만약 부분.바뀜이면
+            AST적재만들기ManualRelease(부분.값)를 AST적재노드로 반환한다.
+    MapDefine(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료MapDefine이다.
+        상수 부분은 적재문맥자식자료MapDefine(자료, 줄, 바꾸기)이고, 적재문맥자료결과MapDefine이다.
+        만약 부분.바뀜이면
+            AST적재만들기MapDefine(부분.값)를 AST적재노드로 반환한다.
+    MemoryReadExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료MemoryReadExpr이다.
+        상수 부분은 적재문맥자식자료MemoryReadExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과MemoryReadExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기MemoryReadExpr(부분.값)를 AST적재노드로 반환한다.
+    MemoryTarget(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료MemoryTarget이다.
+        상수 부분은 적재문맥자식자료MemoryTarget(자료, 줄, 바꾸기)이고, 적재문맥자료결과MemoryTarget이다.
+        만약 부분.바뀜이면
+            AST적재만들기MemoryTarget(부분.값)를 AST적재노드로 반환한다.
+    ModifierDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ModifierDef이다.
+        상수 부분은 적재문맥자식자료ModifierDef(자료, 줄, 바꾸기)이고, 적재문맥자료결과ModifierDef이다.
+        만약 부분.바뀜이면
+            AST적재만들기ModifierDef(부분.값)를 AST적재노드로 반환한다.
+    ModuleImport(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ModuleImport이다.
+        상수 부분은 적재문맥자식자료ModuleImport(자료, 줄, 바꾸기)이고, 적재문맥자료결과ModuleImport이다.
+        만약 부분.바뀜이면
+            AST적재만들기ModuleImport(부분.값)를 AST적재노드로 반환한다.
+    ModuleReexport(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ModuleReexport이다.
+        상수 부분은 적재문맥자식자료ModuleReexport(자료, 줄, 바꾸기)이고, 적재문맥자료결과ModuleReexport이다.
+        만약 부분.바뀜이면
+            AST적재만들기ModuleReexport(부분.값)를 AST적재노드로 반환한다.
+    MoveDefine(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료MoveDefine이다.
+        상수 부분은 적재문맥자식자료MoveDefine(자료, 줄, 바꾸기)이고, 적재문맥자료결과MoveDefine이다.
+        만약 부분.바뀜이면
+            AST적재만들기MoveDefine(부분.값)를 AST적재노드로 반환한다.
+    NameExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료NameExpr이다.
+        상수 부분은 적재문맥자식자료NameExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과NameExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기NameExpr(부분.값)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 적재문맥자식그룹6은 (노드: AST적재노드, 묶음: AST적재묶음6, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류6이다.
+    내용이 NameTarget(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료NameTarget이다.
+        상수 부분은 적재문맥자식자료NameTarget(자료, 줄, 바꾸기)이고, 적재문맥자료결과NameTarget이다.
+        만약 부분.바뀜이면
+            AST적재만들기NameTarget(부분.값)를 AST적재노드로 반환한다.
+    NotCondition(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료NotCondition이다.
+        상수 부분은 적재문맥자식자료NotCondition(자료, 줄, 바꾸기)이고, 적재문맥자료결과NotCondition이다.
+        만약 부분.바뀜이면
+            AST적재만들기NotCondition(부분.값)를 AST적재노드로 반환한다.
+    OffsetMemoryReadExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        상수 부분은 적재문맥자식자료OffsetMemoryReadExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과OffsetMemoryReadExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기OffsetMemoryReadExpr(부분.값)를 AST적재노드로 반환한다.
+    OffsetMemoryTarget(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료OffsetMemoryTarget이다.
+        상수 부분은 적재문맥자식자료OffsetMemoryTarget(자료, 줄, 바꾸기)이고, 적재문맥자료결과OffsetMemoryTarget이다.
+        만약 부분.바뀜이면
+            AST적재만들기OffsetMemoryTarget(부분.값)를 AST적재노드로 반환한다.
+    OptionalBindCondition(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료OptionalBindCondition이다.
+        상수 부분은 적재문맥자식자료OptionalBindCondition(자료, 줄, 바꾸기)이고, 적재문맥자료결과OptionalBindCondition이다.
+        만약 부분.바뀜이면
+            AST적재만들기OptionalBindCondition(부분.값)를 AST적재노드로 반환한다.
+    OptionalHasValueCondition(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료OptionalHasValueCondition이다.
+        상수 부분은 적재문맥자식자료OptionalHasValueCondition(자료, 줄, 바꾸기)이고, 적재문맥자료결과OptionalHasValueCondition이다.
+        만약 부분.바뀜이면
+            AST적재만들기OptionalHasValueCondition(부분.값)를 AST적재노드로 반환한다.
+    OptionalNoneExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료OptionalNoneExpr이다.
+        상수 부분은 적재문맥자식자료OptionalNoneExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과OptionalNoneExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기OptionalNoneExpr(부분.값)를 AST적재노드로 반환한다.
+    OptionalUnwrapExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료OptionalUnwrapExpr이다.
+        상수 부분은 적재문맥자식자료OptionalUnwrapExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과OptionalUnwrapExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기OptionalUnwrapExpr(부분.값)를 AST적재노드로 반환한다.
+    OverlayBindExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료OverlayBindExpr이다.
+        상수 부분은 적재문맥자식자료OverlayBindExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과OverlayBindExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기OverlayBindExpr(부분.값)를 AST적재노드로 반환한다.
+    Parameter(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Parameter이다.
+        상수 부분은 적재문맥자식자료Parameter(자료, 줄, 바꾸기)이고, 적재문맥자료결과Parameter이다.
+        만약 부분.바뀜이면
+            AST적재만들기Parameter(부분.값)를 AST적재노드로 반환한다.
+    PinAddress(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료PinAddress이다.
+        상수 부분은 적재문맥자식자료PinAddress(자료, 줄, 바꾸기)이고, 적재문맥자료결과PinAddress이다.
+        만약 부분.바뀜이면
+            AST적재만들기PinAddress(부분.값)를 AST적재노드로 반환한다.
+    PreemptDisableBlock(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료PreemptDisableBlock이다.
+        상수 부분은 적재문맥자식자료PreemptDisableBlock(자료, 줄, 바꾸기)이고, 적재문맥자료결과PreemptDisableBlock이다.
+        만약 부분.바뀜이면
+            AST적재만들기PreemptDisableBlock(부분.값)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 적재문맥자식그룹7은 (노드: AST적재노드, 묶음: AST적재묶음7, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류7이다.
+    내용이 ReferenceDefine(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ReferenceDefine이다.
+        상수 부분은 적재문맥자식자료ReferenceDefine(자료, 줄, 바꾸기)이고, 적재문맥자료결과ReferenceDefine이다.
+        만약 부분.바뀜이면
+            AST적재만들기ReferenceDefine(부분.값)를 AST적재노드로 반환한다.
+    Return(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Return이다.
+        상수 부분은 적재문맥자식자료Return(자료, 줄, 바꾸기)이고, 적재문맥자료결과Return이다.
+        만약 부분.바뀜이면
+            AST적재만들기Return(부분.값)를 AST적재노드로 반환한다.
+    SortDefine(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료SortDefine이다.
+        상수 부분은 적재문맥자식자료SortDefine(자료, 줄, 바꾸기)이고, 적재문맥자료결과SortDefine이다.
+        만약 부분.바뀜이면
+            AST적재만들기SortDefine(부분.값)를 AST적재노드로 반환한다.
+    SourceLine(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료SourceLine이다.
+        상수 부분은 적재문맥자식자료SourceLine(자료, 줄, 바꾸기)이고, 적재문맥자료결과SourceLine이다.
+        만약 부분.바뀜이면
+            AST적재만들기SourceLine(부분.값)를 AST적재노드로 반환한다.
+    StorageModifierDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료StorageModifierDef이다.
+        상수 부분은 적재문맥자식자료StorageModifierDef(자료, 줄, 바꾸기)이고, 적재문맥자료결과StorageModifierDef이다.
+        만약 부분.바뀜이면
+            AST적재만들기StorageModifierDef(부분.값)를 AST적재노드로 반환한다.
+    StoredBody(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료StoredBody이다.
+        상수 부분은 적재문맥자식자료StoredBody(자료, 줄, 바꾸기)이고, 적재문맥자료결과StoredBody이다.
+        만약 부분.바뀜이면
+            AST적재만들기StoredBody(부분.값)를 AST적재노드로 반환한다.
+    StoredField(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료StoredField이다.
+        상수 부분은 적재문맥자식자료StoredField(자료, 줄, 바꾸기)이고, 적재문맥자료결과StoredField이다.
+        만약 부분.바뀜이면
+            AST적재만들기StoredField(부분.값)를 AST적재노드로 반환한다.
+    StringLiteral(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료StringLiteral이다.
+        상수 부분은 적재문맥자식자료StringLiteral(자료, 줄, 바꾸기)이고, 적재문맥자료결과StringLiteral이다.
+        만약 부분.바뀜이면
+            AST적재만들기StringLiteral(부분.값)를 AST적재노드로 반환한다.
+    StructDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료StructDef이다.
+        상수 부분은 적재문맥자식자료StructDef(자료, 줄, 바꾸기)이고, 적재문맥자료결과StructDef이다.
+        만약 부분.바뀜이면
+            AST적재만들기StructDef(부분.값)를 AST적재노드로 반환한다.
+    StructFieldMetadata(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료StructFieldMetadata이다.
+        상수 부분은 적재문맥자식자료StructFieldMetadata(자료, 줄, 바꾸기)이고, 적재문맥자료결과StructFieldMetadata이다.
+        만약 부분.바뀜이면
+            AST적재만들기StructFieldMetadata(부분.값)를 AST적재노드로 반환한다.
+    StructInitExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료StructInitExpr이다.
+        상수 부분은 적재문맥자식자료StructInitExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과StructInitExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기StructInitExpr(부분.값)를 AST적재노드로 반환한다.
+    StructInitializerAssignment(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료StructInitializerAssignment이다.
+        상수 부분은 적재문맥자식자료StructInitializerAssignment(자료, 줄, 바꾸기)이고, 적재문맥자료결과StructInitializerAssignment이다.
+        만약 부분.바뀜이면
+            AST적재만들기StructInitializerAssignment(부분.값)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 적재문맥자식그룹8은 (노드: AST적재노드, 묶음: AST적재묶음8, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류8이다.
+    내용이 StructInitializerDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료StructInitializerDef이다.
+        상수 부분은 적재문맥자식자료StructInitializerDef(자료, 줄, 바꾸기)이고, 적재문맥자료결과StructInitializerDef이다.
+        만약 부분.바뀜이면
+            AST적재만들기StructInitializerDef(부분.값)를 AST적재노드로 반환한다.
+    SurfaceDatabaseBlock(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        상수 부분은 적재문맥자식자료SurfaceDatabaseBlock(자료, 줄, 바꾸기)이고, 적재문맥자료결과SurfaceDatabaseBlock이다.
+        만약 부분.바뀜이면
+            AST적재만들기SurfaceDatabaseBlock(부분.값)를 AST적재노드로 반환한다.
+    SurfaceDatabaseStatement(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        상수 부분은 적재문맥자식자료SurfaceDatabaseStatement(자료, 줄, 바꾸기)이고, 적재문맥자료결과SurfaceDatabaseStatement이다.
+        만약 부분.바뀜이면
+            AST적재만들기SurfaceDatabaseStatement(부분.값)를 AST적재노드로 반환한다.
+    SurfaceDisplayFunctionDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        상수 부분은 적재문맥자식자료SurfaceDisplayFunctionDef(자료, 줄, 바꾸기)이고, 적재문맥자료결과SurfaceDisplayFunctionDef이다.
+        만약 부분.바뀜이면
+            AST적재만들기SurfaceDisplayFunctionDef(부분.값)를 AST적재노드로 반환한다.
+    SurfaceInheritDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료SurfaceInheritDef이다.
+        상수 부분은 적재문맥자식자료SurfaceInheritDef(자료, 줄, 바꾸기)이고, 적재문맥자료결과SurfaceInheritDef이다.
+        만약 부분.바뀜이면
+            AST적재만들기SurfaceInheritDef(부분.값)를 AST적재노드로 반환한다.
+    SurfacePreviewDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료SurfacePreviewDef이다.
+        상수 부분은 적재문맥자식자료SurfacePreviewDef(자료, 줄, 바꾸기)이고, 적재문맥자료결과SurfacePreviewDef이다.
+        만약 부분.바뀜이면
+            AST적재만들기SurfacePreviewDef(부분.값)를 AST적재노드로 반환한다.
+    SurfaceRouteBlock(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료SurfaceRouteBlock이다.
+        상수 부분은 적재문맥자식자료SurfaceRouteBlock(자료, 줄, 바꾸기)이고, 적재문맥자료결과SurfaceRouteBlock이다.
+        만약 부분.바뀜이면
+            AST적재만들기SurfaceRouteBlock(부분.값)를 AST적재노드로 반환한다.
+    SurfaceRouteMount(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료SurfaceRouteMount이다.
+        상수 부분은 적재문맥자식자료SurfaceRouteMount(자료, 줄, 바꾸기)이고, 적재문맥자료결과SurfaceRouteMount이다.
+        만약 부분.바뀜이면
+            AST적재만들기SurfaceRouteMount(부분.값)를 AST적재노드로 반환한다.
+    SurfaceScreenDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료SurfaceScreenDef이다.
+        상수 부분은 적재문맥자식자료SurfaceScreenDef(자료, 줄, 바꾸기)이고, 적재문맥자료결과SurfaceScreenDef이다.
+        만약 부분.바뀜이면
+            AST적재만들기SurfaceScreenDef(부분.값)를 AST적재노드로 반환한다.
+    SurfaceWindowFunctionDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        상수 부분은 적재문맥자식자료SurfaceWindowFunctionDef(자료, 줄, 바꾸기)이고, 적재문맥자료결과SurfaceWindowFunctionDef이다.
+        만약 부분.바뀜이면
+            AST적재만들기SurfaceWindowFunctionDef(부분.값)를 AST적재노드로 반환한다.
+    Switch(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Switch이다.
+        상수 부분은 적재문맥자식자료Switch(자료, 줄, 바꾸기)이고, 적재문맥자료결과Switch이다.
+        만약 부분.바뀜이면
+            AST적재만들기Switch(부분.값)를 AST적재노드로 반환한다.
+    TakeDefine(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료TakeDefine이다.
+        상수 부분은 적재문맥자식자료TakeDefine(자료, 줄, 바꾸기)이고, 적재문맥자료결과TakeDefine이다.
+        만약 부분.바뀜이면
+            AST적재만들기TakeDefine(부분.값)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 적재문맥자식그룹9은 (노드: AST적재노드, 묶음: AST적재묶음9, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류9이다.
+    내용이 Throw(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Throw이다.
+        상수 부분은 적재문맥자식자료Throw(자료, 줄, 바꾸기)이고, 적재문맥자료결과Throw이다.
+        만약 부분.바뀜이면
+            AST적재만들기Throw(부분.값)를 AST적재노드로 반환한다.
+    TraitDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료TraitDef이다.
+        상수 부분은 적재문맥자식자료TraitDef(자료, 줄, 바꾸기)이고, 적재문맥자료결과TraitDef이다.
+        만약 부분.바뀜이면
+            AST적재만들기TraitDef(부분.값)를 AST적재노드로 반환한다.
+    TraitRequirement(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료TraitRequirement이다.
+        상수 부분은 적재문맥자식자료TraitRequirement(자료, 줄, 바꾸기)이고, 적재문맥자료결과TraitRequirement이다.
+        만약 부분.바뀜이면
+            AST적재만들기TraitRequirement(부분.값)를 AST적재노드로 반환한다.
+    TransferOwnership(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료TransferOwnership이다.
+        상수 부분은 적재문맥자식자료TransferOwnership(자료, 줄, 바꾸기)이고, 적재문맥자료결과TransferOwnership이다.
+        만약 부분.바뀜이면
+            AST적재만들기TransferOwnership(부분.값)를 AST적재노드로 반환한다.
+    TryBlock(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료TryBlock이다.
+        상수 부분은 적재문맥자식자료TryBlock(자료, 줄, 바꾸기)이고, 적재문맥자료결과TryBlock이다.
+        만약 부분.바뀜이면
+            AST적재만들기TryBlock(부분.값)를 AST적재노드로 반환한다.
+    TryExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료TryExpr이다.
+        상수 부분은 적재문맥자식자료TryExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과TryExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기TryExpr(부분.값)를 AST적재노드로 반환한다.
+    TypeSizeExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료TypeSizeExpr이다.
+        상수 부분은 적재문맥자식자료TypeSizeExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과TypeSizeExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기TypeSizeExpr(부분.값)를 AST적재노드로 반환한다.
+    UnaryExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료UnaryExpr이다.
+        상수 부분은 적재문맥자식자료UnaryExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과UnaryExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기UnaryExpr(부분.값)를 AST적재노드로 반환한다.
+    UnsafeBlock(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료UnsafeBlock이다.
+        상수 부분은 적재문맥자식자료UnsafeBlock(자료, 줄, 바꾸기)이고, 적재문맥자료결과UnsafeBlock이다.
+        만약 부분.바뀜이면
+            AST적재만들기UnsafeBlock(부분.값)를 AST적재노드로 반환한다.
+    UnstructuredTaskStart(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료UnstructuredTaskStart이다.
+        상수 부분은 적재문맥자식자료UnstructuredTaskStart(자료, 줄, 바꾸기)이고, 적재문맥자료결과UnstructuredTaskStart이다.
+        만약 부분.바뀜이면
+            AST적재만들기UnstructuredTaskStart(부분.값)를 AST적재노드로 반환한다.
+    While(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료While이다.
+        상수 부분은 적재문맥자식자료While(자료, 줄, 바꾸기)이고, 적재문맥자료결과While이다.
+        만약 부분.바뀜이면
+            AST적재만들기While(부분.값)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 적재문맥자식그룹10은 (노드: AST적재노드, 묶음: AST적재묶음10, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류10이다.
+    내용이 DBFailure(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료DBFailure이다.
+        상수 부분은 적재문맥자식자료DBFailure(자료, 줄, 바꾸기)이고, 적재문맥자료결과DBFailure이다.
+        만약 부분.바뀜이면
+            AST적재만들기DBFailure(부분.값)를 AST적재노드로 반환한다.
+    EnumInitExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료EnumInitExpr이다.
+        상수 부분은 적재문맥자식자료EnumInitExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과EnumInitExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기EnumInitExpr(부분.값)를 AST적재노드로 반환한다.
+    StoredClass(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료StoredClass이다.
+        상수 부분은 적재문맥자식자료StoredClass(자료, 줄, 바꾸기)이고, 적재문맥자료결과StoredClass이다.
+        만약 부분.바뀜이면
+            AST적재만들기StoredClass(부분.값)를 AST적재노드로 반환한다.
+    ClassMissingFieldExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ClassMissingFieldExpr이다.
+        상수 부분은 적재문맥자식자료ClassMissingFieldExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과ClassMissingFieldExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기ClassMissingFieldExpr(부분.값)를 AST적재노드로 반환한다.
+    ClosureValueExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ClosureValueExpr이다.
+        상수 부분은 적재문맥자식자료ClosureValueExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과ClosureValueExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기ClosureValueExpr(부분.값)를 AST적재노드로 반환한다.
+    UIAsyncTaskStart(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료UIAsyncTaskStart이다.
+        상수 부분은 적재문맥자식자료UIAsyncTaskStart(자료, 줄, 바꾸기)이고, 적재문맥자료결과UIAsyncTaskStart이다.
+        만약 부분.바뀜이면
+            AST적재만들기UIAsyncTaskStart(부분.값)를 AST적재노드로 반환한다.
+    StoredClassColumn(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료StoredClassColumn이다.
+        상수 부분은 적재문맥자식자료StoredClassColumn(자료, 줄, 바꾸기)이고, 적재문맥자료결과StoredClassColumn이다.
+        만약 부분.바뀜이면
+            AST적재만들기StoredClassColumn(부분.값)를 AST적재노드로 반환한다.
+    EnumUnreachable(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료EnumUnreachable이다.
+        상수 부분은 적재문맥자식자료EnumUnreachable(자료, 줄, 바꾸기)이고, 적재문맥자료결과EnumUnreachable이다.
+        만약 부분.바뀜이면
+            AST적재만들기EnumUnreachable(부분.값)를 AST적재노드로 반환한다.
+    EnumZeroExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료EnumZeroExpr이다.
+        상수 부분은 적재문맥자식자료EnumZeroExpr(자료, 줄, 바꾸기)이고, 적재문맥자료결과EnumZeroExpr이다.
+        만약 부분.바뀜이면
+            AST적재만들기EnumZeroExpr(부분.값)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+구조체 적재문맥자료결과AddressOfExpr의
+    값은 AST적재자료AddressOfExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료AddressOfExpr은 (자료: AST적재자료AddressOfExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료AddressOfExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과AddressOfExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과AddressOfExpr로 반환한다.
+
+구조체 적재문맥자료결과ArrayBufferViewExpr의
+    값은 AST적재자료ArrayBufferViewExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료ArrayBufferViewExpr은 (자료: AST적재자료ArrayBufferViewExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료ArrayBufferViewExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            상수 새노드1은 바꾸기(자료.값_array, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_array, 새노드1)이면
+                바뀜은 참이다.
+                결과.값_array는 새노드1이다.
+    적재문맥자료결과ArrayBufferViewExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과ArrayBufferViewExpr로 반환한다.
+
+구조체 적재문맥자료결과ArrayLiteral의
+    값은 AST적재자료ArrayLiteral이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료ArrayLiteral은 (자료: AST적재자료ArrayLiteral, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료ArrayLiteral이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.elements이면
+            상수 부분2은 적재문맥자식묶음0(자료.값_elements, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과0이다.
+            만약 부분2.바뀜이면
+                바뀜은 참이다.
+                결과.값_elements는 부분2.값이다.
+    적재문맥자료결과ArrayLiteral(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과ArrayLiteral로 반환한다.
+
+구조체 적재문맥자료결과Assign의
+    값은 AST적재자료Assign이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료Assign은 (자료: AST적재자료Assign, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료Assign이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.target이면
+            상수 새노드3은 바꾸기(자료.값_target, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_target, 새노드3)이면
+                바뀜은 참이다.
+                결과.값_target는 새노드3이다.
+        만약 키.필드 == AST초안필드.expr이면
+            상수 새노드4은 바꾸기(자료.값_expr, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_expr, 새노드4)이면
+                바뀜은 참이다.
+                결과.값_expr는 새노드4이다.
+    적재문맥자료결과Assign(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과Assign로 반환한다.
+
+구조체 적재문맥자료결과AsyncRootRun의
+    값은 AST적재자료AsyncRootRun이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료AsyncRootRun은 (자료: AST적재자료AsyncRootRun, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료AsyncRootRun이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.call이면
+            상수 새노드5은 바꾸기(자료.값_call, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_call, 새노드5)이면
+                바뀜은 참이다.
+                결과.값_call는 새노드5이다.
+    적재문맥자료결과AsyncRootRun(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과AsyncRootRun로 반환한다.
+
+구조체 적재문맥자료결과AwaitExpr의
+    값은 AST적재자료AwaitExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료AwaitExpr은 (자료: AST적재자료AwaitExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료AwaitExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.call이면
+            상수 새노드6은 바꾸기(자료.값_call, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_call, 새노드6)이면
+                바뀜은 참이다.
+                결과.값_call는 새노드6이다.
+    적재문맥자료결과AwaitExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과AwaitExpr로 반환한다.
+
+구조체 적재문맥자료결과BinaryExpr의
+    값은 AST적재자료BinaryExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료BinaryExpr은 (자료: AST적재자료BinaryExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료BinaryExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            상수 새노드7은 바꾸기(자료.값_left, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_left, 새노드7)이면
+                바뀜은 참이다.
+                결과.값_left는 새노드7이다.
+        만약 키.필드 == AST초안필드.right이면
+            상수 새노드8은 바꾸기(자료.값_right, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_right, 새노드8)이면
+                바뀜은 참이다.
+                결과.값_right는 새노드8이다.
+    적재문맥자료결과BinaryExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과BinaryExpr로 반환한다.
+
+구조체 적재문맥자료결과BlockInheritedDecl의
+    값은 AST적재자료BlockInheritedDecl이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료BlockInheritedDecl은 (자료: AST적재자료BlockInheritedDecl, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료BlockInheritedDecl이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과BlockInheritedDecl(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과BlockInheritedDecl로 반환한다.
+
+구조체 적재문맥자료결과BlockModifierDef의
+    값은 AST적재자료BlockModifierDef이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료BlockModifierDef은 (자료: AST적재자료BlockModifierDef, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료BlockModifierDef이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            상수 부분9은 적재문맥자식묶음0(자료.값_params, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과0이다.
+            만약 부분9.바뀜이면
+                바뀜은 참이다.
+                결과.값_params는 부분9.값이다.
+        만약 키.필드 == AST초안필드.body이면
+            상수 부분10은 적재문맥자식묶음1(자료.값_body, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과1이다.
+            만약 부분10.바뀜이면
+                바뀜은 참이다.
+                결과.값_body는 부분10.값이다.
+    적재문맥자료결과BlockModifierDef(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과BlockModifierDef로 반환한다.
+
+구조체 적재문맥자료결과BlockModifierParam의
+    값은 AST적재자료BlockModifierParam이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료BlockModifierParam은 (자료: AST적재자료BlockModifierParam, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료BlockModifierParam이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.default이면
+            상수 부분11은 적재문맥자식묶음2(자료.값_default, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과2이다.
+            만약 부분11.바뀜이면
+                바뀜은 참이다.
+                결과.값_default는 부분11.값이다.
+    적재문맥자료결과BlockModifierParam(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과BlockModifierParam로 반환한다.
+
+구조체 적재문맥자료결과BoolExprCondition의
+    값은 AST적재자료BoolExprCondition이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료BoolExprCondition은 (자료: AST적재자료BoolExprCondition, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료BoolExprCondition이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            상수 새노드12은 바꾸기(자료.값_expr, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_expr, 새노드12)이면
+                바뀜은 참이다.
+                결과.값_expr는 새노드12이다.
+    적재문맥자료결과BoolExprCondition(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과BoolExprCondition로 반환한다.
+
+구조체 적재문맥자료결과BoolLiteral의
+    값은 AST적재자료BoolLiteral이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료BoolLiteral은 (자료: AST적재자료BoolLiteral, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료BoolLiteral이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과BoolLiteral(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과BoolLiteral로 반환한다.
+
+구조체 적재문맥자료결과BorrowDefine의
+    값은 AST적재자료BorrowDefine이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료BorrowDefine은 (자료: AST적재자료BorrowDefine, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료BorrowDefine이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.address이면
+            상수 새노드13은 바꾸기(자료.값_address, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_address, 새노드13)이면
+                바뀜은 참이다.
+                결과.값_address는 새노드13이다.
+    적재문맥자료결과BorrowDefine(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과BorrowDefine로 반환한다.
+
+구조체 적재문맥자료결과Break의
+    값은 AST적재자료Break이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료Break은 (자료: AST적재자료Break, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료Break이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과Break(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과Break로 반환한다.
+
+구조체 적재문맥자료결과CallExpr의
+    값은 AST적재자료CallExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료CallExpr은 (자료: AST적재자료CallExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료CallExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.args이면
+            상수 부분14은 적재문맥자식묶음3(자료.값_args, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과3이다.
+            만약 부분14.바뀜이면
+                바뀜은 참이다.
+                결과.값_args는 부분14.값이다.
+        만약 키.필드 == AST초안필드.callee이면
+            상수 부분15은 적재문맥자식묶음2(자료.값_callee, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과2이다.
+            만약 부분15.바뀜이면
+                바뀜은 참이다.
+                결과.값_callee는 부분15.값이다.
+    적재문맥자료결과CallExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과CallExpr로 반환한다.
+
+구조체 적재문맥자료결과CastExpr의
+    값은 AST적재자료CastExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료CastExpr은 (자료: AST적재자료CastExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료CastExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            상수 새노드16은 바꾸기(자료.값_expr, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_expr, 새노드16)이면
+                바뀜은 참이다.
+                결과.값_expr는 새노드16이다.
+    적재문맥자료결과CastExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과CastExpr로 반환한다.
+
+구조체 적재문맥자료결과ChannelAsyncReceiveExpr의
+    값은 AST적재자료ChannelAsyncReceiveExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료ChannelAsyncReceiveExpr은 (자료: AST적재자료ChannelAsyncReceiveExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.receiver이면
+            상수 새노드17은 바꾸기(자료.값_receiver, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_receiver, 새노드17)이면
+                바뀜은 참이다.
+                결과.값_receiver는 새노드17이다.
+    적재문맥자료결과ChannelAsyncReceiveExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과ChannelAsyncReceiveExpr로 반환한다.
+
+구조체 적재문맥자료결과ChannelAsyncSendExpr의
+    값은 AST적재자료ChannelAsyncSendExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료ChannelAsyncSendExpr은 (자료: AST적재자료ChannelAsyncSendExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료ChannelAsyncSendExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            상수 새노드18은 바꾸기(자료.값_value, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_value, 새노드18)이면
+                바뀜은 참이다.
+                결과.값_value는 새노드18이다.
+        만약 키.필드 == AST초안필드.sender이면
+            상수 새노드19은 바꾸기(자료.값_sender, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_sender, 새노드19)이면
+                바뀜은 참이다.
+                결과.값_sender는 새노드19이다.
+    적재문맥자료결과ChannelAsyncSendExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과ChannelAsyncSendExpr로 반환한다.
+
+구조체 적재문맥자료결과ChannelClose의
+    값은 AST적재자료ChannelClose이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료ChannelClose은 (자료: AST적재자료ChannelClose, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료ChannelClose이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.sender이면
+            상수 새노드20은 바꾸기(자료.값_sender, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_sender, 새노드20)이면
+                바뀜은 참이다.
+                결과.값_sender는 새노드20이다.
+    적재문맥자료결과ChannelClose(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과ChannelClose로 반환한다.
+
+구조체 적재문맥자료결과ChannelCreate의
+    값은 AST적재자료ChannelCreate이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료ChannelCreate은 (자료: AST적재자료ChannelCreate, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료ChannelCreate이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.capacity이면
+            상수 새노드21은 바꾸기(자료.값_capacity, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_capacity, 새노드21)이면
+                바뀜은 참이다.
+                결과.값_capacity는 새노드21이다.
+    적재문맥자료결과ChannelCreate(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과ChannelCreate로 반환한다.
+
+구조체 적재문맥자료결과ChannelReceiveExpr의
+    값은 AST적재자료ChannelReceiveExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료ChannelReceiveExpr은 (자료: AST적재자료ChannelReceiveExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료ChannelReceiveExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.receiver이면
+            상수 새노드22은 바꾸기(자료.값_receiver, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_receiver, 새노드22)이면
+                바뀜은 참이다.
+                결과.값_receiver는 새노드22이다.
+    적재문맥자료결과ChannelReceiveExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과ChannelReceiveExpr로 반환한다.
+
+구조체 적재문맥자료결과ChannelSend의
+    값은 AST적재자료ChannelSend이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료ChannelSend은 (자료: AST적재자료ChannelSend, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료ChannelSend이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            상수 새노드23은 바꾸기(자료.값_value, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_value, 새노드23)이면
+                바뀜은 참이다.
+                결과.값_value는 새노드23이다.
+        만약 키.필드 == AST초안필드.sender이면
+            상수 새노드24은 바꾸기(자료.값_sender, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_sender, 새노드24)이면
+                바뀜은 참이다.
+                결과.값_sender는 새노드24이다.
+    적재문맥자료결과ChannelSend(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과ChannelSend로 반환한다.
+
+구조체 적재문맥자료결과ChannelTrySendExpr의
+    값은 AST적재자료ChannelTrySendExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료ChannelTrySendExpr은 (자료: AST적재자료ChannelTrySendExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료ChannelTrySendExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            상수 새노드25은 바꾸기(자료.값_value, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_value, 새노드25)이면
+                바뀜은 참이다.
+                결과.값_value는 새노드25이다.
+        만약 키.필드 == AST초안필드.sender이면
+            상수 새노드26은 바꾸기(자료.값_sender, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_sender, 새노드26)이면
+                바뀜은 참이다.
+                결과.값_sender는 새노드26이다.
+    적재문맥자료결과ChannelTrySendExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과ChannelTrySendExpr로 반환한다.
+
+구조체 적재문맥자료결과ClassDef의
+    값은 AST적재자료ClassDef이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료ClassDef은 (자료: AST적재자료ClassDef, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료ClassDef이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.fields이면
+            상수 부분27은 적재문맥자식묶음0(자료.값_fields, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과0이다.
+            만약 부분27.바뀜이면
+                바뀜은 참이다.
+                결과.값_fields는 부분27.값이다.
+        만약 키.필드 == AST초안필드.methods이면
+            상수 부분28은 적재문맥자식묶음1(자료.값_methods, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과1이다.
+            만약 부분28.바뀜이면
+                바뀜은 참이다.
+                결과.값_methods는 부분28.값이다.
+        만약 키.필드 == AST초안필드.init_body이면
+            상수 부분29은 적재문맥자식묶음4(자료.값_init_body, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과4이다.
+            만약 부분29.바뀜이면
+                바뀜은 참이다.
+                결과.값_init_body는 부분29.값이다.
+        만약 키.필드 == AST초안필드.deinit_body이면
+            상수 부분30은 적재문맥자식묶음4(자료.값_deinit_body, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과4이다.
+            만약 부분30.바뀜이면
+                바뀜은 참이다.
+                결과.값_deinit_body는 부분30.값이다.
+        만약 키.필드 == AST초안필드.db_body이면
+            상수 부분31은 적재문맥자식묶음2(자료.값_db_body, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과2이다.
+            만약 부분31.바뀜이면
+                바뀜은 참이다.
+                결과.값_db_body는 부분31.값이다.
+    적재문맥자료결과ClassDef(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과ClassDef로 반환한다.
+
+구조체 적재문맥자료결과ClassField의
+    값은 AST적재자료ClassField이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료ClassField은 (자료: AST적재자료ClassField, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료ClassField이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.default이면
+            상수 부분32은 적재문맥자식묶음2(자료.값_default, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과2이다.
+            만약 부분32.바뀜이면
+                바뀜은 참이다.
+                결과.값_default는 부분32.값이다.
+        만약 키.필드 == AST초안필드.db_field이면
+            상수 부분33은 적재문맥자식묶음2(자료.값_db_field, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과2이다.
+            만약 부분33.바뀜이면
+                바뀜은 참이다.
+                결과.값_db_field는 부분33.값이다.
+    적재문맥자료결과ClassField(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과ClassField로 반환한다.
+
+구조체 적재문맥자료결과CompareCondition의
+    값은 AST적재자료CompareCondition이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료CompareCondition은 (자료: AST적재자료CompareCondition, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료CompareCondition이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            상수 새노드34은 바꾸기(자료.값_left, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_left, 새노드34)이면
+                바뀜은 참이다.
+                결과.값_left는 새노드34이다.
+        만약 키.필드 == AST초안필드.right이면
+            상수 새노드35은 바꾸기(자료.값_right, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_right, 새노드35)이면
+                바뀜은 참이다.
+                결과.값_right는 새노드35이다.
+    적재문맥자료결과CompareCondition(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과CompareCondition로 반환한다.
+
+구조체 적재문맥자료결과ConcurrentBlock의
+    값은 AST적재자료ConcurrentBlock이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료ConcurrentBlock은 (자료: AST적재자료ConcurrentBlock, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료ConcurrentBlock이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            상수 부분36은 적재문맥자식묶음1(자료.값_body, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과1이다.
+            만약 부분36.바뀜이면
+                바뀜은 참이다.
+                결과.값_body는 부분36.값이다.
+    적재문맥자료결과ConcurrentBlock(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과ConcurrentBlock로 반환한다.
+
+구조체 적재문맥자료결과Continue의
+    값은 AST적재자료Continue이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료Continue은 (자료: AST적재자료Continue, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료Continue이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과Continue(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과Continue로 반환한다.
+
+구조체 적재문맥자료결과DeadlineBlock의
+    값은 AST적재자료DeadlineBlock이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료DeadlineBlock은 (자료: AST적재자료DeadlineBlock, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료DeadlineBlock이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.milliseconds이면
+            상수 새노드37은 바꾸기(자료.값_milliseconds, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_milliseconds, 새노드37)이면
+                바뀜은 참이다.
+                결과.값_milliseconds는 새노드37이다.
+        만약 키.필드 == AST초안필드.body이면
+            상수 부분38은 적재문맥자식묶음1(자료.값_body, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과1이다.
+            만약 부분38.바뀜이면
+                바뀜은 참이다.
+                결과.값_body는 부분38.값이다.
+    적재문맥자료결과DeadlineBlock(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과DeadlineBlock로 반환한다.
+
+구조체 적재문맥자료결과DeferredDefaultExpr의
+    값은 AST적재자료DeferredDefaultExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료DeferredDefaultExpr은 (자료: AST적재자료DeferredDefaultExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료DeferredDefaultExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과DeferredDefaultExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과DeferredDefaultExpr로 반환한다.
+
+구조체 적재문맥자료결과Define의
+    값은 AST적재자료Define이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료Define은 (자료: AST적재자료Define, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료Define이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            상수 새노드39은 바꾸기(자료.값_expr, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_expr, 새노드39)이면
+                바뀜은 참이다.
+                결과.값_expr는 새노드39이다.
+    적재문맥자료결과Define(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과Define로 반환한다.
+
+구조체 적재문맥자료결과DynamicArrayAppend의
+    값은 AST적재자료DynamicArrayAppend이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료DynamicArrayAppend은 (자료: AST적재자료DynamicArrayAppend, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료DynamicArrayAppend이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            상수 새노드40은 바꾸기(자료.값_expr, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_expr, 새노드40)이면
+                바뀜은 참이다.
+                결과.값_expr는 새노드40이다.
+    적재문맥자료결과DynamicArrayAppend(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과DynamicArrayAppend로 반환한다.
+
+구조체 적재문맥자료결과DynamicArrayClear의
+    값은 AST적재자료DynamicArrayClear이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료DynamicArrayClear은 (자료: AST적재자료DynamicArrayClear, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료DynamicArrayClear이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과DynamicArrayClear(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과DynamicArrayClear로 반환한다.
+
+구조체 적재문맥자료결과DynamicArrayInsert의
+    값은 AST적재자료DynamicArrayInsert이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료DynamicArrayInsert은 (자료: AST적재자료DynamicArrayInsert, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료DynamicArrayInsert이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.target이면
+            상수 새노드41은 바꾸기(자료.값_target, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_target, 새노드41)이면
+                바뀜은 참이다.
+                결과.값_target는 새노드41이다.
+        만약 키.필드 == AST초안필드.expr이면
+            상수 새노드42은 바꾸기(자료.값_expr, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_expr, 새노드42)이면
+                바뀜은 참이다.
+                결과.값_expr는 새노드42이다.
+    적재문맥자료결과DynamicArrayInsert(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과DynamicArrayInsert로 반환한다.
+
+구조체 적재문맥자료결과DynamicArrayPopExpr의
+    값은 AST적재자료DynamicArrayPopExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료DynamicArrayPopExpr은 (자료: AST적재자료DynamicArrayPopExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료DynamicArrayPopExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과DynamicArrayPopExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과DynamicArrayPopExpr로 반환한다.
+
+구조체 적재문맥자료결과DynamicArrayRemove의
+    값은 AST적재자료DynamicArrayRemove이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료DynamicArrayRemove은 (자료: AST적재자료DynamicArrayRemove, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료DynamicArrayRemove이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.target이면
+            상수 새노드43은 바꾸기(자료.값_target, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_target, 새노드43)이면
+                바뀜은 참이다.
+                결과.값_target는 새노드43이다.
+    적재문맥자료결과DynamicArrayRemove(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과DynamicArrayRemove로 반환한다.
+
+구조체 적재문맥자료결과DynamicArrayReserve의
+    값은 AST적재자료DynamicArrayReserve이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료DynamicArrayReserve은 (자료: AST적재자료DynamicArrayReserve, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료DynamicArrayReserve이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.capacity이면
+            상수 새노드44은 바꾸기(자료.값_capacity, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_capacity, 새노드44)이면
+                바뀜은 참이다.
+                결과.값_capacity는 새노드44이다.
+    적재문맥자료결과DynamicArrayReserve(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과DynamicArrayReserve로 반환한다.
+
+구조체 적재문맥자료결과EnumDef의
+    값은 AST적재자료EnumDef이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료EnumDef은 (자료: AST적재자료EnumDef, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료EnumDef이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.cases이면
+            상수 부분45은 적재문맥자식묶음5(자료.값_cases, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과5이다.
+            만약 부분45.바뀜이면
+                바뀜은 참이다.
+                결과.값_cases는 부분45.값이다.
+    적재문맥자료결과EnumDef(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과EnumDef로 반환한다.
+
+구조체 적재문맥자료결과Execute의
+    값은 AST적재자료Execute이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료Execute은 (자료: AST적재자료Execute, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료Execute이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.args이면
+            상수 부분46은 적재문맥자식묶음6(자료.값_args, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과6이다.
+            만약 부분46.바뀜이면
+                바뀜은 참이다.
+                결과.값_args는 부분46.값이다.
+        만약 키.필드 == AST초안필드.callee이면
+            상수 부분47은 적재문맥자식묶음2(자료.값_callee, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과2이다.
+            만약 부분47.바뀜이면
+                바뀜은 참이다.
+                결과.값_callee는 부분47.값이다.
+    적재문맥자료결과Execute(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과Execute로 반환한다.
+
+구조체 적재문맥자료결과ExprStmt의
+    값은 AST적재자료ExprStmt이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료ExprStmt은 (자료: AST적재자료ExprStmt, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료ExprStmt이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            상수 새노드48은 바꾸기(자료.값_expr, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_expr, 새노드48)이면
+                바뀜은 참이다.
+                결과.값_expr는 새노드48이다.
+    적재문맥자료결과ExprStmt(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과ExprStmt로 반환한다.
+
+구조체 적재문맥자료결과ExtensionDef의
+    값은 AST적재자료ExtensionDef이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료ExtensionDef은 (자료: AST적재자료ExtensionDef, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료ExtensionDef이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.methods이면
+            상수 부분49은 적재문맥자식묶음1(자료.값_methods, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과1이다.
+            만약 부분49.바뀜이면
+                바뀜은 참이다.
+                결과.값_methods는 부분49.값이다.
+    적재문맥자료결과ExtensionDef(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과ExtensionDef로 반환한다.
+
+구조체 적재문맥자료결과ExternalGlobal의
+    값은 AST적재자료ExternalGlobal이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료ExternalGlobal은 (자료: AST적재자료ExternalGlobal, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료ExternalGlobal이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과ExternalGlobal(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과ExternalGlobal로 반환한다.
+
+구조체 적재문맥자료결과FieldAccessExpr의
+    값은 AST적재자료FieldAccessExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료FieldAccessExpr은 (자료: AST적재자료FieldAccessExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료FieldAccessExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            상수 새노드50은 바꾸기(자료.값_base, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_base, 새노드50)이면
+                바뀜은 참이다.
+                결과.값_base는 새노드50이다.
+    적재문맥자료결과FieldAccessExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과FieldAccessExpr로 반환한다.
+
+구조체 적재문맥자료결과FieldTarget의
+    값은 AST적재자료FieldTarget이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료FieldTarget은 (자료: AST적재자료FieldTarget, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료FieldTarget이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            상수 부분51은 적재문맥자식묶음2(자료.값_base, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과2이다.
+            만약 부분51.바뀜이면
+                바뀜은 참이다.
+                결과.값_base는 부분51.값이다.
+    적재문맥자료결과FieldTarget(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과FieldTarget로 반환한다.
+
+구조체 적재문맥자료결과FileDataExpr의
+    값은 AST적재자료FileDataExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료FileDataExpr은 (자료: AST적재자료FileDataExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료FileDataExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과FileDataExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과FileDataExpr로 반환한다.
+
+구조체 적재문맥자료결과FilterDefine의
+    값은 AST적재자료FilterDefine이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료FilterDefine은 (자료: AST적재자료FilterDefine, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료FilterDefine이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            상수 새노드52은 바꾸기(자료.값_array, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_array, 새노드52)이면
+                바뀜은 참이다.
+                결과.값_array는 새노드52이다.
+        만약 키.필드 == AST초안필드.condition이면
+            상수 새노드53은 바꾸기(자료.값_condition, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_condition, 새노드53)이면
+                바뀜은 참이다.
+                결과.값_condition는 새노드53이다.
+    적재문맥자료결과FilterDefine(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과FilterDefine로 반환한다.
+
+구조체 적재문맥자료결과FixedArrayFillExpr의
+    값은 AST적재자료FixedArrayFillExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료FixedArrayFillExpr은 (자료: AST적재자료FixedArrayFillExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료FixedArrayFillExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            상수 새노드54은 바꾸기(자료.값_value, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_value, 새노드54)이면
+                바뀜은 참이다.
+                결과.값_value는 새노드54이다.
+    적재문맥자료결과FixedArrayFillExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과FixedArrayFillExpr로 반환한다.
+
+구조체 적재문맥자료결과FloatLiteral의
+    값은 AST적재자료FloatLiteral이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료FloatLiteral은 (자료: AST적재자료FloatLiteral, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료FloatLiteral이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과FloatLiteral(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과FloatLiteral로 반환한다.
+
+구조체 적재문맥자료결과ForEach의
+    값은 AST적재자료ForEach이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료ForEach은 (자료: AST적재자료ForEach, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료ForEach이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            상수 새노드55은 바꾸기(자료.값_array, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_array, 새노드55)이면
+                바뀜은 참이다.
+                결과.값_array는 새노드55이다.
+        만약 키.필드 == AST초안필드.body이면
+            상수 부분56은 적재문맥자식묶음1(자료.값_body, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과1이다.
+            만약 부분56.바뀜이면
+                바뀜은 참이다.
+                결과.값_body는 부분56.값이다.
+    적재문맥자료결과ForEach(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과ForEach로 반환한다.
+
+구조체 적재문맥자료결과Forget의
+    값은 AST적재자료Forget이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료Forget은 (자료: AST적재자료Forget, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료Forget이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과Forget(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과Forget로 반환한다.
+
+구조체 적재문맥자료결과FunctionAddressExpr의
+    값은 AST적재자료FunctionAddressExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료FunctionAddressExpr은 (자료: AST적재자료FunctionAddressExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료FunctionAddressExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과FunctionAddressExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과FunctionAddressExpr로 반환한다.
+
+구조체 적재문맥자료결과FunctionDef의
+    값은 AST적재자료FunctionDef이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료FunctionDef은 (자료: AST적재자료FunctionDef, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료FunctionDef이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            상수 부분57은 적재문맥자식묶음0(자료.값_params, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과0이다.
+            만약 부분57.바뀜이면
+                바뀜은 참이다.
+                결과.값_params는 부분57.값이다.
+        만약 키.필드 == AST초안필드.body이면
+            상수 부분58은 적재문맥자식묶음1(자료.값_body, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과1이다.
+            만약 부분58.바뀜이면
+                바뀜은 참이다.
+                결과.값_body는 부분58.값이다.
+        만약 키.필드 == AST초안필드.optimization_body이면
+            상수 부분59은 적재문맥자식묶음4(자료.값_optimization_body, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과4이다.
+            만약 부분59.바뀜이면
+                바뀜은 참이다.
+                결과.값_optimization_body는 부분59.값이다.
+    적재문맥자료결과FunctionDef(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과FunctionDef로 반환한다.
+
+구조체 적재문맥자료결과FunctionModifierDef의
+    값은 AST적재자료FunctionModifierDef이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료FunctionModifierDef은 (자료: AST적재자료FunctionModifierDef, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료FunctionModifierDef이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            상수 부분60은 적재문맥자식묶음0(자료.값_params, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과0이다.
+            만약 부분60.바뀜이면
+                바뀜은 참이다.
+                결과.값_params는 부분60.값이다.
+        만약 키.필드 == AST초안필드.setup이면
+            상수 부분61은 적재문맥자식묶음1(자료.값_setup, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과1이다.
+            만약 부분61.바뀜이면
+                바뀜은 참이다.
+                결과.값_setup는 부분61.값이다.
+        만약 키.필드 == AST초안필드.finish이면
+            상수 부분62은 적재문맥자식묶음1(자료.값_finish, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과1이다.
+            만약 부분62.바뀜이면
+                바뀜은 참이다.
+                결과.값_finish는 부분62.값이다.
+        만약 키.필드 == AST초안필드.fail이면
+            상수 부분63은 적재문맥자식묶음4(자료.값_fail, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과4이다.
+            만약 부분63.바뀜이면
+                바뀜은 참이다.
+                결과.값_fail는 부분63.값이다.
+    적재문맥자료결과FunctionModifierDef(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과FunctionModifierDef로 반환한다.
+
+구조체 적재문맥자료결과FunctionValueDefine의
+    값은 AST적재자료FunctionValueDefine이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료FunctionValueDefine은 (자료: AST적재자료FunctionValueDefine, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료FunctionValueDefine이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            상수 부분64은 적재문맥자식묶음0(자료.값_params, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과0이다.
+            만약 부분64.바뀜이면
+                바뀜은 참이다.
+                결과.값_params는 부분64.값이다.
+        만약 키.필드 == AST초안필드.body이면
+            상수 부분65은 적재문맥자식묶음1(자료.값_body, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과1이다.
+            만약 부분65.바뀜이면
+                바뀜은 참이다.
+                결과.값_body는 부분65.값이다.
+    적재문맥자료결과FunctionValueDefine(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과FunctionValueDefine로 반환한다.
+
+구조체 적재문맥자료결과GlobalDefine의
+    값은 AST적재자료GlobalDefine이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료GlobalDefine은 (자료: AST적재자료GlobalDefine, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료GlobalDefine이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            상수 부분66은 적재문맥자식묶음2(자료.값_expr, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과2이다.
+            만약 부분66.바뀜이면
+                바뀜은 참이다.
+                결과.값_expr는 부분66.값이다.
+    적재문맥자료결과GlobalDefine(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과GlobalDefine로 반환한다.
+
+구조체 적재문맥자료결과IdentityCompareExpr의
+    값은 AST적재자료IdentityCompareExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료IdentityCompareExpr은 (자료: AST적재자료IdentityCompareExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료IdentityCompareExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            상수 새노드67은 바꾸기(자료.값_left, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_left, 새노드67)이면
+                바뀜은 참이다.
+                결과.값_left는 새노드67이다.
+        만약 키.필드 == AST초안필드.right이면
+            상수 새노드68은 바꾸기(자료.값_right, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_right, 새노드68)이면
+                바뀜은 참이다.
+                결과.값_right는 새노드68이다.
+    적재문맥자료결과IdentityCompareExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과IdentityCompareExpr로 반환한다.
+
+구조체 적재문맥자료결과If의
+    값은 AST적재자료If이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료If은 (자료: AST적재자료If, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료If이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.branches이면
+            상수 부분69은 적재문맥자식묶음7(자료.값_branches, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과7이다.
+            만약 부분69.바뀜이면
+                바뀜은 참이다.
+                결과.값_branches는 부분69.값이다.
+        만약 키.필드 == AST초안필드.else_body이면
+            상수 부분70은 적재문맥자식묶음4(자료.값_else_body, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과4이다.
+            만약 부분70.바뀜이면
+                바뀜은 참이다.
+                결과.값_else_body는 부분70.값이다.
+    적재문맥자료결과If(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과If로 반환한다.
+
+구조체 적재문맥자료결과Import의
+    값은 AST적재자료Import이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료Import은 (자료: AST적재자료Import, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료Import이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과Import(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과Import로 반환한다.
+
+구조체 적재문맥자료결과IndexAccessExpr의
+    값은 AST적재자료IndexAccessExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료IndexAccessExpr은 (자료: AST적재자료IndexAccessExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료IndexAccessExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            상수 새노드71은 바꾸기(자료.값_base, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_base, 새노드71)이면
+                바뀜은 참이다.
+                결과.값_base는 새노드71이다.
+        만약 키.필드 == AST초안필드.index이면
+            상수 새노드72은 바꾸기(자료.값_index, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_index, 새노드72)이면
+                바뀜은 참이다.
+                결과.값_index는 새노드72이다.
+    적재문맥자료결과IndexAccessExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과IndexAccessExpr로 반환한다.
+
+구조체 적재문맥자료결과IndexTarget의
+    값은 AST적재자료IndexTarget이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료IndexTarget은 (자료: AST적재자료IndexTarget, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료IndexTarget이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            상수 부분73은 적재문맥자식묶음2(자료.값_base, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과2이다.
+            만약 부분73.바뀜이면
+                바뀜은 참이다.
+                결과.값_base는 부분73.값이다.
+        만약 키.필드 == AST초안필드.index이면
+            상수 새노드74은 바꾸기(자료.값_index, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_index, 새노드74)이면
+                바뀜은 참이다.
+                결과.값_index는 새노드74이다.
+    적재문맥자료결과IndexTarget(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과IndexTarget로 반환한다.
+
+구조체 적재문맥자료결과IntLiteral의
+    값은 AST적재자료IntLiteral이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료IntLiteral은 (자료: AST적재자료IntLiteral, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료IntLiteral이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과IntLiteral(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과IntLiteral로 반환한다.
+
+구조체 적재문맥자료결과LogicalCondition의
+    값은 AST적재자료LogicalCondition이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료LogicalCondition은 (자료: AST적재자료LogicalCondition, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료LogicalCondition이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            상수 새노드75은 바꾸기(자료.값_left, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_left, 새노드75)이면
+                바뀜은 참이다.
+                결과.값_left는 새노드75이다.
+        만약 키.필드 == AST초안필드.right이면
+            상수 새노드76은 바꾸기(자료.값_right, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_right, 새노드76)이면
+                바뀜은 참이다.
+                결과.값_right는 새노드76이다.
+    적재문맥자료결과LogicalCondition(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과LogicalCondition로 반환한다.
+
+구조체 적재문맥자료결과LoopModifierDef의
+    값은 AST적재자료LoopModifierDef이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료LoopModifierDef은 (자료: AST적재자료LoopModifierDef, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료LoopModifierDef이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            상수 부분77은 적재문맥자식묶음0(자료.값_params, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과0이다.
+            만약 부분77.바뀜이면
+                바뀜은 참이다.
+                결과.값_params는 부분77.값이다.
+        만약 키.필드 == AST초안필드.setup이면
+            상수 부분78은 적재문맥자식묶음1(자료.값_setup, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과1이다.
+            만약 부분78.바뀜이면
+                바뀜은 참이다.
+                결과.값_setup는 부분78.값이다.
+        만약 키.필드 == AST초안필드.step이면
+            상수 부분79은 적재문맥자식묶음1(자료.값_step, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과1이다.
+            만약 부분79.바뀜이면
+                바뀜은 참이다.
+                결과.값_step는 부분79.값이다.
+        만약 키.필드 == AST초안필드.finish이면
+            상수 부분80은 적재문맥자식묶음1(자료.값_finish, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과1이다.
+            만약 부분80.바뀜이면
+                바뀜은 참이다.
+                결과.값_finish는 부분80.값이다.
+    적재문맥자료결과LoopModifierDef(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과LoopModifierDef로 반환한다.
+
+구조체 적재문맥자료결과ManualRelease의
+    값은 AST적재자료ManualRelease이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료ManualRelease은 (자료: AST적재자료ManualRelease, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료ManualRelease이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과ManualRelease(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과ManualRelease로 반환한다.
+
+구조체 적재문맥자료결과MapDefine의
+    값은 AST적재자료MapDefine이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료MapDefine은 (자료: AST적재자료MapDefine, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료MapDefine이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            상수 새노드81은 바꾸기(자료.값_array, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_array, 새노드81)이면
+                바뀜은 참이다.
+                결과.값_array는 새노드81이다.
+        만약 키.필드 == AST초안필드.expr이면
+            상수 새노드82은 바꾸기(자료.값_expr, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_expr, 새노드82)이면
+                바뀜은 참이다.
+                결과.값_expr는 새노드82이다.
+    적재문맥자료결과MapDefine(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과MapDefine로 반환한다.
+
+구조체 적재문맥자료결과MemoryReadExpr의
+    값은 AST적재자료MemoryReadExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료MemoryReadExpr은 (자료: AST적재자료MemoryReadExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료MemoryReadExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            상수 새노드83은 바꾸기(자료.값_base, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_base, 새노드83)이면
+                바뀜은 참이다.
+                결과.값_base는 새노드83이다.
+        만약 키.필드 == AST초안필드.index이면
+            상수 새노드84은 바꾸기(자료.값_index, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_index, 새노드84)이면
+                바뀜은 참이다.
+                결과.값_index는 새노드84이다.
+    적재문맥자료결과MemoryReadExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과MemoryReadExpr로 반환한다.
+
+구조체 적재문맥자료결과MemoryTarget의
+    값은 AST적재자료MemoryTarget이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료MemoryTarget은 (자료: AST적재자료MemoryTarget, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료MemoryTarget이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            상수 새노드85은 바꾸기(자료.값_base, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_base, 새노드85)이면
+                바뀜은 참이다.
+                결과.값_base는 새노드85이다.
+        만약 키.필드 == AST초안필드.index이면
+            상수 새노드86은 바꾸기(자료.값_index, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_index, 새노드86)이면
+                바뀜은 참이다.
+                결과.값_index는 새노드86이다.
+    적재문맥자료결과MemoryTarget(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과MemoryTarget로 반환한다.
+
+구조체 적재문맥자료결과ModifierDef의
+    값은 AST적재자료ModifierDef이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료ModifierDef은 (자료: AST적재자료ModifierDef, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료ModifierDef이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.hooks이면
+            상수 부분87은 적재문맥자식묶음8(자료.값_hooks, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과8이다.
+            만약 부분87.바뀜이면
+                바뀜은 참이다.
+                결과.값_hooks는 부분87.값이다.
+    적재문맥자료결과ModifierDef(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과ModifierDef로 반환한다.
+
+구조체 적재문맥자료결과ModuleImport의
+    값은 AST적재자료ModuleImport이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료ModuleImport은 (자료: AST적재자료ModuleImport, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료ModuleImport이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과ModuleImport(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과ModuleImport로 반환한다.
+
+구조체 적재문맥자료결과ModuleReexport의
+    값은 AST적재자료ModuleReexport이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료ModuleReexport은 (자료: AST적재자료ModuleReexport, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료ModuleReexport이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과ModuleReexport(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과ModuleReexport로 반환한다.
+
+구조체 적재문맥자료결과MoveDefine의
+    값은 AST적재자료MoveDefine이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료MoveDefine은 (자료: AST적재자료MoveDefine, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료MoveDefine이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과MoveDefine(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과MoveDefine로 반환한다.
+
+구조체 적재문맥자료결과NameExpr의
+    값은 AST적재자료NameExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료NameExpr은 (자료: AST적재자료NameExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료NameExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과NameExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과NameExpr로 반환한다.
+
+구조체 적재문맥자료결과NameTarget의
+    값은 AST적재자료NameTarget이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료NameTarget은 (자료: AST적재자료NameTarget, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료NameTarget이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과NameTarget(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과NameTarget로 반환한다.
+
+구조체 적재문맥자료결과NotCondition의
+    값은 AST적재자료NotCondition이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료NotCondition은 (자료: AST적재자료NotCondition, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료NotCondition이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.condition이면
+            상수 새노드88은 바꾸기(자료.값_condition, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_condition, 새노드88)이면
+                바뀜은 참이다.
+                결과.값_condition는 새노드88이다.
+    적재문맥자료결과NotCondition(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과NotCondition로 반환한다.
+
+구조체 적재문맥자료결과OffsetMemoryReadExpr의
+    값은 AST적재자료OffsetMemoryReadExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료OffsetMemoryReadExpr은 (자료: AST적재자료OffsetMemoryReadExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료OffsetMemoryReadExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.address이면
+            상수 새노드89은 바꾸기(자료.값_address, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_address, 새노드89)이면
+                바뀜은 참이다.
+                결과.값_address는 새노드89이다.
+    적재문맥자료결과OffsetMemoryReadExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과OffsetMemoryReadExpr로 반환한다.
+
+구조체 적재문맥자료결과OffsetMemoryTarget의
+    값은 AST적재자료OffsetMemoryTarget이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료OffsetMemoryTarget은 (자료: AST적재자료OffsetMemoryTarget, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료OffsetMemoryTarget이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.address이면
+            상수 새노드90은 바꾸기(자료.값_address, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_address, 새노드90)이면
+                바뀜은 참이다.
+                결과.값_address는 새노드90이다.
+    적재문맥자료결과OffsetMemoryTarget(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과OffsetMemoryTarget로 반환한다.
+
+구조체 적재문맥자료결과OptionalBindCondition의
+    값은 AST적재자료OptionalBindCondition이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료OptionalBindCondition은 (자료: AST적재자료OptionalBindCondition, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료OptionalBindCondition이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            상수 새노드91은 바꾸기(자료.값_expr, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_expr, 새노드91)이면
+                바뀜은 참이다.
+                결과.값_expr는 새노드91이다.
+    적재문맥자료결과OptionalBindCondition(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과OptionalBindCondition로 반환한다.
+
+구조체 적재문맥자료결과OptionalHasValueCondition의
+    값은 AST적재자료OptionalHasValueCondition이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료OptionalHasValueCondition은 (자료: AST적재자료OptionalHasValueCondition, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료OptionalHasValueCondition이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            상수 새노드92은 바꾸기(자료.값_expr, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_expr, 새노드92)이면
+                바뀜은 참이다.
+                결과.값_expr는 새노드92이다.
+    적재문맥자료결과OptionalHasValueCondition(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과OptionalHasValueCondition로 반환한다.
+
+구조체 적재문맥자료결과OptionalNoneExpr의
+    값은 AST적재자료OptionalNoneExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료OptionalNoneExpr은 (자료: AST적재자료OptionalNoneExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료OptionalNoneExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과OptionalNoneExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과OptionalNoneExpr로 반환한다.
+
+구조체 적재문맥자료결과OptionalUnwrapExpr의
+    값은 AST적재자료OptionalUnwrapExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료OptionalUnwrapExpr은 (자료: AST적재자료OptionalUnwrapExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료OptionalUnwrapExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            상수 새노드93은 바꾸기(자료.값_expr, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_expr, 새노드93)이면
+                바뀜은 참이다.
+                결과.값_expr는 새노드93이다.
+    적재문맥자료결과OptionalUnwrapExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과OptionalUnwrapExpr로 반환한다.
+
+구조체 적재문맥자료결과OverlayBindExpr의
+    값은 AST적재자료OverlayBindExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료OverlayBindExpr은 (자료: AST적재자료OverlayBindExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료OverlayBindExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.buffer이면
+            상수 새노드94은 바꾸기(자료.값_buffer, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_buffer, 새노드94)이면
+                바뀜은 참이다.
+                결과.값_buffer는 새노드94이다.
+    적재문맥자료결과OverlayBindExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과OverlayBindExpr로 반환한다.
+
+구조체 적재문맥자료결과Parameter의
+    값은 AST적재자료Parameter이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료Parameter은 (자료: AST적재자료Parameter, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료Parameter이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과Parameter(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과Parameter로 반환한다.
+
+구조체 적재문맥자료결과PinAddress의
+    값은 AST적재자료PinAddress이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료PinAddress은 (자료: AST적재자료PinAddress, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료PinAddress이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과PinAddress(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과PinAddress로 반환한다.
+
+구조체 적재문맥자료결과PreemptDisableBlock의
+    값은 AST적재자료PreemptDisableBlock이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료PreemptDisableBlock은 (자료: AST적재자료PreemptDisableBlock, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료PreemptDisableBlock이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            상수 부분95은 적재문맥자식묶음1(자료.값_body, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과1이다.
+            만약 부분95.바뀜이면
+                바뀜은 참이다.
+                결과.값_body는 부분95.값이다.
+    적재문맥자료결과PreemptDisableBlock(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과PreemptDisableBlock로 반환한다.
+
+구조체 적재문맥자료결과ReferenceDefine의
+    값은 AST적재자료ReferenceDefine이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료ReferenceDefine은 (자료: AST적재자료ReferenceDefine, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료ReferenceDefine이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            상수 새노드96은 바꾸기(자료.값_expr, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_expr, 새노드96)이면
+                바뀜은 참이다.
+                결과.값_expr는 새노드96이다.
+    적재문맥자료결과ReferenceDefine(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과ReferenceDefine로 반환한다.
+
+구조체 적재문맥자료결과Return의
+    값은 AST적재자료Return이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료Return은 (자료: AST적재자료Return, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료Return이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            상수 부분97은 적재문맥자식묶음2(자료.값_expr, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과2이다.
+            만약 부분97.바뀜이면
+                바뀜은 참이다.
+                결과.값_expr는 부분97.값이다.
+    적재문맥자료결과Return(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과Return로 반환한다.
+
+구조체 적재문맥자료결과SortDefine의
+    값은 AST적재자료SortDefine이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료SortDefine은 (자료: AST적재자료SortDefine, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료SortDefine이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            상수 새노드98은 바꾸기(자료.값_array, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_array, 새노드98)이면
+                바뀜은 참이다.
+                결과.값_array는 새노드98이다.
+        만약 키.필드 == AST초안필드.condition이면
+            상수 부분99은 적재문맥자식묶음2(자료.값_condition, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과2이다.
+            만약 부분99.바뀜이면
+                바뀜은 참이다.
+                결과.값_condition는 부분99.값이다.
+        만약 키.필드 == AST초안필드.key_expr이면
+            상수 부분100은 적재문맥자식묶음2(자료.값_key_expr, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과2이다.
+            만약 부분100.바뀜이면
+                바뀜은 참이다.
+                결과.값_key_expr는 부분100.값이다.
+    적재문맥자료결과SortDefine(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과SortDefine로 반환한다.
+
+구조체 적재문맥자료결과SourceLine의
+    값은 AST적재자료SourceLine이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료SourceLine은 (자료: AST적재자료SourceLine, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료SourceLine이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과SourceLine(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과SourceLine로 반환한다.
+
+구조체 적재문맥자료결과StorageModifierDef의
+    값은 AST적재자료StorageModifierDef이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료StorageModifierDef은 (자료: AST적재자료StorageModifierDef, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료StorageModifierDef이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            상수 부분101은 적재문맥자식묶음0(자료.값_params, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과0이다.
+            만약 부분101.바뀜이면
+                바뀜은 참이다.
+                결과.값_params는 부분101.값이다.
+        만약 키.필드 == AST초안필드.setup이면
+            상수 부분102은 적재문맥자식묶음1(자료.값_setup, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과1이다.
+            만약 부분102.바뀜이면
+                바뀜은 참이다.
+                결과.값_setup는 부분102.값이다.
+        만약 키.필드 == AST초안필드.read이면
+            상수 부분103은 적재문맥자식묶음1(자료.값_read, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과1이다.
+            만약 부분103.바뀜이면
+                바뀜은 참이다.
+                결과.값_read는 부분103.값이다.
+        만약 키.필드 == AST초안필드.write이면
+            상수 부분104은 적재문맥자식묶음1(자료.값_write, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과1이다.
+            만약 부분104.바뀜이면
+                바뀜은 참이다.
+                결과.값_write는 부분104.값이다.
+        만약 키.필드 == AST초안필드.write_params이면
+            상수 부분105은 적재문맥자식묶음0(자료.값_write_params, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과0이다.
+            만약 부분105.바뀜이면
+                바뀜은 참이다.
+                결과.값_write_params는 부분105.값이다.
+        만약 키.필드 == AST초안필드.finish이면
+            상수 부분106은 적재문맥자식묶음1(자료.값_finish, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과1이다.
+            만약 부분106.바뀜이면
+                바뀜은 참이다.
+                결과.값_finish는 부분106.값이다.
+        만약 키.필드 == AST초안필드.animate이면
+            상수 부분107은 적재문맥자식묶음4(자료.값_animate, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과4이다.
+            만약 부분107.바뀜이면
+                바뀜은 참이다.
+                결과.값_animate는 부분107.값이다.
+        만약 키.필드 == AST초안필드.animate_params이면
+            상수 부분108은 적재문맥자식묶음9(자료.값_animate_params, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과9이다.
+            만약 부분108.바뀜이면
+                바뀜은 참이다.
+                결과.값_animate_params는 부분108.값이다.
+    적재문맥자료결과StorageModifierDef(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과StorageModifierDef로 반환한다.
+
+구조체 적재문맥자료결과StoredBody의
+    값은 AST적재자료StoredBody이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료StoredBody은 (자료: AST적재자료StoredBody, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료StoredBody이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.table이면
+            상수 부분109은 적재문맥자식묶음2(자료.값_table, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과2이다.
+            만약 부분109.바뀜이면
+                바뀜은 참이다.
+                결과.값_table는 부분109.값이다.
+    적재문맥자료결과StoredBody(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과StoredBody로 반환한다.
+
+구조체 적재문맥자료결과StoredField의
+    값은 AST적재자료StoredField이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료StoredField은 (자료: AST적재자료StoredField, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료StoredField이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.db_default이면
+            상수 부분110은 적재문맥자식묶음2(자료.값_db_default, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과2이다.
+            만약 부분110.바뀜이면
+                바뀜은 참이다.
+                결과.값_db_default는 부분110.값이다.
+    적재문맥자료결과StoredField(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과StoredField로 반환한다.
+
+구조체 적재문맥자료결과StringLiteral의
+    값은 AST적재자료StringLiteral이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료StringLiteral은 (자료: AST적재자료StringLiteral, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료StringLiteral이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과StringLiteral(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과StringLiteral로 반환한다.
+
+구조체 적재문맥자료결과StructDef의
+    값은 AST적재자료StructDef이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료StructDef은 (자료: AST적재자료StructDef, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료StructDef이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.field_metadata이면
+            상수 부분111은 적재문맥자식묶음0(자료.값_field_metadata, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과0이다.
+            만약 부분111.바뀜이면
+                바뀜은 참이다.
+                결과.값_field_metadata는 부분111.값이다.
+        만약 키.필드 == AST초안필드.initializers이면
+            상수 부분112은 적재문맥자식묶음0(자료.값_initializers, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과0이다.
+            만약 부분112.바뀜이면
+                바뀜은 참이다.
+                결과.값_initializers는 부분112.값이다.
+        만약 키.필드 == AST초안필드.member_functions이면
+            상수 부분113은 적재문맥자식묶음1(자료.값_member_functions, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과1이다.
+            만약 부분113.바뀜이면
+                바뀜은 참이다.
+                결과.값_member_functions는 부분113.값이다.
+        만약 키.필드 == AST초안필드.class_field_defaults이면
+            상수 부분114은 적재문맥자식묶음10(자료.값_class_field_defaults, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과10이다.
+            만약 부분114.바뀜이면
+                바뀜은 참이다.
+                결과.값_class_field_defaults는 부분114.값이다.
+        만약 키.필드 == AST초안필드.payload_enum이면
+            상수 부분115은 적재문맥자식묶음2(자료.값_payload_enum, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과2이다.
+            만약 부분115.바뀜이면
+                바뀜은 참이다.
+                결과.값_payload_enum는 부분115.값이다.
+        만약 키.필드 == AST초안필드.db_stored_class이면
+            상수 부분116은 적재문맥자식묶음2(자료.값_db_stored_class, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과2이다.
+            만약 부분116.바뀜이면
+                바뀜은 참이다.
+                결과.값_db_stored_class는 부분116.값이다.
+        만약 키.필드 == AST초안필드.class_storage_fields이면
+            상수 부분117은 적재문맥자식묶음11(자료.값_class_storage_fields, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과11이다.
+            만약 부분117.바뀜이면
+                바뀜은 참이다.
+                결과.값_class_storage_fields는 부분117.값이다.
+    적재문맥자료결과StructDef(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과StructDef로 반환한다.
+
+구조체 적재문맥자료결과StructFieldMetadata의
+    값은 AST적재자료StructFieldMetadata이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료StructFieldMetadata은 (자료: AST적재자료StructFieldMetadata, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료StructFieldMetadata이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.storage_modify이면
+            상수 부분118은 적재문맥자식묶음12(자료.값_storage_modify, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과12이다.
+            만약 부분118.바뀜이면
+                바뀜은 참이다.
+                결과.값_storage_modify는 부분118.값이다.
+    적재문맥자료결과StructFieldMetadata(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과StructFieldMetadata로 반환한다.
+
+구조체 적재문맥자료결과StructInitExpr의
+    값은 AST적재자료StructInitExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료StructInitExpr은 (자료: AST적재자료StructInitExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료StructInitExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.fields이면
+            상수 부분119은 적재문맥자식묶음13(자료.값_fields, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과13이다.
+            만약 부분119.바뀜이면
+                바뀜은 참이다.
+                결과.값_fields는 부분119.값이다.
+        만약 키.필드 == AST초안필드.base이면
+            상수 부분120은 적재문맥자식묶음2(자료.값_base, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과2이다.
+            만약 부분120.바뀜이면
+                바뀜은 참이다.
+                결과.값_base는 부분120.값이다.
+    적재문맥자료결과StructInitExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과StructInitExpr로 반환한다.
+
+구조체 적재문맥자료결과StructInitializerAssignment의
+    값은 AST적재자료StructInitializerAssignment이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료StructInitializerAssignment은 (자료: AST적재자료StructInitializerAssignment, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료StructInitializerAssignment이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            상수 새노드121은 바꾸기(자료.값_expr, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_expr, 새노드121)이면
+                바뀜은 참이다.
+                결과.값_expr는 새노드121이다.
+    적재문맥자료결과StructInitializerAssignment(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과StructInitializerAssignment로 반환한다.
+
+구조체 적재문맥자료결과StructInitializerDef의
+    값은 AST적재자료StructInitializerDef이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료StructInitializerDef은 (자료: AST적재자료StructInitializerDef, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료StructInitializerDef이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            상수 부분122은 적재문맥자식묶음0(자료.값_params, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과0이다.
+            만약 부분122.바뀜이면
+                바뀜은 참이다.
+                결과.값_params는 부분122.값이다.
+        만약 키.필드 == AST초안필드.assignments이면
+            상수 부분123은 적재문맥자식묶음0(자료.값_assignments, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과0이다.
+            만약 부분123.바뀜이면
+                바뀜은 참이다.
+                결과.값_assignments는 부분123.값이다.
+    적재문맥자료결과StructInitializerDef(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과StructInitializerDef로 반환한다.
+
+구조체 적재문맥자료결과SurfaceDatabaseBlock의
+    값은 AST적재자료SurfaceDatabaseBlock이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료SurfaceDatabaseBlock은 (자료: AST적재자료SurfaceDatabaseBlock, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료SurfaceDatabaseBlock이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            상수 부분124은 적재문맥자식묶음0(자료.값_lines, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과0이다.
+            만약 부분124.바뀜이면
+                바뀜은 참이다.
+                결과.값_lines는 부분124.값이다.
+    적재문맥자료결과SurfaceDatabaseBlock(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과SurfaceDatabaseBlock로 반환한다.
+
+구조체 적재문맥자료결과SurfaceDatabaseStatement의
+    값은 AST적재자료SurfaceDatabaseStatement이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료SurfaceDatabaseStatement은 (자료: AST적재자료SurfaceDatabaseStatement, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료SurfaceDatabaseStatement이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과SurfaceDatabaseStatement(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과SurfaceDatabaseStatement로 반환한다.
+
+구조체 적재문맥자료결과SurfaceDisplayFunctionDef의
+    값은 AST적재자료SurfaceDisplayFunctionDef이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료SurfaceDisplayFunctionDef은 (자료: AST적재자료SurfaceDisplayFunctionDef, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            상수 부분125은 적재문맥자식묶음0(자료.값_lines, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과0이다.
+            만약 부분125.바뀜이면
+                바뀜은 참이다.
+                결과.값_lines는 부분125.값이다.
+    적재문맥자료결과SurfaceDisplayFunctionDef(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과SurfaceDisplayFunctionDef로 반환한다.
+
+구조체 적재문맥자료결과SurfaceInheritDef의
+    값은 AST적재자료SurfaceInheritDef이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료SurfaceInheritDef은 (자료: AST적재자료SurfaceInheritDef, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료SurfaceInheritDef이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과SurfaceInheritDef(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과SurfaceInheritDef로 반환한다.
+
+구조체 적재문맥자료결과SurfacePreviewDef의
+    값은 AST적재자료SurfacePreviewDef이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료SurfacePreviewDef은 (자료: AST적재자료SurfacePreviewDef, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료SurfacePreviewDef이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            상수 부분126은 적재문맥자식묶음0(자료.값_lines, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과0이다.
+            만약 부분126.바뀜이면
+                바뀜은 참이다.
+                결과.값_lines는 부분126.값이다.
+    적재문맥자료결과SurfacePreviewDef(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과SurfacePreviewDef로 반환한다.
+
+구조체 적재문맥자료결과SurfaceRouteBlock의
+    값은 AST적재자료SurfaceRouteBlock이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료SurfaceRouteBlock은 (자료: AST적재자료SurfaceRouteBlock, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료SurfaceRouteBlock이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            상수 부분127은 적재문맥자식묶음0(자료.값_lines, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과0이다.
+            만약 부분127.바뀜이면
+                바뀜은 참이다.
+                결과.값_lines는 부분127.값이다.
+    적재문맥자료결과SurfaceRouteBlock(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과SurfaceRouteBlock로 반환한다.
+
+구조체 적재문맥자료결과SurfaceRouteMount의
+    값은 AST적재자료SurfaceRouteMount이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료SurfaceRouteMount은 (자료: AST적재자료SurfaceRouteMount, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료SurfaceRouteMount이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과SurfaceRouteMount(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과SurfaceRouteMount로 반환한다.
+
+구조체 적재문맥자료결과SurfaceScreenDef의
+    값은 AST적재자료SurfaceScreenDef이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료SurfaceScreenDef은 (자료: AST적재자료SurfaceScreenDef, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료SurfaceScreenDef이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            상수 부분128은 적재문맥자식묶음0(자료.값_lines, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과0이다.
+            만약 부분128.바뀜이면
+                바뀜은 참이다.
+                결과.값_lines는 부분128.값이다.
+    적재문맥자료결과SurfaceScreenDef(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과SurfaceScreenDef로 반환한다.
+
+구조체 적재문맥자료결과SurfaceWindowFunctionDef의
+    값은 AST적재자료SurfaceWindowFunctionDef이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료SurfaceWindowFunctionDef은 (자료: AST적재자료SurfaceWindowFunctionDef, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            상수 부분129은 적재문맥자식묶음0(자료.값_params, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과0이다.
+            만약 부분129.바뀜이면
+                바뀜은 참이다.
+                결과.값_params는 부분129.값이다.
+        만약 키.필드 == AST초안필드.lines이면
+            상수 부분130은 적재문맥자식묶음0(자료.값_lines, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과0이다.
+            만약 부분130.바뀜이면
+                바뀜은 참이다.
+                결과.값_lines는 부분130.값이다.
+    적재문맥자료결과SurfaceWindowFunctionDef(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과SurfaceWindowFunctionDef로 반환한다.
+
+구조체 적재문맥자료결과Switch의
+    값은 AST적재자료Switch이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료Switch은 (자료: AST적재자료Switch, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료Switch이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.branches이면
+            상수 부분131은 적재문맥자식묶음7(자료.값_branches, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과7이다.
+            만약 부분131.바뀜이면
+                바뀜은 참이다.
+                결과.값_branches는 부분131.값이다.
+        만약 키.필드 == AST초안필드.else_body이면
+            상수 부분132은 적재문맥자식묶음4(자료.값_else_body, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과4이다.
+            만약 부분132.바뀜이면
+                바뀜은 참이다.
+                결과.값_else_body는 부분132.값이다.
+    적재문맥자료결과Switch(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과Switch로 반환한다.
+
+구조체 적재문맥자료결과TakeDefine의
+    값은 AST적재자료TakeDefine이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료TakeDefine은 (자료: AST적재자료TakeDefine, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료TakeDefine이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.address이면
+            상수 새노드133은 바꾸기(자료.값_address, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_address, 새노드133)이면
+                바뀜은 참이다.
+                결과.값_address는 새노드133이다.
+    적재문맥자료결과TakeDefine(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과TakeDefine로 반환한다.
+
+구조체 적재문맥자료결과Throw의
+    값은 AST적재자료Throw이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료Throw은 (자료: AST적재자료Throw, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료Throw이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            상수 새노드134은 바꾸기(자료.값_expr, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_expr, 새노드134)이면
+                바뀜은 참이다.
+                결과.값_expr는 새노드134이다.
+    적재문맥자료결과Throw(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과Throw로 반환한다.
+
+구조체 적재문맥자료결과TraitDef의
+    값은 AST적재자료TraitDef이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료TraitDef은 (자료: AST적재자료TraitDef, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료TraitDef이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.requirements이면
+            상수 부분135은 적재문맥자식묶음0(자료.값_requirements, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과0이다.
+            만약 부분135.바뀜이면
+                바뀜은 참이다.
+                결과.값_requirements는 부분135.값이다.
+    적재문맥자료결과TraitDef(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과TraitDef로 반환한다.
+
+구조체 적재문맥자료결과TraitRequirement의
+    값은 AST적재자료TraitRequirement이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료TraitRequirement은 (자료: AST적재자료TraitRequirement, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료TraitRequirement이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            상수 부분136은 적재문맥자식묶음0(자료.값_params, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과0이다.
+            만약 부분136.바뀜이면
+                바뀜은 참이다.
+                결과.값_params는 부분136.값이다.
+    적재문맥자료결과TraitRequirement(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과TraitRequirement로 반환한다.
+
+구조체 적재문맥자료결과TransferOwnership의
+    값은 AST적재자료TransferOwnership이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료TransferOwnership은 (자료: AST적재자료TransferOwnership, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료TransferOwnership이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과TransferOwnership(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과TransferOwnership로 반환한다.
+
+구조체 적재문맥자료결과TryBlock의
+    값은 AST적재자료TryBlock이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료TryBlock은 (자료: AST적재자료TryBlock, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료TryBlock이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            상수 부분137은 적재문맥자식묶음1(자료.값_body, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과1이다.
+            만약 부분137.바뀜이면
+                바뀜은 참이다.
+                결과.값_body는 부분137.값이다.
+        만약 키.필드 == AST초안필드.failure_body이면
+            상수 부분138은 적재문맥자식묶음4(자료.값_failure_body, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과4이다.
+            만약 부분138.바뀜이면
+                바뀜은 참이다.
+                결과.값_failure_body는 부분138.값이다.
+        만약 키.필드 == AST초안필드.finally_body이면
+            상수 부분139은 적재문맥자식묶음4(자료.값_finally_body, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과4이다.
+            만약 부분139.바뀜이면
+                바뀜은 참이다.
+                결과.값_finally_body는 부분139.값이다.
+    적재문맥자료결과TryBlock(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과TryBlock로 반환한다.
+
+구조체 적재문맥자료결과TryExpr의
+    값은 AST적재자료TryExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료TryExpr은 (자료: AST적재자료TryExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료TryExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            상수 새노드140은 바꾸기(자료.값_expr, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_expr, 새노드140)이면
+                바뀜은 참이다.
+                결과.값_expr는 새노드140이다.
+    적재문맥자료결과TryExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과TryExpr로 반환한다.
+
+구조체 적재문맥자료결과TypeSizeExpr의
+    값은 AST적재자료TypeSizeExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료TypeSizeExpr은 (자료: AST적재자료TypeSizeExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료TypeSizeExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과TypeSizeExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과TypeSizeExpr로 반환한다.
+
+구조체 적재문맥자료결과UnaryExpr의
+    값은 AST적재자료UnaryExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료UnaryExpr은 (자료: AST적재자료UnaryExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료UnaryExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.operand이면
+            상수 새노드141은 바꾸기(자료.값_operand, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_operand, 새노드141)이면
+                바뀜은 참이다.
+                결과.값_operand는 새노드141이다.
+    적재문맥자료결과UnaryExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과UnaryExpr로 반환한다.
+
+구조체 적재문맥자료결과UnsafeBlock의
+    값은 AST적재자료UnsafeBlock이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료UnsafeBlock은 (자료: AST적재자료UnsafeBlock, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료UnsafeBlock이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            상수 부분142은 적재문맥자식묶음1(자료.값_body, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과1이다.
+            만약 부분142.바뀜이면
+                바뀜은 참이다.
+                결과.값_body는 부분142.값이다.
+    적재문맥자료결과UnsafeBlock(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과UnsafeBlock로 반환한다.
+
+구조체 적재문맥자료결과UnstructuredTaskStart의
+    값은 AST적재자료UnstructuredTaskStart이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료UnstructuredTaskStart은 (자료: AST적재자료UnstructuredTaskStart, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료UnstructuredTaskStart이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.call이면
+            상수 새노드143은 바꾸기(자료.값_call, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_call, 새노드143)이면
+                바뀜은 참이다.
+                결과.값_call는 새노드143이다.
+    적재문맥자료결과UnstructuredTaskStart(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과UnstructuredTaskStart로 반환한다.
+
+구조체 적재문맥자료결과While의
+    값은 AST적재자료While이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료While은 (자료: AST적재자료While, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료While이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.condition이면
+            상수 새노드144은 바꾸기(자료.값_condition, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_condition, 새노드144)이면
+                바뀜은 참이다.
+                결과.값_condition는 새노드144이다.
+        만약 키.필드 == AST초안필드.body이면
+            상수 부분145은 적재문맥자식묶음1(자료.값_body, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과1이다.
+            만약 부분145.바뀜이면
+                바뀜은 참이다.
+                결과.값_body는 부분145.값이다.
+    적재문맥자료결과While(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과While로 반환한다.
+
+구조체 적재문맥자료결과DBFailure의
+    값은 AST적재자료DBFailure이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료DBFailure은 (자료: AST적재자료DBFailure, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료DBFailure이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.code이면
+            상수 새노드146은 바꾸기(자료.값_code, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_code, 새노드146)이면
+                바뀜은 참이다.
+                결과.값_code는 새노드146이다.
+    적재문맥자료결과DBFailure(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과DBFailure로 반환한다.
+
+구조체 적재문맥자료결과EnumInitExpr의
+    값은 AST적재자료EnumInitExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료EnumInitExpr은 (자료: AST적재자료EnumInitExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료EnumInitExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    상수 초기화는 자료.값_초기화이고, AST적재열거초기화내용이다.
+    초기화가 구조체(내부)인 경우
+        상수 구조부분은 적재문맥자식자료StructInitExpr(내부, 줄, 바꾸기)이고, 적재문맥자료결과StructInitExpr이다.
+        만약 구조부분.바뀜이면
+            바뀜은 참이다.
+            결과.값_초기화는 AST적재열거초기화내용.구조체(자료: 구조부분.값)이다.
+    호출(내부)인 경우
+        상수 호출부분은 적재문맥자식자료CallExpr(내부, 줄, 바꾸기)이고, 적재문맥자료결과CallExpr이다.
+        만약 호출부분.바뀜이면
+            바뀜은 참이다.
+            결과.값_초기화는 AST적재열거초기화내용.호출(자료: 호출부분.값)이다.
+    적재문맥자료결과EnumInitExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과EnumInitExpr로 반환한다.
+
+구조체 적재문맥자료결과StoredClass의
+    값은 AST적재자료StoredClass이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료StoredClass은 (자료: AST적재자료StoredClass, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료StoredClass이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.columns이면
+            상수 부분147은 적재문맥자식묶음0(자료.값_columns, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과0이다.
+            만약 부분147.바뀜이면
+                바뀜은 참이다.
+                결과.값_columns는 부분147.값이다.
+    적재문맥자료결과StoredClass(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과StoredClass로 반환한다.
+
+구조체 적재문맥자료결과ClassMissingFieldExpr의
+    값은 AST적재자료ClassMissingFieldExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료ClassMissingFieldExpr은 (자료: AST적재자료ClassMissingFieldExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료ClassMissingFieldExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과ClassMissingFieldExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과ClassMissingFieldExpr로 반환한다.
+
+구조체 적재문맥자료결과ClosureValueExpr의
+    값은 AST적재자료ClosureValueExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료ClosureValueExpr은 (자료: AST적재자료ClosureValueExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료ClosureValueExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과ClosureValueExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과ClosureValueExpr로 반환한다.
+
+구조체 적재문맥자료결과UIAsyncTaskStart의
+    값은 AST적재자료UIAsyncTaskStart이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료UIAsyncTaskStart은 (자료: AST적재자료UIAsyncTaskStart, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료UIAsyncTaskStart이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.token이면
+            상수 새노드148은 바꾸기(자료.값_token, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_token, 새노드148)이면
+                바뀜은 참이다.
+                결과.값_token는 새노드148이다.
+        만약 키.필드 == AST초안필드.call이면
+            상수 새노드149은 바꾸기(자료.값_call, AST초안필드문자열(키.필드), 줄, 0, "")이고, AST적재노드이다.
+            만약 적재문맥노드바뀜(자료.값_call, 새노드149)이면
+                바뀜은 참이다.
+                결과.값_call는 새노드149이다.
+    적재문맥자료결과UIAsyncTaskStart(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과UIAsyncTaskStart로 반환한다.
+
+구조체 적재문맥자료결과StoredClassColumn의
+    값은 AST적재자료StoredClassColumn이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료StoredClassColumn은 (자료: AST적재자료StoredClassColumn, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료StoredClassColumn이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.default이면
+            상수 부분150은 적재문맥자식묶음2(자료.값_default, AST초안필드문자열(키.필드), 줄, 0, "", 바꾸기)이고, 적재문맥묶음결과2이다.
+            만약 부분150.바뀜이면
+                바뀜은 참이다.
+                결과.값_default는 부분150.값이다.
+    적재문맥자료결과StoredClassColumn(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과StoredClassColumn로 반환한다.
+
+구조체 적재문맥자료결과EnumUnreachable의
+    값은 AST적재자료EnumUnreachable이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료EnumUnreachable은 (자료: AST적재자료EnumUnreachable, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료EnumUnreachable이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과EnumUnreachable(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과EnumUnreachable로 반환한다.
+
+구조체 적재문맥자료결과EnumZeroExpr의
+    값은 AST적재자료EnumZeroExpr이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식자료EnumZeroExpr은 (자료: AST적재자료EnumZeroExpr, 줄: 자연수, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 결과는 자료이고, AST적재자료EnumZeroExpr이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    적재문맥자료결과EnumZeroExpr(값: 결과, 바뀜: 바뀜)를 적재문맥자료결과EnumZeroExpr로 반환한다.
+
+구조체 적재문맥묶음결과0의
+    값은 AST적재노드의 배열이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음0은 (값: AST적재노드의 배열, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    변수 결과들은 []이고, AST적재노드의 배열이다.
+    변수 번호는 0이고, 자연수이다.
+    값에서 각 원소마다
+        상수 새노드151은 바꾸기(원소, 필드, 줄, 번호, 라벨)이고, AST적재노드이다.
+        만약 적재문맥노드바뀜(원소, 새노드151)이면
+            바뀜은 참이다.
+        결과들에 새노드151를 추가한다.
+        번호는 번호 + 1이다.
+    만약 바뀜이면
+        적재문맥묶음결과0(값: 결과들, 바뀜: 참)를 적재문맥묶음결과0로 반환한다.
+    적재문맥묶음결과0(값: 값, 바뀜: 거짓)를 적재문맥묶음결과0로 반환한다.
+
+구조체 적재문맥묶음결과1의
+    값은 AST적재문장줄의 배열이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음1은 (값: AST적재문장줄의 배열, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    변수 결과들은 []이고, AST적재문장줄의 배열이다.
+    변수 번호는 0이고, 자연수이다.
+    값에서 각 원소마다
+        상수 부분152은 적재문맥자식묶음14(원소, 필드, 줄, 번호, 라벨, 바꾸기)이고, 적재문맥묶음결과14이다.
+        만약 부분152.바뀜이면
+            바뀜은 참이다.
+        결과들에 부분152.값를 추가한다.
+        번호는 번호 + 1이다.
+    만약 바뀜이면
+        적재문맥묶음결과1(값: 결과들, 바뀜: 참)를 적재문맥묶음결과1로 반환한다.
+    적재문맥묶음결과1(값: 값, 바뀜: 거짓)를 적재문맥묶음결과1로 반환한다.
+
+구조체 적재문맥묶음결과2의
+    값은 AST적재노드?이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음2은 (값: AST적재노드?, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    만약 값이 있으면
+        상수 새노드153은 바꾸기(값!, 필드, 줄, 자리, 라벨)이고, AST적재노드이다.
+        만약 적재문맥노드바뀜(값!, 새노드153)이면
+            적재문맥묶음결과2(값: 새노드153, 바뀜: 참)를 적재문맥묶음결과2로 반환한다.
+    적재문맥묶음결과2(값: 값, 바뀜: 거짓)를 적재문맥묶음결과2로 반환한다.
+
+구조체 적재문맥묶음결과3의
+    값은 AST적재식인자의 배열이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음3은 (값: AST적재식인자의 배열, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    변수 결과들은 []이고, AST적재식인자의 배열이다.
+    변수 번호는 0이고, 자연수이다.
+    값에서 각 원소마다
+        상수 부분154은 적재문맥자식묶음15(원소, 필드, 줄, 번호, 라벨, 바꾸기)이고, 적재문맥묶음결과15이다.
+        만약 부분154.바뀜이면
+            바뀜은 참이다.
+        결과들에 부분154.값를 추가한다.
+        번호는 번호 + 1이다.
+    만약 바뀜이면
+        적재문맥묶음결과3(값: 결과들, 바뀜: 참)를 적재문맥묶음결과3로 반환한다.
+    적재문맥묶음결과3(값: 값, 바뀜: 거짓)를 적재문맥묶음결과3로 반환한다.
+
+구조체 적재문맥묶음결과4의
+    값은 AST적재문장줄의 배열?이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음4은 (값: AST적재문장줄의 배열?, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    만약 값이 있으면
+        상수 부분155은 적재문맥자식묶음1(값!, 필드, 줄, 자리, 라벨, 바꾸기)이고, 적재문맥묶음결과1이다.
+        만약 부분155.바뀜이면
+            적재문맥묶음결과4(값: 부분155.값, 바뀜: 참)를 적재문맥묶음결과4로 반환한다.
+    적재문맥묶음결과4(값: 값, 바뀜: 거짓)를 적재문맥묶음결과4로 반환한다.
+
+구조체 적재문맥묶음결과5의
+    값은 AST적재열거사례의 배열이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음5은 (값: AST적재열거사례의 배열, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    변수 결과들은 []이고, AST적재열거사례의 배열이다.
+    변수 번호는 0이고, 자연수이다.
+    값에서 각 원소마다
+        상수 부분156은 적재문맥자식묶음16(원소, 필드, 줄, 번호, 라벨, 바꾸기)이고, 적재문맥묶음결과16이다.
+        만약 부분156.바뀜이면
+            바뀜은 참이다.
+        결과들에 부분156.값를 추가한다.
+        번호는 번호 + 1이다.
+    만약 바뀜이면
+        적재문맥묶음결과5(값: 결과들, 바뀜: 참)를 적재문맥묶음결과5로 반환한다.
+    적재문맥묶음결과5(값: 값, 바뀜: 거짓)를 적재문맥묶음결과5로 반환한다.
+
+구조체 적재문맥묶음결과6의
+    값은 AST적재호출인자의 배열이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음6은 (값: AST적재호출인자의 배열, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    변수 결과들은 []이고, AST적재호출인자의 배열이다.
+    변수 번호는 0이고, 자연수이다.
+    값에서 각 원소마다
+        상수 부분157은 적재문맥자식묶음17(원소, 필드, 줄, 번호, 라벨, 바꾸기)이고, 적재문맥묶음결과17이다.
+        만약 부분157.바뀜이면
+            바뀜은 참이다.
+        결과들에 부분157.값를 추가한다.
+        번호는 번호 + 1이다.
+    만약 바뀜이면
+        적재문맥묶음결과6(값: 결과들, 바뀜: 참)를 적재문맥묶음결과6로 반환한다.
+    적재문맥묶음결과6(값: 값, 바뀜: 거짓)를 적재문맥묶음결과6로 반환한다.
+
+구조체 적재문맥묶음결과7의
+    값은 AST적재분기의 배열이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음7은 (값: AST적재분기의 배열, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    변수 결과들은 []이고, AST적재분기의 배열이다.
+    변수 번호는 0이고, 자연수이다.
+    값에서 각 원소마다
+        상수 부분158은 적재문맥자식묶음18(원소, 필드, 줄, 번호, 라벨, 바꾸기)이고, 적재문맥묶음결과18이다.
+        만약 부분158.바뀜이면
+            바뀜은 참이다.
+        결과들에 부분158.값를 추가한다.
+        번호는 번호 + 1이다.
+    만약 바뀜이면
+        적재문맥묶음결과7(값: 결과들, 바뀜: 참)를 적재문맥묶음결과7로 반환한다.
+    적재문맥묶음결과7(값: 값, 바뀜: 거짓)를 적재문맥묶음결과7로 반환한다.
+
+구조체 적재문맥묶음결과8의
+    값은 AST적재훅의 배열이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음8은 (값: AST적재훅의 배열, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    변수 결과들은 []이고, AST적재훅의 배열이다.
+    변수 번호는 0이고, 자연수이다.
+    값에서 각 원소마다
+        상수 부분159은 적재문맥자식묶음19(원소, 필드, 줄, 번호, 라벨, 바꾸기)이고, 적재문맥묶음결과19이다.
+        만약 부분159.바뀜이면
+            바뀜은 참이다.
+        결과들에 부분159.값를 추가한다.
+        번호는 번호 + 1이다.
+    만약 바뀜이면
+        적재문맥묶음결과8(값: 결과들, 바뀜: 참)를 적재문맥묶음결과8로 반환한다.
+    적재문맥묶음결과8(값: 값, 바뀜: 거짓)를 적재문맥묶음결과8로 반환한다.
+
+구조체 적재문맥묶음결과9의
+    값은 AST적재노드의 배열?이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음9은 (값: AST적재노드의 배열?, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    만약 값이 있으면
+        상수 부분160은 적재문맥자식묶음0(값!, 필드, 줄, 자리, 라벨, 바꾸기)이고, 적재문맥묶음결과0이다.
+        만약 부분160.바뀜이면
+            적재문맥묶음결과9(값: 부분160.값, 바뀜: 참)를 적재문맥묶음결과9로 반환한다.
+    적재문맥묶음결과9(값: 값, 바뀜: 거짓)를 적재문맥묶음결과9로 반환한다.
+
+구조체 적재문맥묶음결과10의
+    값은 AST적재노드?의 배열?이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음10은 (값: AST적재노드?의 배열?, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    만약 값이 있으면
+        상수 부분161은 적재문맥자식묶음20(값!, 필드, 줄, 자리, 라벨, 바꾸기)이고, 적재문맥묶음결과20이다.
+        만약 부분161.바뀜이면
+            적재문맥묶음결과10(값: 부분161.값, 바뀜: 참)를 적재문맥묶음결과10로 반환한다.
+    적재문맥묶음결과10(값: 값, 바뀜: 거짓)를 적재문맥묶음결과10로 반환한다.
+
+구조체 적재문맥묶음결과11의
+    값은 AST적재클래스저장필드의 배열?이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음11은 (값: AST적재클래스저장필드의 배열?, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    만약 값이 있으면
+        상수 부분162은 적재문맥자식묶음21(값!, 필드, 줄, 자리, 라벨, 바꾸기)이고, 적재문맥묶음결과21이다.
+        만약 부분162.바뀜이면
+            적재문맥묶음결과11(값: 부분162.값, 바뀜: 참)를 적재문맥묶음결과11로 반환한다.
+    적재문맥묶음결과11(값: 값, 바뀜: 거짓)를 적재문맥묶음결과11로 반환한다.
+
+구조체 적재문맥묶음결과12의
+    값은 AST적재저장제자리증명?이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음12은 (값: AST적재저장제자리증명?, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    만약 값이 있으면
+        상수 부분163은 적재문맥자식묶음22(값!, 필드, 줄, 자리, 라벨, 바꾸기)이고, 적재문맥묶음결과22이다.
+        만약 부분163.바뀜이면
+            적재문맥묶음결과12(값: 부분163.값, 바뀜: 참)를 적재문맥묶음결과12로 반환한다.
+    적재문맥묶음결과12(값: 값, 바뀜: 거짓)를 적재문맥묶음결과12로 반환한다.
+
+구조체 적재문맥묶음결과13의
+    값은 AST적재노드지도이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음13은 (값: AST적재노드지도, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    변수 결과들은 []이고, AST적재노드?의 배열이다.
+    변수 번호는 0이고, 자연수이다.
+    값.값들에서 각 원소마다
+        상수 부분164은 적재문맥자식묶음2(원소, 필드, 줄, 번호, 값.순서[번호], 바꾸기)이고, 적재문맥묶음결과2이다.
+        만약 부분164.바뀜이면
+            바뀜은 참이다.
+        결과들에 부분164.값를 추가한다.
+        번호는 번호 + 1이다.
+    만약 바뀜이면
+        적재문맥묶음결과13(값: AST적재노드지도(순서: 값.순서, 값들: 결과들), 바뀜: 참)를 적재문맥묶음결과13로 반환한다.
+    적재문맥묶음결과13(값: 값, 바뀜: 거짓)를 적재문맥묶음결과13로 반환한다.
+
+구조체 적재문맥묶음결과14의
+    값은 AST적재문장줄이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음14은 (값: AST적재문장줄, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    상수 파스는 자연수64파싱(AST적재줄원문(값.값_line))이고, 자연수?이다.
+    변수 새줄은 줄이고, 자연수이다.
+    만약 파스가 있으면
+        만약 파스! > 0이면
+            새줄은 파스!이다.
+    상수 새노드는 바꾸기(값.값_node, 필드, 새줄, 자리, 라벨)이고, AST적재노드이다.
+    만약 적재문맥노드바뀜(값.값_node, 새노드)이면
+        적재문맥묶음결과14(값: AST적재문장줄(값_line: 값.값_line, 값_node: 새노드), 바뀜: 참)를 적재문맥묶음결과14로 반환한다.
+    적재문맥묶음결과14(값: 값, 바뀜: 거짓)를 적재문맥묶음결과14로 반환한다.
+
+구조체 적재문맥묶음결과15의
+    값은 AST적재식인자이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음15은 (값: AST적재식인자, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    값이 위치(노드)인 경우
+        상수 새위치는 바꾸기(노드, 필드, 줄, 자리, "")이고, AST적재노드이다.
+        만약 적재문맥노드바뀜(노드, 새위치)이면
+            적재문맥묶음결과15(값: AST적재식인자.위치(값: 새위치), 바뀜: 참)를 적재문맥묶음결과15로 반환한다.
+    이름(인자)인 경우
+        상수 새이름값은 바꾸기(인자.값_value, 필드, 줄, 자리, 인자.값_label)이고, AST적재노드이다.
+        만약 적재문맥노드바뀜(인자.값_value, 새이름값)이면
+            적재문맥묶음결과15(값: AST적재식인자.이름(값: AST적재호출인자(값_label: 인자.값_label, 값_value: 새이름값)), 바뀜: 참)를 적재문맥묶음결과15로 반환한다.
+    적재문맥묶음결과15(값: 값, 바뀜: 거짓)를 적재문맥묶음결과15로 반환한다.
+
+구조체 적재문맥묶음결과16의
+    값은 AST적재열거사례이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음16은 (값: AST적재열거사례, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    상수 부분165은 적재문맥자식묶음2(값.값_value, 필드, 줄, 자리, 라벨, 바꾸기)이고, 적재문맥묶음결과2이다.
+    만약 부분165.바뀜이면
+        바뀜은 참이다.
+    상수 부분166은 적재문맥자식묶음0(값.값_params, 필드, 줄, 자리, 라벨, 바꾸기)이고, 적재문맥묶음결과0이다.
+    만약 부분166.바뀜이면
+        바뀜은 참이다.
+    만약 바뀜이면
+        적재문맥묶음결과16(값: AST적재열거사례(값_name: 값.값_name, 값_value: 부분165.값, 값_params: 부분166.값), 바뀜: 참)를 적재문맥묶음결과16로 반환한다.
+    적재문맥묶음결과16(값: 값, 바뀜: 거짓)를 적재문맥묶음결과16로 반환한다.
+
+구조체 적재문맥묶음결과17의
+    값은 AST적재호출인자이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음17은 (값: AST적재호출인자, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    상수 새값은 바꾸기(값.값_value, 필드, 줄, 자리, 값.값_label)이고, AST적재노드이다.
+    만약 적재문맥노드바뀜(값.값_value, 새값)이면
+        적재문맥묶음결과17(값: AST적재호출인자(값_label: 값.값_label, 값_value: 새값), 바뀜: 참)를 적재문맥묶음결과17로 반환한다.
+    적재문맥묶음결과17(값: 값, 바뀜: 거짓)를 적재문맥묶음결과17로 반환한다.
+
+구조체 적재문맥묶음결과18의
+    값은 AST적재분기이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음18은 (값: AST적재분기, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    상수 새노드167은 바꾸기(값.값_condition, 필드, 줄, 자리, 라벨)이고, AST적재노드이다.
+    만약 적재문맥노드바뀜(값.값_condition, 새노드167)이면
+        바뀜은 참이다.
+    상수 부분168은 적재문맥자식묶음1(값.값_body, 필드, 줄, 자리, 라벨, 바꾸기)이고, 적재문맥묶음결과1이다.
+    만약 부분168.바뀜이면
+        바뀜은 참이다.
+    만약 바뀜이면
+        적재문맥묶음결과18(값: AST적재분기(값_condition: 새노드167, 값_body: 부분168.값), 바뀜: 참)를 적재문맥묶음결과18로 반환한다.
+    적재문맥묶음결과18(값: 값, 바뀜: 거짓)를 적재문맥묶음결과18로 반환한다.
+
+구조체 적재문맥묶음결과19의
+    값은 AST적재훅이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음19은 (값: AST적재훅, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    상수 부분169은 적재문맥자식묶음1(값.값_body, 필드, 줄, 자리, 라벨, 바꾸기)이고, 적재문맥묶음결과1이다.
+    만약 부분169.바뀜이면
+        바뀜은 참이다.
+    만약 바뀜이면
+        적재문맥묶음결과19(값: AST적재훅(값_name: 값.값_name, 값_body: 부분169.값), 바뀜: 참)를 적재문맥묶음결과19로 반환한다.
+    적재문맥묶음결과19(값: 값, 바뀜: 거짓)를 적재문맥묶음결과19로 반환한다.
+
+구조체 적재문맥묶음결과20의
+    값은 AST적재노드?의 배열이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음20은 (값: AST적재노드?의 배열, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    변수 결과들은 []이고, AST적재노드?의 배열이다.
+    변수 번호는 0이고, 자연수이다.
+    값에서 각 원소마다
+        상수 부분170은 적재문맥자식묶음2(원소, 필드, 줄, 번호, 라벨, 바꾸기)이고, 적재문맥묶음결과2이다.
+        만약 부분170.바뀜이면
+            바뀜은 참이다.
+        결과들에 부분170.값를 추가한다.
+        번호는 번호 + 1이다.
+    만약 바뀜이면
+        적재문맥묶음결과20(값: 결과들, 바뀜: 참)를 적재문맥묶음결과20로 반환한다.
+    적재문맥묶음결과20(값: 값, 바뀜: 거짓)를 적재문맥묶음결과20로 반환한다.
+
+구조체 적재문맥묶음결과21의
+    값은 AST적재클래스저장필드의 배열이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음21은 (값: AST적재클래스저장필드의 배열, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    변수 결과들은 []이고, AST적재클래스저장필드의 배열이다.
+    변수 번호는 0이고, 자연수이다.
+    값에서 각 원소마다
+        상수 부분171은 적재문맥자식묶음23(원소, 필드, 줄, 번호, 라벨, 바꾸기)이고, 적재문맥묶음결과23이다.
+        만약 부분171.바뀜이면
+            바뀜은 참이다.
+        결과들에 부분171.값를 추가한다.
+        번호는 번호 + 1이다.
+    만약 바뀜이면
+        적재문맥묶음결과21(값: 결과들, 바뀜: 참)를 적재문맥묶음결과21로 반환한다.
+    적재문맥묶음결과21(값: 값, 바뀜: 거짓)를 적재문맥묶음결과21로 반환한다.
+
+구조체 적재문맥묶음결과22의
+    값은 AST적재저장제자리증명이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음22은 (값: AST적재저장제자리증명, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    상수 부분172은 적재문맥자식묶음1(값.값_write_prefix, 필드, 줄, 자리, 라벨, 바꾸기)이고, 적재문맥묶음결과1이다.
+    만약 부분172.바뀜이면
+        바뀜은 참이다.
+    만약 바뀜이면
+        적재문맥묶음결과22(값: AST적재저장제자리증명(값_leaf: 값.값_leaf, 값_scalar_names: 값.값_scalar_names, 값_write_prefix: 부분172.값), 바뀜: 참)를 적재문맥묶음결과22로 반환한다.
+    적재문맥묶음결과22(값: 값, 바뀜: 거짓)를 적재문맥묶음결과22로 반환한다.
+
+구조체 적재문맥묶음결과23의
+    값은 AST적재클래스저장필드이고,
+    바뀜은 참거짓이다.
+
+함수 적재문맥자식묶음23은 (값: AST적재클래스저장필드, 필드: 문자열, 줄: 자연수, 자리: 자연수, 라벨: 문자열, 바꾸기: AST적재노드와 문자열과 자연수와 자연수와 문자열을 받아 AST적재노드를 반환)를 받아
+    변수 바뀜은 거짓이고, 참거짓이다.
+    상수 부분173은 적재문맥자식묶음12(값.값_proof, 필드, 줄, 자리, 라벨, 바꾸기)이고, 적재문맥묶음결과12이다.
+    만약 부분173.바뀜이면
+        바뀜은 참이다.
+    만약 바뀜이면
+        적재문맥묶음결과23(값: AST적재클래스저장필드(값_name: 값.값_name, 값_logical: 값.값_logical, 값_type: 값.값_type, 값_read: 값.값_read, 값_write: 값.값_write, 값_proof: 부분173.값, 값_registry_key: 값.값_registry_key, 값_phrase: 값.값_phrase), 바뀜: 참)를 적재문맥묶음결과23로 반환한다.
+    적재문맥묶음결과23(값: 값, 바뀜: 거짓)를 적재문맥묶음결과23로 반환한다.
+

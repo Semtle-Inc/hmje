@@ -68,6 +68,8 @@
 #include <string.h>
 #include <wchar.h>
 
+#include "host_stdout.inc"
+
 #define HMJE_WINDOWS_ENOSYS (-38LL)
 
 typedef long long i64;
@@ -630,24 +632,34 @@ static i64 hmje_windows_dispatch(i64 number, i64 a1, i64 a2, i64 a3, i64 a4, i64
     (void)a6;
     switch (number) {
     case SYS_EXIT:
+        hmje_host_stdout_flush();
         ExitProcess((UINT)a1);
     case SYS_WRITE: {
-        HANDLE out = a1 == 2 ? GetStdHandle(STD_ERROR_HANDLE) : GetStdHandle(STD_OUTPUT_HANDLE);
+        if (a3 < 0) return 0;
+        if (a1 != 2) return hmje_stdout_write((const unsigned char *)(uintptr_t)(u64)a2, (size_t)a3);
+        hmje_host_stdout_flush();
+        HANDLE out = GetStdHandle(STD_ERROR_HANDLE);
         DWORD written = 0;
         WriteFile(out, (LPCVOID)(uintptr_t)(u64)a2, (DWORD)a3, &written, NULL);
         return (i64)written;
     }
     case SYS_READ: {
+        if (a1 == 0) hmje_host_stdout_flush();
         HANDLE input = a1 == 0 ? GetStdHandle(STD_INPUT_HANDLE) : (HANDLE)(uintptr_t)a1;
         DWORD read_bytes = 0;
         BOOL ok = ReadFile(input, (LPVOID)(uintptr_t)(u64)a2, (DWORD)a3, &read_bytes, NULL);
         return ok ? (i64)read_bytes : HMJE_WINDOWS_ENOSYS;
     }
     case SYS_SLEEP_MS:
-        Sleep((DWORD)a1);
+        hmje_host_stdout_flush();
+        /* 음수를 DWORD로 자르면 INFINITE(0xFFFFFFFF)나 수십 일이 된다. */
+        if (a1 <= 0) return 0;
+        Sleep(a1 >= (i64)INFINITE ? INFINITE - 1 : (DWORD)a1);
         return 0;
     case SYS_SLEEP_US:
-        Sleep((DWORD)((a1 + 999) / 1000));
+        hmje_host_stdout_flush();
+        if (a1 <= 0) return 0;
+        Sleep(a1 / 1000 >= (i64)INFINITE - 1 ? INFINITE - 1 : (DWORD)((a1 + 999) / 1000));
         return 0;
     case SYS_ALLOC: {
         void *block = malloc((size_t)(u64)a1);

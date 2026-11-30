@@ -1,0 +1,2318 @@
+# 생성물: tools/loaded-ast/gen_file_names.py. 손으로 고치지 않는다.
+기반을 가져온다.
+컴파일러파서모형을 가져온다.
+컴파일러타입검사를 가져온다.
+
+프로젝트 내부 함수 파일이름값모형은 (노드: AST적재노드, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        파일이름그룹모형0(묶음, 파일, 별칭들, 바깥)을 AST적재노드로 반환한다.
+    그룹1(묶음)인 경우
+        파일이름그룹모형1(묶음, 파일, 별칭들, 바깥)을 AST적재노드로 반환한다.
+    그룹2(묶음)인 경우
+        파일이름그룹모형2(묶음, 파일, 별칭들, 바깥)을 AST적재노드로 반환한다.
+    그룹3(묶음)인 경우
+        파일이름그룹모형3(묶음, 파일, 별칭들, 바깥)을 AST적재노드로 반환한다.
+    그룹4(묶음)인 경우
+        파일이름그룹모형4(묶음, 파일, 별칭들, 바깥)을 AST적재노드로 반환한다.
+    그룹5(묶음)인 경우
+        파일이름그룹모형5(묶음, 파일, 별칭들, 바깥)을 AST적재노드로 반환한다.
+    그룹6(묶음)인 경우
+        파일이름그룹모형6(묶음, 파일, 별칭들, 바깥)을 AST적재노드로 반환한다.
+    그룹7(묶음)인 경우
+        파일이름그룹모형7(묶음, 파일, 별칭들, 바깥)을 AST적재노드로 반환한다.
+    그룹8(묶음)인 경우
+        파일이름그룹모형8(묶음, 파일, 별칭들, 바깥)을 AST적재노드로 반환한다.
+    그룹9(묶음)인 경우
+        파일이름그룹모형9(묶음, 파일, 별칭들, 바깥)을 AST적재노드로 반환한다.
+    그룹10(묶음)인 경우
+        파일이름그룹모형10(묶음, 파일, 별칭들, 바깥)을 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 파일이름그룹모형0은 (묶음: AST적재묶음0, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류0이다.
+    내용이 AddressOfExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AddressOfExpr이다.
+        AST적재만들기AddressOfExpr(파일이름자료모형AddressOfExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    ArrayBufferViewExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayBufferViewExpr이다.
+        AST적재만들기ArrayBufferViewExpr(파일이름자료모형ArrayBufferViewExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    ArrayLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayLiteral이다.
+        AST적재만들기ArrayLiteral(파일이름자료모형ArrayLiteral(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    Assign(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Assign이다.
+        AST적재만들기Assign(파일이름자료모형Assign(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    AsyncRootRun(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AsyncRootRun이다.
+        AST적재만들기AsyncRootRun(파일이름자료모형AsyncRootRun(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    AwaitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AwaitExpr이다.
+        AST적재만들기AwaitExpr(파일이름자료모형AwaitExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    BinaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BinaryExpr이다.
+        AST적재만들기BinaryExpr(파일이름자료모형BinaryExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    BlockInheritedDecl(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockInheritedDecl이다.
+        AST적재만들기BlockInheritedDecl(파일이름자료모형BlockInheritedDecl(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    BlockModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierDef이다.
+        AST적재만들기BlockModifierDef(파일이름자료모형BlockModifierDef(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    BlockModifierParam(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierParam이다.
+        AST적재만들기BlockModifierParam(파일이름자료모형BlockModifierParam(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    BoolExprCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolExprCondition이다.
+        AST적재만들기BoolExprCondition(파일이름자료모형BoolExprCondition(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    BoolLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolLiteral이다.
+        AST적재만들기BoolLiteral(파일이름자료모형BoolLiteral(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+
+함수 파일이름그룹모형1은 (묶음: AST적재묶음1, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류1이다.
+    내용이 BorrowDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BorrowDefine이다.
+        AST적재만들기BorrowDefine(파일이름자료모형BorrowDefine(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    Break(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Break이다.
+        AST적재만들기Break(파일이름자료모형Break(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    CallExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CallExpr이다.
+        AST적재만들기CallExpr(파일이름자료모형CallExpr(자료, 파일, 별칭들, 바깥, 참))을 AST적재노드로 반환한다.
+    CastExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CastExpr이다.
+        AST적재만들기CastExpr(파일이름자료모형CastExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    ChannelAsyncReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        AST적재만들기ChannelAsyncReceiveExpr(파일이름자료모형ChannelAsyncReceiveExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    ChannelAsyncSendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        AST적재만들기ChannelAsyncSendExpr(파일이름자료모형ChannelAsyncSendExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    ChannelClose(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelClose이다.
+        AST적재만들기ChannelClose(파일이름자료모형ChannelClose(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    ChannelCreate(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelCreate이다.
+        AST적재만들기ChannelCreate(파일이름자료모형ChannelCreate(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    ChannelReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelReceiveExpr이다.
+        AST적재만들기ChannelReceiveExpr(파일이름자료모형ChannelReceiveExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    ChannelSend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelSend이다.
+        AST적재만들기ChannelSend(파일이름자료모형ChannelSend(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    ChannelTrySendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelTrySendExpr이다.
+        AST적재만들기ChannelTrySendExpr(파일이름자료모형ChannelTrySendExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    ClassDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassDef이다.
+        AST적재만들기ClassDef(파일이름자료모형ClassDef(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+
+함수 파일이름그룹모형2은 (묶음: AST적재묶음2, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류2이다.
+    내용이 ClassField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassField이다.
+        AST적재만들기ClassField(파일이름자료모형ClassField(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    CompareCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CompareCondition이다.
+        AST적재만들기CompareCondition(파일이름자료모형CompareCondition(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    ConcurrentBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ConcurrentBlock이다.
+        AST적재만들기ConcurrentBlock(파일이름자료모형ConcurrentBlock(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    Continue(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Continue이다.
+        AST적재만들기Continue(파일이름자료모형Continue(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    DeadlineBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeadlineBlock이다.
+        AST적재만들기DeadlineBlock(파일이름자료모형DeadlineBlock(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    DeferredDefaultExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeferredDefaultExpr이다.
+        AST적재만들기DeferredDefaultExpr(파일이름자료모형DeferredDefaultExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    Define(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Define이다.
+        AST적재만들기Define(파일이름자료모형Define(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    DynamicArrayAppend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayAppend이다.
+        AST적재만들기DynamicArrayAppend(파일이름자료모형DynamicArrayAppend(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    DynamicArrayClear(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayClear이다.
+        AST적재만들기DynamicArrayClear(파일이름자료모형DynamicArrayClear(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    DynamicArrayInsert(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayInsert이다.
+        AST적재만들기DynamicArrayInsert(파일이름자료모형DynamicArrayInsert(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    DynamicArrayPopExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayPopExpr이다.
+        AST적재만들기DynamicArrayPopExpr(파일이름자료모형DynamicArrayPopExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    DynamicArrayRemove(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayRemove이다.
+        AST적재만들기DynamicArrayRemove(파일이름자료모형DynamicArrayRemove(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+
+함수 파일이름그룹모형3은 (묶음: AST적재묶음3, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류3이다.
+    내용이 DynamicArrayReserve(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayReserve이다.
+        AST적재만들기DynamicArrayReserve(파일이름자료모형DynamicArrayReserve(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    EnumDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumDef이다.
+        AST적재만들기EnumDef(파일이름자료모형EnumDef(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    Execute(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Execute이다.
+        AST적재만들기Execute(파일이름자료모형Execute(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    ExprStmt(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExprStmt이다.
+        AST적재만들기ExprStmt(파일이름자료모형ExprStmt(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    ExtensionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExtensionDef이다.
+        AST적재만들기ExtensionDef(파일이름자료모형ExtensionDef(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    ExternalGlobal(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExternalGlobal이다.
+        AST적재만들기ExternalGlobal(파일이름자료모형ExternalGlobal(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    FieldAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldAccessExpr이다.
+        AST적재만들기FieldAccessExpr(파일이름자료모형FieldAccessExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    FieldTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldTarget이다.
+        AST적재만들기FieldTarget(파일이름자료모형FieldTarget(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    FileDataExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FileDataExpr이다.
+        AST적재만들기FileDataExpr(파일이름자료모형FileDataExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    FilterDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FilterDefine이다.
+        AST적재만들기FilterDefine(파일이름자료모형FilterDefine(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    FixedArrayFillExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FixedArrayFillExpr이다.
+        AST적재만들기FixedArrayFillExpr(파일이름자료모형FixedArrayFillExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    FloatLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FloatLiteral이다.
+        AST적재만들기FloatLiteral(파일이름자료모형FloatLiteral(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+
+함수 파일이름그룹모형4은 (묶음: AST적재묶음4, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류4이다.
+    내용이 ForEach(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ForEach이다.
+        AST적재만들기ForEach(파일이름자료모형ForEach(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    Forget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Forget이다.
+        AST적재만들기Forget(파일이름자료모형Forget(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    FunctionAddressExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionAddressExpr이다.
+        AST적재만들기FunctionAddressExpr(파일이름자료모형FunctionAddressExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    FunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionDef이다.
+        AST적재만들기FunctionDef(파일이름자료모형FunctionDef(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    FunctionModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionModifierDef이다.
+        AST적재만들기FunctionModifierDef(파일이름자료모형FunctionModifierDef(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    FunctionValueDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionValueDefine이다.
+        AST적재만들기FunctionValueDefine(파일이름자료모형FunctionValueDefine(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    GlobalDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료GlobalDefine이다.
+        AST적재만들기GlobalDefine(파일이름자료모형GlobalDefine(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    IdentityCompareExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IdentityCompareExpr이다.
+        AST적재만들기IdentityCompareExpr(파일이름자료모형IdentityCompareExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    If(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료If이다.
+        AST적재만들기If(파일이름자료모형If(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    Import(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Import이다.
+        AST적재만들기Import(파일이름자료모형Import(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    IndexAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexAccessExpr이다.
+        AST적재만들기IndexAccessExpr(파일이름자료모형IndexAccessExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    IndexTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexTarget이다.
+        AST적재만들기IndexTarget(파일이름자료모형IndexTarget(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+
+함수 파일이름그룹모형5은 (묶음: AST적재묶음5, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류5이다.
+    내용이 IntLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IntLiteral이다.
+        AST적재만들기IntLiteral(파일이름자료모형IntLiteral(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    LogicalCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LogicalCondition이다.
+        AST적재만들기LogicalCondition(파일이름자료모형LogicalCondition(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    LoopModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LoopModifierDef이다.
+        AST적재만들기LoopModifierDef(파일이름자료모형LoopModifierDef(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    ManualRelease(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ManualRelease이다.
+        AST적재만들기ManualRelease(파일이름자료모형ManualRelease(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    MapDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MapDefine이다.
+        AST적재만들기MapDefine(파일이름자료모형MapDefine(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    MemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryReadExpr이다.
+        AST적재만들기MemoryReadExpr(파일이름자료모형MemoryReadExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    MemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryTarget이다.
+        AST적재만들기MemoryTarget(파일이름자료모형MemoryTarget(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    ModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModifierDef이다.
+        AST적재만들기ModifierDef(파일이름자료모형ModifierDef(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    ModuleImport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleImport이다.
+        AST적재만들기ModuleImport(파일이름자료모형ModuleImport(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    ModuleReexport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleReexport이다.
+        AST적재만들기ModuleReexport(파일이름자료모형ModuleReexport(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    MoveDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MoveDefine이다.
+        AST적재만들기MoveDefine(파일이름자료모형MoveDefine(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    NameExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameExpr이다.
+        AST적재만들기NameExpr(파일이름자료모형NameExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+
+함수 파일이름그룹모형6은 (묶음: AST적재묶음6, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류6이다.
+    내용이 NameTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameTarget이다.
+        AST적재만들기NameTarget(파일이름자료모형NameTarget(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    NotCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NotCondition이다.
+        AST적재만들기NotCondition(파일이름자료모형NotCondition(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    OffsetMemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        AST적재만들기OffsetMemoryReadExpr(파일이름자료모형OffsetMemoryReadExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    OffsetMemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryTarget이다.
+        AST적재만들기OffsetMemoryTarget(파일이름자료모형OffsetMemoryTarget(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    OptionalBindCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalBindCondition이다.
+        AST적재만들기OptionalBindCondition(파일이름자료모형OptionalBindCondition(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    OptionalHasValueCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalHasValueCondition이다.
+        AST적재만들기OptionalHasValueCondition(파일이름자료모형OptionalHasValueCondition(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    OptionalNoneExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalNoneExpr이다.
+        AST적재만들기OptionalNoneExpr(파일이름자료모형OptionalNoneExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    OptionalUnwrapExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalUnwrapExpr이다.
+        AST적재만들기OptionalUnwrapExpr(파일이름자료모형OptionalUnwrapExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    OverlayBindExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OverlayBindExpr이다.
+        AST적재만들기OverlayBindExpr(파일이름자료모형OverlayBindExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    Parameter(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Parameter이다.
+        AST적재만들기Parameter(파일이름자료모형Parameter(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    PinAddress(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PinAddress이다.
+        AST적재만들기PinAddress(파일이름자료모형PinAddress(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    PreemptDisableBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PreemptDisableBlock이다.
+        AST적재만들기PreemptDisableBlock(파일이름자료모형PreemptDisableBlock(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+
+함수 파일이름그룹모형7은 (묶음: AST적재묶음7, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류7이다.
+    내용이 ReferenceDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ReferenceDefine이다.
+        AST적재만들기ReferenceDefine(파일이름자료모형ReferenceDefine(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    Return(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Return이다.
+        AST적재만들기Return(파일이름자료모형Return(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    SortDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SortDefine이다.
+        AST적재만들기SortDefine(파일이름자료모형SortDefine(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    SourceLine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SourceLine이다.
+        AST적재만들기SourceLine(파일이름자료모형SourceLine(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    StorageModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StorageModifierDef이다.
+        AST적재만들기StorageModifierDef(파일이름자료모형StorageModifierDef(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    StoredBody(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredBody이다.
+        AST적재만들기StoredBody(파일이름자료모형StoredBody(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    StoredField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredField이다.
+        AST적재만들기StoredField(파일이름자료모형StoredField(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    StringLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StringLiteral이다.
+        AST적재만들기StringLiteral(파일이름자료모형StringLiteral(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    StructDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructDef이다.
+        AST적재만들기StructDef(파일이름자료모형StructDef(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    StructFieldMetadata(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructFieldMetadata이다.
+        AST적재만들기StructFieldMetadata(파일이름자료모형StructFieldMetadata(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    StructInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitExpr이다.
+        AST적재만들기StructInitExpr(파일이름자료모형StructInitExpr(자료, 파일, 별칭들, 바깥, 참))을 AST적재노드로 반환한다.
+    StructInitializerAssignment(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerAssignment이다.
+        AST적재만들기StructInitializerAssignment(파일이름자료모형StructInitializerAssignment(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+
+함수 파일이름그룹모형8은 (묶음: AST적재묶음8, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류8이다.
+    내용이 StructInitializerDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerDef이다.
+        AST적재만들기StructInitializerDef(파일이름자료모형StructInitializerDef(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    SurfaceDatabaseBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        AST적재만들기SurfaceDatabaseBlock(파일이름자료모형SurfaceDatabaseBlock(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    SurfaceDatabaseStatement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        AST적재만들기SurfaceDatabaseStatement(파일이름자료모형SurfaceDatabaseStatement(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    SurfaceDisplayFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        AST적재만들기SurfaceDisplayFunctionDef(파일이름자료모형SurfaceDisplayFunctionDef(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    SurfaceInheritDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceInheritDef이다.
+        AST적재만들기SurfaceInheritDef(파일이름자료모형SurfaceInheritDef(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    SurfacePreviewDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfacePreviewDef이다.
+        AST적재만들기SurfacePreviewDef(파일이름자료모형SurfacePreviewDef(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    SurfaceRouteBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteBlock이다.
+        AST적재만들기SurfaceRouteBlock(파일이름자료모형SurfaceRouteBlock(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    SurfaceRouteMount(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteMount이다.
+        AST적재만들기SurfaceRouteMount(파일이름자료모형SurfaceRouteMount(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    SurfaceScreenDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceScreenDef이다.
+        AST적재만들기SurfaceScreenDef(파일이름자료모형SurfaceScreenDef(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    SurfaceWindowFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        AST적재만들기SurfaceWindowFunctionDef(파일이름자료모형SurfaceWindowFunctionDef(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    Switch(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Switch이다.
+        AST적재만들기Switch(파일이름자료모형Switch(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    TakeDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TakeDefine이다.
+        AST적재만들기TakeDefine(파일이름자료모형TakeDefine(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+
+함수 파일이름그룹모형9은 (묶음: AST적재묶음9, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류9이다.
+    내용이 Throw(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Throw이다.
+        AST적재만들기Throw(파일이름자료모형Throw(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    TraitDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitDef이다.
+        AST적재만들기TraitDef(파일이름자료모형TraitDef(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    TraitRequirement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitRequirement이다.
+        AST적재만들기TraitRequirement(파일이름자료모형TraitRequirement(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    TransferOwnership(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TransferOwnership이다.
+        AST적재만들기TransferOwnership(파일이름자료모형TransferOwnership(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    TryBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryBlock이다.
+        AST적재만들기TryBlock(파일이름자료모형TryBlock(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    TryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryExpr이다.
+        AST적재만들기TryExpr(파일이름자료모형TryExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    TypeSizeExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TypeSizeExpr이다.
+        AST적재만들기TypeSizeExpr(파일이름자료모형TypeSizeExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    UnaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnaryExpr이다.
+        AST적재만들기UnaryExpr(파일이름자료모형UnaryExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    UnsafeBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnsafeBlock이다.
+        AST적재만들기UnsafeBlock(파일이름자료모형UnsafeBlock(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    UnstructuredTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnstructuredTaskStart이다.
+        AST적재만들기UnstructuredTaskStart(파일이름자료모형UnstructuredTaskStart(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    While(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료While이다.
+        AST적재만들기While(파일이름자료모형While(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+
+함수 파일이름그룹모형10은 (묶음: AST적재묶음10, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류10이다.
+    내용이 DBFailure(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DBFailure이다.
+        AST적재만들기DBFailure(파일이름자료모형DBFailure(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    EnumInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumInitExpr이다.
+        AST적재만들기EnumInitExpr(파일이름자료모형EnumInitExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    StoredClass(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClass이다.
+        AST적재만들기StoredClass(파일이름자료모형StoredClass(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    ClassMissingFieldExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassMissingFieldExpr이다.
+        AST적재만들기ClassMissingFieldExpr(파일이름자료모형ClassMissingFieldExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    ClosureValueExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClosureValueExpr이다.
+        AST적재만들기ClosureValueExpr(파일이름자료모형ClosureValueExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    UIAsyncTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UIAsyncTaskStart이다.
+        AST적재만들기UIAsyncTaskStart(파일이름자료모형UIAsyncTaskStart(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    StoredClassColumn(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClassColumn이다.
+        AST적재만들기StoredClassColumn(파일이름자료모형StoredClassColumn(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    EnumUnreachable(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumUnreachable이다.
+        AST적재만들기EnumUnreachable(파일이름자료모형EnumUnreachable(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+    EnumZeroExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumZeroExpr이다.
+        AST적재만들기EnumZeroExpr(파일이름자료모형EnumZeroExpr(자료, 파일, 별칭들, 바깥))을 AST적재노드로 반환한다.
+
+함수 파일이름자료모형AddressOfExpr은 (자료: AST적재자료AddressOfExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료AddressOfExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 모듈접근지역있나(지역들, 자료.값_name) == 거짓이면
+                새자료.값_name은 파일이름별칭(파일, 자료.값_name, 별칭들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료AddressOfExpr로 반환한다.
+
+함수 파일이름자료모형ArrayBufferViewExpr은 (자료: AST적재자료ArrayBufferViewExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료ArrayBufferViewExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            새자료.값_array은 파일이름값모형(자료.값_array, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료ArrayBufferViewExpr로 반환한다.
+
+함수 파일이름자료모형ArrayLiteral은 (자료: AST적재자료ArrayLiteral, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료ArrayLiteral이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.elements이면
+            새자료.값_elements은 파일이름도우미모형0(자료.값_elements, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료ArrayLiteral로 반환한다.
+
+함수 파일이름자료모형Assign은 (자료: AST적재자료Assign, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료Assign이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.target이면
+            새자료.값_target은 파일이름값모형(자료.값_target, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr은 파일이름값모형(자료.값_expr, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료Assign로 반환한다.
+
+함수 파일이름자료모형AsyncRootRun은 (자료: AST적재자료AsyncRootRun, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료AsyncRootRun이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.call이면
+            새자료.값_call은 파일이름값모형(자료.값_call, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료AsyncRootRun로 반환한다.
+
+함수 파일이름자료모형AwaitExpr은 (자료: AST적재자료AwaitExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료AwaitExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.call이면
+            새자료.값_call은 파일이름값모형(자료.값_call, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료AwaitExpr로 반환한다.
+
+함수 파일이름자료모형BinaryExpr은 (자료: AST적재자료BinaryExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료BinaryExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            새자료.값_left은 파일이름값모형(자료.값_left, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.right이면
+            새자료.값_right은 파일이름값모형(자료.값_right, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료BinaryExpr로 반환한다.
+
+함수 파일이름자료모형BlockInheritedDecl은 (자료: AST적재자료BlockInheritedDecl, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료BlockInheritedDecl이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            새자료.값_type_name은 파일이름타입(자료.값_type_name, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료BlockInheritedDecl로 반환한다.
+
+함수 파일이름자료모형BlockModifierDef은 (자료: AST적재자료BlockModifierDef, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료BlockModifierDef이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    만약 AST키있음(자료.키순서, AST초안필드.params)이면
+        자료.값_params에서 각 매개마다
+            지역들에 적재노드이름(매개)을 추가한다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            새자료.값_params은 파일이름도우미모형0(자료.값_params, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.body이면
+            새자료.값_body은 파일이름블록모형(자료.값_body, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료BlockModifierDef로 반환한다.
+
+함수 파일이름자료모형BlockModifierParam은 (자료: AST적재자료BlockModifierParam, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료BlockModifierParam이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            새자료.값_type_name은 파일이름타입(자료.값_type_name, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.default이면
+            새자료.값_default은 파일이름도우미모형1(자료.값_default, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료BlockModifierParam로 반환한다.
+
+함수 파일이름자료모형BoolExprCondition은 (자료: AST적재자료BoolExprCondition, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료BoolExprCondition이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr은 파일이름값모형(자료.값_expr, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료BoolExprCondition로 반환한다.
+
+함수 파일이름자료모형BoolLiteral은 (자료: AST적재자료BoolLiteral, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료BoolLiteral이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료BoolLiteral로 반환한다.
+
+함수 파일이름자료모형BorrowDefine은 (자료: AST적재자료BorrowDefine, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료BorrowDefine이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.address이면
+            새자료.값_address은 파일이름값모형(자료.값_address, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.type_name이면
+            새자료.값_type_name은 파일이름타입(자료.값_type_name, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료BorrowDefine로 반환한다.
+
+함수 파일이름자료모형Break은 (자료: AST적재자료Break, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료Break이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료Break로 반환한다.
+
+함수 파일이름자료모형CallExpr은 (자료: AST적재자료CallExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열, 이름바꿈: 참거짓)를 받아
+    변수 새자료는 자료이고, AST적재자료CallExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 이름바꿈 그리고 모듈접근지역있나(지역들, 자료.값_name) == 거짓이면
+                새자료.값_name은 파일이름호출별칭(파일, 자료.값_name, 별칭들)이다.
+        만약 키.필드 == AST초안필드.args이면
+            새자료.값_args은 파일이름도우미모형2(자료.값_args, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+        만약 키.필드 == AST초안필드.callee이면
+            새자료.값_callee은 파일이름도우미모형1(자료.값_callee, 파일, 별칭들, 지역들)이다.
+    새자료를 AST적재자료CallExpr로 반환한다.
+
+함수 파일이름자료모형CastExpr은 (자료: AST적재자료CastExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료CastExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            새자료.값_type_name은 파일이름타입(자료.값_type_name, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr은 파일이름값모형(자료.값_expr, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료CastExpr로 반환한다.
+
+함수 파일이름자료모형ChannelAsyncReceiveExpr은 (자료: AST적재자료ChannelAsyncReceiveExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.receiver이면
+            새자료.값_receiver은 파일이름값모형(자료.값_receiver, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료ChannelAsyncReceiveExpr로 반환한다.
+
+함수 파일이름자료모형ChannelAsyncSendExpr은 (자료: AST적재자료ChannelAsyncSendExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료ChannelAsyncSendExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            새자료.값_value은 파일이름값모형(자료.값_value, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.sender이면
+            새자료.값_sender은 파일이름값모형(자료.값_sender, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료ChannelAsyncSendExpr로 반환한다.
+
+함수 파일이름자료모형ChannelClose은 (자료: AST적재자료ChannelClose, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료ChannelClose이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.sender이면
+            새자료.값_sender은 파일이름값모형(자료.값_sender, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료ChannelClose로 반환한다.
+
+함수 파일이름자료모형ChannelCreate은 (자료: AST적재자료ChannelCreate, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료ChannelCreate이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.capacity이면
+            새자료.값_capacity은 파일이름값모형(자료.값_capacity, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.type_name이면
+            새자료.값_type_name은 파일이름타입(자료.값_type_name, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료ChannelCreate로 반환한다.
+
+함수 파일이름자료모형ChannelReceiveExpr은 (자료: AST적재자료ChannelReceiveExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료ChannelReceiveExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.receiver이면
+            새자료.값_receiver은 파일이름값모형(자료.값_receiver, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료ChannelReceiveExpr로 반환한다.
+
+함수 파일이름자료모형ChannelSend은 (자료: AST적재자료ChannelSend, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료ChannelSend이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            새자료.값_value은 파일이름값모형(자료.값_value, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.sender이면
+            새자료.값_sender은 파일이름값모형(자료.값_sender, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료ChannelSend로 반환한다.
+
+함수 파일이름자료모형ChannelTrySendExpr은 (자료: AST적재자료ChannelTrySendExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료ChannelTrySendExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            새자료.값_value은 파일이름값모형(자료.값_value, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.sender이면
+            새자료.값_sender은 파일이름값모형(자료.값_sender, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료ChannelTrySendExpr로 반환한다.
+
+함수 파일이름자료모형ClassDef은 (자료: AST적재자료ClassDef, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료ClassDef이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    만약 AST키있음(자료.키순서, AST초안필드.type_params)이면
+        자료.값_type_params에서 각 매개마다
+            지역들에 문자열붙인값("@타입_", 매개)를 추가한다.
+    만약 AST키있음(자료.키순서, AST초안필드.fields)이면
+        자료.값_fields에서 각 클래스필드마다
+            지역들에 적재노드이름(클래스필드)을 추가한다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 모듈접근가시성모형(AST적재만들기ClassDef(자료)) == "file" 또는 적재접근선택참거짓(자료.값_module_renamed)이면
+                새자료.값_name은 파일이름별칭(파일, 자료.값_name, 별칭들)이다.
+        만약 키.필드 == AST초안필드.type_constraints이면
+            새자료.값_type_constraints은 파일이름제약모형(자료.값_type_constraints, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.fields이면
+            새자료.값_fields은 파일이름도우미모형0(자료.값_fields, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.methods이면
+            새자료.값_methods은 파일이름도우미모형3(자료.값_methods, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.init_body이면
+            새자료.값_init_body은 파일이름선택블록모형(자료.값_init_body, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.deinit_body이면
+            새자료.값_deinit_body은 파일이름선택블록모형(자료.값_deinit_body, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.db_body이면
+            새자료.값_db_body은 파일이름도우미모형1(자료.값_db_body, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료ClassDef로 반환한다.
+
+함수 파일이름자료모형ClassField은 (자료: AST적재자료ClassField, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료ClassField이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            새자료.값_type_name은 파일이름타입(자료.값_type_name, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.default이면
+            새자료.값_default은 파일이름도우미모형1(자료.값_default, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.db_field이면
+            새자료.값_db_field은 파일이름도우미모형1(자료.값_db_field, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료ClassField로 반환한다.
+
+함수 파일이름자료모형CompareCondition은 (자료: AST적재자료CompareCondition, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료CompareCondition이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            새자료.값_left은 파일이름값모형(자료.값_left, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.right이면
+            새자료.값_right은 파일이름값모형(자료.값_right, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료CompareCondition로 반환한다.
+
+함수 파일이름자료모형ConcurrentBlock은 (자료: AST적재자료ConcurrentBlock, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료ConcurrentBlock이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            새자료.값_body은 파일이름블록모형(자료.값_body, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료ConcurrentBlock로 반환한다.
+
+함수 파일이름자료모형Continue은 (자료: AST적재자료Continue, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료Continue이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료Continue로 반환한다.
+
+함수 파일이름자료모형DeadlineBlock은 (자료: AST적재자료DeadlineBlock, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료DeadlineBlock이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.milliseconds이면
+            새자료.값_milliseconds은 파일이름값모형(자료.값_milliseconds, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.body이면
+            새자료.값_body은 파일이름블록모형(자료.값_body, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료DeadlineBlock로 반환한다.
+
+함수 파일이름자료모형DeferredDefaultExpr은 (자료: AST적재자료DeferredDefaultExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료DeferredDefaultExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료DeferredDefaultExpr로 반환한다.
+
+함수 파일이름자료모형Define은 (자료: AST적재자료Define, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료Define이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            새자료.값_type_name은 파일이름선택타입모형(자료.값_type_name, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr은 파일이름값모형(자료.값_expr, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료Define로 반환한다.
+
+함수 파일이름자료모형DynamicArrayAppend은 (자료: AST적재자료DynamicArrayAppend, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료DynamicArrayAppend이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 모듈접근지역있나(지역들, 자료.값_name) == 거짓이면
+                새자료.값_name은 파일이름별칭(파일, 자료.값_name, 별칭들)이다.
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr은 파일이름값모형(자료.값_expr, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료DynamicArrayAppend로 반환한다.
+
+함수 파일이름자료모형DynamicArrayClear은 (자료: AST적재자료DynamicArrayClear, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료DynamicArrayClear이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 모듈접근지역있나(지역들, 자료.값_name) == 거짓이면
+                새자료.값_name은 파일이름별칭(파일, 자료.값_name, 별칭들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료DynamicArrayClear로 반환한다.
+
+함수 파일이름자료모형DynamicArrayInsert은 (자료: AST적재자료DynamicArrayInsert, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료DynamicArrayInsert이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.target이면
+            새자료.값_target은 파일이름값모형(자료.값_target, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr은 파일이름값모형(자료.값_expr, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료DynamicArrayInsert로 반환한다.
+
+함수 파일이름자료모형DynamicArrayPopExpr은 (자료: AST적재자료DynamicArrayPopExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료DynamicArrayPopExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 모듈접근지역있나(지역들, 자료.값_name) == 거짓이면
+                새자료.값_name은 파일이름별칭(파일, 자료.값_name, 별칭들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료DynamicArrayPopExpr로 반환한다.
+
+함수 파일이름자료모형DynamicArrayRemove은 (자료: AST적재자료DynamicArrayRemove, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료DynamicArrayRemove이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.target이면
+            새자료.값_target은 파일이름값모형(자료.값_target, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료DynamicArrayRemove로 반환한다.
+
+함수 파일이름자료모형DynamicArrayReserve은 (자료: AST적재자료DynamicArrayReserve, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료DynamicArrayReserve이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 모듈접근지역있나(지역들, 자료.값_name) == 거짓이면
+                새자료.값_name은 파일이름별칭(파일, 자료.값_name, 별칭들)이다.
+        만약 키.필드 == AST초안필드.capacity이면
+            새자료.값_capacity은 파일이름값모형(자료.값_capacity, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료DynamicArrayReserve로 반환한다.
+
+함수 파일이름자료모형EnumDef은 (자료: AST적재자료EnumDef, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료EnumDef이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 참이면
+                새자료.값_name은 파일이름별칭(파일, 자료.값_name, 별칭들)이다.
+        만약 키.필드 == AST초안필드.base_type이면
+            새자료.값_base_type은 파일이름선택타입모형(자료.값_base_type, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.cases이면
+            새자료.값_cases은 파일이름도우미모형4(자료.값_cases, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료EnumDef로 반환한다.
+
+함수 파일이름자료모형Execute은 (자료: AST적재자료Execute, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료Execute이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 모듈접근지역있나(지역들, 자료.값_name) == 거짓이면
+                새자료.값_name은 파일이름호출별칭(파일, 자료.값_name, 별칭들)이다.
+        만약 키.필드 == AST초안필드.args이면
+            새자료.값_args은 파일이름도우미모형5(자료.값_args, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+        만약 키.필드 == AST초안필드.callee이면
+            새자료.값_callee은 파일이름도우미모형1(자료.값_callee, 파일, 별칭들, 지역들)이다.
+    새자료를 AST적재자료Execute로 반환한다.
+
+함수 파일이름자료모형ExprStmt은 (자료: AST적재자료ExprStmt, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료ExprStmt이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr은 파일이름값모형(자료.값_expr, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료ExprStmt로 반환한다.
+
+함수 파일이름자료모형ExtensionDef은 (자료: AST적재자료ExtensionDef, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료ExtensionDef이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.methods이면
+            새자료.값_methods은 파일이름도우미모형3(자료.값_methods, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료ExtensionDef로 반환한다.
+
+함수 파일이름자료모형ExternalGlobal은 (자료: AST적재자료ExternalGlobal, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료ExternalGlobal이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 모듈접근가시성모형(AST적재만들기ExternalGlobal(자료)) == "file" 또는 적재접근선택참거짓(자료.값_module_renamed)이면
+                새자료.값_name은 파일이름별칭(파일, 자료.값_name, 별칭들)이다.
+        만약 키.필드 == AST초안필드.type_name이면
+            새자료.값_type_name은 파일이름타입(자료.값_type_name, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료ExternalGlobal로 반환한다.
+
+함수 파일이름자료모형FieldAccessExpr은 (자료: AST적재자료FieldAccessExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료FieldAccessExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            새자료.값_base은 파일이름값모형(자료.값_base, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+        만약 키.필드 == AST초안필드.enum_name이면
+            새자료.값_enum_name은 파일이름선택타입모형(자료.값_enum_name, 파일, 별칭들, 지역들)이다.
+    새자료를 AST적재자료FieldAccessExpr로 반환한다.
+
+함수 파일이름자료모형FieldTarget은 (자료: AST적재자료FieldTarget, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료FieldTarget이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            새자료.값_base은 파일이름도우미모형1(자료.값_base, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료FieldTarget로 반환한다.
+
+함수 파일이름자료모형FileDataExpr은 (자료: AST적재자료FileDataExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료FileDataExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료FileDataExpr로 반환한다.
+
+함수 파일이름자료모형FilterDefine은 (자료: AST적재자료FilterDefine, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료FilterDefine이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    변수 몸통지역들은 지역들이고, 문자열의 배열이다.
+    몸통지역들에 자료.값_item_name을 추가한다.
+    몸통지역들에 적재접근선택문자열(자료.값_position_name)을 추가한다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            새자료.값_array은 파일이름값모형(자료.값_array, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.condition이면
+            새자료.값_condition은 파일이름값모형(자료.값_condition, 파일, 별칭들, 몸통지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료FilterDefine로 반환한다.
+
+함수 파일이름자료모형FixedArrayFillExpr은 (자료: AST적재자료FixedArrayFillExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료FixedArrayFillExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            새자료.값_value은 파일이름값모형(자료.값_value, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.type_name이면
+            새자료.값_type_name은 파일이름타입(자료.값_type_name, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료FixedArrayFillExpr로 반환한다.
+
+함수 파일이름자료모형FloatLiteral은 (자료: AST적재자료FloatLiteral, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료FloatLiteral이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료FloatLiteral로 반환한다.
+
+함수 파일이름자료모형ForEach은 (자료: AST적재자료ForEach, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료ForEach이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    변수 몸통지역들은 지역들이고, 문자열의 배열이다.
+    몸통지역들에 자료.값_item_name을 추가한다.
+    몸통지역들에 적재접근선택문자열(자료.값_position_name)을 추가한다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            새자료.값_array은 파일이름값모형(자료.값_array, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.body이면
+            새자료.값_body은 파일이름블록모형(자료.값_body, 파일, 별칭들, 몸통지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료ForEach로 반환한다.
+
+함수 파일이름자료모형Forget은 (자료: AST적재자료Forget, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료Forget이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 모듈접근지역있나(지역들, 자료.값_name) == 거짓이면
+                새자료.값_name은 파일이름별칭(파일, 자료.값_name, 별칭들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료Forget로 반환한다.
+
+함수 파일이름자료모형FunctionAddressExpr은 (자료: AST적재자료FunctionAddressExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료FunctionAddressExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 모듈접근지역있나(지역들, 자료.값_name) == 거짓이면
+                새자료.값_name은 파일이름호출별칭(파일, 자료.값_name, 별칭들)이다.
+        만약 키.필드 == AST초안필드.entry_param_types이면
+            새자료.값_entry_param_types은 파일이름타입배열모형(자료.값_entry_param_types, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료FunctionAddressExpr로 반환한다.
+
+함수 파일이름자료모형FunctionDef은 (자료: AST적재자료FunctionDef, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료FunctionDef이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    만약 AST키있음(자료.키순서, AST초안필드.type_params)이면
+        자료.값_type_params에서 각 매개마다
+            지역들에 문자열붙인값("@타입_", 매개)를 추가한다.
+    만약 AST키있음(자료.키순서, AST초안필드.params)이면
+        자료.값_params에서 각 매개마다
+            지역들에 적재노드이름(매개)을 추가한다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 모듈접근가시성모형(AST적재만들기FunctionDef(자료)) == "file" 또는 적재접근선택참거짓(자료.값_module_renamed)이면
+                새자료.값_name은 파일이름별칭(파일, 자료.값_name, 별칭들)이다.
+        만약 키.필드 == AST초안필드.params이면
+            새자료.값_params은 파일이름도우미모형0(자료.값_params, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.body이면
+            새자료.값_body은 파일이름블록모형(자료.값_body, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.return_type이면
+            새자료.값_return_type은 파일이름선택타입모형(자료.값_return_type, 파일, 별칭들, 지역들)이다.
+            만약 자료.값_return_type이 있으면
+                만약 자료.값_return_type! == "화면"이면
+                    상수 코드타입은 파일이름별칭(파일, "화면노드", 별칭들)이고, 문자열이다.
+                    만약 코드타입 != "화면노드"이면
+                        새자료.값_return_type은 코드타입이다.
+        만약 키.필드 == AST초안필드.type_constraints이면
+            새자료.값_type_constraints은 파일이름제약모형(자료.값_type_constraints, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.opaque_trait_name이면
+            새자료.값_opaque_trait_name은 파일이름선택타입모형(자료.값_opaque_trait_name, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.error_type이면
+            새자료.값_error_type은 파일이름선택타입모형(자료.값_error_type, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+        만약 키.필드 == AST초안필드.class_owner이면
+            새자료.값_class_owner은 파일이름선택타입모형(자료.값_class_owner, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.optimization_body이면
+            새자료.값_optimization_body은 파일이름도우미모형6(자료.값_optimization_body, 파일, 별칭들, 지역들)이다.
+    새자료를 AST적재자료FunctionDef로 반환한다.
+
+함수 파일이름자료모형FunctionModifierDef은 (자료: AST적재자료FunctionModifierDef, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료FunctionModifierDef이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    만약 AST키있음(자료.키순서, AST초안필드.type_params)이면
+        자료.값_type_params에서 각 매개마다
+            지역들에 문자열붙인값("@타입_", 매개)를 추가한다.
+    만약 AST키있음(자료.키순서, AST초안필드.params)이면
+        자료.값_params에서 각 매개마다
+            지역들에 적재노드이름(매개)을 추가한다.
+    변수 후크지역들은 지역들이고, 문자열의 배열이다.
+    자료.값_setup에서 각 문장마다
+        상수 정보종류는 적재노드종류(문장.값_node)이고, AST적재종류이다.
+        상수 정보이름은 적재노드이름(문장.값_node)이고, 문자열이다.
+        만약 파일이름지역선언모형(정보종류)이면
+            후크지역들에 정보이름을 추가한다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            새자료.값_params은 파일이름도우미모형0(자료.값_params, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.setup이면
+            새자료.값_setup은 파일이름블록모형(자료.값_setup, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.finish이면
+            새자료.값_finish은 파일이름블록모형(자료.값_finish, 파일, 별칭들, 후크지역들)이다.
+        만약 키.필드 == AST초안필드.type_constraints이면
+            새자료.값_type_constraints은 파일이름제약모형(자료.값_type_constraints, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.fail이면
+            새자료.값_fail은 파일이름선택블록모형(자료.값_fail, 파일, 별칭들, 후크지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료FunctionModifierDef로 반환한다.
+
+함수 파일이름자료모형FunctionValueDefine은 (자료: AST적재자료FunctionValueDefine, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료FunctionValueDefine이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    만약 AST키있음(자료.키순서, AST초안필드.params)이면
+        자료.값_params에서 각 매개마다
+            지역들에 적재노드이름(매개)을 추가한다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            새자료.값_params은 파일이름도우미모형0(자료.값_params, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.return_type이면
+            새자료.값_return_type은 파일이름선택타입모형(자료.값_return_type, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.body이면
+            새자료.값_body은 파일이름블록모형(자료.값_body, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료FunctionValueDefine로 반환한다.
+
+함수 파일이름자료모형GlobalDefine은 (자료: AST적재자료GlobalDefine, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료GlobalDefine이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 모듈접근가시성모형(AST적재만들기GlobalDefine(자료)) == "file" 또는 적재접근선택참거짓(자료.값_module_renamed)이면
+                새자료.값_name은 파일이름별칭(파일, 자료.값_name, 별칭들)이다.
+        만약 키.필드 == AST초안필드.type_name이면
+            새자료.값_type_name은 파일이름타입(자료.값_type_name, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr은 파일이름도우미모형1(자료.값_expr, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료GlobalDefine로 반환한다.
+
+함수 파일이름자료모형IdentityCompareExpr은 (자료: AST적재자료IdentityCompareExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료IdentityCompareExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            새자료.값_left은 파일이름값모형(자료.값_left, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.right이면
+            새자료.값_right은 파일이름값모형(자료.값_right, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료IdentityCompareExpr로 반환한다.
+
+함수 파일이름자료모형If은 (자료: AST적재자료If, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료If이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.branches이면
+            새자료.값_branches은 파일이름가지모형(자료.값_branches, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.else_body이면
+            새자료.값_else_body은 파일이름선택블록모형(자료.값_else_body, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료If로 반환한다.
+
+함수 파일이름자료모형Import은 (자료: AST적재자료Import, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료Import이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료Import로 반환한다.
+
+함수 파일이름자료모형IndexAccessExpr은 (자료: AST적재자료IndexAccessExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료IndexAccessExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            새자료.값_base은 파일이름값모형(자료.값_base, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.index이면
+            새자료.값_index은 파일이름값모형(자료.값_index, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료IndexAccessExpr로 반환한다.
+
+함수 파일이름자료모형IndexTarget은 (자료: AST적재자료IndexTarget, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료IndexTarget이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            새자료.값_base은 파일이름도우미모형1(자료.값_base, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.index이면
+            새자료.값_index은 파일이름값모형(자료.값_index, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료IndexTarget로 반환한다.
+
+함수 파일이름자료모형IntLiteral은 (자료: AST적재자료IntLiteral, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료IntLiteral이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료IntLiteral로 반환한다.
+
+함수 파일이름자료모형LogicalCondition은 (자료: AST적재자료LogicalCondition, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료LogicalCondition이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    변수 오른지역들은 지역들이고, 문자열의 배열이다.
+    만약 자료.값_op == "그리고"이면
+        오른지역들은 파일이름조건지역모형(자료.값_left, 지역들)이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            새자료.값_left은 파일이름값모형(자료.값_left, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.right이면
+            새자료.값_right은 파일이름값모형(자료.값_right, 파일, 별칭들, 오른지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료LogicalCondition로 반환한다.
+
+함수 파일이름자료모형LoopModifierDef은 (자료: AST적재자료LoopModifierDef, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료LoopModifierDef이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    만약 AST키있음(자료.키순서, AST초안필드.params)이면
+        자료.값_params에서 각 매개마다
+            지역들에 적재노드이름(매개)을 추가한다.
+    변수 후크지역들은 지역들이고, 문자열의 배열이다.
+    자료.값_setup에서 각 문장마다
+        상수 정보종류는 적재노드종류(문장.값_node)이고, AST적재종류이다.
+        상수 정보이름은 적재노드이름(문장.값_node)이고, 문자열이다.
+        만약 파일이름지역선언모형(정보종류)이면
+            후크지역들에 정보이름을 추가한다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            새자료.값_params은 파일이름도우미모형0(자료.값_params, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.setup이면
+            새자료.값_setup은 파일이름블록모형(자료.값_setup, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.step이면
+            새자료.값_step은 파일이름블록모형(자료.값_step, 파일, 별칭들, 후크지역들)이다.
+        만약 키.필드 == AST초안필드.finish이면
+            새자료.값_finish은 파일이름블록모형(자료.값_finish, 파일, 별칭들, 후크지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료LoopModifierDef로 반환한다.
+
+함수 파일이름자료모형ManualRelease은 (자료: AST적재자료ManualRelease, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료ManualRelease이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 모듈접근지역있나(지역들, 자료.값_name) == 거짓이면
+                새자료.값_name은 파일이름별칭(파일, 자료.값_name, 별칭들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료ManualRelease로 반환한다.
+
+함수 파일이름자료모형MapDefine은 (자료: AST적재자료MapDefine, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료MapDefine이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    변수 몸통지역들은 지역들이고, 문자열의 배열이다.
+    몸통지역들에 자료.값_item_name을 추가한다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            새자료.값_array은 파일이름값모형(자료.값_array, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr은 파일이름값모형(자료.값_expr, 파일, 별칭들, 몸통지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료MapDefine로 반환한다.
+
+함수 파일이름자료모형MemoryReadExpr은 (자료: AST적재자료MemoryReadExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료MemoryReadExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            새자료.값_base은 파일이름값모형(자료.값_base, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.index이면
+            새자료.값_index은 파일이름값모형(자료.값_index, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.value_type이면
+            새자료.값_value_type은 파일이름타입(자료.값_value_type, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료MemoryReadExpr로 반환한다.
+
+함수 파일이름자료모형MemoryTarget은 (자료: AST적재자료MemoryTarget, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료MemoryTarget이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            새자료.값_base은 파일이름값모형(자료.값_base, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.index이면
+            새자료.값_index은 파일이름값모형(자료.값_index, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.value_type이면
+            새자료.값_value_type은 파일이름타입(자료.값_value_type, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료MemoryTarget로 반환한다.
+
+함수 파일이름자료모형ModifierDef은 (자료: AST적재자료ModifierDef, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료ModifierDef이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.field_type이면
+            새자료.값_field_type은 파일이름타입(자료.값_field_type, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.hooks이면
+            새자료.값_hooks은 파일이름도우미모형7(자료.값_hooks, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료ModifierDef로 반환한다.
+
+함수 파일이름자료모형ModuleImport은 (자료: AST적재자료ModuleImport, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료ModuleImport이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료ModuleImport로 반환한다.
+
+함수 파일이름자료모형ModuleReexport은 (자료: AST적재자료ModuleReexport, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료ModuleReexport이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료ModuleReexport로 반환한다.
+
+함수 파일이름자료모형MoveDefine은 (자료: AST적재자료MoveDefine, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료MoveDefine이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료MoveDefine로 반환한다.
+
+함수 파일이름자료모형NameExpr은 (자료: AST적재자료NameExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료NameExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 모듈접근지역있나(지역들, 자료.값_name) == 거짓이면
+                새자료.값_name은 파일이름값별칭(파일, 자료.값_name, 별칭들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료NameExpr로 반환한다.
+
+함수 파일이름자료모형NameTarget은 (자료: AST적재자료NameTarget, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료NameTarget이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 모듈접근지역있나(지역들, 자료.값_name) == 거짓이면
+                새자료.값_name은 파일이름값별칭(파일, 자료.값_name, 별칭들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료NameTarget로 반환한다.
+
+함수 파일이름자료모형NotCondition은 (자료: AST적재자료NotCondition, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료NotCondition이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.condition이면
+            새자료.값_condition은 파일이름값모형(자료.값_condition, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료NotCondition로 반환한다.
+
+함수 파일이름자료모형OffsetMemoryReadExpr은 (자료: AST적재자료OffsetMemoryReadExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료OffsetMemoryReadExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.address이면
+            새자료.값_address은 파일이름값모형(자료.값_address, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.value_type이면
+            새자료.값_value_type은 파일이름타입(자료.값_value_type, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료OffsetMemoryReadExpr로 반환한다.
+
+함수 파일이름자료모형OffsetMemoryTarget은 (자료: AST적재자료OffsetMemoryTarget, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료OffsetMemoryTarget이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.address이면
+            새자료.값_address은 파일이름값모형(자료.값_address, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.value_type이면
+            새자료.값_value_type은 파일이름타입(자료.값_value_type, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료OffsetMemoryTarget로 반환한다.
+
+함수 파일이름자료모형OptionalBindCondition은 (자료: AST적재자료OptionalBindCondition, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료OptionalBindCondition이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr은 파일이름값모형(자료.값_expr, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료OptionalBindCondition로 반환한다.
+
+함수 파일이름자료모형OptionalHasValueCondition은 (자료: AST적재자료OptionalHasValueCondition, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료OptionalHasValueCondition이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr은 파일이름값모형(자료.값_expr, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료OptionalHasValueCondition로 반환한다.
+
+함수 파일이름자료모형OptionalNoneExpr은 (자료: AST적재자료OptionalNoneExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료OptionalNoneExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료OptionalNoneExpr로 반환한다.
+
+함수 파일이름자료모형OptionalUnwrapExpr은 (자료: AST적재자료OptionalUnwrapExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료OptionalUnwrapExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr은 파일이름값모형(자료.값_expr, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료OptionalUnwrapExpr로 반환한다.
+
+함수 파일이름자료모형OverlayBindExpr은 (자료: AST적재자료OverlayBindExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료OverlayBindExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.buffer이면
+            새자료.값_buffer은 파일이름값모형(자료.값_buffer, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.struct_name이면
+            새자료.값_struct_name은 파일이름타입(자료.값_struct_name, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료OverlayBindExpr로 반환한다.
+
+함수 파일이름자료모형Parameter은 (자료: AST적재자료Parameter, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료Parameter이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            새자료.값_type_name은 파일이름타입(자료.값_type_name, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료Parameter로 반환한다.
+
+함수 파일이름자료모형PinAddress은 (자료: AST적재자료PinAddress, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료PinAddress이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 모듈접근지역있나(지역들, 자료.값_name) == 거짓이면
+                새자료.값_name은 파일이름별칭(파일, 자료.값_name, 별칭들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료PinAddress로 반환한다.
+
+함수 파일이름자료모형PreemptDisableBlock은 (자료: AST적재자료PreemptDisableBlock, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료PreemptDisableBlock이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            새자료.값_body은 파일이름블록모형(자료.값_body, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료PreemptDisableBlock로 반환한다.
+
+함수 파일이름자료모형ReferenceDefine은 (자료: AST적재자료ReferenceDefine, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료ReferenceDefine이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr은 파일이름값모형(자료.값_expr, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료ReferenceDefine로 반환한다.
+
+함수 파일이름자료모형Return은 (자료: AST적재자료Return, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료Return이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr은 파일이름도우미모형1(자료.값_expr, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.type_name이면
+            새자료.값_type_name은 파일이름선택타입모형(자료.값_type_name, 파일, 별칭들, 지역들)이다.
+            만약 자료.값_type_name이 있으면
+                만약 자료.값_type_name! == "화면"이면
+                    상수 코드타입은 파일이름별칭(파일, "화면노드", 별칭들)이고, 문자열이다.
+                    만약 코드타입 != "화면노드"이면
+                        새자료.값_type_name은 코드타입이다.
+        만약 키.필드 == AST초안필드.opaque_trait_name이면
+            새자료.값_opaque_trait_name은 파일이름선택타입모형(자료.값_opaque_trait_name, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료Return로 반환한다.
+
+함수 파일이름자료모형SortDefine은 (자료: AST적재자료SortDefine, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료SortDefine이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    변수 몸통지역들은 지역들이고, 문자열의 배열이다.
+    몸통지역들에 적재접근선택문자열(자료.값_item_name)을 추가한다.
+    몸통지역들에 적재접근선택문자열(자료.값_left_name)을 추가한다.
+    몸통지역들에 적재접근선택문자열(자료.값_right_name)을 추가한다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            새자료.값_array은 파일이름값모형(자료.값_array, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.condition이면
+            새자료.값_condition은 파일이름도우미모형1(자료.값_condition, 파일, 별칭들, 몸통지역들)이다.
+        만약 키.필드 == AST초안필드.key_expr이면
+            새자료.값_key_expr은 파일이름도우미모형1(자료.값_key_expr, 파일, 별칭들, 몸통지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료SortDefine로 반환한다.
+
+함수 파일이름자료모형SourceLine은 (자료: AST적재자료SourceLine, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료SourceLine이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.text이면
+            새자료.값_text은 모듈화면참조원문(자료.값_text, 파일, 별칭들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료SourceLine로 반환한다.
+
+함수 파일이름자료모형StorageModifierDef은 (자료: AST적재자료StorageModifierDef, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료StorageModifierDef이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    만약 AST키있음(자료.키순서, AST초안필드.type_params)이면
+        자료.값_type_params에서 각 매개마다
+            지역들에 문자열붙인값("@타입_", 매개)를 추가한다.
+    만약 AST키있음(자료.키순서, AST초안필드.params)이면
+        자료.값_params에서 각 매개마다
+            지역들에 적재노드이름(매개)을 추가한다.
+    변수 후크지역들은 지역들이고, 문자열의 배열이다.
+    자료.값_setup에서 각 문장마다
+        상수 정보종류는 적재노드종류(문장.값_node)이고, AST적재종류이다.
+        상수 정보이름은 적재노드이름(문장.값_node)이고, 문자열이다.
+        만약 파일이름지역선언모형(정보종류)이면
+            후크지역들에 정보이름을 추가한다.
+    변수 쓰기지역들은 후크지역들이고, 문자열의 배열이다.
+    자료.값_write_params에서 각 매개마다
+        쓰기지역들에 적재노드이름(매개)을 추가한다.
+    변수 전이지역들은 후크지역들이고, 문자열의 배열이다.
+    만약 자료.값_animate_params이 있으면
+        자료.값_animate_params!에서 각 매개마다
+            전이지역들에 적재노드이름(매개)을 추가한다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            새자료.값_params은 파일이름도우미모형0(자료.값_params, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.setup이면
+            새자료.값_setup은 파일이름블록모형(자료.값_setup, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.read이면
+            새자료.값_read은 파일이름블록모형(자료.값_read, 파일, 별칭들, 후크지역들)이다.
+        만약 키.필드 == AST초안필드.write이면
+            새자료.값_write은 파일이름블록모형(자료.값_write, 파일, 별칭들, 쓰기지역들)이다.
+        만약 키.필드 == AST초안필드.write_params이면
+            새자료.값_write_params은 파일이름도우미모형0(자료.값_write_params, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.finish이면
+            새자료.값_finish은 파일이름블록모형(자료.값_finish, 파일, 별칭들, 후크지역들)이다.
+        만약 키.필드 == AST초안필드.type_constraints이면
+            새자료.값_type_constraints은 파일이름제약모형(자료.값_type_constraints, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.animate이면
+            새자료.값_animate은 파일이름선택블록모형(자료.값_animate, 파일, 별칭들, 전이지역들)이다.
+        만약 키.필드 == AST초안필드.animate_params이면
+            새자료.값_animate_params은 파일이름도우미모형8(자료.값_animate_params, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료StorageModifierDef로 반환한다.
+
+함수 파일이름자료모형StoredBody은 (자료: AST적재자료StoredBody, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료StoredBody이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.table이면
+            새자료.값_table은 파일이름도우미모형1(자료.값_table, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료StoredBody로 반환한다.
+
+함수 파일이름자료모형StoredField은 (자료: AST적재자료StoredField, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료StoredField이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.db_default이면
+            새자료.값_db_default은 파일이름도우미모형1(자료.값_db_default, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료StoredField로 반환한다.
+
+함수 파일이름자료모형StringLiteral은 (자료: AST적재자료StringLiteral, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료StringLiteral이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료StringLiteral로 반환한다.
+
+함수 파일이름자료모형StructDef은 (자료: AST적재자료StructDef, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료StructDef이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    만약 AST키있음(자료.키순서, AST초안필드.type_params)이면
+        자료.값_type_params에서 각 매개마다
+            지역들에 문자열붙인값("@타입_", 매개)를 추가한다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 모듈접근가시성모형(AST적재만들기StructDef(자료)) == "file" 또는 적재접근선택참거짓(자료.값_module_renamed)이면
+                새자료.값_name은 파일이름별칭(파일, 자료.값_name, 별칭들)이다.
+        만약 키.필드 == AST초안필드.fields이면
+            새자료.값_fields은 파일이름필드타입모형(자료.값_fields, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.type_constraints이면
+            새자료.값_type_constraints은 파일이름제약모형(자료.값_type_constraints, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.field_metadata이면
+            새자료.값_field_metadata은 파일이름도우미모형0(자료.값_field_metadata, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.initializers이면
+            새자료.값_initializers은 파일이름도우미모형0(자료.값_initializers, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.member_functions이면
+            새자료.값_member_functions은 파일이름도우미모형3(자료.값_member_functions, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+        만약 키.필드 == AST초안필드.class_owner이면
+            새자료.값_class_owner은 파일이름선택타입모형(자료.값_class_owner, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.class_field_defaults이면
+            새자료.값_class_field_defaults은 파일이름도우미모형9(자료.값_class_field_defaults, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.payload_enum이면
+            새자료.값_payload_enum은 파일이름도우미모형1(자료.값_payload_enum, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.db_stored_class이면
+            새자료.값_db_stored_class은 파일이름도우미모형1(자료.값_db_stored_class, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.class_storage_fields이면
+            새자료.값_class_storage_fields은 파일이름도우미모형10(자료.값_class_storage_fields, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.generic_base이면
+            새자료.값_generic_base은 파일이름선택타입모형(자료.값_generic_base, 파일, 별칭들, 지역들)이다.
+    새자료를 AST적재자료StructDef로 반환한다.
+
+함수 파일이름자료모형StructFieldMetadata은 (자료: AST적재자료StructFieldMetadata, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료StructFieldMetadata이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            새자료.값_type_name은 파일이름타입(자료.값_type_name, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+        만약 키.필드 == AST초안필드.storage_type이면
+            새자료.값_storage_type은 파일이름선택타입모형(자료.값_storage_type, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.storage_modify이면
+            새자료.값_storage_modify은 파일이름도우미모형11(자료.값_storage_modify, 파일, 별칭들, 지역들)이다.
+    새자료를 AST적재자료StructFieldMetadata로 반환한다.
+
+함수 파일이름자료모형StructInitExpr은 (자료: AST적재자료StructInitExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열, 이름바꿈: 참거짓)를 받아
+    변수 새자료는 자료이고, AST적재자료StructInitExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 이름바꿈이면
+                새자료.값_name은 파일이름별칭(파일, 자료.값_name, 별칭들)이다.
+        만약 키.필드 == AST초안필드.fields이면
+            새자료.값_fields은 파일이름도우미모형12(자료.값_fields, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.base이면
+            새자료.값_base은 파일이름도우미모형1(자료.값_base, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료StructInitExpr로 반환한다.
+
+함수 파일이름자료모형StructInitializerAssignment은 (자료: AST적재자료StructInitializerAssignment, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료StructInitializerAssignment이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr은 파일이름값모형(자료.값_expr, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료StructInitializerAssignment로 반환한다.
+
+함수 파일이름자료모형StructInitializerDef은 (자료: AST적재자료StructInitializerDef, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료StructInitializerDef이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    만약 AST키있음(자료.키순서, AST초안필드.params)이면
+        자료.값_params에서 각 매개마다
+            지역들에 적재노드이름(매개)을 추가한다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            새자료.값_params은 파일이름도우미모형0(자료.값_params, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.assignments이면
+            새자료.값_assignments은 파일이름도우미모형0(자료.값_assignments, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료StructInitializerDef로 반환한다.
+
+함수 파일이름자료모형SurfaceDatabaseBlock은 (자료: AST적재자료SurfaceDatabaseBlock, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료SurfaceDatabaseBlock이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            새자료.값_lines은 파일이름도우미모형0(자료.값_lines, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료SurfaceDatabaseBlock로 반환한다.
+
+함수 파일이름자료모형SurfaceDatabaseStatement은 (자료: AST적재자료SurfaceDatabaseStatement, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료SurfaceDatabaseStatement이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료SurfaceDatabaseStatement로 반환한다.
+
+함수 파일이름자료모형SurfaceDisplayFunctionDef은 (자료: AST적재자료SurfaceDisplayFunctionDef, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            새자료.값_lines은 파일이름도우미모형0(자료.값_lines, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료SurfaceDisplayFunctionDef로 반환한다.
+
+함수 파일이름자료모형SurfaceInheritDef은 (자료: AST적재자료SurfaceInheritDef, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료SurfaceInheritDef이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            새자료.값_type_name은 파일이름타입(자료.값_type_name, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료SurfaceInheritDef로 반환한다.
+
+함수 파일이름자료모형SurfacePreviewDef은 (자료: AST적재자료SurfacePreviewDef, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료SurfacePreviewDef이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            새자료.값_lines은 파일이름도우미모형0(자료.값_lines, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료SurfacePreviewDef로 반환한다.
+
+함수 파일이름자료모형SurfaceRouteBlock은 (자료: AST적재자료SurfaceRouteBlock, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료SurfaceRouteBlock이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            새자료.값_lines은 파일이름도우미모형0(자료.값_lines, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료SurfaceRouteBlock로 반환한다.
+
+함수 파일이름자료모형SurfaceRouteMount은 (자료: AST적재자료SurfaceRouteMount, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료SurfaceRouteMount이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료SurfaceRouteMount로 반환한다.
+
+함수 파일이름자료모형SurfaceScreenDef은 (자료: AST적재자료SurfaceScreenDef, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료SurfaceScreenDef이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 모듈접근가시성모형(AST적재만들기SurfaceScreenDef(자료)) == "file" 또는 적재접근선택참거짓(자료.값_module_renamed)이면
+                새자료.값_name은 파일이름별칭(파일, 자료.값_name, 별칭들)이다.
+        만약 키.필드 == AST초안필드.lines이면
+            새자료.값_lines은 파일이름도우미모형0(자료.값_lines, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료SurfaceScreenDef로 반환한다.
+
+함수 파일이름자료모형SurfaceWindowFunctionDef은 (자료: AST적재자료SurfaceWindowFunctionDef, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            새자료.값_params은 파일이름도우미모형0(자료.값_params, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.lines이면
+            새자료.값_lines은 파일이름도우미모형0(자료.값_lines, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료SurfaceWindowFunctionDef로 반환한다.
+
+함수 파일이름자료모형Switch은 (자료: AST적재자료Switch, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료Switch이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.branches이면
+            새자료.값_branches은 파일이름가지모형(자료.값_branches, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.else_body이면
+            새자료.값_else_body은 파일이름선택블록모형(자료.값_else_body, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료Switch로 반환한다.
+
+함수 파일이름자료모형TakeDefine은 (자료: AST적재자료TakeDefine, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료TakeDefine이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.address이면
+            새자료.값_address은 파일이름값모형(자료.값_address, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.type_name이면
+            새자료.값_type_name은 파일이름타입(자료.값_type_name, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료TakeDefine로 반환한다.
+
+함수 파일이름자료모형Throw은 (자료: AST적재자료Throw, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료Throw이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr은 파일이름값모형(자료.값_expr, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료Throw로 반환한다.
+
+함수 파일이름자료모형TraitDef은 (자료: AST적재자료TraitDef, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료TraitDef이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 모듈접근가시성모형(AST적재만들기TraitDef(자료)) == "file" 또는 적재접근선택참거짓(자료.값_module_renamed)이면
+                새자료.값_name은 파일이름별칭(파일, 자료.값_name, 별칭들)이다.
+        만약 키.필드 == AST초안필드.self_type이면
+            새자료.값_self_type은 파일이름타입(자료.값_self_type, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.supertraits이면
+            새자료.값_supertraits은 파일이름타입배열모형(자료.값_supertraits, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.associated_type_bounds이면
+            새자료.값_associated_type_bounds은 파일이름제약모형(자료.값_associated_type_bounds, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.requirements이면
+            새자료.값_requirements은 파일이름도우미모형0(자료.값_requirements, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료TraitDef로 반환한다.
+
+함수 파일이름자료모형TraitRequirement은 (자료: AST적재자료TraitRequirement, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료TraitRequirement이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            새자료.값_params은 파일이름도우미모형0(자료.값_params, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.return_type이면
+            새자료.값_return_type은 파일이름타입(자료.값_return_type, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료TraitRequirement로 반환한다.
+
+함수 파일이름자료모형TransferOwnership은 (자료: AST적재자료TransferOwnership, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료TransferOwnership이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료TransferOwnership로 반환한다.
+
+함수 파일이름자료모형TryBlock은 (자료: AST적재자료TryBlock, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료TryBlock이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            새자료.값_body은 파일이름블록모형(자료.값_body, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.failure_body이면
+            새자료.값_failure_body은 파일이름선택블록모형(자료.값_failure_body, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.finally_body이면
+            새자료.값_finally_body은 파일이름선택블록모형(자료.값_finally_body, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료TryBlock로 반환한다.
+
+함수 파일이름자료모형TryExpr은 (자료: AST적재자료TryExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료TryExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr은 파일이름값모형(자료.값_expr, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료TryExpr로 반환한다.
+
+함수 파일이름자료모형TypeSizeExpr은 (자료: AST적재자료TypeSizeExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료TypeSizeExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            새자료.값_type_name은 파일이름타입(자료.값_type_name, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료TypeSizeExpr로 반환한다.
+
+함수 파일이름자료모형UnaryExpr은 (자료: AST적재자료UnaryExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료UnaryExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.operand이면
+            새자료.값_operand은 파일이름값모형(자료.값_operand, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료UnaryExpr로 반환한다.
+
+함수 파일이름자료모형UnsafeBlock은 (자료: AST적재자료UnsafeBlock, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료UnsafeBlock이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            새자료.값_body은 파일이름블록모형(자료.값_body, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료UnsafeBlock로 반환한다.
+
+함수 파일이름자료모형UnstructuredTaskStart은 (자료: AST적재자료UnstructuredTaskStart, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료UnstructuredTaskStart이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.call이면
+            새자료.값_call은 파일이름값모형(자료.값_call, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료UnstructuredTaskStart로 반환한다.
+
+함수 파일이름자료모형While은 (자료: AST적재자료While, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료While이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    상수 몸통지역들은 파일이름조건지역모형(자료.값_condition, 지역들)이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.condition이면
+            새자료.값_condition은 파일이름값모형(자료.값_condition, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.body이면
+            새자료.값_body은 파일이름블록모형(자료.값_body, 파일, 별칭들, 몸통지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료While로 반환한다.
+
+함수 파일이름자료모형DBFailure은 (자료: AST적재자료DBFailure, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료DBFailure이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.code이면
+            새자료.값_code은 파일이름값모형(자료.값_code, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료DBFailure로 반환한다.
+
+함수 파일이름자료모형EnumInitExpr은 (자료: AST적재자료EnumInitExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료EnumInitExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.enum_name이면
+            새자료.값_enum_name은 파일이름타입(자료.값_enum_name, 파일, 별칭들, 지역들)이다.
+    상수 초기화는 자료.값_초기화이고, AST적재열거초기화내용이다.
+    초기화가 구조체(원자료)인 경우
+        새자료.값_초기화는 AST적재열거초기화내용.구조체(자료: 파일이름자료모형StructInitExpr(원자료, 파일, 별칭들, 지역들, 거짓))이다.
+    호출(원자료)인 경우
+        새자료.값_초기화는 AST적재열거초기화내용.호출(자료: 파일이름자료모형CallExpr(원자료, 파일, 별칭들, 지역들, 거짓))이다.
+    새자료를 AST적재자료EnumInitExpr로 반환한다.
+
+함수 파일이름자료모형StoredClass은 (자료: AST적재자료StoredClass, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료StoredClass이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.columns이면
+            새자료.값_columns은 파일이름도우미모형0(자료.값_columns, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료StoredClass로 반환한다.
+
+함수 파일이름자료모형ClassMissingFieldExpr은 (자료: AST적재자료ClassMissingFieldExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료ClassMissingFieldExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.class_name이면
+            새자료.값_class_name은 파일이름타입(자료.값_class_name, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료ClassMissingFieldExpr로 반환한다.
+
+함수 파일이름자료모형ClosureValueExpr은 (자료: AST적재자료ClosureValueExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료ClosureValueExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.captures이면
+            새자료.값_captures은 파일이름도우미모형13(자료.값_captures, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료ClosureValueExpr로 반환한다.
+
+함수 파일이름자료모형UIAsyncTaskStart은 (자료: AST적재자료UIAsyncTaskStart, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료UIAsyncTaskStart이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.token이면
+            새자료.값_token은 파일이름값모형(자료.값_token, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.call이면
+            새자료.값_call은 파일이름값모형(자료.값_call, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료UIAsyncTaskStart로 반환한다.
+
+함수 파일이름자료모형StoredClassColumn은 (자료: AST적재자료StoredClassColumn, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료StoredClassColumn이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            새자료.값_type_name은 파일이름타입(자료.값_type_name, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.default이면
+            새자료.값_default은 파일이름도우미모형1(자료.값_default, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료StoredClassColumn로 반환한다.
+
+함수 파일이름자료모형EnumUnreachable은 (자료: AST적재자료EnumUnreachable, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료EnumUnreachable이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료EnumUnreachable로 반환한다.
+
+함수 파일이름자료모형EnumZeroExpr은 (자료: AST적재자료EnumZeroExpr, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 새자료는 자료이고, AST적재자료EnumZeroExpr이다.
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            새자료.값_type_name은 파일이름타입(자료.값_type_name, 파일, 별칭들, 지역들)이다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            새자료.값_공통은 공통바꾼_nominal_owner(새자료.값_공통, 파일이름선택타입모형(공통값_nominal_owner(자료.값_공통), 파일, 별칭들, 지역들))이다.
+    새자료를 AST적재자료EnumZeroExpr로 반환한다.
+
+함수 파일이름도우미모형0은 (값: AST적재노드의 배열, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    변수 결과들은 []이고, AST적재노드의 배열이다.
+    값에서 각 원소마다
+        결과들에 파일이름값모형(원소, 파일, 별칭들, 지역들)을 추가한다.
+    결과들을 AST적재노드의 배열로 반환한다.
+
+함수 파일이름도우미모형1은 (값: AST적재노드?, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    만약 값이 있으면
+        파일이름값모형(값!, 파일, 별칭들, 지역들)을 AST적재노드?로 반환한다.
+    상수 없음값은 없음이고, AST적재노드?이다.
+    없음값을 AST적재노드?로 반환한다.
+
+함수 파일이름도우미모형2은 (값: AST적재식인자의 배열, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    변수 결과들은 []이고, AST적재식인자의 배열이다.
+    값에서 각 원소마다
+        결과들에 파일이름도우미모형14(원소, 파일, 별칭들, 지역들)을 추가한다.
+    결과들을 AST적재식인자의 배열로 반환한다.
+
+함수 파일이름도우미모형3은 (값: AST적재문장줄의 배열, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    변수 결과들은 []이고, AST적재문장줄의 배열이다.
+    값에서 각 원소마다
+        결과들에 파일이름도우미모형15(원소, 파일, 별칭들, 지역들)을 추가한다.
+    결과들을 AST적재문장줄의 배열로 반환한다.
+
+함수 파일이름도우미모형4은 (값: AST적재열거사례의 배열, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    변수 결과들은 []이고, AST적재열거사례의 배열이다.
+    값에서 각 원소마다
+        결과들에 파일이름도우미모형16(원소, 파일, 별칭들, 지역들)을 추가한다.
+    결과들을 AST적재열거사례의 배열로 반환한다.
+
+함수 파일이름도우미모형5은 (값: AST적재호출인자의 배열, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    변수 결과들은 []이고, AST적재호출인자의 배열이다.
+    값에서 각 원소마다
+        결과들에 파일이름도우미모형17(원소, 파일, 별칭들, 지역들)을 추가한다.
+    결과들을 AST적재호출인자의 배열로 반환한다.
+
+함수 파일이름도우미모형6은 (값: AST적재문장줄의 배열?, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    만약 값이 있으면
+        파일이름도우미모형3(값!, 파일, 별칭들, 지역들)을 AST적재문장줄의 배열?로 반환한다.
+    상수 없음값은 없음이고, AST적재문장줄의 배열?이다.
+    없음값을 AST적재문장줄의 배열?로 반환한다.
+
+함수 파일이름도우미모형7은 (값: AST적재훅의 배열, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    변수 결과들은 []이고, AST적재훅의 배열이다.
+    값에서 각 원소마다
+        결과들에 파일이름도우미모형18(원소, 파일, 별칭들, 지역들)을 추가한다.
+    결과들을 AST적재훅의 배열로 반환한다.
+
+함수 파일이름도우미모형8은 (값: AST적재노드의 배열?, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    만약 값이 있으면
+        파일이름도우미모형0(값!, 파일, 별칭들, 지역들)을 AST적재노드의 배열?로 반환한다.
+    상수 없음값은 없음이고, AST적재노드의 배열?이다.
+    없음값을 AST적재노드의 배열?로 반환한다.
+
+함수 파일이름도우미모형9은 (값: AST적재노드?의 배열?, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    만약 값이 있으면
+        파일이름도우미모형19(값!, 파일, 별칭들, 지역들)을 AST적재노드?의 배열?로 반환한다.
+    상수 없음값은 없음이고, AST적재노드?의 배열?이다.
+    없음값을 AST적재노드?의 배열?로 반환한다.
+
+함수 파일이름도우미모형10은 (값: AST적재클래스저장필드의 배열?, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    만약 값이 있으면
+        파일이름도우미모형20(값!, 파일, 별칭들, 지역들)을 AST적재클래스저장필드의 배열?로 반환한다.
+    상수 없음값은 없음이고, AST적재클래스저장필드의 배열?이다.
+    없음값을 AST적재클래스저장필드의 배열?로 반환한다.
+
+함수 파일이름도우미모형11은 (값: AST적재저장제자리증명?, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    만약 값이 있으면
+        파일이름도우미모형21(값!, 파일, 별칭들, 지역들)을 AST적재저장제자리증명?로 반환한다.
+    상수 없음값은 없음이고, AST적재저장제자리증명?이다.
+    없음값을 AST적재저장제자리증명?로 반환한다.
+
+함수 파일이름도우미모형12은 (값: AST적재노드지도, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    변수 결과는 값이고, AST적재노드지도이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    번 < 값.순서.길이 그리고 번 < 값.값들.길이일 동안
+        상수 키는 값.순서[번]이고, 문자열이다.
+        만약 파일이름지도멈춤키모형(키) == 거짓이면
+            결과.값들[번]은 파일이름도우미모형1(값.값들[번], 파일, 별칭들, 지역들)이다.
+        번은 번 + 1이다.
+    결과를 AST적재노드지도로 반환한다.
+
+함수 파일이름도우미모형13은 (값: AST적재클로저캡처의 배열, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    변수 결과들은 []이고, AST적재클로저캡처의 배열이다.
+    값에서 각 원소마다
+        결과들에 파일이름도우미모형22(원소, 파일, 별칭들, 지역들)을 추가한다.
+    결과들을 AST적재클로저캡처의 배열로 반환한다.
+
+함수 파일이름도우미모형14은 (값: AST적재식인자, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    값이 위치(노드)인 경우
+        AST적재식인자.위치(값: 파일이름값모형(노드, 파일, 별칭들, 지역들))를 AST적재식인자로 반환한다.
+    이름(인자)인 경우
+        AST적재식인자.이름(값: 파일이름도우미모형17(인자, 파일, 별칭들, 지역들))를 AST적재식인자로 반환한다.
+    값을 AST적재식인자로 반환한다.
+
+함수 파일이름도우미모형15은 (값: AST적재문장줄, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    변수 결과는 값이고, AST적재문장줄이다.
+    결과.값_node은 파일이름값모형(값.값_node, 파일, 별칭들, 지역들)이다.
+    결과를 AST적재문장줄로 반환한다.
+
+함수 파일이름도우미모형16은 (값: AST적재열거사례, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    변수 결과는 값이고, AST적재열거사례이다.
+    결과.값_value은 파일이름도우미모형1(값.값_value, 파일, 별칭들, 지역들)이다.
+    결과.값_params은 파일이름도우미모형0(값.값_params, 파일, 별칭들, 지역들)이다.
+    결과를 AST적재열거사례로 반환한다.
+
+함수 파일이름도우미모형17은 (값: AST적재호출인자, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    변수 결과는 값이고, AST적재호출인자이다.
+    결과.값_value은 파일이름값모형(값.값_value, 파일, 별칭들, 지역들)이다.
+    결과를 AST적재호출인자로 반환한다.
+
+함수 파일이름도우미모형18은 (값: AST적재훅, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    변수 결과는 값이고, AST적재훅이다.
+    결과.값_body은 파일이름도우미모형3(값.값_body, 파일, 별칭들, 지역들)이다.
+    결과를 AST적재훅로 반환한다.
+
+함수 파일이름도우미모형19은 (값: AST적재노드?의 배열, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    변수 결과들은 []이고, AST적재노드?의 배열이다.
+    값에서 각 원소마다
+        결과들에 파일이름도우미모형1(원소, 파일, 별칭들, 지역들)을 추가한다.
+    결과들을 AST적재노드?의 배열로 반환한다.
+
+함수 파일이름도우미모형20은 (값: AST적재클래스저장필드의 배열, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    변수 결과들은 []이고, AST적재클래스저장필드의 배열이다.
+    값에서 각 원소마다
+        결과들에 파일이름도우미모형23(원소, 파일, 별칭들, 지역들)을 추가한다.
+    결과들을 AST적재클래스저장필드의 배열로 반환한다.
+
+함수 파일이름도우미모형21은 (값: AST적재저장제자리증명, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    변수 결과는 값이고, AST적재저장제자리증명이다.
+    변수 전역들은 []이고, 문자열의 배열이다.
+    값.값_scalar_names에서 각 이름마다
+        전역들에 파일이름값별칭(파일, 이름, 별칭들)을 추가한다.
+    결과.값_scalar_names는 전역들이다.
+    결과.값_write_prefix은 파일이름도우미모형3(값.값_write_prefix, 파일, 별칭들, 지역들)이다.
+    결과를 AST적재저장제자리증명로 반환한다.
+
+함수 파일이름도우미모형22은 (값: AST적재클로저캡처, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    변수 결과는 값이고, AST적재클로저캡처이다.
+    결과.값_type_name은 파일이름타입(값.값_type_name, 파일, 별칭들, 지역들)이다.
+    결과를 AST적재클로저캡처로 반환한다.
+
+함수 파일이름도우미모형23은 (값: AST적재클래스저장필드, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    변수 결과는 값이고, AST적재클래스저장필드이다.
+    결과.값_logical은 파일이름타입(값.값_logical, 파일, 별칭들, 지역들)이다.
+    결과.값_type은 파일이름타입(값.값_type, 파일, 별칭들, 지역들)이다.
+    결과.값_proof은 파일이름도우미모형11(값.값_proof, 파일, 별칭들, 지역들)이다.
+    결과를 AST적재클래스저장필드로 반환한다.
+
+함수 파일이름선택타입모형은 (값: 문자열?, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    만약 값이 있으면
+        파일이름타입(값!, 파일, 별칭들, 지역들)을 문자열?로 반환한다.
+    상수 없음값은 없음이고, 문자열?이다.
+    없음값을 문자열?로 반환한다.
+
+함수 파일이름타입배열모형은 (값들: 문자열의 배열, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    변수 결과들은 []이고, 문자열의 배열이다.
+    값들에서 각 값마다
+        결과들에 파일이름타입(값, 파일, 별칭들, 지역들)을 추가한다.
+    결과들을 문자열의 배열로 반환한다.
+
+함수 파일이름제약모형은 (값들: AST적재타입제약의 배열, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    변수 결과들은 []이고, AST적재타입제약의 배열이다.
+    값들에서 각 값마다
+        결과들에 AST적재타입제약(값_name: 파일이름타입(값.값_name, 파일, 별칭들, 지역들), 값_traits: 파일이름타입배열모형(값.값_traits, 파일, 별칭들, 지역들))을 추가한다.
+    결과들을 AST적재타입제약의 배열로 반환한다.
+
+함수 파일이름필드타입모형은 (값: AST적재문자지도, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    AST적재문자지도(순서: 값.순서, 값들: 파일이름타입배열모형(값.값들, 파일, 별칭들, 지역들))을 AST적재문자지도로 반환한다.
+
+함수 파일이름조건지역모형은 (조건: AST적재노드, 바깥: 문자열의 배열)를 받아
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    상수 바인딩은 AST적재꺼내기OptionalBindCondition(조건)이고, AST적재자료OptionalBindCondition?이다.
+    만약 바인딩이 있으면
+        지역들에 바인딩!.값_name을 추가한다.
+    상수 논리는 AST적재꺼내기LogicalCondition(조건)이고, AST적재자료LogicalCondition?이다.
+    만약 논리가 있으면
+        만약 논리!.값_op == "그리고"이면
+            지역들은 파일이름조건지역모형(논리!.값_left, 지역들)이다.
+            지역들은 파일이름조건지역모형(논리!.값_right, 지역들)이다.
+    지역들을 문자열의 배열로 반환한다.
+
+함수 파일이름지역선언모형은 (종류: AST적재종류)를 받아
+    (종류 == AST적재종류.Define 또는 종류 == AST적재종류.BorrowDefine 또는 종류 == AST적재종류.ReferenceDefine 또는 종류 == AST적재종류.MoveDefine 또는 종류 == AST적재종류.FunctionValueDefine 또는 종류 == AST적재종류.FilterDefine 또는 종류 == AST적재종류.MapDefine 또는 종류 == AST적재종류.SortDefine)를 참거짓으로 반환한다.
+
+함수 파일이름블록모형은 (문장들: AST적재문장줄의 배열, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 바깥: 문자열의 배열)를 받아
+    변수 지역들은 바깥이고, 문자열의 배열이다.
+    변수 결과들은 []이고, AST적재문장줄의 배열이다.
+    문장들에서 각 문장마다
+        변수 문장파일은 파일이고, 문자열이다.
+        상수 정보파일은 적재노드파일(문장.값_node)이고, 문자열이다.
+        상수 정보종류는 적재노드종류(문장.값_node)이고, AST적재종류이다.
+        상수 정보이름은 적재노드이름(문장.값_node)이고, 문자열이다.
+        만약 문장파일 == ""이면
+            문장파일은 정보파일이다.
+        변수 새문장은 문장이고, AST적재문장줄이다.
+        새문장.값_node는 파일이름값모형(문장.값_node, 문장파일, 별칭들, 지역들)이다.
+        결과들에 새문장을 추가한다.
+        만약 파일이름지역선언모형(정보종류)이면
+            지역들에 정보이름을 추가한다.
+        만약 정보종류 == AST적재종류.ChannelCreate이면
+            상수 채널은 AST적재꺼내기ChannelCreate(문장.값_node)!이고, AST적재자료ChannelCreate이다.
+            지역들에 채널.값_sender_name을 추가한다.
+            지역들에 채널.값_receiver_name을 추가한다.
+    결과들을 AST적재문장줄의 배열로 반환한다.
+
+함수 파일이름선택블록모형은 (값: AST적재문장줄의 배열?, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    만약 값이 있으면
+        파일이름블록모형(값!, 파일, 별칭들, 지역들)을 AST적재문장줄의 배열?로 반환한다.
+    상수 없음값은 없음이고, AST적재문장줄의 배열?이다.
+    없음값을 AST적재문장줄의 배열?로 반환한다.
+
+함수 파일이름가지모형은 (가지들: AST적재분기의 배열, 파일: 문자열, 별칭들: 문자열로 문자열을 찾는 사전, 지역들: 문자열의 배열)를 받아
+    변수 결과들은 []이고, AST적재분기의 배열이다.
+    가지들에서 각 가지마다
+        상수 조건은 파일이름값모형(가지.값_condition, 파일, 별칭들, 지역들)이고, AST적재노드이다.
+        상수 가지지역들은 파일이름조건지역모형(가지.값_condition, 지역들)이고, 문자열의 배열이다.
+        상수 본문은 파일이름블록모형(가지.값_body, 파일, 별칭들, 가지지역들)이고, AST적재문장줄의 배열이다.
+        결과들에 AST적재분기(값_condition: 조건, 값_body: 본문)을 추가한다.
+    결과들을 AST적재분기의 배열로 반환한다.
+
+함수 파일이름지도멈춤키모형은 (키: 문자열)를 받아
+    # 원본 걷기는 이 키의 값을 블록/타입 배열로 다룬다. 생성식의 사용자 필드 값이
+    # 노드 객체이면 해당 분기에서 그대로 두므로, typed 노드지도에서도 재귀하지 않는다.
+    (키 == "type_constraints" 또는 키 == "supertraits" 또는 키 == "associated_type_bounds" 또는 키 == "body" 또는 키 == "else_body" 또는 키 == "failure_body" 또는 키 == "finally_body" 또는 키 == "init_body" 또는 키 == "deinit_body")를 참거짓으로 반환한다.
+
+함수 파일이름논리경로모형은 (파일: 문자열, 색인: 모듈접근모형색인)를 받아
+    상수 주인은 사전에서찾기(색인.파일주인들, 파일, "")이고, 문자열이다.
+    상수 조각들은 문자열나누기(주인, "\t")이고, 문자열의 배열이다.
+    만약 조각들.길이 > 1이면
+        상수 상대는 모듈출처상대파일(조각들[0], 파일)이고, 문자열이다.
+        만약 상대 != ""이면
+            문자열붙인값(조각들[1], 문자열붙인값("/", 상대))를 문자열로 반환한다.
+    # 모듈 밖 파일도 절대 경로 대신 논리 코드 좌표로 식별한다(재현 가능 빌드).
+    모듈코드출처식별(파일)을 문자열로 반환한다.
+
+프로젝트 내부 함수 파일이름문서낮추기모형은 (문장들: AST적재문장줄의 배열, 이름들: 문자열의 배열, 경로들: 문자열의 배열, 지도경로: 문자열)를 받아
+    변수 파일선언있음은 거짓이고, 참거짓이다.
+    문장들에서 각 문장마다
+        만약 모듈접근가시성모형(문장.값_node) == "file"이면
+            파일선언있음은 참이다.
+    만약 파일선언있음 == 거짓이면
+        문장들을 AST적재문장줄의 배열로 반환한다.
+    변수 별칭들은 문자열로 문자열을 찾는 사전이다.
+    변수 파일들은 문자열로 참거짓을 찾는 사전이다.
+    상수 색인은 모듈접근색인만들기모형(문장들, 이름들, 경로들, 지도경로)이고, 모듈접근모형색인이다.
+    색인.선언들에서 각 선언마다
+        상수 정보가시성은 적재노드가시성(선언)이고, 문자열이다.
+        상수 정보파일은 적재노드파일(선언)이고, 문자열이다.
+        상수 정보이름은 적재노드이름(선언)이고, 문자열이다.
+        만약 정보가시성 == "file"이면
+            상수 접두는 문자열붙인값("__hmje_file_", 문자열붙인값(문자열로만들기(해시값(파일이름논리경로모형(정보파일, 색인))), "_"))이고, 문자열이다.
+            별칭들에서 파일이름열쇠(정보파일, 정보이름)의 값은 문자열붙인값(접두, 정보이름)이다.
+            파일들에서 정보파일의 값은 참이다.
+    변수 결과들은 []이고, AST적재문장줄의 배열이다.
+    변수 빈지역들은 []이고, 문자열의 배열이다.
+    문장들에서 각 문장마다
+        상수 정보파일은 적재노드파일(문장.값_node)이고, 문자열이다.
+        변수 새문장은 문장이고, AST적재문장줄이다.
+        만약 사전에서찾기(파일들, 정보파일, 거짓)이면
+            새문장.값_node는 파일이름값모형(문장.값_node, 정보파일, 별칭들, 빈지역들)이다.
+        결과들에 새문장을 추가한다.
+    변수 복제키들은 문자열로 참거짓을 찾는 사전이다.
+    색인.선언들에서 각 선언마다
+        상수 정보종류는 적재노드종류(선언)이고, AST적재종류이다.
+        상수 정보가시성은 적재노드가시성(선언)이고, 문자열이다.
+        상수 정보파일은 적재노드파일(선언)이고, 문자열이다.
+        상수 정보이름은 적재노드이름(선언)이고, 문자열이다.
+        만약 정보종류 == AST적재종류.FunctionDef 그리고 정보가시성 == "file"이면
+            상수 키는 파일이름열쇠(정보파일, 정보이름)이고, 문자열이다.
+            만약 사전에서찾기(복제키들, 키, 거짓)이면
+                다음 반복으로 넘어간다.
+            복제키들에서 키의 값은 참이다.
+            변수 지표는 사전에서찾기(색인.이름머리들, 정보이름, 자연수(0))이고, 자연수이다.
+            지표 > 0일 동안
+                상수 후보는 색인.선언들[지표 - 1]이고, AST적재노드이다.
+                상수 후보정보종류는 적재노드종류(후보)이고, AST적재종류이다.
+                상수 후보정보가시성은 적재노드가시성(후보)이고, 문자열이다.
+                상수 후보정보파일은 적재노드파일(후보)이고, 문자열이다.
+                만약 후보정보종류 == AST적재종류.FunctionDef 그리고 후보정보가시성 != "file" 그리고 모듈접근허용모형(후보, 정보파일, 색인)이면
+                    상수 복제는 파일이름값모형(후보, 후보정보파일, 별칭들, 빈지역들)이고, AST적재노드이다.
+                    상수 선택은 AST적재꺼내기FunctionDef(복제)이고, AST적재자료FunctionDef?이다.
+                    변수 자료는 선택!이고, AST적재자료FunctionDef이다.
+                    자료.값_name은 파일이름별칭(정보파일, 정보이름, 별칭들)이다.
+                    결과들에 적재합성문장줄모형(AST적재만들기FunctionDef(자료))를 추가한다.
+                지표는 색인.다음들[지표 - 1]이다.
+    결과들을 AST적재문장줄의 배열로 반환한다.

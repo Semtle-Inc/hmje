@@ -1,0 +1,836 @@
+기반을 가져온다.
+컴파일러파서모형을 가져온다.
+
+함수 닫힌클래스추론문맥표지는 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        닫힌추론문맥그룹0(묶음)을 AST적재노드로 반환한다.
+    그룹1(묶음)인 경우
+        닫힌추론문맥그룹1(묶음)을 AST적재노드로 반환한다.
+    그룹2(묶음)인 경우
+        닫힌추론문맥그룹2(묶음)을 AST적재노드로 반환한다.
+    그룹3(묶음)인 경우
+        닫힌추론문맥그룹3(묶음)을 AST적재노드로 반환한다.
+    그룹4(묶음)인 경우
+        닫힌추론문맥그룹4(묶음)을 AST적재노드로 반환한다.
+    그룹5(묶음)인 경우
+        닫힌추론문맥그룹5(묶음)을 AST적재노드로 반환한다.
+    그룹6(묶음)인 경우
+        닫힌추론문맥그룹6(묶음)을 AST적재노드로 반환한다.
+    그룹7(묶음)인 경우
+        닫힌추론문맥그룹7(묶음)을 AST적재노드로 반환한다.
+    그룹8(묶음)인 경우
+        닫힌추론문맥그룹8(묶음)을 AST적재노드로 반환한다.
+    그룹9(묶음)인 경우
+        닫힌추론문맥그룹9(묶음)을 AST적재노드로 반환한다.
+    그룹10(묶음)인 경우
+        닫힌추론문맥그룹10(묶음)을 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 닫힌추론문맥그룹0은 (묶음: AST적재묶음0)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류0이다.
+    내용이 AddressOfExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AddressOfExpr이다.
+        변수 결과는 자료이고, AST적재자료AddressOfExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기AddressOfExpr(결과)를 AST적재노드로 반환한다.
+    ArrayBufferViewExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayBufferViewExpr이다.
+        변수 결과는 자료이고, AST적재자료ArrayBufferViewExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기ArrayBufferViewExpr(결과)를 AST적재노드로 반환한다.
+    ArrayLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayLiteral이다.
+        변수 결과는 자료이고, AST적재자료ArrayLiteral이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기ArrayLiteral(결과)를 AST적재노드로 반환한다.
+    Assign(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Assign이다.
+        변수 결과는 자료이고, AST적재자료Assign이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기Assign(결과)를 AST적재노드로 반환한다.
+    AsyncRootRun(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AsyncRootRun이다.
+        변수 결과는 자료이고, AST적재자료AsyncRootRun이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기AsyncRootRun(결과)를 AST적재노드로 반환한다.
+    AwaitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AwaitExpr이다.
+        변수 결과는 자료이고, AST적재자료AwaitExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기AwaitExpr(결과)를 AST적재노드로 반환한다.
+    BinaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BinaryExpr이다.
+        변수 결과는 자료이고, AST적재자료BinaryExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기BinaryExpr(결과)를 AST적재노드로 반환한다.
+    BlockInheritedDecl(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockInheritedDecl이다.
+        변수 결과는 자료이고, AST적재자료BlockInheritedDecl이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기BlockInheritedDecl(결과)를 AST적재노드로 반환한다.
+    BlockModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierDef이다.
+        변수 결과는 자료이고, AST적재자료BlockModifierDef이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기BlockModifierDef(결과)를 AST적재노드로 반환한다.
+    BlockModifierParam(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierParam이다.
+        변수 결과는 자료이고, AST적재자료BlockModifierParam이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기BlockModifierParam(결과)를 AST적재노드로 반환한다.
+    BoolExprCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolExprCondition이다.
+        변수 결과는 자료이고, AST적재자료BoolExprCondition이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기BoolExprCondition(결과)를 AST적재노드로 반환한다.
+    BoolLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolLiteral이다.
+        변수 결과는 자료이고, AST적재자료BoolLiteral이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기BoolLiteral(결과)를 AST적재노드로 반환한다.
+
+함수 닫힌추론문맥그룹1은 (묶음: AST적재묶음1)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류1이다.
+    내용이 BorrowDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BorrowDefine이다.
+        변수 결과는 자료이고, AST적재자료BorrowDefine이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기BorrowDefine(결과)를 AST적재노드로 반환한다.
+    Break(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Break이다.
+        변수 결과는 자료이고, AST적재자료Break이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기Break(결과)를 AST적재노드로 반환한다.
+    CallExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CallExpr이다.
+        변수 결과는 자료이고, AST적재자료CallExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기CallExpr(결과)를 AST적재노드로 반환한다.
+    CastExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CastExpr이다.
+        변수 결과는 자료이고, AST적재자료CastExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기CastExpr(결과)를 AST적재노드로 반환한다.
+    ChannelAsyncReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        변수 결과는 자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기ChannelAsyncReceiveExpr(결과)를 AST적재노드로 반환한다.
+    ChannelAsyncSendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        변수 결과는 자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기ChannelAsyncSendExpr(결과)를 AST적재노드로 반환한다.
+    ChannelClose(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelClose이다.
+        변수 결과는 자료이고, AST적재자료ChannelClose이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기ChannelClose(결과)를 AST적재노드로 반환한다.
+    ChannelCreate(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelCreate이다.
+        변수 결과는 자료이고, AST적재자료ChannelCreate이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기ChannelCreate(결과)를 AST적재노드로 반환한다.
+    ChannelReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelReceiveExpr이다.
+        변수 결과는 자료이고, AST적재자료ChannelReceiveExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기ChannelReceiveExpr(결과)를 AST적재노드로 반환한다.
+    ChannelSend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelSend이다.
+        변수 결과는 자료이고, AST적재자료ChannelSend이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기ChannelSend(결과)를 AST적재노드로 반환한다.
+    ChannelTrySendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelTrySendExpr이다.
+        변수 결과는 자료이고, AST적재자료ChannelTrySendExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기ChannelTrySendExpr(결과)를 AST적재노드로 반환한다.
+    ClassDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassDef이다.
+        변수 결과는 자료이고, AST적재자료ClassDef이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기ClassDef(결과)를 AST적재노드로 반환한다.
+
+함수 닫힌추론문맥그룹2은 (묶음: AST적재묶음2)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류2이다.
+    내용이 ClassField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassField이다.
+        변수 결과는 자료이고, AST적재자료ClassField이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기ClassField(결과)를 AST적재노드로 반환한다.
+    CompareCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CompareCondition이다.
+        변수 결과는 자료이고, AST적재자료CompareCondition이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기CompareCondition(결과)를 AST적재노드로 반환한다.
+    ConcurrentBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ConcurrentBlock이다.
+        변수 결과는 자료이고, AST적재자료ConcurrentBlock이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기ConcurrentBlock(결과)를 AST적재노드로 반환한다.
+    Continue(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Continue이다.
+        변수 결과는 자료이고, AST적재자료Continue이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기Continue(결과)를 AST적재노드로 반환한다.
+    DeadlineBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeadlineBlock이다.
+        변수 결과는 자료이고, AST적재자료DeadlineBlock이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기DeadlineBlock(결과)를 AST적재노드로 반환한다.
+    DeferredDefaultExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeferredDefaultExpr이다.
+        변수 결과는 자료이고, AST적재자료DeferredDefaultExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기DeferredDefaultExpr(결과)를 AST적재노드로 반환한다.
+    Define(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Define이다.
+        변수 결과는 자료이고, AST적재자료Define이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기Define(결과)를 AST적재노드로 반환한다.
+    DynamicArrayAppend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayAppend이다.
+        변수 결과는 자료이고, AST적재자료DynamicArrayAppend이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기DynamicArrayAppend(결과)를 AST적재노드로 반환한다.
+    DynamicArrayClear(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayClear이다.
+        변수 결과는 자료이고, AST적재자료DynamicArrayClear이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기DynamicArrayClear(결과)를 AST적재노드로 반환한다.
+    DynamicArrayInsert(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayInsert이다.
+        변수 결과는 자료이고, AST적재자료DynamicArrayInsert이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기DynamicArrayInsert(결과)를 AST적재노드로 반환한다.
+    DynamicArrayPopExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayPopExpr이다.
+        변수 결과는 자료이고, AST적재자료DynamicArrayPopExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기DynamicArrayPopExpr(결과)를 AST적재노드로 반환한다.
+    DynamicArrayRemove(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayRemove이다.
+        변수 결과는 자료이고, AST적재자료DynamicArrayRemove이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기DynamicArrayRemove(결과)를 AST적재노드로 반환한다.
+
+함수 닫힌추론문맥그룹3은 (묶음: AST적재묶음3)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류3이다.
+    내용이 DynamicArrayReserve(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayReserve이다.
+        변수 결과는 자료이고, AST적재자료DynamicArrayReserve이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기DynamicArrayReserve(결과)를 AST적재노드로 반환한다.
+    EnumDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumDef이다.
+        변수 결과는 자료이고, AST적재자료EnumDef이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기EnumDef(결과)를 AST적재노드로 반환한다.
+    Execute(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Execute이다.
+        변수 결과는 자료이고, AST적재자료Execute이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기Execute(결과)를 AST적재노드로 반환한다.
+    ExprStmt(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExprStmt이다.
+        변수 결과는 자료이고, AST적재자료ExprStmt이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기ExprStmt(결과)를 AST적재노드로 반환한다.
+    ExtensionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExtensionDef이다.
+        변수 결과는 자료이고, AST적재자료ExtensionDef이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기ExtensionDef(결과)를 AST적재노드로 반환한다.
+    ExternalGlobal(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExternalGlobal이다.
+        변수 결과는 자료이고, AST적재자료ExternalGlobal이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기ExternalGlobal(결과)를 AST적재노드로 반환한다.
+    FieldAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldAccessExpr이다.
+        변수 결과는 자료이고, AST적재자료FieldAccessExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기FieldAccessExpr(결과)를 AST적재노드로 반환한다.
+    FieldTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldTarget이다.
+        변수 결과는 자료이고, AST적재자료FieldTarget이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기FieldTarget(결과)를 AST적재노드로 반환한다.
+    FileDataExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FileDataExpr이다.
+        변수 결과는 자료이고, AST적재자료FileDataExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기FileDataExpr(결과)를 AST적재노드로 반환한다.
+    FilterDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FilterDefine이다.
+        변수 결과는 자료이고, AST적재자료FilterDefine이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기FilterDefine(결과)를 AST적재노드로 반환한다.
+    FixedArrayFillExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FixedArrayFillExpr이다.
+        변수 결과는 자료이고, AST적재자료FixedArrayFillExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기FixedArrayFillExpr(결과)를 AST적재노드로 반환한다.
+    FloatLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FloatLiteral이다.
+        변수 결과는 자료이고, AST적재자료FloatLiteral이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기FloatLiteral(결과)를 AST적재노드로 반환한다.
+
+함수 닫힌추론문맥그룹4은 (묶음: AST적재묶음4)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류4이다.
+    내용이 ForEach(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ForEach이다.
+        변수 결과는 자료이고, AST적재자료ForEach이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기ForEach(결과)를 AST적재노드로 반환한다.
+    Forget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Forget이다.
+        변수 결과는 자료이고, AST적재자료Forget이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기Forget(결과)를 AST적재노드로 반환한다.
+    FunctionAddressExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionAddressExpr이다.
+        변수 결과는 자료이고, AST적재자료FunctionAddressExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기FunctionAddressExpr(결과)를 AST적재노드로 반환한다.
+    FunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionDef이다.
+        변수 결과는 자료이고, AST적재자료FunctionDef이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기FunctionDef(결과)를 AST적재노드로 반환한다.
+    FunctionModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionModifierDef이다.
+        변수 결과는 자료이고, AST적재자료FunctionModifierDef이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기FunctionModifierDef(결과)를 AST적재노드로 반환한다.
+    FunctionValueDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionValueDefine이다.
+        변수 결과는 자료이고, AST적재자료FunctionValueDefine이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기FunctionValueDefine(결과)를 AST적재노드로 반환한다.
+    GlobalDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료GlobalDefine이다.
+        변수 결과는 자료이고, AST적재자료GlobalDefine이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기GlobalDefine(결과)를 AST적재노드로 반환한다.
+    IdentityCompareExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IdentityCompareExpr이다.
+        변수 결과는 자료이고, AST적재자료IdentityCompareExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기IdentityCompareExpr(결과)를 AST적재노드로 반환한다.
+    If(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료If이다.
+        변수 결과는 자료이고, AST적재자료If이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기If(결과)를 AST적재노드로 반환한다.
+    Import(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Import이다.
+        변수 결과는 자료이고, AST적재자료Import이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기Import(결과)를 AST적재노드로 반환한다.
+    IndexAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexAccessExpr이다.
+        변수 결과는 자료이고, AST적재자료IndexAccessExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기IndexAccessExpr(결과)를 AST적재노드로 반환한다.
+    IndexTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexTarget이다.
+        변수 결과는 자료이고, AST적재자료IndexTarget이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기IndexTarget(결과)를 AST적재노드로 반환한다.
+
+함수 닫힌추론문맥그룹5은 (묶음: AST적재묶음5)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류5이다.
+    내용이 IntLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IntLiteral이다.
+        변수 결과는 자료이고, AST적재자료IntLiteral이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기IntLiteral(결과)를 AST적재노드로 반환한다.
+    LogicalCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LogicalCondition이다.
+        변수 결과는 자료이고, AST적재자료LogicalCondition이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기LogicalCondition(결과)를 AST적재노드로 반환한다.
+    LoopModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LoopModifierDef이다.
+        변수 결과는 자료이고, AST적재자료LoopModifierDef이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기LoopModifierDef(결과)를 AST적재노드로 반환한다.
+    ManualRelease(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ManualRelease이다.
+        변수 결과는 자료이고, AST적재자료ManualRelease이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기ManualRelease(결과)를 AST적재노드로 반환한다.
+    MapDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MapDefine이다.
+        변수 결과는 자료이고, AST적재자료MapDefine이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기MapDefine(결과)를 AST적재노드로 반환한다.
+    MemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryReadExpr이다.
+        변수 결과는 자료이고, AST적재자료MemoryReadExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기MemoryReadExpr(결과)를 AST적재노드로 반환한다.
+    MemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryTarget이다.
+        변수 결과는 자료이고, AST적재자료MemoryTarget이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기MemoryTarget(결과)를 AST적재노드로 반환한다.
+    ModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModifierDef이다.
+        변수 결과는 자료이고, AST적재자료ModifierDef이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기ModifierDef(결과)를 AST적재노드로 반환한다.
+    ModuleImport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleImport이다.
+        변수 결과는 자료이고, AST적재자료ModuleImport이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기ModuleImport(결과)를 AST적재노드로 반환한다.
+    ModuleReexport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleReexport이다.
+        변수 결과는 자료이고, AST적재자료ModuleReexport이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기ModuleReexport(결과)를 AST적재노드로 반환한다.
+    MoveDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MoveDefine이다.
+        변수 결과는 자료이고, AST적재자료MoveDefine이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기MoveDefine(결과)를 AST적재노드로 반환한다.
+    NameExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameExpr이다.
+        변수 결과는 자료이고, AST적재자료NameExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기NameExpr(결과)를 AST적재노드로 반환한다.
+
+함수 닫힌추론문맥그룹6은 (묶음: AST적재묶음6)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류6이다.
+    내용이 NameTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameTarget이다.
+        변수 결과는 자료이고, AST적재자료NameTarget이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기NameTarget(결과)를 AST적재노드로 반환한다.
+    NotCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NotCondition이다.
+        변수 결과는 자료이고, AST적재자료NotCondition이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기NotCondition(결과)를 AST적재노드로 반환한다.
+    OffsetMemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        변수 결과는 자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기OffsetMemoryReadExpr(결과)를 AST적재노드로 반환한다.
+    OffsetMemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryTarget이다.
+        변수 결과는 자료이고, AST적재자료OffsetMemoryTarget이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기OffsetMemoryTarget(결과)를 AST적재노드로 반환한다.
+    OptionalBindCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalBindCondition이다.
+        변수 결과는 자료이고, AST적재자료OptionalBindCondition이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기OptionalBindCondition(결과)를 AST적재노드로 반환한다.
+    OptionalHasValueCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalHasValueCondition이다.
+        변수 결과는 자료이고, AST적재자료OptionalHasValueCondition이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기OptionalHasValueCondition(결과)를 AST적재노드로 반환한다.
+    OptionalNoneExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalNoneExpr이다.
+        변수 결과는 자료이고, AST적재자료OptionalNoneExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기OptionalNoneExpr(결과)를 AST적재노드로 반환한다.
+    OptionalUnwrapExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalUnwrapExpr이다.
+        변수 결과는 자료이고, AST적재자료OptionalUnwrapExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기OptionalUnwrapExpr(결과)를 AST적재노드로 반환한다.
+    OverlayBindExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OverlayBindExpr이다.
+        변수 결과는 자료이고, AST적재자료OverlayBindExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기OverlayBindExpr(결과)를 AST적재노드로 반환한다.
+    Parameter(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Parameter이다.
+        변수 결과는 자료이고, AST적재자료Parameter이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기Parameter(결과)를 AST적재노드로 반환한다.
+    PinAddress(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PinAddress이다.
+        변수 결과는 자료이고, AST적재자료PinAddress이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기PinAddress(결과)를 AST적재노드로 반환한다.
+    PreemptDisableBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PreemptDisableBlock이다.
+        변수 결과는 자료이고, AST적재자료PreemptDisableBlock이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기PreemptDisableBlock(결과)를 AST적재노드로 반환한다.
+
+함수 닫힌추론문맥그룹7은 (묶음: AST적재묶음7)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류7이다.
+    내용이 ReferenceDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ReferenceDefine이다.
+        변수 결과는 자료이고, AST적재자료ReferenceDefine이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기ReferenceDefine(결과)를 AST적재노드로 반환한다.
+    Return(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Return이다.
+        변수 결과는 자료이고, AST적재자료Return이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기Return(결과)를 AST적재노드로 반환한다.
+    SortDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SortDefine이다.
+        변수 결과는 자료이고, AST적재자료SortDefine이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기SortDefine(결과)를 AST적재노드로 반환한다.
+    SourceLine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SourceLine이다.
+        변수 결과는 자료이고, AST적재자료SourceLine이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기SourceLine(결과)를 AST적재노드로 반환한다.
+    StorageModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StorageModifierDef이다.
+        변수 결과는 자료이고, AST적재자료StorageModifierDef이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기StorageModifierDef(결과)를 AST적재노드로 반환한다.
+    StoredBody(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredBody이다.
+        변수 결과는 자료이고, AST적재자료StoredBody이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기StoredBody(결과)를 AST적재노드로 반환한다.
+    StoredField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredField이다.
+        변수 결과는 자료이고, AST적재자료StoredField이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기StoredField(결과)를 AST적재노드로 반환한다.
+    StringLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StringLiteral이다.
+        변수 결과는 자료이고, AST적재자료StringLiteral이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기StringLiteral(결과)를 AST적재노드로 반환한다.
+    StructDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructDef이다.
+        변수 결과는 자료이고, AST적재자료StructDef이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기StructDef(결과)를 AST적재노드로 반환한다.
+    StructFieldMetadata(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructFieldMetadata이다.
+        변수 결과는 자료이고, AST적재자료StructFieldMetadata이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기StructFieldMetadata(결과)를 AST적재노드로 반환한다.
+    StructInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitExpr이다.
+        변수 결과는 자료이고, AST적재자료StructInitExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기StructInitExpr(결과)를 AST적재노드로 반환한다.
+    StructInitializerAssignment(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerAssignment이다.
+        변수 결과는 자료이고, AST적재자료StructInitializerAssignment이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기StructInitializerAssignment(결과)를 AST적재노드로 반환한다.
+
+함수 닫힌추론문맥그룹8은 (묶음: AST적재묶음8)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류8이다.
+    내용이 StructInitializerDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerDef이다.
+        변수 결과는 자료이고, AST적재자료StructInitializerDef이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기StructInitializerDef(결과)를 AST적재노드로 반환한다.
+    SurfaceDatabaseBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        변수 결과는 자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기SurfaceDatabaseBlock(결과)를 AST적재노드로 반환한다.
+    SurfaceDatabaseStatement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        변수 결과는 자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기SurfaceDatabaseStatement(결과)를 AST적재노드로 반환한다.
+    SurfaceDisplayFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        변수 결과는 자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기SurfaceDisplayFunctionDef(결과)를 AST적재노드로 반환한다.
+    SurfaceInheritDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceInheritDef이다.
+        변수 결과는 자료이고, AST적재자료SurfaceInheritDef이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기SurfaceInheritDef(결과)를 AST적재노드로 반환한다.
+    SurfacePreviewDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfacePreviewDef이다.
+        변수 결과는 자료이고, AST적재자료SurfacePreviewDef이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기SurfacePreviewDef(결과)를 AST적재노드로 반환한다.
+    SurfaceRouteBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteBlock이다.
+        변수 결과는 자료이고, AST적재자료SurfaceRouteBlock이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기SurfaceRouteBlock(결과)를 AST적재노드로 반환한다.
+    SurfaceRouteMount(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteMount이다.
+        변수 결과는 자료이고, AST적재자료SurfaceRouteMount이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기SurfaceRouteMount(결과)를 AST적재노드로 반환한다.
+    SurfaceScreenDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceScreenDef이다.
+        변수 결과는 자료이고, AST적재자료SurfaceScreenDef이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기SurfaceScreenDef(결과)를 AST적재노드로 반환한다.
+    SurfaceWindowFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        변수 결과는 자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기SurfaceWindowFunctionDef(결과)를 AST적재노드로 반환한다.
+    Switch(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Switch이다.
+        변수 결과는 자료이고, AST적재자료Switch이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기Switch(결과)를 AST적재노드로 반환한다.
+    TakeDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TakeDefine이다.
+        변수 결과는 자료이고, AST적재자료TakeDefine이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기TakeDefine(결과)를 AST적재노드로 반환한다.
+
+함수 닫힌추론문맥그룹9은 (묶음: AST적재묶음9)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류9이다.
+    내용이 Throw(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Throw이다.
+        변수 결과는 자료이고, AST적재자료Throw이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기Throw(결과)를 AST적재노드로 반환한다.
+    TraitDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitDef이다.
+        변수 결과는 자료이고, AST적재자료TraitDef이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기TraitDef(결과)를 AST적재노드로 반환한다.
+    TraitRequirement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitRequirement이다.
+        변수 결과는 자료이고, AST적재자료TraitRequirement이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기TraitRequirement(결과)를 AST적재노드로 반환한다.
+    TransferOwnership(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TransferOwnership이다.
+        변수 결과는 자료이고, AST적재자료TransferOwnership이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기TransferOwnership(결과)를 AST적재노드로 반환한다.
+    TryBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryBlock이다.
+        변수 결과는 자료이고, AST적재자료TryBlock이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기TryBlock(결과)를 AST적재노드로 반환한다.
+    TryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryExpr이다.
+        변수 결과는 자료이고, AST적재자료TryExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기TryExpr(결과)를 AST적재노드로 반환한다.
+    TypeSizeExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TypeSizeExpr이다.
+        변수 결과는 자료이고, AST적재자료TypeSizeExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기TypeSizeExpr(결과)를 AST적재노드로 반환한다.
+    UnaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnaryExpr이다.
+        변수 결과는 자료이고, AST적재자료UnaryExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기UnaryExpr(결과)를 AST적재노드로 반환한다.
+    UnsafeBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnsafeBlock이다.
+        변수 결과는 자료이고, AST적재자료UnsafeBlock이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기UnsafeBlock(결과)를 AST적재노드로 반환한다.
+    UnstructuredTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnstructuredTaskStart이다.
+        변수 결과는 자료이고, AST적재자료UnstructuredTaskStart이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기UnstructuredTaskStart(결과)를 AST적재노드로 반환한다.
+    While(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료While이다.
+        변수 결과는 자료이고, AST적재자료While이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기While(결과)를 AST적재노드로 반환한다.
+
+함수 닫힌추론문맥그룹10은 (묶음: AST적재묶음10)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류10이다.
+    내용이 DBFailure(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DBFailure이다.
+        변수 결과는 자료이고, AST적재자료DBFailure이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기DBFailure(결과)를 AST적재노드로 반환한다.
+    EnumInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumInitExpr이다.
+        변수 결과는 자료이고, AST적재자료EnumInitExpr이다.
+        상수 초기화는 자료.값_초기화이고, AST적재열거초기화내용이다.
+        초기화가 구조체(원자료)인 경우
+            상수 노드는 닫힌클래스추론문맥표지(AST적재만들기StructInitExpr(원자료))이고, AST적재노드이다.
+            결과.값_초기화는 AST적재열거초기화내용.구조체(자료: AST적재꺼내기StructInitExpr(노드)!)이다.
+        호출(원자료)인 경우
+            상수 노드는 닫힌클래스추론문맥표지(AST적재만들기CallExpr(원자료))이고, AST적재노드이다.
+            결과.값_초기화는 AST적재열거초기화내용.호출(자료: AST적재꺼내기CallExpr(노드)!)이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기EnumInitExpr(결과)를 AST적재노드로 반환한다.
+    StoredClass(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClass이다.
+        변수 결과는 자료이고, AST적재자료StoredClass이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기StoredClass(결과)를 AST적재노드로 반환한다.
+    ClassMissingFieldExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassMissingFieldExpr이다.
+        변수 결과는 자료이고, AST적재자료ClassMissingFieldExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기ClassMissingFieldExpr(결과)를 AST적재노드로 반환한다.
+    ClosureValueExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClosureValueExpr이다.
+        변수 결과는 자료이고, AST적재자료ClosureValueExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기ClosureValueExpr(결과)를 AST적재노드로 반환한다.
+    UIAsyncTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UIAsyncTaskStart이다.
+        변수 결과는 자료이고, AST적재자료UIAsyncTaskStart이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기UIAsyncTaskStart(결과)를 AST적재노드로 반환한다.
+    StoredClassColumn(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClassColumn이다.
+        변수 결과는 자료이고, AST적재자료StoredClassColumn이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기StoredClassColumn(결과)를 AST적재노드로 반환한다.
+    EnumUnreachable(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumUnreachable이다.
+        변수 결과는 자료이고, AST적재자료EnumUnreachable이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기EnumUnreachable(결과)를 AST적재노드로 반환한다.
+    EnumZeroExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumZeroExpr이다.
+        변수 결과는 자료이고, AST적재자료EnumZeroExpr이다.
+        결과.값_compiler_inferred_context는 참이다.
+        결과.키순서는 AST키보장(결과.키순서, AST초안필드.compiler_inferred_context)이다.
+        AST적재만들기EnumZeroExpr(결과)를 AST적재노드로 반환한다.
+

@@ -1,12 +1,12 @@
 # Windows 네이티브 설치
 
-Beta 2는 Windows 11 ARM64와 x64 패키지를 제공합니다. Beta 1에서 올릴 때는 새 폴더에 압축을 풀고 `Install.cmd`를 실행하십시오. `Install.cmd` 없이 압축만 풀어 실행하면 IDE가 Beta 1 툴체인을 계속 쓸 수 있습니다.
+Beta 3는 Windows 11 ARM64와 x64 패키지를 제공합니다. 이전 판에서 올릴 때는 실행 중인 훈민정음을 닫고 새 폴더에 압축을 풀어 `Install.cmd`를 실행하십시오. ZIP에는 툴체인이 함께 들어 있고, 설치기는 툴체인 묶음이 하나뿐인지와 필수 파일을 먼저 확인합니다. ZIP의 `app\HunminIDE.exe`를 바로 실행해도 동봉된 툴체인을 쓰지만, `Install.cmd`를 실행하기 전에는 명령 프롬프트의 `hmjec`가 이전 판일 수 있습니다. `HMJEC` 환경 변수가 있으면 그 값이 먼저 쓰이므로 새 경로로 바꾸거나 지우십시오.
 
 ## 준비물
 
-빌드에는 LLVM의 `clang.exe`와 MSVC Build Tools의 C++ 개발 도구, Windows SDK가 필요합니다. 패키지에는 포함되지 않습니다. LLVM은 `winget install LLVM.LLVM`, MSVC Build Tools와 Windows SDK는 `winget install Microsoft.VisualStudio.2022.BuildTools --override "--quiet --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"`로 설치할 수 있습니다. 설치한 뒤 `Install.cmd`를 다시 실행하거나 `HMJE_WINDOWS_CLANG`으로 `clang.exe`를 지정합니다. 사전 점검이 빠진 구성요소를 한국어로 안내합니다.
+빌드에는 LLVM의 `clang.exe`와 MSVC Build Tools의 C++ 개발 도구, Windows SDK가 필요합니다. 패키지에는 포함되지 않습니다. LLVM은 `winget install LLVM.LLVM`, MSVC Build Tools와 Windows SDK는 `winget install Microsoft.VisualStudio.2022.BuildTools --override "--quiet --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"`로 설치할 수 있습니다. 설치한 뒤 `Install.cmd`를 다시 실행하거나 `HMJE_WINDOWS_CLANG`으로 `clang.exe`를 지정합니다. Visual Studio 없이 C 런타임과 Windows SDK 사본을 쓰려면 환경 변수 `INCLUDE`와 `LIB`가 둘(`vcruntime.h`·`libcmt.lib`, `windows.h`·`kernel32.lib`)을 함께 가리키게 합니다. 그러면 `vswhere`·`Windows Kits` 대신 그 경로를 씁니다. 사전 점검이 빠진 구성요소를 한국어로 안내합니다.
 
-코드 서명이 없어 SmartScreen 경고가 나올 수 있습니다. 긴 ZIP 경로 때문에 압축 해제가 막히면 파일 이름과 위치를 짧게 줄입니다(예: `C:\hunmin`).
+코드 서명이 없어 SmartScreen 경고가 나올 수 있습니다. 긴 ZIP 경로 때문에 압축 해제가 막히면 파일 이름과 위치를 짧게 줄입니다(예: `C:\hunmin`). 툴체인은 248자를 넘는 경로를 `\\?\` 접두로 열므로 깊은 체크아웃·캐시에도 시스템의 `LongPathsEnabled` 정책이 필요 없습니다. 다만 실행 파일 자체는 260자 아래에 두어야 합니다. Windows 설치본에는 미리 컴파일한 SDK가 아직 없어 첫 빌드가 macOS보다 오래 걸립니다.
 
 ## 소스에서 빌드
 
@@ -22,4 +22,4 @@ Beta 2는 Windows 11 ARM64와 x64 패키지를 제공합니다. Beta 1에서 올
 
 Windows 11 ARM64 가상 머신에서 확인했으며 x64는 그 위 에뮬레이션입니다. 실제 x64 하드웨어와 125%/150% 운영체제 배율, 탐색기 끌어다 놓기, 알림 토스트와 오디오 입력의 실제 수집은 확인하지 못했습니다. 디버거는 ARM64에서 실제 IDE로 확인했고 x64는 어댑터까지만 확인했습니다. Python 없는 깨끗한 환경의 디버거 확인도 남아 있습니다.
 
-전체 알려진 문제는 [Beta 2 릴리스 노트](../RELEASE_NOTES-1.0.0-beta.2.md#8-알려진-문제와-아직-지원하지-않는-것)를 따릅니다.
+전체 알려진 문제는 [Beta 3 릴리스 노트](../RELEASE_NOTES-1.0.0-beta.3.md#8-알려진-문제와-아직-지원하지-않는-것)를 따릅니다.

@@ -1,0 +1,447 @@
+# 생성물: tools/loaded-ast/generate_model.py. 손으로 고치지 않는다.
+기반을 가져온다.
+
+# 파서 payload를 JSON 없이 적재 payload로 올린다.
+
+프로젝트 내부 함수 AST적재올리기노드은 (값: AST파서노드)를 받아
+    상수 내용은 값.내용이고, AST파서내용이다.
+    내용이 그룹0(묶음)인 경우
+        AST적재올리기묶음0(묶음)을 AST적재노드로 반환한다.
+    그룹1(묶음)인 경우
+        AST적재올리기묶음1(묶음)을 AST적재노드로 반환한다.
+    그룹2(묶음)인 경우
+        AST적재올리기묶음2(묶음)을 AST적재노드로 반환한다.
+    그룹3(묶음)인 경우
+        AST적재올리기묶음3(묶음)을 AST적재노드로 반환한다.
+    그룹4(묶음)인 경우
+        AST적재올리기묶음4(묶음)을 AST적재노드로 반환한다.
+    그룹5(묶음)인 경우
+        AST적재올리기묶음5(묶음)을 AST적재노드로 반환한다.
+    그룹6(묶음)인 경우
+        AST적재올리기묶음6(묶음)을 AST적재노드로 반환한다.
+    그룹7(묶음)인 경우
+        AST적재올리기묶음7(묶음)을 AST적재노드로 반환한다.
+    그룹8(묶음)인 경우
+        AST적재올리기묶음8(묶음)을 AST적재노드로 반환한다.
+    그룹9(묶음)인 경우
+        AST적재올리기묶음9(묶음)을 AST적재노드로 반환한다.
+프로젝트 내부 함수 AST적재올리기정수원문은 (값: AST파서정수원문)를 받아
+    AST적재정수원문(값_raw: 값.값_raw)을 AST적재정수원문로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기문장경고은 (값: AST파서문장경고)를 받아
+    AST적재문장경고(값_line: AST적재올리기정수원문(값.값_line), 값_message: 값.값_message)을 AST적재문장경고로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기배열문장경고은 (값: AST파서문장경고의 배열)를 받아
+    변수 결과들은 []이고, AST적재문장경고의 배열이다.
+    값에서 각 항목마다
+        결과들에 AST적재올리기문장경고(항목)을 추가한다.
+    결과들을 AST적재문장경고의 배열로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기선택배열문장경고은 (값: AST파서문장경고의 배열?)를 받아
+    만약 값이 있으면
+        AST적재올리기배열문장경고(값!)을 AST적재문장경고의 배열?로 반환한다.
+    상수 없음값은 없음이고, AST적재문장경고의 배열?이다.
+    없음값을 AST적재문장경고의 배열?로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기배열노드은 (값: AST파서노드의 배열)를 받아
+    변수 결과들은 []이고, AST적재노드의 배열이다.
+    값에서 각 항목마다
+        결과들에 AST적재올리기노드(항목)을 추가한다.
+    결과들을 AST적재노드의 배열로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기표현식위치은 (값: AST파서표현식위치)를 받아
+    AST적재표현식위치(값_source_expr_line: 값.값_source_expr_line, 값_source_expr_column: 값.값_source_expr_column, 값_source_expr_end_line: 값.값_source_expr_end_line, 값_source_expr_end_column: 값.값_source_expr_end_column, 값_source_expr_tokens: 값.값_source_expr_tokens)을 AST적재표현식위치로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기선택표현식위치은 (값: AST파서표현식위치?)를 받아
+    만약 값이 있으면
+        AST적재올리기표현식위치(값!)을 AST적재표현식위치?로 반환한다.
+    상수 없음값은 없음이고, AST적재표현식위치?이다.
+    없음값을 AST적재표현식위치?로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기문장줄은 (값: AST파서문장줄)를 받아
+    AST적재문장줄(값_line: AST적재줄표기.원문정수(값: AST적재올리기정수원문(값.값_line)), 값_node: AST적재올리기노드(값.값_node))을 AST적재문장줄로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기배열문장줄은 (값: AST파서문장줄의 배열)를 받아
+    변수 결과들은 []이고, AST적재문장줄의 배열이다.
+    값에서 각 항목마다
+        결과들에 AST적재올리기문장줄(항목)을 추가한다.
+    결과들을 AST적재문장줄의 배열로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기선택노드은 (값: AST파서노드?)를 받아
+    만약 값이 있으면
+        AST적재올리기노드(값!)을 AST적재노드?로 반환한다.
+    상수 없음값은 없음이고, AST적재노드?이다.
+    없음값을 AST적재노드?로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기호출인자은 (값: AST파서호출인자)를 받아
+    AST적재호출인자(값_label: 값.값_label, 값_value: AST적재올리기노드(값.값_value))을 AST적재호출인자로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기식인자은 (값: AST파서식인자)를 받아
+    값이 위치(노드)인 경우
+        AST적재식인자.위치(값: AST적재올리기노드(노드))를 AST적재식인자로 반환한다.
+    이름(인자)인 경우
+        AST적재식인자.이름(값: AST적재올리기호출인자(인자))를 AST적재식인자로 반환한다.
+프로젝트 내부 함수 AST적재올리기배열식인자은 (값: AST파서식인자의 배열)를 받아
+    변수 결과들은 []이고, AST적재식인자의 배열이다.
+    값에서 각 항목마다
+        결과들에 AST적재올리기식인자(항목)을 추가한다.
+    결과들을 AST적재식인자의 배열로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기열거원문은 (값: AST파서열거원문)를 받아
+    AST적재열거원문(값_enum: 값.값_enum, 값_value: 값.값_value)을 AST적재열거원문로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기타입제약은 (값: AST파서타입제약)를 받아
+    AST적재타입제약(값_name: 값.값_name, 값_traits: 값.값_traits)을 AST적재타입제약로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기배열타입제약은 (값: AST파서타입제약의 배열)를 받아
+    변수 결과들은 []이고, AST적재타입제약의 배열이다.
+    값에서 각 항목마다
+        결과들에 AST적재올리기타입제약(항목)을 추가한다.
+    결과들을 AST적재타입제약의 배열로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기선택배열문장줄은 (값: AST파서문장줄의 배열?)를 받아
+    만약 값이 있으면
+        AST적재올리기배열문장줄(값!)을 AST적재문장줄의 배열?로 반환한다.
+    상수 없음값은 없음이고, AST적재문장줄의 배열?이다.
+    없음값을 AST적재문장줄의 배열?로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기열거사례은 (값: AST파서열거사례)를 받아
+    AST적재열거사례(값_name: 값.값_name, 값_value: AST적재올리기선택노드(값.값_value), 값_params: AST적재올리기배열노드(값.값_params))을 AST적재열거사례로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기배열열거사례은 (값: AST파서열거사례의 배열)를 받아
+    변수 결과들은 []이고, AST적재열거사례의 배열이다.
+    값에서 각 항목마다
+        결과들에 AST적재올리기열거사례(항목)을 추가한다.
+    결과들을 AST적재열거사례의 배열로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기배열호출인자은 (값: AST파서호출인자의 배열)를 받아
+    변수 결과들은 []이고, AST적재호출인자의 배열이다.
+    값에서 각 항목마다
+        결과들에 AST적재올리기호출인자(항목)을 추가한다.
+    결과들을 AST적재호출인자의 배열로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기실수원문은 (값: AST파서실수원문)를 받아
+    AST적재실수원문(값_raw: 값.값_raw)을 AST적재실수원문로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기선택정수원문은 (값: AST파서정수원문?)를 받아
+    만약 값이 있으면
+        AST적재올리기정수원문(값!)을 AST적재정수원문?로 반환한다.
+    상수 없음값은 없음이고, AST적재정수원문?이다.
+    없음값을 AST적재정수원문?로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기분기은 (값: AST파서분기)를 받아
+    AST적재분기(값_condition: AST적재올리기노드(값.값_condition), 값_body: AST적재올리기배열문장줄(값.값_body))을 AST적재분기로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기배열분기은 (값: AST파서분기의 배열)를 받아
+    변수 결과들은 []이고, AST적재분기의 배열이다.
+    값에서 각 항목마다
+        결과들에 AST적재올리기분기(항목)을 추가한다.
+    결과들을 AST적재분기의 배열로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기훅은 (값: AST파서훅)를 받아
+    AST적재훅(값_name: 값.값_name, 값_body: AST적재올리기배열문장줄(값.값_body))을 AST적재훅로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기배열훅은 (값: AST파서훅의 배열)를 받아
+    변수 결과들은 []이고, AST적재훅의 배열이다.
+    값에서 각 항목마다
+        결과들에 AST적재올리기훅(항목)을 추가한다.
+    결과들을 AST적재훅의 배열로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기문자경고은 (값: AST파서문자경고)를 받아
+    AST적재문자경고(값_line: 값.값_line, 값_message: 값.값_message)을 AST적재문자경고로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기배열문자경고은 (값: AST파서문자경고의 배열)를 받아
+    변수 결과들은 []이고, AST적재문자경고의 배열이다.
+    값에서 각 항목마다
+        결과들에 AST적재올리기문자경고(항목)을 추가한다.
+    결과들을 AST적재문자경고의 배열로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기선택배열노드은 (값: AST파서노드의 배열?)를 받아
+    만약 값이 있으면
+        AST적재올리기배열노드(값!)을 AST적재노드의 배열?로 반환한다.
+    상수 없음값은 없음이고, AST적재노드의 배열?이다.
+    없음값을 AST적재노드의 배열?로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기고유조합은 (값: AST파서고유조합)를 받아
+    AST적재고유조합(값_line: AST적재올리기정수원문(값.값_line), 값_names: 값.값_names)을 AST적재고유조합로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기배열고유조합은 (값: AST파서고유조합의 배열)를 받아
+    변수 결과들은 []이고, AST적재고유조합의 배열이다.
+    값에서 각 항목마다
+        결과들에 AST적재올리기고유조합(항목)을 추가한다.
+    결과들을 AST적재고유조합의 배열로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기문자지도은 (값: AST파서문자지도)를 받아
+    변수 값들은 []이고, 문자열의 배열이다.
+    상수 사전값들은 값.값들이고, 문자열로 문자열를 찾는 사전이다.
+    값.순서에서 각 키마다
+        값들에 사전에서찾기(사전값들, 키, "")을 추가한다.
+    AST적재문자지도(순서: 값.순서, 값들: 값들)을 AST적재문자지도로 반환한다.
+
+프로젝트 내부 함수 AST적재올리기노드지도은 (값: AST파서노드지도)를 받아
+    변수 값들은 []이고, AST적재노드?의 배열이다.
+    상수 사전값들은 값.값들이고, 문자열로 AST파서노드?를 찾는 사전이다.
+    값.순서에서 각 키마다
+        값들에 AST적재올리기선택노드(사전에서찾기(사전값들, 키, 없음))을 추가한다.
+    AST적재노드지도(순서: 값.순서, 값들: 값들)을 AST적재노드지도로 반환한다.
+
+함수 AST적재올리기묶음0은 (묶음: AST파서묶음0)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류0이다.
+    내용이 AddressOfExpr(키순서, 값_name, 값_sentence_warnings)인 경우
+        AST적재만들기AddressOfExpr(AST적재자료AddressOfExpr(키순서: 키순서, 값_name: 값_name, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    ArrayBufferViewExpr(키순서, 값_array, 값_sentence_warnings)인 경우
+        AST적재만들기ArrayBufferViewExpr(AST적재자료ArrayBufferViewExpr(키순서: 키순서, 값_array: AST적재올리기노드(값_array), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    ArrayLiteral(키순서, 값_elements, 값_sentence_warnings)인 경우
+        AST적재만들기ArrayLiteral(AST적재자료ArrayLiteral(키순서: 키순서, 값_elements: AST적재올리기배열노드(값_elements), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    Assign(키순서, 값_target, 값_expr, 값_sentence_warnings)인 경우
+        AST적재만들기Assign(AST적재자료Assign(키순서: 키순서, 값_target: AST적재올리기노드(값_target), 값_expr: AST적재올리기노드(값_expr), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_assignment_error: 없음, 값_compiler_storage_raw: 없음, 값_compiler_storage_move: 없음, 값_compiler_self_update: 없음))을 AST적재노드로 반환한다.
+    AsyncRootRun(키순서, 값_call, 값_compiler_generated, 값_sentence_warnings)인 경우
+        AST적재만들기AsyncRootRun(AST적재자료AsyncRootRun(키순서: 키순서, 값_call: AST적재올리기노드(값_call), 값_compiler_generated: 값_compiler_generated, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))을 AST적재노드로 반환한다.
+    AwaitExpr(키순서, 값_call, 값_sentence_warnings)인 경우
+        AST적재만들기AwaitExpr(AST적재자료AwaitExpr(키순서: 키순서, 값_call: AST적재올리기노드(값_call), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    BinaryExpr(키순서, 값_left, 값_op, 값_right, 값_sentence_warnings, 값_표현식위치)인 경우
+        AST적재만들기BinaryExpr(AST적재자료BinaryExpr(키순서: 키순서, 값_left: AST적재올리기노드(값_left), 값_op: 값_op, 값_right: AST적재올리기노드(값_right), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_표현식위치: AST적재올리기선택표현식위치(값_표현식위치), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    BlockInheritedDecl(키순서, 값_name, 값_type_name, 값_sentence_warnings)인 경우
+        AST적재만들기BlockInheritedDecl(AST적재자료BlockInheritedDecl(키순서: 키순서, 값_name: 값_name, 값_type_name: 값_type_name, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    BlockModifierDef(키순서, 값_phrase, 값_params, 값_body, 값_sentence_warnings)인 경우
+        AST적재만들기BlockModifierDef(AST적재자료BlockModifierDef(키순서: 키순서, 값_phrase: 값_phrase, 값_params: AST적재올리기배열노드(값_params), 값_body: AST적재올리기배열문장줄(값_body), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    BlockModifierParam(키순서, 값_name, 값_type_name, 값_default, 값_renamed_from, 값_event_value_parameter, 값_event_connector, 값_sentence_warnings)인 경우
+        AST적재만들기BlockModifierParam(AST적재자료BlockModifierParam(키순서: 키순서, 값_name: 값_name, 값_type_name: 값_type_name, 값_default: AST적재올리기선택노드(값_default), 값_renamed_from: 값_renamed_from, 값_event_value_parameter: 값_event_value_parameter, 값_event_connector: 값_event_connector, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    BoolExprCondition(키순서, 값_expr, 값_sentence_warnings)인 경우
+        AST적재만들기BoolExprCondition(AST적재자료BoolExprCondition(키순서: 키순서, 값_expr: AST적재올리기노드(값_expr), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    BoolLiteral(키순서, 값_value, 값_sentence_warnings)인 경우
+        AST적재만들기BoolLiteral(AST적재자료BoolLiteral(키순서: 키순서, 값_value: 값_value, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+함수 AST적재올리기묶음1은 (묶음: AST파서묶음1)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류1이다.
+    내용이 BorrowDefine(키순서, 값_name, 값_address, 값_type_name, 값_sentence_warnings)인 경우
+        AST적재만들기BorrowDefine(AST적재자료BorrowDefine(키순서: 키순서, 값_name: 값_name, 값_address: AST적재올리기노드(값_address), 값_type_name: 값_type_name, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    Break(키순서, 값_sentence_warnings)인 경우
+        AST적재만들기Break(AST적재자료Break(키순서: 키순서, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    CallExpr(키순서, 값_name, 값_args, 값_compiler_generated, 값_natural, 값_subject_value, 값_deprecated, 값_module_qualifier, 값_method_call, 값_wait_statement, 값_named_args, 값_sentence_warnings, 값_표현식위치)인 경우
+        AST적재만들기CallExpr(AST적재자료CallExpr(키순서: 키순서, 값_name: 값_name, 값_args: AST적재올리기배열식인자(값_args), 값_compiler_generated: 값_compiler_generated, 값_natural: 값_natural, 값_subject_value: 값_subject_value, 값_deprecated: 값_deprecated, 값_module_qualifier: 값_module_qualifier, 값_method_call: 값_method_call, 값_wait_statement: 값_wait_statement, 값_named_args: 값_named_args, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_표현식위치: AST적재올리기선택표현식위치(값_표현식위치), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_class_construct: 없음, 값_callee: 없음, 값_compiler_discarded_result: 없음))을 AST적재노드로 반환한다.
+    CastExpr(키순서, 값_type_name, 값_expr, 값_compiler_generated, 값_source_cast_line, 값_source_cast_column, 값_sentence_warnings, 값_표현식위치)인 경우
+        AST적재만들기CastExpr(AST적재자료CastExpr(키순서: 키순서, 값_type_name: 값_type_name, 값_expr: AST적재올리기노드(값_expr), 값_compiler_generated: 값_compiler_generated, 값_source_cast_line: 값_source_cast_line, 값_source_cast_column: 값_source_cast_column, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_표현식위치: AST적재올리기선택표현식위치(값_표현식위치), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))을 AST적재노드로 반환한다.
+    ChannelAsyncReceiveExpr(키순서, 값_receiver, 값_sentence_warnings)인 경우
+        AST적재만들기ChannelAsyncReceiveExpr(AST적재자료ChannelAsyncReceiveExpr(키순서: 키순서, 값_receiver: AST적재올리기노드(값_receiver), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    ChannelAsyncSendExpr(키순서, 값_value, 값_sender, 값_sentence_warnings)인 경우
+        AST적재만들기ChannelAsyncSendExpr(AST적재자료ChannelAsyncSendExpr(키순서: 키순서, 값_value: AST적재올리기노드(값_value), 값_sender: AST적재올리기노드(값_sender), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    ChannelClose(키순서, 값_sender, 값_sentence_warnings)인 경우
+        AST적재만들기ChannelClose(AST적재자료ChannelClose(키순서: 키순서, 값_sender: AST적재올리기노드(값_sender), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    ChannelCreate(키순서, 값_sender_name, 값_receiver_name, 값_capacity, 값_type_name, 값_sentence_warnings)인 경우
+        AST적재만들기ChannelCreate(AST적재자료ChannelCreate(키순서: 키순서, 값_sender_name: 값_sender_name, 값_receiver_name: 값_receiver_name, 값_capacity: AST적재올리기노드(값_capacity), 값_type_name: 값_type_name, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    ChannelReceiveExpr(키순서, 값_receiver, 값_sentence_warnings)인 경우
+        AST적재만들기ChannelReceiveExpr(AST적재자료ChannelReceiveExpr(키순서: 키순서, 값_receiver: AST적재올리기노드(값_receiver), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    ChannelSend(키순서, 값_value, 값_sender, 값_sentence_warnings)인 경우
+        AST적재만들기ChannelSend(AST적재자료ChannelSend(키순서: 키순서, 값_value: AST적재올리기노드(값_value), 값_sender: AST적재올리기노드(값_sender), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    ChannelTrySendExpr(키순서, 값_value, 값_sender, 값_sentence_warnings)인 경우
+        AST적재만들기ChannelTrySendExpr(AST적재자료ChannelTrySendExpr(키순서: 키순서, 값_value: AST적재올리기노드(값_value), 값_sender: AST적재올리기노드(값_sender), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    ClassDef(키순서, 값_name, 값_visibility, 값_modifiers, 값_type_params, 값_type_constraints, 값_fields, 값_methods, 값_init_body, 값_deinit_body, 값_db_body, 값_sentence_warnings)인 경우
+        AST적재만들기ClassDef(AST적재자료ClassDef(키순서: 키순서, 값_name: 값_name, 값_visibility: AST적재올리기열거원문(값_visibility), 값_modifiers: 값_modifiers, 값_type_params: 값_type_params, 값_type_constraints: AST적재올리기배열타입제약(값_type_constraints), 값_fields: AST적재올리기배열노드(값_fields), 값_methods: AST적재올리기배열문장줄(값_methods), 값_init_body: AST적재올리기선택배열문장줄(값_init_body), 값_deinit_body: AST적재올리기선택배열문장줄(값_deinit_body), 값_db_body: AST적재올리기선택노드(값_db_body), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_specialization_parameters: 없음, 값_specialization_arguments: 없음, 값_specialization_constraints: 없음))을 AST적재노드로 반환한다.
+함수 AST적재올리기묶음2은 (묶음: AST파서묶음2)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류2이다.
+    내용이 ClassField(키순서, 값_name, 값_type_name, 값_default, 값_mutability, 값_weak, 값_modifier_words, 값_visibility, 값_line, 값_db_field, 값_sentence_warnings)인 경우
+        AST적재만들기ClassField(AST적재자료ClassField(키순서: 키순서, 값_name: 값_name, 값_type_name: 값_type_name, 값_default: AST적재올리기선택노드(값_default), 값_mutability: 값_mutability, 값_weak: 값_weak, 값_modifier_words: 값_modifier_words, 값_visibility: AST적재올리기열거원문(값_visibility), 값_line: AST적재올리기정수원문(값_line), 값_db_field: AST적재올리기선택노드(값_db_field), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    CompareCondition(키순서, 값_left, 값_op, 값_right, 값_sentence_warnings)인 경우
+        AST적재만들기CompareCondition(AST적재자료CompareCondition(키순서: 키순서, 값_left: AST적재올리기노드(값_left), 값_op: 값_op, 값_right: AST적재올리기노드(값_right), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    ConcurrentBlock(키순서, 값_body, 값_sentence_warnings)인 경우
+        AST적재만들기ConcurrentBlock(AST적재자료ConcurrentBlock(키순서: 키순서, 값_body: AST적재올리기배열문장줄(값_body), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    Continue(키순서, 값_sentence_warnings)인 경우
+        AST적재만들기Continue(AST적재자료Continue(키순서: 키순서, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    DeadlineBlock(키순서, 값_milliseconds, 값_body, 값_sentence_warnings)인 경우
+        AST적재만들기DeadlineBlock(AST적재자료DeadlineBlock(키순서: 키순서, 값_milliseconds: AST적재올리기노드(값_milliseconds), 값_body: AST적재올리기배열문장줄(값_body), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    DeferredDefaultExpr(키순서, 값_sentence_warnings)인 경우
+        AST적재만들기DeferredDefaultExpr(AST적재자료DeferredDefaultExpr(키순서: 키순서, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    Define(키순서, 값_mutable, 값_name, 값_type_name, 값_expr, 값_retain_borrowed_owner, 값_compiler_generated, 값_storage_phrase, 값_sentence_warnings)인 경우
+        AST적재만들기Define(AST적재자료Define(키순서: 키순서, 값_mutable: 값_mutable, 값_name: 값_name, 값_type_name: 값_type_name, 값_expr: AST적재올리기노드(값_expr), 값_retain_borrowed_owner: 값_retain_borrowed_owner, 값_compiler_generated: 값_compiler_generated, 값_storage_phrase: 값_storage_phrase, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_storage_move: 없음, 값_compiler_storage_projection: 없음))을 AST적재노드로 반환한다.
+    DynamicArrayAppend(키순서, 값_name, 값_expr, 값_sentence_warnings)인 경우
+        AST적재만들기DynamicArrayAppend(AST적재자료DynamicArrayAppend(키순서: 키순서, 값_name: 값_name, 값_expr: AST적재올리기노드(값_expr), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    DynamicArrayClear(키순서, 값_name, 값_sentence_warnings)인 경우
+        AST적재만들기DynamicArrayClear(AST적재자료DynamicArrayClear(키순서: 키순서, 값_name: 값_name, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    DynamicArrayInsert(키순서, 값_target, 값_expr, 값_sentence_warnings)인 경우
+        AST적재만들기DynamicArrayInsert(AST적재자료DynamicArrayInsert(키순서: 키순서, 값_target: AST적재올리기노드(값_target), 값_expr: AST적재올리기노드(값_expr), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    DynamicArrayPopExpr(키순서, 값_name, 값_sentence_warnings)인 경우
+        AST적재만들기DynamicArrayPopExpr(AST적재자료DynamicArrayPopExpr(키순서: 키순서, 값_name: 값_name, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    DynamicArrayRemove(키순서, 값_target, 값_sentence_warnings)인 경우
+        AST적재만들기DynamicArrayRemove(AST적재자료DynamicArrayRemove(키순서: 키순서, 값_target: AST적재올리기노드(값_target), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+함수 AST적재올리기묶음3은 (묶음: AST파서묶음3)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류3이다.
+    내용이 DynamicArrayReserve(키순서, 값_name, 값_capacity, 값_sentence_warnings)인 경우
+        AST적재만들기DynamicArrayReserve(AST적재자료DynamicArrayReserve(키순서: 키순서, 값_name: 값_name, 값_capacity: AST적재올리기노드(값_capacity), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    EnumDef(키순서, 값_name, 값_base_type, 값_cases, 값_visibility, 값_deprecated_block, 값_sentence_warnings)인 경우
+        AST적재만들기EnumDef(AST적재자료EnumDef(키순서: 키순서, 값_name: 값_name, 값_base_type: 값_base_type, 값_cases: AST적재올리기배열열거사례(값_cases), 값_visibility: AST적재올리기열거원문(값_visibility), 값_deprecated_block: 값_deprecated_block, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    Execute(키순서, 값_name, 값_args, 값_is_try, 값_module_qualifier, 값_method_call, 값_sentence_warnings)인 경우
+        AST적재만들기Execute(AST적재자료Execute(키순서: 키순서, 값_name: 값_name, 값_args: AST적재올리기배열호출인자(값_args), 값_is_try: 값_is_try, 값_module_qualifier: 값_module_qualifier, 값_method_call: 값_method_call, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_callee: 없음))을 AST적재노드로 반환한다.
+    ExprStmt(키순서, 값_expr, 값_deprecated_bare_call, 값_sentence_warnings)인 경우
+        AST적재만들기ExprStmt(AST적재자료ExprStmt(키순서: 키순서, 값_expr: AST적재올리기노드(값_expr), 값_deprecated_bare_call: 값_deprecated_bare_call, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    ExtensionDef(키순서, 값_name, 값_methods, 값_sentence_warnings)인 경우
+        AST적재만들기ExtensionDef(AST적재자료ExtensionDef(키순서: 키순서, 값_name: 값_name, 값_methods: AST적재올리기배열문장줄(값_methods), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    ExternalGlobal(키순서, 값_name, 값_type_name, 값_sentence_warnings)인 경우
+        AST적재만들기ExternalGlobal(AST적재자료ExternalGlobal(키순서: 키순서, 값_name: 값_name, 값_type_name: 값_type_name, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    FieldAccessExpr(키순서, 값_base, 값_field, 값_sentence_warnings, 값_표현식위치)인 경우
+        AST적재만들기FieldAccessExpr(AST적재자료FieldAccessExpr(키순서: 키순서, 값_base: AST적재올리기노드(값_base), 값_field: 값_field, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_표현식위치: AST적재올리기선택표현식위치(값_표현식위치), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_compiler_storage_raw: 없음, 값_compiler_move_projection: 없음, 값_enum_name: 없음))을 AST적재노드로 반환한다.
+    FieldTarget(키순서, 값_base, 값_field, 값_sentence_warnings)인 경우
+        AST적재만들기FieldTarget(AST적재자료FieldTarget(키순서: 키순서, 값_base: AST적재올리기선택노드(값_base), 값_field: 값_field, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    FileDataExpr(키순서, 값_path, 값_sentence_warnings)인 경우
+        AST적재만들기FileDataExpr(AST적재자료FileDataExpr(키순서: 키순서, 값_path: 값_path, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    FilterDefine(키순서, 값_mutable, 값_name, 값_array, 값_item_name, 값_position_name, 값_condition, 값_sentence_warnings)인 경우
+        AST적재만들기FilterDefine(AST적재자료FilterDefine(키순서: 키순서, 값_mutable: 값_mutable, 값_name: 값_name, 값_array: AST적재올리기노드(값_array), 값_item_name: 값_item_name, 값_position_name: 값_position_name, 값_condition: AST적재올리기노드(값_condition), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    FixedArrayFillExpr(키순서, 값_value, 값_type_name, 값_sentence_warnings)인 경우
+        AST적재만들기FixedArrayFillExpr(AST적재자료FixedArrayFillExpr(키순서: 키순서, 값_value: AST적재올리기노드(값_value), 값_type_name: 값_type_name, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    FloatLiteral(키순서, 값_value, 값_sentence_warnings, 값_표현식위치)인 경우
+        AST적재만들기FloatLiteral(AST적재자료FloatLiteral(키순서: 키순서, 값_value: AST적재올리기실수원문(값_value), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_표현식위치: AST적재올리기선택표현식위치(값_표현식위치), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+함수 AST적재올리기묶음4은 (묶음: AST파서묶음4)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류4이다.
+    내용이 ForEach(키순서, 값_array, 값_item_name, 값_position_name, 값_body, 값_sentence_warnings)인 경우
+        AST적재만들기ForEach(AST적재자료ForEach(키순서: 키순서, 값_array: AST적재올리기노드(값_array), 값_item_name: 값_item_name, 값_position_name: 값_position_name, 값_body: AST적재올리기배열문장줄(값_body), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    Forget(키순서, 값_name, 값_sentence_warnings)인 경우
+        AST적재만들기Forget(AST적재자료Forget(키순서: 키순서, 값_name: 값_name, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    FunctionAddressExpr(키순서, 값_name, 값_entry_param_types, 값_sentence_warnings)인 경우
+        AST적재만들기FunctionAddressExpr(AST적재자료FunctionAddressExpr(키순서: 키순서, 값_name: 값_name, 값_entry_param_types: 값_entry_param_types, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    FunctionDef(키순서, 값_name, 값_params, 값_body, 값_return_type, 값_external_name, 값_unsafe, 값_can_fail, 값_type_params, 값_type_constraints, 값_visibility, 값_compiler_generated, 값_is_async, 값_opaque_trait_name, 값_error_type, 값_source_path, 값_nominal_owner, 값_nominal_key, 값_exported_name, 값_exported_thread, 값_function_modifiers, 값_sentence_warnings)인 경우
+        AST적재만들기FunctionDef(AST적재자료FunctionDef(키순서: 키순서, 값_name: 값_name, 값_params: AST적재올리기배열노드(값_params), 값_body: AST적재올리기배열문장줄(값_body), 값_return_type: 값_return_type, 값_external_name: 값_external_name, 값_unsafe: 값_unsafe, 값_can_fail: 값_can_fail, 값_type_params: 값_type_params, 값_type_constraints: AST적재올리기배열타입제약(값_type_constraints), 값_visibility: AST적재올리기열거원문(값_visibility), 값_compiler_generated: 값_compiler_generated, 값_is_async: 값_is_async, 값_opaque_trait_name: 값_opaque_trait_name, 값_error_type: 값_error_type, 값_공통: AST적재공통값(값_source_path: 값_source_path, 값_nominal_owner: 값_nominal_owner, 값_nominal_key: 값_nominal_key, 값_source_line_base: 없음, 값_source_hash: 없음, 값_prepare_owner: 없음, 값_prepare_source_path: 없음, 값_declaration_id: 없음, 값_access_owner: 없음, 값_access_imports: 없음, 값_storage_use_owner: 없음, 값_storage_use_imports: 없음, 값_compiler_generation_phase: 없음, 값_diagnostic_source_path: 없음, 값_diagnostic_source_line: 없음, 값_dependency_module_id: 없음, 값_dependency_global_storage: 없음, 값_reexport_name: 없음, 값_compiler_replay: 없음), 값_exported_name: 값_exported_name, 값_exported_thread: 값_exported_thread, 값_function_modifiers: 값_function_modifiers, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_class_owner: 없음, 값_method_of: 없음, 값_source_declaration_line: 없음, 값_mutating_receiver: 없음, 값_extension_method: 없음, 값_emit_name: 없음, 값_untyped_failure_output: 없음, 값_body_inspection: 없음, 값_body_warnings: 없음, 값_optimization_body: 없음, 값_compiler_closure_hoisted: 없음, 값_compiler_generic_specialization: 없음, 값_specialization_parameters: 없음, 값_specialization_arguments: 없음, 값_specialization_constraints: 없음))을 AST적재노드로 반환한다.
+    FunctionModifierDef(키순서, 값_phrase, 값_params, 값_setup, 값_finish, 값_type_params, 값_type_constraints, 값_conjugation, 값_fail, 값_sentence_warnings)인 경우
+        AST적재만들기FunctionModifierDef(AST적재자료FunctionModifierDef(키순서: 키순서, 값_phrase: 값_phrase, 값_params: AST적재올리기배열노드(값_params), 값_setup: AST적재올리기배열문장줄(값_setup), 값_finish: AST적재올리기배열문장줄(값_finish), 값_type_params: 값_type_params, 값_type_constraints: AST적재올리기배열타입제약(값_type_constraints), 값_conjugation: 값_conjugation, 값_fail: AST적재올리기선택배열문장줄(값_fail), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    FunctionValueDefine(키순서, 값_mutable, 값_name, 값_function_name, 값_params, 값_return_type, 값_body, 값_compiler_generated, 값_is_async, 값_sentence_warnings)인 경우
+        AST적재만들기FunctionValueDefine(AST적재자료FunctionValueDefine(키순서: 키순서, 값_mutable: 값_mutable, 값_name: 값_name, 값_function_name: 값_function_name, 값_params: AST적재올리기배열노드(값_params), 값_return_type: 값_return_type, 값_body: AST적재올리기배열문장줄(값_body), 값_compiler_generated: 값_compiler_generated, 값_is_async: 값_is_async, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_ui_event_parameter: 없음))을 AST적재노드로 반환한다.
+    GlobalDefine(키순서, 값_mutable, 값_name, 값_type_name, 값_expr, 값_section, 값_alignment, 값_visibility, 값_sentence_warnings)인 경우
+        AST적재만들기GlobalDefine(AST적재자료GlobalDefine(키순서: 키순서, 값_mutable: 값_mutable, 값_name: 값_name, 값_type_name: 값_type_name, 값_expr: AST적재올리기노드(값_expr), 값_section: 값_section, 값_alignment: AST적재올리기선택정수원문(값_alignment), 값_visibility: AST적재올리기열거원문(값_visibility), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_dependency_runtime_initializer: 없음, 값_global_emit_name: 없음))을 AST적재노드로 반환한다.
+    IdentityCompareExpr(키순서, 값_left, 값_right, 값_negate, 값_sentence_warnings)인 경우
+        AST적재만들기IdentityCompareExpr(AST적재자료IdentityCompareExpr(키순서: 키순서, 값_left: AST적재올리기노드(값_left), 값_right: AST적재올리기노드(값_right), 값_negate: 값_negate, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    If(키순서, 값_branches, 값_else_body, 값_sentence_warnings)인 경우
+        AST적재만들기If(AST적재자료If(키순서: 키순서, 값_branches: AST적재올리기배열분기(값_branches), 값_else_body: AST적재올리기선택배열문장줄(값_else_body), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    Import(키순서, 값_path, 값_sentence_warnings)인 경우
+        AST적재만들기Import(AST적재자료Import(키순서: 키순서, 값_path: 값_path, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    IndexAccessExpr(키순서, 값_base, 값_index, 값_natural, 값_sentence_warnings, 값_표현식위치)인 경우
+        AST적재만들기IndexAccessExpr(AST적재자료IndexAccessExpr(키순서: 키순서, 값_base: AST적재올리기노드(값_base), 값_index: AST적재올리기노드(값_index), 값_natural: 값_natural, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_표현식위치: AST적재올리기선택표현식위치(값_표현식위치), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    IndexTarget(키순서, 값_base, 값_index, 값_natural, 값_sentence_warnings)인 경우
+        AST적재만들기IndexTarget(AST적재자료IndexTarget(키순서: 키순서, 값_base: AST적재올리기선택노드(값_base), 값_index: AST적재올리기노드(값_index), 값_natural: 값_natural, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+함수 AST적재올리기묶음5은 (묶음: AST파서묶음5)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류5이다.
+    내용이 IntLiteral(키순서, 값_value, 값_sentence_warnings)인 경우
+        AST적재만들기IntLiteral(AST적재자료IntLiteral(키순서: 키순서, 값_value: AST적재올리기정수원문(값_value), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    LogicalCondition(키순서, 값_left, 값_op, 값_right, 값_sentence_warnings)인 경우
+        AST적재만들기LogicalCondition(AST적재자료LogicalCondition(키순서: 키순서, 값_left: AST적재올리기노드(값_left), 값_op: 값_op, 값_right: AST적재올리기노드(값_right), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    LoopModifierDef(키순서, 값_phrase, 값_params, 값_setup, 값_step, 값_finish, 값_sentence_warnings)인 경우
+        AST적재만들기LoopModifierDef(AST적재자료LoopModifierDef(키순서: 키순서, 값_phrase: 값_phrase, 값_params: AST적재올리기배열노드(값_params), 값_setup: AST적재올리기배열문장줄(값_setup), 값_step: AST적재올리기배열문장줄(값_step), 값_finish: AST적재올리기배열문장줄(값_finish), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    ManualRelease(키순서, 값_name, 값_sentence_warnings)인 경우
+        AST적재만들기ManualRelease(AST적재자료ManualRelease(키순서: 키순서, 값_name: 값_name, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    MapDefine(키순서, 값_mutable, 값_name, 값_array, 값_item_name, 값_expr, 값_sentence_warnings)인 경우
+        AST적재만들기MapDefine(AST적재자료MapDefine(키순서: 키순서, 값_mutable: 값_mutable, 값_name: 값_name, 값_array: AST적재올리기노드(값_array), 값_item_name: 값_item_name, 값_expr: AST적재올리기노드(값_expr), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    MemoryReadExpr(키순서, 값_base, 값_index, 값_value_type, 값_sentence_warnings)인 경우
+        AST적재만들기MemoryReadExpr(AST적재자료MemoryReadExpr(키순서: 키순서, 값_base: AST적재올리기노드(값_base), 값_index: AST적재올리기노드(값_index), 값_value_type: 값_value_type, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    MemoryTarget(키순서, 값_base, 값_index, 값_value_type, 값_sentence_warnings)인 경우
+        AST적재만들기MemoryTarget(AST적재자료MemoryTarget(키순서: 키순서, 값_base: AST적재올리기노드(값_base), 값_index: AST적재올리기노드(값_index), 값_value_type: 값_value_type, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    ModifierDef(키순서, 값_kind, 값_phrase, 값_conjugation, 값_targets, 값_field_type, 값_count, 값_thread, 값_role, 값_hooks, 값_visibility, 값_quoted_properties, 값_sentence_warnings)인 경우
+        AST적재만들기ModifierDef(AST적재자료ModifierDef(키순서: 키순서, 값_kind: 값_kind, 값_phrase: 값_phrase, 값_conjugation: 값_conjugation, 값_targets: 값_targets, 값_field_type: 값_field_type, 값_count: 값_count, 값_thread: 값_thread, 값_role: 값_role, 값_hooks: AST적재올리기배열훅(값_hooks), 값_visibility: AST적재올리기열거원문(값_visibility), 값_quoted_properties: AST적재올리기배열문자경고(값_quoted_properties), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    ModuleImport(키순서, 값_module_name, 값_reexport, 값_sentence_warnings)인 경우
+        AST적재만들기ModuleImport(AST적재자료ModuleImport(키순서: 키순서, 값_module_name: 값_module_name, 값_reexport: 값_reexport, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    ModuleReexport(키순서, 값_module_name, 값_names, 값_sentence_warnings)인 경우
+        AST적재만들기ModuleReexport(AST적재자료ModuleReexport(키순서: 키순서, 값_module_name: 값_module_name, 값_names: 값_names, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    MoveDefine(키순서, 값_source, 값_name, 값_sentence_warnings)인 경우
+        AST적재만들기MoveDefine(AST적재자료MoveDefine(키순서: 키순서, 값_source: 값_source, 값_name: 값_name, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    NameExpr(키순서, 값_name, 값_compiler_generated, 값_module_qualifier, 값_sentence_warnings, 값_표현식위치)인 경우
+        AST적재만들기NameExpr(AST적재자료NameExpr(키순서: 키순서, 값_name: 값_name, 값_compiler_generated: 값_compiler_generated, 값_module_qualifier: 값_module_qualifier, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_표현식위치: AST적재올리기선택표현식위치(값_표현식위치), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_move_global: 없음))을 AST적재노드로 반환한다.
+함수 AST적재올리기묶음6은 (묶음: AST파서묶음6)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류6이다.
+    내용이 NameTarget(키순서, 값_name, 값_module_qualifier, 값_sentence_warnings)인 경우
+        AST적재만들기NameTarget(AST적재자료NameTarget(키순서: 키순서, 값_name: 값_name, 값_module_qualifier: 값_module_qualifier, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    NotCondition(키순서, 값_condition, 값_sentence_warnings)인 경우
+        AST적재만들기NotCondition(AST적재자료NotCondition(키순서: 키순서, 값_condition: AST적재올리기노드(값_condition), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    OffsetMemoryReadExpr(키순서, 값_address, 값_value_type, 값_sentence_warnings)인 경우
+        AST적재만들기OffsetMemoryReadExpr(AST적재자료OffsetMemoryReadExpr(키순서: 키순서, 값_address: AST적재올리기노드(값_address), 값_value_type: 값_value_type, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    OffsetMemoryTarget(키순서, 값_address, 값_value_type, 값_sentence_warnings)인 경우
+        AST적재만들기OffsetMemoryTarget(AST적재자료OffsetMemoryTarget(키순서: 키순서, 값_address: AST적재올리기노드(값_address), 값_value_type: 값_value_type, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    OptionalBindCondition(키순서, 값_expr, 값_name, 값_narrowed, 값_deprecated, 값_sentence_warnings)인 경우
+        AST적재만들기OptionalBindCondition(AST적재자료OptionalBindCondition(키순서: 키순서, 값_expr: AST적재올리기노드(값_expr), 값_name: 값_name, 값_narrowed: 값_narrowed, 값_deprecated: 값_deprecated, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    OptionalHasValueCondition(키순서, 값_expr, 값_has_value, 값_sentence_warnings)인 경우
+        AST적재만들기OptionalHasValueCondition(AST적재자료OptionalHasValueCondition(키순서: 키순서, 값_expr: AST적재올리기노드(값_expr), 값_has_value: 값_has_value, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    OptionalNoneExpr(키순서, 값_sentence_warnings)인 경우
+        AST적재만들기OptionalNoneExpr(AST적재자료OptionalNoneExpr(키순서: 키순서, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    OptionalUnwrapExpr(키순서, 값_expr, 값_sentence_warnings, 값_표현식위치)인 경우
+        AST적재만들기OptionalUnwrapExpr(AST적재자료OptionalUnwrapExpr(키순서: 키순서, 값_expr: AST적재올리기노드(값_expr), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_표현식위치: AST적재올리기선택표현식위치(값_표현식위치), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    OverlayBindExpr(키순서, 값_buffer, 값_struct_name, 값_is_array, 값_sentence_warnings)인 경우
+        AST적재만들기OverlayBindExpr(AST적재자료OverlayBindExpr(키순서: 키순서, 값_buffer: AST적재올리기노드(값_buffer), 값_struct_name: 값_struct_name, 값_is_array: 값_is_array, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    Parameter(키순서, 값_name, 값_type_name, 값_consuming, 값_compiler_generated, 값_sentence_warnings)인 경우
+        AST적재만들기Parameter(AST적재자료Parameter(키순서: 키순서, 값_name: 값_name, 값_type_name: 값_type_name, 값_consuming: 값_consuming, 값_compiler_generated: 값_compiler_generated, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))을 AST적재노드로 반환한다.
+    PinAddress(키순서, 값_name, 값_sentence_warnings)인 경우
+        AST적재만들기PinAddress(AST적재자료PinAddress(키순서: 키순서, 값_name: 값_name, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    PreemptDisableBlock(키순서, 값_body, 값_sentence_warnings)인 경우
+        AST적재만들기PreemptDisableBlock(AST적재자료PreemptDisableBlock(키순서: 키순서, 값_body: AST적재올리기배열문장줄(값_body), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+함수 AST적재올리기묶음7은 (묶음: AST파서묶음7)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류7이다.
+    내용이 ReferenceDefine(키순서, 값_name, 값_expr, 값_sentence_warnings)인 경우
+        AST적재만들기ReferenceDefine(AST적재자료ReferenceDefine(키순서: 키순서, 값_name: 값_name, 값_expr: AST적재올리기노드(값_expr), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    Return(키순서, 값_expr, 값_type_name, 값_compiler_generated, 값_opaque_trait_name, 값_sentence_warnings)인 경우
+        AST적재만들기Return(AST적재자료Return(키순서: 키순서, 값_expr: AST적재올리기선택노드(값_expr), 값_type_name: 값_type_name, 값_compiler_generated: 값_compiler_generated, 값_opaque_trait_name: 값_opaque_trait_name, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))을 AST적재노드로 반환한다.
+    SortDefine(키순서, 값_mutable, 값_name, 값_array, 값_left_name, 값_right_name, 값_condition, 값_item_name, 값_key_expr, 값_descending, 값_sentence_warnings)인 경우
+        AST적재만들기SortDefine(AST적재자료SortDefine(키순서: 키순서, 값_mutable: 값_mutable, 값_name: 값_name, 값_array: AST적재올리기노드(값_array), 값_left_name: 값_left_name, 값_right_name: 값_right_name, 값_condition: AST적재올리기선택노드(값_condition), 값_item_name: 값_item_name, 값_key_expr: AST적재올리기선택노드(값_key_expr), 값_descending: 값_descending, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    SourceLine(키순서, 값_line_no, 값_indent, 값_text, 값_sentence_warnings)인 경우
+        AST적재만들기SourceLine(AST적재자료SourceLine(키순서: 키순서, 값_line_no: AST적재올리기정수원문(값_line_no), 값_indent: AST적재올리기정수원문(값_indent), 값_text: 값_text, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    StorageModifierDef(키순서, 값_phrase, 값_params, 값_setup, 값_read, 값_write, 값_write_params, 값_finish, 값_type_params, 값_type_constraints, 값_animate, 값_animate_params, 값_sentence_warnings)인 경우
+        AST적재만들기StorageModifierDef(AST적재자료StorageModifierDef(키순서: 키순서, 값_phrase: 값_phrase, 값_params: AST적재올리기배열노드(값_params), 값_setup: AST적재올리기배열문장줄(값_setup), 값_read: AST적재올리기배열문장줄(값_read), 값_write: AST적재올리기배열문장줄(값_write), 값_write_params: AST적재올리기배열노드(값_write_params), 값_finish: AST적재올리기배열문장줄(값_finish), 값_type_params: 값_type_params, 값_type_constraints: AST적재올리기배열타입제약(값_type_constraints), 값_animate: AST적재올리기선택배열문장줄(값_animate), 값_animate_params: AST적재올리기선택배열노드(값_animate_params), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_registry_phrase: 없음, 값_bound_phrase: 없음))을 AST적재노드로 반환한다.
+    StoredBody(키순서, 값_table, 값_line, 값_unique_sets, 값_sentence_warnings)인 경우
+        AST적재만들기StoredBody(AST적재자료StoredBody(키순서: 키순서, 값_table: AST적재올리기선택노드(값_table), 값_line: AST적재올리기정수원문(값_line), 값_unique_sets: AST적재올리기배열고유조합(값_unique_sets), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    StoredField(키순서, 값_column, 값_primary_key, 값_unique, 값_auto, 값_db_default, 값_default_case, 값_sentence_warnings)인 경우
+        AST적재만들기StoredField(AST적재자료StoredField(키순서: 키순서, 값_column: 값_column, 값_primary_key: 값_primary_key, 값_unique: 값_unique, 값_auto: 값_auto, 값_db_default: AST적재올리기선택노드(값_db_default), 값_default_case: 값_default_case, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    StringLiteral(키순서, 값_value, 값_sentence_warnings)인 경우
+        AST적재만들기StringLiteral(AST적재자료StringLiteral(키순서: 키순서, 값_value: 값_value, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    StructDef(키순서, 값_name, 값_fields, 값_packed, 값_endian, 값_type_params, 값_type_constraints, 값_visibility, 값_field_metadata, 값_initializers, 값_member_functions, 값_compiler_generated, 값_compiler_generated_fields, 값_sentence_warnings, 값_modifier_words)인 경우
+        AST적재만들기StructDef(AST적재자료StructDef(키순서: 키순서, 값_name: 값_name, 값_fields: AST적재올리기문자지도(값_fields), 값_packed: 값_packed, 값_endian: 값_endian, 값_type_params: 값_type_params, 값_type_constraints: AST적재올리기배열타입제약(값_type_constraints), 값_visibility: AST적재올리기열거원문(값_visibility), 값_field_metadata: AST적재올리기배열노드(값_field_metadata), 값_initializers: AST적재올리기배열노드(값_initializers), 값_member_functions: AST적재올리기배열문장줄(값_member_functions), 값_compiler_generated: 값_compiler_generated, 값_compiler_generated_fields: 값_compiler_generated_fields, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_modifier_words: 값_modifier_words, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_class_owner: 없음, 값_class_handle: 없음, 값_class_shareable: 없음, 값_class_observed: 없음, 값_class_ui_only: 없음, 값_class_synchronized: 없음, 값_c_layout: 없음, 값_class_field_names: 없음, 값_class_field_defaults: 없음, 값_class_field_weak: 없음, 값_payload_enum: 없음, 값_db_stored_class: 없음, 값_field_modifiers: 없음, 값_type_modifiers: 없음, 값_class_storage_fields: 없음, 값_generic_base: 없음, 값_generic_arguments: 없음, 값_specialization_parameters: 없음, 값_specialization_arguments: 없음, 값_specialization_constraints: 없음, 값_compiler_ui_requires_body_replay: 없음))을 AST적재노드로 반환한다.
+    StructFieldMetadata(키순서, 값_name, 값_type_name, 값_visibility, 값_mutability, 값_line, 값_modifier_words, 값_sentence_warnings)인 경우
+        AST적재만들기StructFieldMetadata(AST적재자료StructFieldMetadata(키순서: 키순서, 값_name: 값_name, 값_type_name: 값_type_name, 값_visibility: AST적재올리기열거원문(값_visibility), 값_mutability: 값_mutability, 값_line: AST적재올리기정수원문(값_line), 값_modifier_words: 값_modifier_words, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_storage_phrase: 없음, 값_storage_type: 없음, 값_storage_read: 없음, 값_storage_write: 없음, 값_storage_init: 없음, 값_storage_registry_key: 없음, 값_storage_modify: 없음))을 AST적재노드로 반환한다.
+    StructInitExpr(키순서, 값_name, 값_fields, 값_unsafe, 값_base, 값_compiler_generated, 값_module_qualifier, 값_sentence_warnings)인 경우
+        AST적재만들기StructInitExpr(AST적재자료StructInitExpr(키순서: 키순서, 값_name: 값_name, 값_fields: AST적재올리기노드지도(값_fields), 값_unsafe: 값_unsafe, 값_base: AST적재올리기선택노드(값_base), 값_compiler_generated: 값_compiler_generated, 값_module_qualifier: 값_module_qualifier, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))을 AST적재노드로 반환한다.
+    StructInitializerAssignment(키순서, 값_field_name, 값_expr, 값_sentence_warnings)인 경우
+        AST적재만들기StructInitializerAssignment(AST적재자료StructInitializerAssignment(키순서: 키순서, 값_field_name: 값_field_name, 값_expr: AST적재올리기노드(값_expr), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+함수 AST적재올리기묶음8은 (묶음: AST파서묶음8)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류8이다.
+    내용이 StructInitializerDef(키순서, 값_params, 값_assignments, 값_visibility, 값_sentence_warnings)인 경우
+        AST적재만들기StructInitializerDef(AST적재자료StructInitializerDef(키순서: 키순서, 값_params: AST적재올리기배열노드(값_params), 값_assignments: AST적재올리기배열노드(값_assignments), 값_visibility: AST적재올리기열거원문(값_visibility), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    SurfaceDatabaseBlock(키순서, 값_header, 값_lines, 값_sentence_warnings)인 경우
+        AST적재만들기SurfaceDatabaseBlock(AST적재자료SurfaceDatabaseBlock(키순서: 키순서, 값_header: 값_header, 값_lines: AST적재올리기배열노드(값_lines), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    SurfaceDatabaseStatement(키순서, 값_header, 값_sentence_warnings)인 경우
+        AST적재만들기SurfaceDatabaseStatement(AST적재자료SurfaceDatabaseStatement(키순서: 키순서, 값_header: 값_header, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    SurfaceDisplayFunctionDef(키순서, 값_name, 값_header, 값_lines, 값_visibility, 값_sentence_warnings)인 경우
+        AST적재만들기SurfaceDisplayFunctionDef(AST적재자료SurfaceDisplayFunctionDef(키순서: 키순서, 값_name: 값_name, 값_header: 값_header, 값_lines: AST적재올리기배열노드(값_lines), 값_visibility: AST적재올리기열거원문(값_visibility), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_declaring_module: 없음))을 AST적재노드로 반환한다.
+    SurfaceInheritDef(키순서, 값_name, 값_init, 값_type_name, 값_visibility, 값_legacy, 값_sentence_warnings)인 경우
+        AST적재만들기SurfaceInheritDef(AST적재자료SurfaceInheritDef(키순서: 키순서, 값_name: 값_name, 값_init: 값_init, 값_type_name: 값_type_name, 값_visibility: AST적재올리기열거원문(값_visibility), 값_legacy: 값_legacy, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_declaring_module: 없음))을 AST적재노드로 반환한다.
+    SurfacePreviewDef(키순서, 값_name, 값_lines, 값_sentence_warnings)인 경우
+        AST적재만들기SurfacePreviewDef(AST적재자료SurfacePreviewDef(키순서: 키순서, 값_name: 값_name, 값_lines: AST적재올리기배열노드(값_lines), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    SurfaceRouteBlock(키순서, 값_header, 값_lines, 값_sentence_warnings)인 경우
+        AST적재만들기SurfaceRouteBlock(AST적재자료SurfaceRouteBlock(키순서: 키순서, 값_header: 값_header, 값_lines: AST적재올리기배열노드(값_lines), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    SurfaceRouteMount(키순서, 값_header, 값_sentence_warnings)인 경우
+        AST적재만들기SurfaceRouteMount(AST적재자료SurfaceRouteMount(키순서: 키순서, 값_header: 값_header, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    SurfaceScreenDef(키순서, 값_name, 값_lines, 값_visibility, 값_sentence_warnings)인 경우
+        AST적재만들기SurfaceScreenDef(AST적재자료SurfaceScreenDef(키순서: 키순서, 값_name: 값_name, 값_lines: AST적재올리기배열노드(값_lines), 값_visibility: AST적재올리기열거원문(값_visibility), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_compiler_ui_timer: 없음, 값_compiler_ui_requires_body_replay: 없음))을 AST적재노드로 반환한다.
+    SurfaceWindowFunctionDef(키순서, 값_name, 값_header, 값_params, 값_lines, 값_visibility, 값_sentence_warnings)인 경우
+        AST적재만들기SurfaceWindowFunctionDef(AST적재자료SurfaceWindowFunctionDef(키순서: 키순서, 값_name: 값_name, 값_header: 값_header, 값_params: AST적재올리기배열노드(값_params), 값_lines: AST적재올리기배열노드(값_lines), 값_visibility: AST적재올리기열거원문(값_visibility), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    Switch(키순서, 값_branches, 값_else_body, 값_sentence_warnings)인 경우
+        AST적재만들기Switch(AST적재자료Switch(키순서: 키순서, 값_branches: AST적재올리기배열분기(값_branches), 값_else_body: AST적재올리기선택배열문장줄(값_else_body), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    TakeDefine(키순서, 값_name, 값_address, 값_type_name, 값_sentence_warnings)인 경우
+        AST적재만들기TakeDefine(AST적재자료TakeDefine(키순서: 키순서, 값_name: 값_name, 값_address: AST적재올리기노드(값_address), 값_type_name: 값_type_name, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+함수 AST적재올리기묶음9은 (묶음: AST파서묶음9)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류9이다.
+    내용이 Throw(키순서, 값_expr, 값_sentence_warnings)인 경우
+        AST적재만들기Throw(AST적재자료Throw(키순서: 키순서, 값_expr: AST적재올리기노드(값_expr), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    TraitDef(키순서, 값_name, 값_self_type, 값_supertraits, 값_associated_types, 값_associated_type_bounds, 값_requirements, 값_visibility, 값_sentence_warnings)인 경우
+        AST적재만들기TraitDef(AST적재자료TraitDef(키순서: 키순서, 값_name: 값_name, 값_self_type: 값_self_type, 값_supertraits: 값_supertraits, 값_associated_types: 값_associated_types, 값_associated_type_bounds: AST적재올리기배열타입제약(값_associated_type_bounds), 값_requirements: AST적재올리기배열노드(값_requirements), 값_visibility: AST적재올리기열거원문(값_visibility), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    TraitRequirement(키순서, 값_name, 값_params, 값_return_type, 값_sentence_warnings)인 경우
+        AST적재만들기TraitRequirement(AST적재자료TraitRequirement(키순서: 키순서, 값_name: 값_name, 값_params: AST적재올리기배열노드(값_params), 값_return_type: 값_return_type, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    TransferOwnership(키순서, 값_name, 값_target, 값_sentence_warnings)인 경우
+        AST적재만들기TransferOwnership(AST적재자료TransferOwnership(키순서: 키순서, 값_name: 값_name, 값_target: 값_target, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    TryBlock(키순서, 값_body, 값_failure_body, 값_finally_body, 값_sentence_warnings)인 경우
+        AST적재만들기TryBlock(AST적재자료TryBlock(키순서: 키순서, 값_body: AST적재올리기배열문장줄(값_body), 값_failure_body: AST적재올리기선택배열문장줄(값_failure_body), 값_finally_body: AST적재올리기선택배열문장줄(값_finally_body), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_function_modifier_hook: 없음))을 AST적재노드로 반환한다.
+    TryExpr(키순서, 값_expr, 값_sentence_warnings)인 경우
+        AST적재만들기TryExpr(AST적재자료TryExpr(키순서: 키순서, 값_expr: AST적재올리기노드(값_expr), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    TypeSizeExpr(키순서, 값_type_name, 값_sentence_warnings)인 경우
+        AST적재만들기TypeSizeExpr(AST적재자료TypeSizeExpr(키순서: 키순서, 값_type_name: 값_type_name, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    UnaryExpr(키순서, 값_op, 값_operand, 값_sentence_warnings, 값_표현식위치)인 경우
+        AST적재만들기UnaryExpr(AST적재자료UnaryExpr(키순서: 키순서, 값_op: 값_op, 값_operand: AST적재올리기노드(값_operand), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_표현식위치: AST적재올리기선택표현식위치(값_표현식위치), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    UnsafeBlock(키순서, 값_body, 값_sentence_warnings)인 경우
+        AST적재만들기UnsafeBlock(AST적재자료UnsafeBlock(키순서: 키순서, 값_body: AST적재올리기배열문장줄(값_body), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+    UnstructuredTaskStart(키순서, 값_call, 값_compiler_generated, 값_sentence_warnings)인 경우
+        AST적재만들기UnstructuredTaskStart(AST적재자료UnstructuredTaskStart(키순서: 키순서, 값_call: AST적재올리기노드(값_call), 값_compiler_generated: 값_compiler_generated, 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))을 AST적재노드로 반환한다.
+    While(키순서, 값_condition, 값_body, 값_sentence_warnings)인 경우
+        AST적재만들기While(AST적재자료While(키순서: 키순서, 값_condition: AST적재올리기노드(값_condition), 값_body: AST적재올리기배열문장줄(값_body), 값_sentence_warnings: AST적재올리기선택배열문장경고(값_sentence_warnings), 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+프로젝트 내부 함수 AST적재올리기문장들은 (값: AST파서문장줄의 배열)를 받아
+    AST적재올리기배열문장줄(값)을 AST적재문장줄의 배열로 반환한다.

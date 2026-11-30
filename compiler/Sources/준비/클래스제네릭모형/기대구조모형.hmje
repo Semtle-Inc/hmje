@@ -1,0 +1,30 @@
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러파서모형을 가져온다.
+컴파일러타입검사를 가져온다.
+
+# 단형화 내부의 expected_struct는 payload를 바꾸지 않고 재귀 문맥으로만 전달한다.
+함수 닫힌클래스기대식준비는 (식: AST적재노드, 선언타입: 문자열, 바탕: 문자열)를 받아
+    만약 바탕 == ""이면
+        식을 AST적재노드로 반환한다.
+    상수 선택은 AST적재꺼내기CallExpr(식)이고, AST적재자료CallExpr?이다.
+    만약 선택이 있으면
+        상수 자료는 선택!이고, AST적재자료CallExpr이다.
+        만약 자료.값_name == 바탕 그리고 자료.값_args.길이 == 0이면
+            닫힌클래스빈구조초기화(바탕)를 AST적재노드로 반환한다.
+    식을 AST적재노드로 반환한다.
+
+함수 닫힌클래스기대식구조는 (식: AST적재노드, 선언타입: 문자열, 바탕: 문자열)를 받아
+    만약 바탕 == ""이면
+        ""를 문자열로 반환한다.
+    상수 초기화는 AST적재꺼내기StructInitExpr(식)이고, AST적재자료StructInitExpr?이다.
+    만약 초기화가 있으면
+        만약 초기화!.값_name == 바탕이면
+            선언타입을 문자열로 반환한다.
+    상수 호출은 AST적재꺼내기CallExpr(식)이고, AST적재자료CallExpr?이다.
+    만약 호출이 있으면
+        선언타입을 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 닫힌클래스빈구조초기화는 (이름: 문자열)를 받아
+    AST적재만들기StructInitExpr(AST적재자료StructInitExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.fields)], 값_name: 이름, 값_fields: AST적재노드지도(순서: [], 값들: []), 값_unsafe: 거짓, 값_base: 없음, 값_compiler_generated: 거짓, 값_module_qualifier: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))를 AST적재노드로 반환한다.

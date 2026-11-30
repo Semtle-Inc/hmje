@@ -1,3 +1,4 @@
+컴파일러파서모형을 가져온다.
 # Persistent radix vector: 64 strings per leaf, 32 branches per level.
 # Ordinary array CoW owns every element. Retaining an earlier output state never
 # leaves the last releaser with a shorter initialized length than its buffer.

@@ -1,0 +1,481 @@
+# 생성물: tools/loaded-ast/typecheck/generate_origin.py.
+기반을 가져온다.
+
+프로젝트 내부 구조체 AST검사출처의
+    프로젝트 내부 source_path은 문자열이고,
+    프로젝트 내부 source_line_base은 문자열이고,
+    프로젝트 내부 diagnostic_source_path은 문자열이고,
+    프로젝트 내부 diagnostic_source_line은 문자열이고,
+    프로젝트 내부 access_owner은 문자열이고,
+    프로젝트 내부 access_imports은 문자열이고,
+    프로젝트 내부 declaration_id은 문자열이고,
+    프로젝트 내부 compiler_generated은 참거짓이다.
+
+함수 AST출처선택문자는 (값: 문자열?)를 받아
+    만약 값이 있으면
+        값!을 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 AST출처선택논리는 (값: 참거짓?)를 받아
+    만약 값이 있으면
+        값!을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+프로젝트 내부 함수 AST적재출처는 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        AST출처그룹0(묶음)를 AST검사출처로 반환한다.
+    그룹1(묶음)인 경우
+        AST출처그룹1(묶음)를 AST검사출처로 반환한다.
+    그룹2(묶음)인 경우
+        AST출처그룹2(묶음)를 AST검사출처로 반환한다.
+    그룹3(묶음)인 경우
+        AST출처그룹3(묶음)를 AST검사출처로 반환한다.
+    그룹4(묶음)인 경우
+        AST출처그룹4(묶음)를 AST검사출처로 반환한다.
+    그룹5(묶음)인 경우
+        AST출처그룹5(묶음)를 AST검사출처로 반환한다.
+    그룹6(묶음)인 경우
+        AST출처그룹6(묶음)를 AST검사출처로 반환한다.
+    그룹7(묶음)인 경우
+        AST출처그룹7(묶음)를 AST검사출처로 반환한다.
+    그룹8(묶음)인 경우
+        AST출처그룹8(묶음)를 AST검사출처로 반환한다.
+    그룹9(묶음)인 경우
+        AST출처그룹9(묶음)를 AST검사출처로 반환한다.
+    그룹10(묶음)인 경우
+        AST출처그룹10(묶음)를 AST검사출처로 반환한다.
+
+함수 AST출처그룹0은 (묶음: AST적재묶음0)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류0이다.
+    내용이 AddressOfExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AddressOfExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    ArrayBufferViewExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayBufferViewExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    ArrayLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayLiteral이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    Assign(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Assign이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    AsyncRootRun(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AsyncRootRun이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: 자료.값_compiler_generated)를 AST검사출처로 반환한다.
+    AwaitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AwaitExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    BinaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BinaryExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    BlockInheritedDecl(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockInheritedDecl이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    BlockModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierDef이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    BlockModifierParam(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierParam이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    BoolExprCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolExprCondition이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    BoolLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolLiteral이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    AST검사출처(source_path: "", source_line_base: "", diagnostic_source_path: "", diagnostic_source_line: "", access_owner: "", access_imports: "", declaration_id: "", compiler_generated: 거짓)를 AST검사출처로 반환한다.
+
+함수 AST출처그룹1은 (묶음: AST적재묶음1)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류1이다.
+    내용이 BorrowDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BorrowDefine이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    Break(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Break이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    CallExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CallExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    CastExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CastExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: 자료.값_compiler_generated)를 AST검사출처로 반환한다.
+    ChannelAsyncReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    ChannelAsyncSendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    ChannelClose(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelClose이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    ChannelCreate(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelCreate이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    ChannelReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelReceiveExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    ChannelSend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelSend이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    ChannelTrySendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelTrySendExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    ClassDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassDef이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    AST검사출처(source_path: "", source_line_base: "", diagnostic_source_path: "", diagnostic_source_line: "", access_owner: "", access_imports: "", declaration_id: "", compiler_generated: 거짓)를 AST검사출처로 반환한다.
+
+함수 AST출처그룹2은 (묶음: AST적재묶음2)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류2이다.
+    내용이 ClassField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassField이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    CompareCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CompareCondition이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    ConcurrentBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ConcurrentBlock이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    Continue(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Continue이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    DeadlineBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeadlineBlock이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    DeferredDefaultExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeferredDefaultExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    Define(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Define이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: 자료.값_compiler_generated)를 AST검사출처로 반환한다.
+    DynamicArrayAppend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayAppend이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    DynamicArrayClear(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayClear이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    DynamicArrayInsert(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayInsert이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    DynamicArrayPopExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayPopExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    DynamicArrayRemove(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayRemove이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    AST검사출처(source_path: "", source_line_base: "", diagnostic_source_path: "", diagnostic_source_line: "", access_owner: "", access_imports: "", declaration_id: "", compiler_generated: 거짓)를 AST검사출처로 반환한다.
+
+함수 AST출처그룹3은 (묶음: AST적재묶음3)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류3이다.
+    내용이 DynamicArrayReserve(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayReserve이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    EnumDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumDef이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    Execute(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Execute이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    ExprStmt(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExprStmt이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    ExtensionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExtensionDef이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    ExternalGlobal(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExternalGlobal이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    FieldAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldAccessExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    FieldTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldTarget이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    FileDataExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FileDataExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    FilterDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FilterDefine이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    FixedArrayFillExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FixedArrayFillExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    FloatLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FloatLiteral이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    AST검사출처(source_path: "", source_line_base: "", diagnostic_source_path: "", diagnostic_source_line: "", access_owner: "", access_imports: "", declaration_id: "", compiler_generated: 거짓)를 AST검사출처로 반환한다.
+
+함수 AST출처그룹4은 (묶음: AST적재묶음4)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류4이다.
+    내용이 ForEach(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ForEach이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    Forget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Forget이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    FunctionAddressExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionAddressExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    FunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionDef이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: 자료.값_compiler_generated)를 AST검사출처로 반환한다.
+    FunctionModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionModifierDef이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    FunctionValueDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionValueDefine이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: 자료.값_compiler_generated)를 AST검사출처로 반환한다.
+    GlobalDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료GlobalDefine이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    IdentityCompareExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IdentityCompareExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    If(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료If이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    Import(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Import이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    IndexAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexAccessExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    IndexTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexTarget이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    AST검사출처(source_path: "", source_line_base: "", diagnostic_source_path: "", diagnostic_source_line: "", access_owner: "", access_imports: "", declaration_id: "", compiler_generated: 거짓)를 AST검사출처로 반환한다.
+
+함수 AST출처그룹5은 (묶음: AST적재묶음5)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류5이다.
+    내용이 IntLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IntLiteral이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    LogicalCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LogicalCondition이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    LoopModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LoopModifierDef이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    ManualRelease(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ManualRelease이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    MapDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MapDefine이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    MemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryReadExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    MemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryTarget이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    ModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModifierDef이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    ModuleImport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleImport이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    ModuleReexport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleReexport이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    MoveDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MoveDefine이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    NameExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    AST검사출처(source_path: "", source_line_base: "", diagnostic_source_path: "", diagnostic_source_line: "", access_owner: "", access_imports: "", declaration_id: "", compiler_generated: 거짓)를 AST검사출처로 반환한다.
+
+함수 AST출처그룹6은 (묶음: AST적재묶음6)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류6이다.
+    내용이 NameTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameTarget이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    NotCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NotCondition이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    OffsetMemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    OffsetMemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryTarget이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    OptionalBindCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalBindCondition이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    OptionalHasValueCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalHasValueCondition이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    OptionalNoneExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalNoneExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    OptionalUnwrapExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalUnwrapExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    OverlayBindExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OverlayBindExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    Parameter(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Parameter이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: 자료.값_compiler_generated)를 AST검사출처로 반환한다.
+    PinAddress(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PinAddress이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    PreemptDisableBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PreemptDisableBlock이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    AST검사출처(source_path: "", source_line_base: "", diagnostic_source_path: "", diagnostic_source_line: "", access_owner: "", access_imports: "", declaration_id: "", compiler_generated: 거짓)를 AST검사출처로 반환한다.
+
+함수 AST출처그룹7은 (묶음: AST적재묶음7)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류7이다.
+    내용이 ReferenceDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ReferenceDefine이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    Return(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Return이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    SortDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SortDefine이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    SourceLine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SourceLine이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    StorageModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StorageModifierDef이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    StoredBody(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredBody이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    StoredField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredField이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    StringLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StringLiteral이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    StructDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructDef이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: 자료.값_compiler_generated)를 AST검사출처로 반환한다.
+    StructFieldMetadata(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructFieldMetadata이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    StructInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: 자료.값_compiler_generated)를 AST검사출처로 반환한다.
+    StructInitializerAssignment(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerAssignment이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    AST검사출처(source_path: "", source_line_base: "", diagnostic_source_path: "", diagnostic_source_line: "", access_owner: "", access_imports: "", declaration_id: "", compiler_generated: 거짓)를 AST검사출처로 반환한다.
+
+함수 AST출처그룹8은 (묶음: AST적재묶음8)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류8이다.
+    내용이 StructInitializerDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerDef이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    SurfaceDatabaseBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    SurfaceDatabaseStatement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    SurfaceDisplayFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    SurfaceInheritDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceInheritDef이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    SurfacePreviewDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfacePreviewDef이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    SurfaceRouteBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteBlock이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    SurfaceRouteMount(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteMount이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    SurfaceScreenDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceScreenDef이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    SurfaceWindowFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    Switch(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Switch이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    TakeDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TakeDefine이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    AST검사출처(source_path: "", source_line_base: "", diagnostic_source_path: "", diagnostic_source_line: "", access_owner: "", access_imports: "", declaration_id: "", compiler_generated: 거짓)를 AST검사출처로 반환한다.
+
+함수 AST출처그룹9은 (묶음: AST적재묶음9)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류9이다.
+    내용이 Throw(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Throw이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    TraitDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitDef이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    TraitRequirement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitRequirement이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    TransferOwnership(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TransferOwnership이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    TryBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryBlock이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    TryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    TypeSizeExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TypeSizeExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    UnaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnaryExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    UnsafeBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnsafeBlock이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    UnstructuredTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnstructuredTaskStart이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: 자료.값_compiler_generated)를 AST검사출처로 반환한다.
+    While(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료While이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    AST검사출처(source_path: "", source_line_base: "", diagnostic_source_path: "", diagnostic_source_line: "", access_owner: "", access_imports: "", declaration_id: "", compiler_generated: 거짓)를 AST검사출처로 반환한다.
+
+함수 AST출처그룹10은 (묶음: AST적재묶음10)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류10이다.
+    내용이 DBFailure(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DBFailure이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    EnumInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumInitExpr이다.
+        AST출처열거초기화(자료.값_초기화)를 AST검사출처로 반환한다.
+    StoredClass(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClass이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    ClassMissingFieldExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassMissingFieldExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    ClosureValueExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClosureValueExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    UIAsyncTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UIAsyncTaskStart이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: 자료.값_compiler_generated)를 AST검사출처로 반환한다.
+    StoredClassColumn(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClassColumn이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    EnumUnreachable(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumUnreachable이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    EnumZeroExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumZeroExpr이다.
+        AST검사출처(source_path: AST출처선택문자(공통값_source_path(자료.값_공통)), source_line_base: AST출처선택문자(공통값_source_line_base(자료.값_공통)), diagnostic_source_path: AST출처선택문자(공통값_diagnostic_source_path(자료.값_공통)), diagnostic_source_line: AST출처선택문자(공통값_diagnostic_source_line(자료.값_공통)), access_owner: AST출처선택문자(공통값_access_owner(자료.값_공통)), access_imports: AST출처선택문자(공통값_access_imports(자료.값_공통)), declaration_id: AST출처선택문자(공통값_declaration_id(자료.값_공통)), compiler_generated: AST출처선택논리(자료.값_compiler_generated))를 AST검사출처로 반환한다.
+    AST검사출처(source_path: "", source_line_base: "", diagnostic_source_path: "", diagnostic_source_line: "", access_owner: "", access_imports: "", declaration_id: "", compiler_generated: 거짓)를 AST검사출처로 반환한다.
+
+함수 AST출처열거초기화는 (초기화: AST적재열거초기화내용)를 받아
+    초기화가 구조체(자료)인 경우
+        AST적재출처(AST적재만들기StructInitExpr(자료))를 AST검사출처로 반환한다.
+    호출(자료)인 경우
+        AST적재출처(AST적재만들기CallExpr(자료))를 AST검사출처로 반환한다.

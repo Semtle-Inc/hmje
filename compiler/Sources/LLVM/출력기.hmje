@@ -1,10 +1,37 @@
 # HMIR → LLVM 변환기의 출력기 계층.
 
+프로젝트 내부 전역 변수 LLVM주소검사는 거짓이고, 참거짓이다.
+
+프로젝트 내부 함수 LLVM주소검사속성은
+    만약 LLVM주소검사이면
+        " sanitize_address"를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+# 프로파일러가 호출 경로를 볼 수 있게 HMJE_FRAME_POINTERS=1이면 모든 HMJE
+# 함수에 프레임 포인터를 강제한다. 기본값은 끔이며 출력 바이트도 그대로다.
+프로젝트 내부 전역 변수 LLVM프레임포인터상태는 0이고, 자연수이다.
+
+프로젝트 내부 함수 LLVM프레임포인터속성은
+    만약 LLVM프레임포인터상태 == 0이면
+        LLVM프레임포인터상태는 1이다.
+        상수 설정은 환경변수("HMJE_FRAME_POINTERS")이고, 문자열?이다.
+        만약 설정이 있으면
+            만약 설정! == "1"이면
+                LLVM프레임포인터상태는 2이다.
+    만약 LLVM프레임포인터상태 == 2 또는 LLVM주소검사이면
+        " \"frame-pointer\"=\"all\""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+# 코드 생성이 정의하는 HMJE 함수(일반 함수·외부 진입 껍데기·클로저 해제 함수·함수값 어댑터)는
+# 모두 같은 머리 속성을 받는다: 레드존 없음(커널 인터럽트가 스택 아래를 밟지 않게), 프레임
+# 포인터 설정, 주소 검사. ELF 보정(stackrealign·커널 volatile)도 이 표지를 보고 붙는다.
+프로젝트 내부 함수 LLVM함수머리속성은
+    (" noredzone" + LLVM프레임포인터속성() + LLVM주소검사속성())를 문자열로 반환한다.
+
 외부 함수 hmje_host_file_replace_atomic는 (후보주소: 자연수, 후보길이: 자연수, 대상주소: 자연수, 대상길이: 자연수)를 받아 정수로 반환한다.
 
 # lowering 중 발견한 alloca를 그 자리에서 append한 뒤 함수가 끝날 때 한 번만
 # entry 앞으로 모은다. 마지막으로 발견한 alloca가 먼저 오도록 할당 줄만 역순으로 쓴다.
-
 
 프로젝트 내부 함수 진입할당정리는 (소비하는 줄들: 문자열의 배열, 진입색인: 자연수)를 받아
     변수 할당줄들은 []이고, 문자열의 배열이다.
@@ -28,55 +55,6 @@
         쓸번은 쓸번 + 1이다.
         번은 번 + 1이다.
     줄들을 문자열의 배열로 반환한다.
-
-함수 서문출력은
-    "target triple = \"x86_64-unknown-none\""를 출력한다.
-    "declare void @llvm.lifetime.start.p0(i64, ptr)"를 출력한다.
-    "declare void @llvm.lifetime.end.p0(i64, ptr)"를 출력한다.
-    "declare token @llvm.coro.id(i32, i8*, i8*, i8*)"를 출력한다.
-    "declare i64 @llvm.coro.size.i64()"를 출력한다.
-    "declare i8* @llvm.coro.begin(token, i8*)"를 출력한다.
-    "declare token @llvm.coro.save(i8*)"를 출력한다.
-    "declare i8 @llvm.coro.suspend(token, i1)"를 출력한다.
-    "declare i1 @llvm.coro.done(i8*)"를 출력한다.
-    "declare void @llvm.coro.resume(i8*)"를 출력한다.
-    "declare i8* @llvm.coro.promise(i8*, i32, i1)"를 출력한다.
-    "declare i8* @llvm.coro.free(token, i8*)"를 출력한다.
-    "declare void @llvm.coro.destroy(i8*)"를 출력한다.
-    "declare i1 @llvm.coro.end(i8*, i1, token)"를 출력한다.
-    "declare void @llvm.trap()"를 출력한다.
-    "declare i64 @hmje_async_event_create()"를 출력한다.
-    "declare i32 @hmje_async_event_is_ready(i64)"를 출력한다.
-    "declare i32 @hmje_async_event_take_u64(i64, i64*, i32*)"를 출력한다.
-    "declare i32 @hmje_async_event_abandon(i64)"를 출력한다.
-    "declare void @hmje_async_handle_set_blocked(i8*, i32)"를 출력한다.
-    "declare i32 @hmje_async_handle_is_blocked(i8*)"를 출력한다.
-    "declare void @hmje_async_handle_request_cancel(i8*)"를 출력한다.
-    "declare i32 @hmje_async_handle_is_cancelled(i8*)"를 출력한다.
-    "declare void @hmje_async_cancellation_shield_enter(i8*)"를 출력한다.
-    "declare void @hmje_async_cancellation_shield_exit(i8*)"를 출력한다.
-    "declare void @hmje_async_handle_set_failure(i8*, i64)"를 출력한다.
-    "declare i64 @hmje_async_handle_failure(i8*)"를 출력한다.
-    "declare i64 @hmje_async_handle_take_failure(i8*)"를 출력한다.
-    "declare i64 @hmje_async_deadline_begin(i64, i8*)"를 출력한다.
-    "declare void @hmje_async_deadline_end(i64)"를 출력한다.
-    "declare void @hmje_async_deadline_cancel_for_handle(i8*)"를 출력한다.
-    "declare void @hmje_async_handle_forget(i8*)"를 출력한다.
-    "declare i32 @hmje_async_handle_poll_once(i64)"를 출력한다.
-    "declare i8* @hmje_async_group_create()"를 출력한다.
-    "declare void @hmje_async_group_add(i8*, i8*)"를 출력한다.
-    "declare i32 @hmje_async_group_poll(i8*, i8*)"를 출력한다.
-    "declare void @hmje_async_group_finish(i8*, i8*)"를 출력한다.
-    "declare void @hmje_async_unstructured_add(i8*, i64, i64)"를 출력한다.
-    "declare i32 @hmje_async_unstructured_poll()"를 출력한다.
-    "declare void @hmje_async_wait_for_wake()"를 출력한다.
-    "declare float @llvm.vector.reduce.fadd.v16f32(float, <16 x float>)"를 출력한다.
-    "declare float @llvm.vector.reduce.fadd.v8f32(float, <8 x float>)"를 출력한다.
-    "declare float @llvm.vector.reduce.fmax.v16f32(<16 x float>)"를 출력한다.
-    "declare float @llvm.vector.reduce.fmax.v32f32(<32 x float>)"를 출력한다.
-    "declare <32 x float> @llvm.fabs.v32f32(<32 x float>)"를 출력한다.
-    "declare <32 x float> @llvm.round.v32f32(<32 x float>)"를 출력한다.
-    "declare i32 @llvm.vector.reduce.add.v16i32(<16 x i32>)"를 출력한다.
 
 # ═══ v1: 유틸 ═══════════════════════════════════════════════════════════
 
@@ -191,7 +169,7 @@
 # 2자리 대문자 16진.
 # 코루틴끝void: LLVM 22의 void coro.end 방언.
 # semtleOS 커널·앱 방출이 켠다.
-프로젝트 내부 함수 고정서문줄들은 (대상트리플: 문자열, 코루틴끝void: 참거짓, 라이브러리모듈: 참거짓)을 받아
+프로젝트 내부 함수 고정서문줄들은 (대상트리플: 문자열, 코루틴끝void: 참거짓, 라이브러리모듈: 참거짓, 런타임쓰기심볼: 문자열)을 받아
     변수 출력줄들은 []이고, 문자열의 배열이다.
     출력줄들에 "; ModuleID = 'hunminjeongeum'"를 추가한다.
     출력줄들에 "target triple = \"\(대상트리플)\""를 추가한다.
@@ -222,7 +200,7 @@
     아니면
         출력줄들에 "declare i1 @llvm.coro.end(i8*, i1, token)"를 추가한다.
     출력줄들에 "declare void @llvm.trap()"를 추가한다.
-    출력줄들은 LLVM숫자서문(출력줄들)이다.
+    출력줄들은 LLVM숫자서문(출력줄들, 런타임쓰기심볼)이다.
     출력줄들은 LLVM변환검사서문(출력줄들)이다.
     출력줄들에 "declare i64 @hmje_async_event_create()"를 추가한다.
     출력줄들에 "declare i32 @hmje_async_event_is_ready(i64)"를 추가한다.
@@ -265,14 +243,14 @@
     줄들에 "declare i32 @open(i8*, i32, ...)"를 추가한다.
     줄들에 "declare i32 @openat(i32, i8*, i32, ...)"를 추가한다.
     줄들에 ""를 추가한다.
-    줄들에 "define i32 @hmje_posix_open(i64 %path, i32 %flags, i32 %mode) {"를 추가한다.
+    줄들에 "define i32 @hmje_posix_open(i64 %path, i32 %flags, i32 %mode)\(LLVM주소검사속성()) {"를 추가한다.
     줄들에 "entry:"를 추가한다.
     줄들에 "  %path.ptr = inttoptr i64 %path to i8*"를 추가한다.
     줄들에 "  %result = call i32 (i8*, i32, ...) @open(i8* %path.ptr, i32 %flags, i32 %mode)"를 추가한다.
     줄들에 "  ret i32 %result"를 추가한다.
     줄들에 "}"를 추가한다.
     줄들에 ""를 추가한다.
-    줄들에 "define i32 @hmje_posix_openat(i32 %directory, i64 %path, i32 %flags, i32 %mode) {"를 추가한다.
+    줄들에 "define i32 @hmje_posix_openat(i32 %directory, i64 %path, i32 %flags, i32 %mode)\(LLVM주소검사속성()) {"를 추가한다.
     줄들에 "entry:"를 추가한다.
     줄들에 "  %path.ptr = inttoptr i64 %path to i8*"를 추가한다.
     줄들에 "  %result = call i32 (i32, i8*, i32, ...) @openat(i32 %directory, i8* %path.ptr, i32 %flags, i32 %mode)"를 추가한다.

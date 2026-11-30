@@ -1,0 +1,36 @@
+# 생성물: generate_factories.py. 준비 원문 합성 노드의 key 순서와 숫자 타입 정규화를 보존한다.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러파서모형을 가져온다.
+
+프로젝트 내부 함수 준비생성Assigne89a6426은 (인자0: AST적재노드, 인자1: AST적재노드)를 받아
+    AST적재만들기Assign(AST적재자료Assign(키순서: [AST초안키(AST초안필드.target), AST초안키(AST초안필드.expr)], 값_target: 인자0, 값_expr: 인자1, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_assignment_error: 없음, 값_compiler_storage_raw: 없음, 값_compiler_storage_move: 없음, 값_compiler_self_update: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 준비생성CallExpre34fb205은 (인자0: 문자열, 인자1: AST적재식인자의 배열, 인자2: 참거짓?)를 받아
+    AST적재만들기CallExpr(AST적재자료CallExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args), AST초안키(AST초안필드.compiler_generated)], 값_name: 인자0, 값_args: 인자1, 값_compiler_generated: 인자2, 값_natural: 없음, 값_subject_value: 없음, 값_deprecated: 없음, 값_module_qualifier: 없음, 값_method_call: 없음, 값_wait_statement: 없음, 값_named_args: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_class_construct: 없음, 값_callee: 없음, 값_compiler_discarded_result: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 준비생성CastExpr6f8eb610은 (인자0: 문자열, 인자1: AST적재노드, 인자2: 참거짓)를 받아
+    AST적재만들기CastExpr(AST적재자료CastExpr(키순서: [AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.compiler_generated)], 값_type_name: 타입숫자표기정규화(인자0), 값_expr: 인자1, 값_compiler_generated: 인자2, 값_source_cast_line: 없음, 값_source_cast_column: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 준비생성Definea5eb9fb4은 (인자0: 참거짓, 인자1: 문자열, 인자2: 문자열?, 인자3: AST적재노드, 인자4: 참거짓, 인자5: 참거짓)를 받아
+    AST적재만들기Define(AST적재자료Define(키순서: [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.retain_borrowed_owner), AST초안키(AST초안필드.compiler_generated)], 값_mutable: 인자0, 값_name: 인자1, 값_type_name: 준비합성선택타입정규화모형(인자2), 값_expr: 인자3, 값_retain_borrowed_owner: 인자4, 값_compiler_generated: 인자5, 값_storage_phrase: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_storage_move: 없음, 값_compiler_storage_projection: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 준비생성NameExprc518525d은 (인자0: 문자열, 인자1: 참거짓?)를 받아
+    AST적재만들기NameExpr(AST적재자료NameExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.compiler_generated)], 값_name: 인자0, 값_compiler_generated: 인자1, 값_module_qualifier: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_move_global: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 준비생성NameTarget82a3537f은 (인자0: 문자열)를 받아
+    AST적재만들기NameTarget(AST적재자료NameTarget(키순서: [AST초안키(AST초안필드.name)], 값_name: 인자0, 값_module_qualifier: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 준비합성선택타입정규화모형은 (값: 문자열?)를 받아
+    만약 값이 있으면
+        타입숫자표기정규화(값!)을 문자열?로 반환한다.
+    상수 없음값은 없음이고, 문자열?이다.
+    없음값을 문자열?로 반환한다.
+
+함수 준비합성필드타입정규화모형은 (값: AST적재문자지도)를 받아
+    변수 결과는 값이고, AST적재문자지도이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    번 < 값.값들.길이일 동안
+        결과.값들[번]은 타입숫자표기정규화(값.값들[번])이다.
+        번은 번 + 1이다.
+    결과를 AST적재문자지도로 반환한다.

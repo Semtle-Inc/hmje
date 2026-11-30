@@ -147,6 +147,7 @@ static void *watch_linux_worker(void *pointer) {
     }
     return NULL;
 }
+static void watch_shutdown(LinuxWatch *watch);
 int64_t hmje_ui_watch_start(const uint8_t *root, uint64_t root_length,
                              const uint8_t *excludes, uint64_t exclude_length,
                              uint64_t delay_ms) {
@@ -183,23 +184,29 @@ int64_t hmje_ui_watch_start(const uint8_t *root, uint64_t root_length,
         if (watch->wake[1] >= 0) close(watch->wake[1]);
         watch_base_destroy(&watch->base); free(watch); return -error;
     }
-    return (int64_t)(uintptr_t)watch;
+    int64_t handle = watch_publish(watch);
+    if (handle < 0) { watch_shutdown(watch); return handle; }
+    return handle;
 }
-int64_t hmje_ui_watch_stop(int64_t handle) {
-    if (handle <= 0) return -EINVAL;
-    LinuxWatch *watch = (LinuxWatch *)(uintptr_t)handle;
+/* The handle is already unlinked: no caller can reach the watch any more. */
+static void watch_shutdown(LinuxWatch *watch) {
     ssize_t sent;
     do { sent = write(watch->wake[1], "x", 1); } while (sent < 0 && errno == EINTR);
     pthread_join(watch->thread, NULL);
     close(watch->fd); close(watch->wake[0]); close(watch->wake[1]);
     for (size_t i = 0; i < watch->directory_count; ++i) free(watch->directories[i].path);
     watch_base_destroy(&watch->base); free(watch);
+}
+int64_t hmje_ui_watch_stop(int64_t handle) {
+    int error;
+    LinuxWatch *watch = watch_retire(handle, &error);
+    if (!watch) return -error;
+    watch_shutdown(watch);
     return 0;
 }
 int64_t hmje_ui_watch_next(int64_t handle, uint8_t *output, uint64_t capacity, uint64_t *written) {
-    return handle > 0 ? watch_next(&((LinuxWatch *)(uintptr_t)handle)->base, output, capacity, written) : -EINVAL;
+    return watch_handle_next(handle, output, capacity, written);
 }
 void hmje_ui_watch_wait_async(int64_t handle, uint64_t token) {
-    if (handle <= 0) { hmje_async_complete_u64(token, EINVAL, 0); return; }
-    watch_wait_async(&((LinuxWatch *)(uintptr_t)handle)->base, token);
+    watch_handle_wait_async(handle, token);
 }

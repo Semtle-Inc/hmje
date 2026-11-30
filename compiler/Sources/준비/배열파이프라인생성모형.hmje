@@ -1,0 +1,53 @@
+# 생성물: generate_factories.py. 준비 원문 합성 노드의 key 순서와 숫자 타입 정규화를 보존한다.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러파서모형을 가져온다.
+
+프로젝트 내부 함수 준비생성BinaryExpr267812dd은 (인자0: AST적재노드, 인자1: 문자열, 인자2: AST적재노드)를 받아
+    AST적재만들기BinaryExpr(AST적재자료BinaryExpr(키순서: [AST초안키(AST초안필드.left), AST초안키(AST초안필드.op), AST초안키(AST초안필드.right)], 값_left: 인자0, 값_op: 인자1, 값_right: 인자2, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 준비생성BoolExprCondition60ba1dd5은 (인자0: AST적재노드)를 받아
+    AST적재만들기BoolExprCondition(AST적재자료BoolExprCondition(키순서: [AST초안키(AST초안필드.expr)], 값_expr: 인자0, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 준비생성BoolLiteralcd42404d은 (인자0: 참거짓)를 받아
+    AST적재만들기BoolLiteral(AST적재자료BoolLiteral(키순서: [AST초안키(AST초안필드.value)], 값_value: 인자0, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 준비생성Breake3b0c442은 ()를 받아
+    AST적재만들기Break(AST적재자료Break(키순서: [], 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 준비생성CompareCondition267812dd은 (인자0: AST적재노드, 인자1: 문자열, 인자2: AST적재노드)를 받아
+    AST적재만들기CompareCondition(AST적재자료CompareCondition(키순서: [AST초안키(AST초안필드.left), AST초안키(AST초안필드.op), AST초안키(AST초안필드.right)], 값_left: 인자0, 값_op: 인자1, 값_right: 인자2, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 준비생성DeferredDefaultExpre3b0c442은 ()를 받아
+    AST적재만들기DeferredDefaultExpr(AST적재자료DeferredDefaultExpr(키순서: [], 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 준비생성DynamicArrayAppendb9fa7d17은 (인자0: 문자열, 인자1: AST적재노드)를 받아
+    AST적재만들기DynamicArrayAppend(AST적재자료DynamicArrayAppend(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.expr)], 값_name: 인자0, 값_expr: 인자1, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 준비생성FieldAccessExprbcb87689은 (인자0: AST적재노드, 인자1: 문자열)를 받아
+    AST적재만들기FieldAccessExpr(AST적재자료FieldAccessExpr(키순서: [AST초안키(AST초안필드.base), AST초안키(AST초안필드.field)], 값_base: 인자0, 값_field: 인자1, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_compiler_storage_raw: 없음, 값_compiler_move_projection: 없음, 값_enum_name: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 준비생성ForEach03135b54은 (인자0: AST적재노드, 인자1: 문자열, 인자2: 문자열?, 인자3: AST적재문장줄의 배열)를 받아
+    AST적재만들기ForEach(AST적재자료ForEach(키순서: [AST초안키(AST초안필드.array), AST초안키(AST초안필드.item_name), AST초안키(AST초안필드.position_name), AST초안키(AST초안필드.body)], 값_array: 인자0, 값_item_name: 인자1, 값_position_name: 인자2, 값_body: 인자3, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 준비생성If43acd1d7은 (인자0: AST적재분기의 배열, 인자1: AST적재문장줄의 배열?)를 받아
+    AST적재만들기If(AST적재자료If(키순서: [AST초안키(AST초안필드.branches), AST초안키(AST초안필드.else_body)], 값_branches: 인자0, 값_else_body: 인자1, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 준비생성IndexAccessExpr8bc42713은 (인자0: AST적재노드, 인자1: AST적재노드, 인자2: 참거짓)를 받아
+    AST적재만들기IndexAccessExpr(AST적재자료IndexAccessExpr(키순서: [AST초안키(AST초안필드.base), AST초안키(AST초안필드.index), AST초안키(AST초안필드.natural)], 값_base: 인자0, 값_index: 인자1, 값_natural: 인자2, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 준비생성IndexTarget8bc42713은 (인자0: AST적재노드?, 인자1: AST적재노드, 인자2: 참거짓)를 받아
+    AST적재만들기IndexTarget(AST적재자료IndexTarget(키순서: [AST초안키(AST초안필드.base), AST초안키(AST초안필드.index), AST초안키(AST초안필드.natural)], 값_base: 인자0, 값_index: 인자1, 값_natural: 인자2, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 준비생성IntLiteralcd42404d은 (인자0: AST적재정수원문)를 받아
+    AST적재만들기IntLiteral(AST적재자료IntLiteral(키순서: [AST초안키(AST초안필드.value)], 값_value: 인자0, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 준비생성StringLiteralcd42404d은 (인자0: 문자열)를 받아
+    AST적재만들기StringLiteral(AST적재자료StringLiteral(키순서: [AST초안키(AST초안필드.value)], 값_value: 인자0, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 준비생성StructInitExprba05fd8e은 (인자0: 문자열, 인자1: AST적재노드지도, 인자2: 참거짓, 인자3: AST적재노드?, 인자4: 참거짓)를 받아
+    AST적재만들기StructInitExpr(AST적재자료StructInitExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.fields), AST초안키(AST초안필드.unsafe), AST초안키(AST초안필드.base), AST초안키(AST초안필드.compiler_generated)], 값_name: 인자0, 값_fields: 인자1, 값_unsafe: 인자2, 값_base: 인자3, 값_compiler_generated: 인자4, 값_module_qualifier: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))를 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 준비생성While40ac551d은 (인자0: AST적재노드, 인자1: AST적재문장줄의 배열)를 받아
+    AST적재만들기While(AST적재자료While(키순서: [AST초안키(AST초안필드.condition), AST초안키(AST초안필드.body)], 값_condition: 인자0, 값_body: 인자1, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+

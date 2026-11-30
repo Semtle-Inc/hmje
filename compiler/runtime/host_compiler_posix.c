@@ -8,14 +8,18 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
+#include <pthread.h>
 #include <spawn.h>
+#include <stdatomic.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
+#include <time.h>
 #include <unistd.h>
+#include "../../platforms/tools/targets/host_stdout.h"
 #if defined(__APPLE__)
 #include <CoreFoundation/CoreFoundation.h>
 #include <crt_externs.h>
@@ -153,19 +157,41 @@ static int hmje_path_has_source_suffix(const char *path) {
     return length >= 5 && strcmp(path + length - 5, ".hmje") == 0;
 }
 
+/* The first entry that stopped discovery, kept so the caller can name it. */
+typedef struct hmje_reject {
+    int kind; /* 0 none, 1 symlink, 2 unreadable */
+    char *path;
+} hmje_reject;
+
+static void hmje_reject_note(hmje_reject *reject, int kind, const char *path) {
+    if (reject == NULL || reject->kind != 0) return;
+    char *copy = strdup(path);
+    if (copy == NULL) return;
+    reject->kind = kind;
+    reject->path = copy;
+}
+
 static int hmje_collect_paths(
     const char *directory,
     hmje_source_paths *paths,
-    int source_only
+    int source_only,
+    hmje_reject *reject
 ) {
     DIR *stream = opendir(directory);
-    if (stream == NULL) return errno;
+    if (stream == NULL) {
+        int error = errno;
+        hmje_reject_note(reject, 2, directory);
+        return error;
+    }
     int error = 0;
     for (;;) {
         errno = 0;
         struct dirent *entry = readdir(stream);
         if (entry == NULL) {
-            if (errno != 0) error = errno;
+            if (errno != 0) {
+                error = errno;
+                hmje_reject_note(reject, 2, directory);
+            }
             break;
         }
         if (strcmp(entry->d_name, ".") == 0 || strcmp(entry->d_name, "..") == 0) {
@@ -188,10 +214,12 @@ static int hmje_collect_paths(
         struct stat metadata;
         if (lstat(path, &metadata) != 0) {
             error = errno;
+            hmje_reject_note(reject, 2, path);
         } else if (S_ISLNK(metadata.st_mode)) {
             error = ELOOP;
+            hmje_reject_note(reject, 1, path);
         } else if (S_ISDIR(metadata.st_mode)) {
-            error = hmje_collect_paths(path, paths, source_only);
+            error = hmje_collect_paths(path, paths, source_only, reject);
         } else if (S_ISREG(metadata.st_mode) &&
                    (!source_only || hmje_path_has_source_suffix(path))) {
             error = hmje_source_paths_add(paths, path);
@@ -199,7 +227,10 @@ static int hmje_collect_paths(
         free(path);
         if (error != 0) break;
     }
-    if (closedir(stream) != 0 && error == 0) error = errno;
+    if (closedir(stream) != 0 && error == 0) {
+        error = errno;
+        hmje_reject_note(reject, 2, directory);
+    }
     return error;
 }
 
@@ -220,7 +251,8 @@ static int64_t hmje_posix_list_project_paths(
     uint64_t input_length,
     uint64_t output_address,
     uint64_t output_capacity,
-    int source_only
+    int source_only,
+    hmje_reject *reject
 ) {
     if (input_address == 0 || input_length == 0 || input_length >= 65536) return -EINVAL;
     char *input = (char *)malloc((size_t)input_length + 1);
@@ -241,12 +273,22 @@ static int64_t hmje_posix_list_project_paths(
     if (lstat(root, &metadata) != 0) {
         error = errno;
     } else if (S_ISDIR(metadata.st_mode)) {
-        error = hmje_collect_paths(root, &paths, source_only);
+        error = hmje_collect_paths(root, &paths, source_only, reject);
     } else if (S_ISREG(metadata.st_mode) &&
                (!source_only || hmje_path_has_source_suffix(root))) {
         error = hmje_source_paths_add(&paths, root);
     } else {
         error = ENOTDIR;
+    }
+    if (reject != NULL && reject->path != NULL) {
+        /* Report the entry relative to the canonical root that was walked. */
+        size_t root_length = strlen(root);
+        if (strncmp(reject->path, root, root_length) == 0 && reject->path[root_length] == '/') {
+            char *relative = strdup(reject->path + root_length + 1);
+            free(reject->path);
+            reject->path = relative;
+            if (relative == NULL) reject->kind = 0;
+        }
     }
     free(root);
     if (error != 0) {
@@ -295,7 +337,7 @@ int64_t hmje_posix_list_hmje_sources(
     uint64_t output_capacity
 ) {
     return hmje_posix_list_project_paths(
-        input_address, input_length, output_address, output_capacity, 1
+        input_address, input_length, output_address, output_capacity, 1, NULL
     );
 }
 
@@ -306,8 +348,43 @@ int64_t hmje_posix_list_project_files(
     uint64_t output_capacity
 ) {
     return hmje_posix_list_project_paths(
-        input_address, input_length, output_address, output_capacity, 0
+        input_address, input_length, output_address, output_capacity, 0, NULL
     );
+}
+
+/*
+ * Names the entry that made a discovery call fail. The walk is repeated (it is
+ * deterministic) and the first rejected entry is written as
+ * "<kind>\t<path relative to the root>": kind is symlink or unreadable, the
+ * path uses NFC and "/". Returns the byte count, or 0 when no single entry is
+ * to blame (the root itself, a bad argument), in which case callers keep the
+ * plain error code. Only the failing path pays for the second walk.
+ */
+int64_t hmje_host_explain_list_failure(uint64_t input_address, uint64_t input_length,
+                                       uint64_t output_address, uint64_t output_capacity) {
+    if (output_address == 0 || output_capacity == 0) return 0;
+    hmje_reject reject = {0, NULL};
+    int64_t status = hmje_posix_list_project_paths(
+        input_address, input_length, 0, 0, 0, &reject);
+    int64_t written = 0;
+    if (status < 0 && reject.kind != 0 && reject.path != NULL) {
+        char *composed = hmje_host_path_nfc(reject.path);
+        if (composed != NULL) {
+            const char *kind = reject.kind == 1 ? "symlink" : "unreadable";
+            size_t kind_length = strlen(kind);
+            size_t path_length = strlen(composed);
+            if (kind_length + 1 + path_length <= output_capacity) {
+                unsigned char *output = (unsigned char *)(uintptr_t)output_address;
+                memcpy(output, kind, kind_length);
+                output[kind_length] = '\t';
+                memcpy(output + kind_length + 1, composed, path_length);
+                written = (int64_t)(kind_length + 1 + path_length);
+            }
+            free(composed);
+        }
+    }
+    free(reject.path);
+    return written;
 }
 
 int64_t hmje_host_list_hmje_sources(uint64_t input_address, uint64_t input_length,
@@ -391,13 +468,61 @@ static char *hmje_posix_copy_path(uint64_t address, uint64_t length) {
 }
 
 /* Stream bytes in native code: clang/lld can exceed 100 MB.  A path or size
- * fingerprint cannot detect same-size in-place tool upgrades. */
+ * fingerprint cannot detect same-size in-place tool upgrades.
+ *
+ * One coordinator run fingerprints the same clang twice: once by its own path and
+ * once as the -print-prog-name=clang answer of tool_query_hash (about 125 MB each).
+ * Remember finished hashes for this process only, keyed by the opened file's
+ * device, inode, size, mtime and ctime, so a replaced or rewritten file is hashed
+ * again.  Nothing crosses processes: a persistent metadata key could miss an
+ * in-place rewrite that preserves size and mtime. */
+#if defined(__APPLE__)
+#define HMJE_STAT_MTIME(s) ((s).st_mtimespec)
+#define HMJE_STAT_CTIME(s) ((s).st_ctimespec)
+#else
+#define HMJE_STAT_MTIME(s) ((s).st_mtim)
+#define HMJE_STAT_CTIME(s) ((s).st_ctim)
+#endif
+struct hmje_content_hash_memo {
+    dev_t device; ino_t inode; off_t size;
+    struct timespec modified; struct timespec changed;
+    uint64_t hash;
+};
+static struct hmje_content_hash_memo hmje_content_hash_memos[8];
+static unsigned hmje_content_hash_memo_count;
+static unsigned hmje_content_hash_memo_next;
+static pthread_mutex_t hmje_content_hash_memo_lock = PTHREAD_MUTEX_INITIALIZER;
+
+static int hmje_content_hash_memo_same(const struct hmje_content_hash_memo *memo,
+                                       const struct stat *metadata) {
+    return memo->device == metadata->st_dev && memo->inode == metadata->st_ino &&
+           memo->size == metadata->st_size &&
+           memo->modified.tv_sec == HMJE_STAT_MTIME(*metadata).tv_sec &&
+           memo->modified.tv_nsec == HMJE_STAT_MTIME(*metadata).tv_nsec &&
+           memo->changed.tv_sec == HMJE_STAT_CTIME(*metadata).tv_sec &&
+           memo->changed.tv_nsec == HMJE_STAT_CTIME(*metadata).tv_nsec;
+}
+
 uint64_t hmje_posix_file_content_hash(uint64_t address, uint64_t length) {
     char *path = hmje_posix_copy_path(address, length);
     if (path == NULL) return 0;
     FILE *stream = fopen(path, "rb");
     free(path);
     if (stream == NULL) return 0;
+    struct stat before;
+    int known = fstat(fileno(stream), &before) == 0 && S_ISREG(before.st_mode);
+    if (known) {
+        uint64_t remembered = 0;
+        pthread_mutex_lock(&hmje_content_hash_memo_lock);
+        for (unsigned index = 0; index < hmje_content_hash_memo_count; ++index) {
+            if (hmje_content_hash_memo_same(&hmje_content_hash_memos[index], &before)) {
+                remembered = hmje_content_hash_memos[index].hash;
+                break;
+            }
+        }
+        pthread_mutex_unlock(&hmje_content_hash_memo_lock);
+        if (remembered != 0) { fclose(stream); return remembered; }
+    }
     unsigned char buffer[65536];
     uint64_t hash = UINT64_C(1469598103934665603);
     size_t count;
@@ -408,8 +533,28 @@ uint64_t hmje_posix_file_content_hash(uint64_t address, uint64_t length) {
         }
     }
     int failed = ferror(stream);
+    /* Remember only a file that did not change while it was read. */
+    struct stat after;
+    if (known && (fstat(fileno(stream), &after) != 0 ||
+                  after.st_size != before.st_size ||
+                  HMJE_STAT_MTIME(after).tv_sec != HMJE_STAT_MTIME(before).tv_sec ||
+                  HMJE_STAT_MTIME(after).tv_nsec != HMJE_STAT_MTIME(before).tv_nsec ||
+                  HMJE_STAT_CTIME(after).tv_sec != HMJE_STAT_CTIME(before).tv_sec ||
+                  HMJE_STAT_CTIME(after).tv_nsec != HMJE_STAT_CTIME(before).tv_nsec)) known = 0;
     if (fclose(stream) != 0) failed = 1;
-    return failed ? 0 : (hash == 0 ? 1 : hash);
+    if (failed) return 0;
+    if (hash == 0) hash = 1;
+    if (known) {
+        pthread_mutex_lock(&hmje_content_hash_memo_lock);
+        struct hmje_content_hash_memo *slot = &hmje_content_hash_memos[hmje_content_hash_memo_next];
+        slot->device = before.st_dev; slot->inode = before.st_ino; slot->size = before.st_size;
+        slot->modified = HMJE_STAT_MTIME(before); slot->changed = HMJE_STAT_CTIME(before);
+        slot->hash = hash;
+        hmje_content_hash_memo_next = (hmje_content_hash_memo_next + 1) % 8;
+        if (hmje_content_hash_memo_count < 8) ++hmje_content_hash_memo_count;
+        pthread_mutex_unlock(&hmje_content_hash_memo_lock);
+    }
+    return hash;
 }
 
 uint64_t hmje_host_file_content_hash(uint64_t address, uint64_t length) {
@@ -441,7 +586,10 @@ uint64_t hmje_posix_tool_query_hash(uint64_t address, uint64_t length,
     char **environment = environ;
 #endif
     pid_t child = 0;
-    if (error == 0) error = posix_spawnp(&child, tool, &actions, NULL, argv, environment);
+    if (error == 0) {
+        hmje_host_stdout_flush();
+        error = posix_spawnp(&child, tool, &actions, NULL, argv, environment);
+    }
     posix_spawn_file_actions_destroy(&actions);
     free(tool); free(option); close(channels[1]);
     if (error != 0) { close(channels[0]); return 0; }
@@ -480,6 +628,18 @@ uint64_t hmje_host_tool_query_hash(uint64_t address, uint64_t length,
     return hmje_posix_tool_query_hash(address, length, option_address, option_length);
 }
 
+/* Distinct per call within a process and unlikely across processes: monotonic
+ * nanoseconds mixed with a sequence number. Uniqueness is enforced by O_EXCL. */
+static uint64_t hmje_posix_temporary_salt(void) {
+    static _Atomic uint64_t sequence;
+    uint64_t next = atomic_fetch_add(&sequence, 1) + 1;
+    struct timespec now;
+    uint64_t nanos = 0;
+    if (clock_gettime(CLOCK_MONOTONIC, &now) == 0)
+        nanos = (uint64_t)now.tv_sec * UINT64_C(1000000000) + (uint64_t)now.tv_nsec;
+    return (nanos * UINT64_C(0x9E3779B97F4A7C15)) ^ (next << 1) ^ (uint64_t)(uintptr_t)&now;
+}
+
 int64_t hmje_posix_file_copy_atomic(
     uint64_t source_address,
     uint64_t source_length,
@@ -501,7 +661,6 @@ int64_t hmje_posix_file_copy_atomic(
         free(target);
         return -ENOMEM;
     }
-    snprintf(temporary, temporary_length, "%s.hmje-copy-%ld", target, (long)getpid());
 
     int input = open(source, O_RDONLY | O_CLOEXEC);
     if (input < 0) {
@@ -519,7 +678,17 @@ int64_t hmje_posix_file_copy_atomic(
        libraries are installed read-only): xattr -c, codesign and later rebuilds rewrite them. */
     mode_t mode = (metadata.st_mode & 0777) | S_IWUSR;
     if (executable != 0) mode |= 0111;
-    int output = open(temporary, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, mode);
+    /* The temporary name must not collide with another writer of the same target:
+     * a second PID namespace (container) on a shared volume can reuse our PID, so
+     * add time and a per-process sequence and create exclusively, retrying on EEXIST.
+     * Never append to or truncate a file someone else created. */
+    int output = -1;
+    for (int attempt = 0; attempt < 16 && output < 0; ++attempt) {
+        snprintf(temporary, temporary_length, "%s.hmje-copy-%ld-%llx", target, (long)getpid(),
+                 (unsigned long long)hmje_posix_temporary_salt());
+        output = open(temporary, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, mode);
+        if (output < 0 && errno != EEXIST) break;
+    }
     if (output < 0) {
         int error = errno;
         close(input); free(source); free(target); free(temporary);

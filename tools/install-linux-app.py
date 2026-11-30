@@ -9,6 +9,10 @@ import sys
 
 
 def main() -> int:
+    if len(sys.argv) == 2 and sys.argv[1] in ("-h", "--help"):
+        print("usage: hmje-install-linux-app EXECUTABLE PREFIX")
+        print("Install a built Linux HMJE app and its URL handlers for this user.")
+        return 0
     if len(sys.argv) != 3:
         print("usage: hmje-install-linux-app EXECUTABLE PREFIX", file=sys.stderr)
         return 2

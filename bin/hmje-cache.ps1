@@ -25,12 +25,15 @@ $lowIntervalMinutes = [Math]::Min((PolicyValue 'HMJE_CACHE_LOW_INTERVAL_MINUTES'
 if ($MaxGiB -lt 1 -or $MaxGiB -gt 1024 -or $MinAgeMinutes -gt 5256000) {
     throw '캐시 한도 값이 범위를 벗어났습니다(--max-gib, --min-age-hours를 확인하세요)'
 }
+# 캐시 열쇠 폴더는 깊은 --cache-dir 아래에서 260자를 넘는다. Windows PowerShell 5.1과 .NET은
+# 그런 일반 경로를 열지 못하므로(LongPathsEnabled 정책 기본값) \\?\ 확장 경로로 걷고 지운다.
 $rootPath = [IO.Path]::GetFullPath($Root)
-if (!(Test-Path -LiteralPath $rootPath -PathType Container)) { exit 0 }
+$walkRoot = if ($rootPath.StartsWith('\\?\')) { $rootPath } elseif ($rootPath.StartsWith('\\')) { '\\?\UNC\' + $rootPath.Substring(2) } else { '\\?\' + $rootPath }
+if (![IO.Directory]::Exists($walkRoot)) { exit 0 }
 $now = [DateTime]::UtcNow
-$stamp = Join-Path $rootPath '.gc-last'
+$stamp = [IO.Path]::Combine($walkRoot, '.gc-last')
 $sinceLast = $null
-if (Test-Path -LiteralPath $stamp) { $sinceLast = ($now - [IO.File]::GetLastWriteTimeUtc($stamp)).TotalMinutes }
+if ([IO.File]::Exists($stamp)) { $sinceLast = ($now - [IO.File]::GetLastWriteTimeUtc($stamp)).TotalMinutes }
 if ($Automatic -and $null -ne $sinceLast -and $sinceLast -ge 0 -and $sinceLast -lt $lowIntervalMinutes) { exit 0 }
 $lowSpace = $false
 try {
@@ -46,7 +49,7 @@ if ($lowSpace) {
     $MaxGiB = [Math]::Min($MaxGiB, $lowMaxGiB)
     $MinAgeMinutes = [Math]::Min($MinAgeMinutes, $lowMinAgeMinutes)
 }
-$lockPath = Join-Path $rootPath '.gc-lock'
+$lockPath = [IO.Path]::Combine($walkRoot, '.gc-lock')
 try {
     $guard = [IO.File]::Open($lockPath, [IO.FileMode]::OpenOrCreate,
                              [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
@@ -55,8 +58,8 @@ try {
     $entries = New-Object 'System.Collections.Generic.List[object]'
     $pending = New-Object 'System.Collections.Generic.Stack[string]'
     foreach ($part in @('parse', 'products')) {
-        $path = Join-Path $rootPath $part
-        if (Test-Path -LiteralPath $path -PathType Container) { $pending.Push($path) }
+        $path = [IO.Path]::Combine($walkRoot, $part)
+        if ([IO.Directory]::Exists($path)) { $pending.Push($path) }
     }
     [long]$total = 0
     while ($pending.Count -gt 0) {

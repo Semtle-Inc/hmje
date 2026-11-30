@@ -625,6 +625,9 @@
 공개 전역 상수 UI_WINDOW_OP_APP_NAP_BEGIN은 19이고, 자연수이다.
 공개 전역 상수 UI_WINDOW_OP_APP_NAP_END는 20이고, 자연수이다.
 
+# 현재 창 모니터의 작업 영역. a=정수 4칸 출력, b=바이트 길이(32 이상). 논리 좌표.
+공개 전역 상수 UI_WINDOW_OP_VISIBLE_FRAME은 36이고, 자연수이다.
+
 공개 전역 상수 HMJE_GESTURE_RECORD_SIZE는 128이고, 자연수이다.
 
 공개 전역 상수 HMJE_GESTURE_RECORD_VERSION는 1이고, 자연수이다.

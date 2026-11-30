@@ -1,0 +1,2051 @@
+# 생성물: tools/loaded-ast/generate_model.py. 손으로 고치지 않는다.
+기반을 가져온다.
+
+
+프로젝트 내부 함수 AST적재꺼내기AddressOfExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류0이다.
+        사례가 AddressOfExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료AddressOfExpr이다.
+            자료를 AST적재자료AddressOfExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료AddressOfExpr?이다.
+            없음값을 AST적재자료AddressOfExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료AddressOfExpr?이다.
+        없음값을 AST적재자료AddressOfExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료AddressOfExpr?이다.
+    없음값을 AST적재자료AddressOfExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기ArrayBufferViewExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류0이다.
+        사례가 ArrayBufferViewExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료ArrayBufferViewExpr이다.
+            자료를 AST적재자료ArrayBufferViewExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료ArrayBufferViewExpr?이다.
+            없음값을 AST적재자료ArrayBufferViewExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료ArrayBufferViewExpr?이다.
+        없음값을 AST적재자료ArrayBufferViewExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료ArrayBufferViewExpr?이다.
+    없음값을 AST적재자료ArrayBufferViewExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기ArrayLiteral은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류0이다.
+        사례가 ArrayLiteral(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료ArrayLiteral이다.
+            자료를 AST적재자료ArrayLiteral?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료ArrayLiteral?이다.
+            없음값을 AST적재자료ArrayLiteral?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료ArrayLiteral?이다.
+        없음값을 AST적재자료ArrayLiteral?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료ArrayLiteral?이다.
+    없음값을 AST적재자료ArrayLiteral?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기Assign은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류0이다.
+        사례가 Assign(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료Assign이다.
+            자료를 AST적재자료Assign?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료Assign?이다.
+            없음값을 AST적재자료Assign?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료Assign?이다.
+        없음값을 AST적재자료Assign?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료Assign?이다.
+    없음값을 AST적재자료Assign?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기AsyncRootRun은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류0이다.
+        사례가 AsyncRootRun(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료AsyncRootRun이다.
+            자료를 AST적재자료AsyncRootRun?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료AsyncRootRun?이다.
+            없음값을 AST적재자료AsyncRootRun?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료AsyncRootRun?이다.
+        없음값을 AST적재자료AsyncRootRun?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료AsyncRootRun?이다.
+    없음값을 AST적재자료AsyncRootRun?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기AwaitExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류0이다.
+        사례가 AwaitExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료AwaitExpr이다.
+            자료를 AST적재자료AwaitExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료AwaitExpr?이다.
+            없음값을 AST적재자료AwaitExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료AwaitExpr?이다.
+        없음값을 AST적재자료AwaitExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료AwaitExpr?이다.
+    없음값을 AST적재자료AwaitExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기BinaryExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류0이다.
+        사례가 BinaryExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료BinaryExpr이다.
+            자료를 AST적재자료BinaryExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료BinaryExpr?이다.
+            없음값을 AST적재자료BinaryExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료BinaryExpr?이다.
+        없음값을 AST적재자료BinaryExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료BinaryExpr?이다.
+    없음값을 AST적재자료BinaryExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기BlockInheritedDecl은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류0이다.
+        사례가 BlockInheritedDecl(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료BlockInheritedDecl이다.
+            자료를 AST적재자료BlockInheritedDecl?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료BlockInheritedDecl?이다.
+            없음값을 AST적재자료BlockInheritedDecl?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료BlockInheritedDecl?이다.
+        없음값을 AST적재자료BlockInheritedDecl?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료BlockInheritedDecl?이다.
+    없음값을 AST적재자료BlockInheritedDecl?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기BlockModifierDef은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류0이다.
+        사례가 BlockModifierDef(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료BlockModifierDef이다.
+            자료를 AST적재자료BlockModifierDef?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료BlockModifierDef?이다.
+            없음값을 AST적재자료BlockModifierDef?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료BlockModifierDef?이다.
+        없음값을 AST적재자료BlockModifierDef?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료BlockModifierDef?이다.
+    없음값을 AST적재자료BlockModifierDef?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기BlockModifierParam은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류0이다.
+        사례가 BlockModifierParam(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료BlockModifierParam이다.
+            자료를 AST적재자료BlockModifierParam?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료BlockModifierParam?이다.
+            없음값을 AST적재자료BlockModifierParam?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료BlockModifierParam?이다.
+        없음값을 AST적재자료BlockModifierParam?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료BlockModifierParam?이다.
+    없음값을 AST적재자료BlockModifierParam?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기BoolExprCondition은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류0이다.
+        사례가 BoolExprCondition(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료BoolExprCondition이다.
+            자료를 AST적재자료BoolExprCondition?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료BoolExprCondition?이다.
+            없음값을 AST적재자료BoolExprCondition?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료BoolExprCondition?이다.
+        없음값을 AST적재자료BoolExprCondition?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료BoolExprCondition?이다.
+    없음값을 AST적재자료BoolExprCondition?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기BoolLiteral은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류0이다.
+        사례가 BoolLiteral(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료BoolLiteral이다.
+            자료를 AST적재자료BoolLiteral?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료BoolLiteral?이다.
+            없음값을 AST적재자료BoolLiteral?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료BoolLiteral?이다.
+        없음값을 AST적재자료BoolLiteral?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료BoolLiteral?이다.
+    없음값을 AST적재자료BoolLiteral?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기BorrowDefine은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹1(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류1이다.
+        사례가 BorrowDefine(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료BorrowDefine이다.
+            자료를 AST적재자료BorrowDefine?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료BorrowDefine?이다.
+            없음값을 AST적재자료BorrowDefine?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료BorrowDefine?이다.
+        없음값을 AST적재자료BorrowDefine?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료BorrowDefine?이다.
+    없음값을 AST적재자료BorrowDefine?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기Break은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹1(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류1이다.
+        사례가 Break(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료Break이다.
+            자료를 AST적재자료Break?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료Break?이다.
+            없음값을 AST적재자료Break?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료Break?이다.
+        없음값을 AST적재자료Break?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료Break?이다.
+    없음값을 AST적재자료Break?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기CallExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹1(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류1이다.
+        사례가 CallExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료CallExpr이다.
+            자료를 AST적재자료CallExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료CallExpr?이다.
+            없음값을 AST적재자료CallExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료CallExpr?이다.
+        없음값을 AST적재자료CallExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료CallExpr?이다.
+    없음값을 AST적재자료CallExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기CastExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹1(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류1이다.
+        사례가 CastExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료CastExpr이다.
+            자료를 AST적재자료CastExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료CastExpr?이다.
+            없음값을 AST적재자료CastExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료CastExpr?이다.
+        없음값을 AST적재자료CastExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료CastExpr?이다.
+    없음값을 AST적재자료CastExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기ChannelAsyncReceiveExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹1(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류1이다.
+        사례가 ChannelAsyncReceiveExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+            자료를 AST적재자료ChannelAsyncReceiveExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료ChannelAsyncReceiveExpr?이다.
+            없음값을 AST적재자료ChannelAsyncReceiveExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료ChannelAsyncReceiveExpr?이다.
+        없음값을 AST적재자료ChannelAsyncReceiveExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료ChannelAsyncReceiveExpr?이다.
+    없음값을 AST적재자료ChannelAsyncReceiveExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기ChannelAsyncSendExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹1(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류1이다.
+        사례가 ChannelAsyncSendExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncSendExpr이다.
+            자료를 AST적재자료ChannelAsyncSendExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료ChannelAsyncSendExpr?이다.
+            없음값을 AST적재자료ChannelAsyncSendExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료ChannelAsyncSendExpr?이다.
+        없음값을 AST적재자료ChannelAsyncSendExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료ChannelAsyncSendExpr?이다.
+    없음값을 AST적재자료ChannelAsyncSendExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기ChannelClose은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹1(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류1이다.
+        사례가 ChannelClose(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료ChannelClose이다.
+            자료를 AST적재자료ChannelClose?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료ChannelClose?이다.
+            없음값을 AST적재자료ChannelClose?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료ChannelClose?이다.
+        없음값을 AST적재자료ChannelClose?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료ChannelClose?이다.
+    없음값을 AST적재자료ChannelClose?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기ChannelCreate은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹1(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류1이다.
+        사례가 ChannelCreate(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료ChannelCreate이다.
+            자료를 AST적재자료ChannelCreate?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료ChannelCreate?이다.
+            없음값을 AST적재자료ChannelCreate?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료ChannelCreate?이다.
+        없음값을 AST적재자료ChannelCreate?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료ChannelCreate?이다.
+    없음값을 AST적재자료ChannelCreate?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기ChannelReceiveExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹1(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류1이다.
+        사례가 ChannelReceiveExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료ChannelReceiveExpr이다.
+            자료를 AST적재자료ChannelReceiveExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료ChannelReceiveExpr?이다.
+            없음값을 AST적재자료ChannelReceiveExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료ChannelReceiveExpr?이다.
+        없음값을 AST적재자료ChannelReceiveExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료ChannelReceiveExpr?이다.
+    없음값을 AST적재자료ChannelReceiveExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기ChannelSend은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹1(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류1이다.
+        사례가 ChannelSend(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료ChannelSend이다.
+            자료를 AST적재자료ChannelSend?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료ChannelSend?이다.
+            없음값을 AST적재자료ChannelSend?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료ChannelSend?이다.
+        없음값을 AST적재자료ChannelSend?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료ChannelSend?이다.
+    없음값을 AST적재자료ChannelSend?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기ChannelTrySendExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹1(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류1이다.
+        사례가 ChannelTrySendExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료ChannelTrySendExpr이다.
+            자료를 AST적재자료ChannelTrySendExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료ChannelTrySendExpr?이다.
+            없음값을 AST적재자료ChannelTrySendExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료ChannelTrySendExpr?이다.
+        없음값을 AST적재자료ChannelTrySendExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료ChannelTrySendExpr?이다.
+    없음값을 AST적재자료ChannelTrySendExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기ClassDef은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹1(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류1이다.
+        사례가 ClassDef(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료ClassDef이다.
+            자료를 AST적재자료ClassDef?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료ClassDef?이다.
+            없음값을 AST적재자료ClassDef?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료ClassDef?이다.
+        없음값을 AST적재자료ClassDef?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료ClassDef?이다.
+    없음값을 AST적재자료ClassDef?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기ClassField은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹2(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류2이다.
+        사례가 ClassField(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료ClassField이다.
+            자료를 AST적재자료ClassField?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료ClassField?이다.
+            없음값을 AST적재자료ClassField?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료ClassField?이다.
+        없음값을 AST적재자료ClassField?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료ClassField?이다.
+    없음값을 AST적재자료ClassField?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기CompareCondition은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹2(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류2이다.
+        사례가 CompareCondition(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료CompareCondition이다.
+            자료를 AST적재자료CompareCondition?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료CompareCondition?이다.
+            없음값을 AST적재자료CompareCondition?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료CompareCondition?이다.
+        없음값을 AST적재자료CompareCondition?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료CompareCondition?이다.
+    없음값을 AST적재자료CompareCondition?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기ConcurrentBlock은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹2(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류2이다.
+        사례가 ConcurrentBlock(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료ConcurrentBlock이다.
+            자료를 AST적재자료ConcurrentBlock?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료ConcurrentBlock?이다.
+            없음값을 AST적재자료ConcurrentBlock?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료ConcurrentBlock?이다.
+        없음값을 AST적재자료ConcurrentBlock?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료ConcurrentBlock?이다.
+    없음값을 AST적재자료ConcurrentBlock?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기Continue은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹2(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류2이다.
+        사례가 Continue(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료Continue이다.
+            자료를 AST적재자료Continue?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료Continue?이다.
+            없음값을 AST적재자료Continue?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료Continue?이다.
+        없음값을 AST적재자료Continue?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료Continue?이다.
+    없음값을 AST적재자료Continue?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기DeadlineBlock은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹2(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류2이다.
+        사례가 DeadlineBlock(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료DeadlineBlock이다.
+            자료를 AST적재자료DeadlineBlock?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료DeadlineBlock?이다.
+            없음값을 AST적재자료DeadlineBlock?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료DeadlineBlock?이다.
+        없음값을 AST적재자료DeadlineBlock?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료DeadlineBlock?이다.
+    없음값을 AST적재자료DeadlineBlock?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기DeferredDefaultExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹2(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류2이다.
+        사례가 DeferredDefaultExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료DeferredDefaultExpr이다.
+            자료를 AST적재자료DeferredDefaultExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료DeferredDefaultExpr?이다.
+            없음값을 AST적재자료DeferredDefaultExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료DeferredDefaultExpr?이다.
+        없음값을 AST적재자료DeferredDefaultExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료DeferredDefaultExpr?이다.
+    없음값을 AST적재자료DeferredDefaultExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기Define은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹2(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류2이다.
+        사례가 Define(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료Define이다.
+            자료를 AST적재자료Define?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료Define?이다.
+            없음값을 AST적재자료Define?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료Define?이다.
+        없음값을 AST적재자료Define?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료Define?이다.
+    없음값을 AST적재자료Define?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기DynamicArrayAppend은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹2(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류2이다.
+        사례가 DynamicArrayAppend(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayAppend이다.
+            자료를 AST적재자료DynamicArrayAppend?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료DynamicArrayAppend?이다.
+            없음값을 AST적재자료DynamicArrayAppend?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료DynamicArrayAppend?이다.
+        없음값을 AST적재자료DynamicArrayAppend?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료DynamicArrayAppend?이다.
+    없음값을 AST적재자료DynamicArrayAppend?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기DynamicArrayClear은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹2(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류2이다.
+        사례가 DynamicArrayClear(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayClear이다.
+            자료를 AST적재자료DynamicArrayClear?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료DynamicArrayClear?이다.
+            없음값을 AST적재자료DynamicArrayClear?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료DynamicArrayClear?이다.
+        없음값을 AST적재자료DynamicArrayClear?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료DynamicArrayClear?이다.
+    없음값을 AST적재자료DynamicArrayClear?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기DynamicArrayInsert은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹2(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류2이다.
+        사례가 DynamicArrayInsert(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayInsert이다.
+            자료를 AST적재자료DynamicArrayInsert?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료DynamicArrayInsert?이다.
+            없음값을 AST적재자료DynamicArrayInsert?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료DynamicArrayInsert?이다.
+        없음값을 AST적재자료DynamicArrayInsert?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료DynamicArrayInsert?이다.
+    없음값을 AST적재자료DynamicArrayInsert?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기DynamicArrayPopExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹2(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류2이다.
+        사례가 DynamicArrayPopExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayPopExpr이다.
+            자료를 AST적재자료DynamicArrayPopExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료DynamicArrayPopExpr?이다.
+            없음값을 AST적재자료DynamicArrayPopExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료DynamicArrayPopExpr?이다.
+        없음값을 AST적재자료DynamicArrayPopExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료DynamicArrayPopExpr?이다.
+    없음값을 AST적재자료DynamicArrayPopExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기DynamicArrayRemove은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹2(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류2이다.
+        사례가 DynamicArrayRemove(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayRemove이다.
+            자료를 AST적재자료DynamicArrayRemove?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료DynamicArrayRemove?이다.
+            없음값을 AST적재자료DynamicArrayRemove?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료DynamicArrayRemove?이다.
+        없음값을 AST적재자료DynamicArrayRemove?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료DynamicArrayRemove?이다.
+    없음값을 AST적재자료DynamicArrayRemove?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기DynamicArrayReserve은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹3(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류3이다.
+        사례가 DynamicArrayReserve(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayReserve이다.
+            자료를 AST적재자료DynamicArrayReserve?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료DynamicArrayReserve?이다.
+            없음값을 AST적재자료DynamicArrayReserve?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료DynamicArrayReserve?이다.
+        없음값을 AST적재자료DynamicArrayReserve?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료DynamicArrayReserve?이다.
+    없음값을 AST적재자료DynamicArrayReserve?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기EnumDef은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹3(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류3이다.
+        사례가 EnumDef(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료EnumDef이다.
+            자료를 AST적재자료EnumDef?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료EnumDef?이다.
+            없음값을 AST적재자료EnumDef?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료EnumDef?이다.
+        없음값을 AST적재자료EnumDef?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료EnumDef?이다.
+    없음값을 AST적재자료EnumDef?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기Execute은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹3(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류3이다.
+        사례가 Execute(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료Execute이다.
+            자료를 AST적재자료Execute?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료Execute?이다.
+            없음값을 AST적재자료Execute?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료Execute?이다.
+        없음값을 AST적재자료Execute?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료Execute?이다.
+    없음값을 AST적재자료Execute?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기ExprStmt은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹3(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류3이다.
+        사례가 ExprStmt(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료ExprStmt이다.
+            자료를 AST적재자료ExprStmt?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료ExprStmt?이다.
+            없음값을 AST적재자료ExprStmt?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료ExprStmt?이다.
+        없음값을 AST적재자료ExprStmt?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료ExprStmt?이다.
+    없음값을 AST적재자료ExprStmt?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기ExtensionDef은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹3(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류3이다.
+        사례가 ExtensionDef(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료ExtensionDef이다.
+            자료를 AST적재자료ExtensionDef?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료ExtensionDef?이다.
+            없음값을 AST적재자료ExtensionDef?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료ExtensionDef?이다.
+        없음값을 AST적재자료ExtensionDef?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료ExtensionDef?이다.
+    없음값을 AST적재자료ExtensionDef?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기ExternalGlobal은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹3(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류3이다.
+        사례가 ExternalGlobal(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료ExternalGlobal이다.
+            자료를 AST적재자료ExternalGlobal?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료ExternalGlobal?이다.
+            없음값을 AST적재자료ExternalGlobal?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료ExternalGlobal?이다.
+        없음값을 AST적재자료ExternalGlobal?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료ExternalGlobal?이다.
+    없음값을 AST적재자료ExternalGlobal?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기FieldAccessExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹3(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류3이다.
+        사례가 FieldAccessExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료FieldAccessExpr이다.
+            자료를 AST적재자료FieldAccessExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료FieldAccessExpr?이다.
+            없음값을 AST적재자료FieldAccessExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료FieldAccessExpr?이다.
+        없음값을 AST적재자료FieldAccessExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료FieldAccessExpr?이다.
+    없음값을 AST적재자료FieldAccessExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기FieldTarget은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹3(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류3이다.
+        사례가 FieldTarget(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료FieldTarget이다.
+            자료를 AST적재자료FieldTarget?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료FieldTarget?이다.
+            없음값을 AST적재자료FieldTarget?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료FieldTarget?이다.
+        없음값을 AST적재자료FieldTarget?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료FieldTarget?이다.
+    없음값을 AST적재자료FieldTarget?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기FileDataExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹3(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류3이다.
+        사례가 FileDataExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료FileDataExpr이다.
+            자료를 AST적재자료FileDataExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료FileDataExpr?이다.
+            없음값을 AST적재자료FileDataExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료FileDataExpr?이다.
+        없음값을 AST적재자료FileDataExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료FileDataExpr?이다.
+    없음값을 AST적재자료FileDataExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기FilterDefine은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹3(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류3이다.
+        사례가 FilterDefine(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료FilterDefine이다.
+            자료를 AST적재자료FilterDefine?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료FilterDefine?이다.
+            없음값을 AST적재자료FilterDefine?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료FilterDefine?이다.
+        없음값을 AST적재자료FilterDefine?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료FilterDefine?이다.
+    없음값을 AST적재자료FilterDefine?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기FixedArrayFillExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹3(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류3이다.
+        사례가 FixedArrayFillExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료FixedArrayFillExpr이다.
+            자료를 AST적재자료FixedArrayFillExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료FixedArrayFillExpr?이다.
+            없음값을 AST적재자료FixedArrayFillExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료FixedArrayFillExpr?이다.
+        없음값을 AST적재자료FixedArrayFillExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료FixedArrayFillExpr?이다.
+    없음값을 AST적재자료FixedArrayFillExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기FloatLiteral은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹3(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류3이다.
+        사례가 FloatLiteral(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료FloatLiteral이다.
+            자료를 AST적재자료FloatLiteral?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료FloatLiteral?이다.
+            없음값을 AST적재자료FloatLiteral?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료FloatLiteral?이다.
+        없음값을 AST적재자료FloatLiteral?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료FloatLiteral?이다.
+    없음값을 AST적재자료FloatLiteral?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기ForEach은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹4(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류4이다.
+        사례가 ForEach(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료ForEach이다.
+            자료를 AST적재자료ForEach?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료ForEach?이다.
+            없음값을 AST적재자료ForEach?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료ForEach?이다.
+        없음값을 AST적재자료ForEach?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료ForEach?이다.
+    없음값을 AST적재자료ForEach?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기Forget은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹4(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류4이다.
+        사례가 Forget(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료Forget이다.
+            자료를 AST적재자료Forget?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료Forget?이다.
+            없음값을 AST적재자료Forget?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료Forget?이다.
+        없음값을 AST적재자료Forget?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료Forget?이다.
+    없음값을 AST적재자료Forget?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기FunctionAddressExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹4(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류4이다.
+        사례가 FunctionAddressExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료FunctionAddressExpr이다.
+            자료를 AST적재자료FunctionAddressExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료FunctionAddressExpr?이다.
+            없음값을 AST적재자료FunctionAddressExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료FunctionAddressExpr?이다.
+        없음값을 AST적재자료FunctionAddressExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료FunctionAddressExpr?이다.
+    없음값을 AST적재자료FunctionAddressExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기FunctionDef은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹4(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류4이다.
+        사례가 FunctionDef(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료FunctionDef이다.
+            자료를 AST적재자료FunctionDef?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료FunctionDef?이다.
+            없음값을 AST적재자료FunctionDef?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료FunctionDef?이다.
+        없음값을 AST적재자료FunctionDef?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료FunctionDef?이다.
+    없음값을 AST적재자료FunctionDef?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기FunctionModifierDef은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹4(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류4이다.
+        사례가 FunctionModifierDef(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료FunctionModifierDef이다.
+            자료를 AST적재자료FunctionModifierDef?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료FunctionModifierDef?이다.
+            없음값을 AST적재자료FunctionModifierDef?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료FunctionModifierDef?이다.
+        없음값을 AST적재자료FunctionModifierDef?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료FunctionModifierDef?이다.
+    없음값을 AST적재자료FunctionModifierDef?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기FunctionValueDefine은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹4(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류4이다.
+        사례가 FunctionValueDefine(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료FunctionValueDefine이다.
+            자료를 AST적재자료FunctionValueDefine?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료FunctionValueDefine?이다.
+            없음값을 AST적재자료FunctionValueDefine?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료FunctionValueDefine?이다.
+        없음값을 AST적재자료FunctionValueDefine?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료FunctionValueDefine?이다.
+    없음값을 AST적재자료FunctionValueDefine?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기GlobalDefine은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹4(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류4이다.
+        사례가 GlobalDefine(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료GlobalDefine이다.
+            자료를 AST적재자료GlobalDefine?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료GlobalDefine?이다.
+            없음값을 AST적재자료GlobalDefine?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료GlobalDefine?이다.
+        없음값을 AST적재자료GlobalDefine?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료GlobalDefine?이다.
+    없음값을 AST적재자료GlobalDefine?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기IdentityCompareExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹4(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류4이다.
+        사례가 IdentityCompareExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료IdentityCompareExpr이다.
+            자료를 AST적재자료IdentityCompareExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료IdentityCompareExpr?이다.
+            없음값을 AST적재자료IdentityCompareExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료IdentityCompareExpr?이다.
+        없음값을 AST적재자료IdentityCompareExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료IdentityCompareExpr?이다.
+    없음값을 AST적재자료IdentityCompareExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기If은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹4(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류4이다.
+        사례가 If(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료If이다.
+            자료를 AST적재자료If?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료If?이다.
+            없음값을 AST적재자료If?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료If?이다.
+        없음값을 AST적재자료If?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료If?이다.
+    없음값을 AST적재자료If?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기Import은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹4(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류4이다.
+        사례가 Import(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료Import이다.
+            자료를 AST적재자료Import?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료Import?이다.
+            없음값을 AST적재자료Import?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료Import?이다.
+        없음값을 AST적재자료Import?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료Import?이다.
+    없음값을 AST적재자료Import?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기IndexAccessExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹4(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류4이다.
+        사례가 IndexAccessExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료IndexAccessExpr이다.
+            자료를 AST적재자료IndexAccessExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료IndexAccessExpr?이다.
+            없음값을 AST적재자료IndexAccessExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료IndexAccessExpr?이다.
+        없음값을 AST적재자료IndexAccessExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료IndexAccessExpr?이다.
+    없음값을 AST적재자료IndexAccessExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기IndexTarget은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹4(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류4이다.
+        사례가 IndexTarget(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료IndexTarget이다.
+            자료를 AST적재자료IndexTarget?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료IndexTarget?이다.
+            없음값을 AST적재자료IndexTarget?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료IndexTarget?이다.
+        없음값을 AST적재자료IndexTarget?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료IndexTarget?이다.
+    없음값을 AST적재자료IndexTarget?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기IntLiteral은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹5(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류5이다.
+        사례가 IntLiteral(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료IntLiteral이다.
+            자료를 AST적재자료IntLiteral?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료IntLiteral?이다.
+            없음값을 AST적재자료IntLiteral?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료IntLiteral?이다.
+        없음값을 AST적재자료IntLiteral?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료IntLiteral?이다.
+    없음값을 AST적재자료IntLiteral?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기LogicalCondition은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹5(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류5이다.
+        사례가 LogicalCondition(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료LogicalCondition이다.
+            자료를 AST적재자료LogicalCondition?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료LogicalCondition?이다.
+            없음값을 AST적재자료LogicalCondition?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료LogicalCondition?이다.
+        없음값을 AST적재자료LogicalCondition?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료LogicalCondition?이다.
+    없음값을 AST적재자료LogicalCondition?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기LoopModifierDef은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹5(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류5이다.
+        사례가 LoopModifierDef(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료LoopModifierDef이다.
+            자료를 AST적재자료LoopModifierDef?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료LoopModifierDef?이다.
+            없음값을 AST적재자료LoopModifierDef?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료LoopModifierDef?이다.
+        없음값을 AST적재자료LoopModifierDef?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료LoopModifierDef?이다.
+    없음값을 AST적재자료LoopModifierDef?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기ManualRelease은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹5(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류5이다.
+        사례가 ManualRelease(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료ManualRelease이다.
+            자료를 AST적재자료ManualRelease?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료ManualRelease?이다.
+            없음값을 AST적재자료ManualRelease?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료ManualRelease?이다.
+        없음값을 AST적재자료ManualRelease?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료ManualRelease?이다.
+    없음값을 AST적재자료ManualRelease?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기MapDefine은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹5(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류5이다.
+        사례가 MapDefine(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료MapDefine이다.
+            자료를 AST적재자료MapDefine?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료MapDefine?이다.
+            없음값을 AST적재자료MapDefine?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료MapDefine?이다.
+        없음값을 AST적재자료MapDefine?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료MapDefine?이다.
+    없음값을 AST적재자료MapDefine?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기MemoryReadExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹5(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류5이다.
+        사례가 MemoryReadExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료MemoryReadExpr이다.
+            자료를 AST적재자료MemoryReadExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료MemoryReadExpr?이다.
+            없음값을 AST적재자료MemoryReadExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료MemoryReadExpr?이다.
+        없음값을 AST적재자료MemoryReadExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료MemoryReadExpr?이다.
+    없음값을 AST적재자료MemoryReadExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기MemoryTarget은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹5(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류5이다.
+        사례가 MemoryTarget(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료MemoryTarget이다.
+            자료를 AST적재자료MemoryTarget?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료MemoryTarget?이다.
+            없음값을 AST적재자료MemoryTarget?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료MemoryTarget?이다.
+        없음값을 AST적재자료MemoryTarget?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료MemoryTarget?이다.
+    없음값을 AST적재자료MemoryTarget?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기ModifierDef은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹5(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류5이다.
+        사례가 ModifierDef(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료ModifierDef이다.
+            자료를 AST적재자료ModifierDef?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료ModifierDef?이다.
+            없음값을 AST적재자료ModifierDef?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료ModifierDef?이다.
+        없음값을 AST적재자료ModifierDef?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료ModifierDef?이다.
+    없음값을 AST적재자료ModifierDef?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기ModuleImport은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹5(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류5이다.
+        사례가 ModuleImport(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료ModuleImport이다.
+            자료를 AST적재자료ModuleImport?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료ModuleImport?이다.
+            없음값을 AST적재자료ModuleImport?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료ModuleImport?이다.
+        없음값을 AST적재자료ModuleImport?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료ModuleImport?이다.
+    없음값을 AST적재자료ModuleImport?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기ModuleReexport은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹5(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류5이다.
+        사례가 ModuleReexport(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료ModuleReexport이다.
+            자료를 AST적재자료ModuleReexport?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료ModuleReexport?이다.
+            없음값을 AST적재자료ModuleReexport?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료ModuleReexport?이다.
+        없음값을 AST적재자료ModuleReexport?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료ModuleReexport?이다.
+    없음값을 AST적재자료ModuleReexport?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기MoveDefine은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹5(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류5이다.
+        사례가 MoveDefine(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료MoveDefine이다.
+            자료를 AST적재자료MoveDefine?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료MoveDefine?이다.
+            없음값을 AST적재자료MoveDefine?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료MoveDefine?이다.
+        없음값을 AST적재자료MoveDefine?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료MoveDefine?이다.
+    없음값을 AST적재자료MoveDefine?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기NameExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹5(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류5이다.
+        사례가 NameExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료NameExpr이다.
+            자료를 AST적재자료NameExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료NameExpr?이다.
+            없음값을 AST적재자료NameExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료NameExpr?이다.
+        없음값을 AST적재자료NameExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료NameExpr?이다.
+    없음값을 AST적재자료NameExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기NameTarget은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹6(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류6이다.
+        사례가 NameTarget(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료NameTarget이다.
+            자료를 AST적재자료NameTarget?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료NameTarget?이다.
+            없음값을 AST적재자료NameTarget?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료NameTarget?이다.
+        없음값을 AST적재자료NameTarget?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료NameTarget?이다.
+    없음값을 AST적재자료NameTarget?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기NotCondition은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹6(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류6이다.
+        사례가 NotCondition(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료NotCondition이다.
+            자료를 AST적재자료NotCondition?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료NotCondition?이다.
+            없음값을 AST적재자료NotCondition?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료NotCondition?이다.
+        없음값을 AST적재자료NotCondition?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료NotCondition?이다.
+    없음값을 AST적재자료NotCondition?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기OffsetMemoryReadExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹6(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류6이다.
+        사례가 OffsetMemoryReadExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryReadExpr이다.
+            자료를 AST적재자료OffsetMemoryReadExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료OffsetMemoryReadExpr?이다.
+            없음값을 AST적재자료OffsetMemoryReadExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료OffsetMemoryReadExpr?이다.
+        없음값을 AST적재자료OffsetMemoryReadExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료OffsetMemoryReadExpr?이다.
+    없음값을 AST적재자료OffsetMemoryReadExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기OffsetMemoryTarget은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹6(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류6이다.
+        사례가 OffsetMemoryTarget(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryTarget이다.
+            자료를 AST적재자료OffsetMemoryTarget?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료OffsetMemoryTarget?이다.
+            없음값을 AST적재자료OffsetMemoryTarget?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료OffsetMemoryTarget?이다.
+        없음값을 AST적재자료OffsetMemoryTarget?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료OffsetMemoryTarget?이다.
+    없음값을 AST적재자료OffsetMemoryTarget?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기OptionalBindCondition은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹6(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류6이다.
+        사례가 OptionalBindCondition(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료OptionalBindCondition이다.
+            자료를 AST적재자료OptionalBindCondition?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료OptionalBindCondition?이다.
+            없음값을 AST적재자료OptionalBindCondition?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료OptionalBindCondition?이다.
+        없음값을 AST적재자료OptionalBindCondition?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료OptionalBindCondition?이다.
+    없음값을 AST적재자료OptionalBindCondition?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기OptionalHasValueCondition은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹6(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류6이다.
+        사례가 OptionalHasValueCondition(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료OptionalHasValueCondition이다.
+            자료를 AST적재자료OptionalHasValueCondition?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료OptionalHasValueCondition?이다.
+            없음값을 AST적재자료OptionalHasValueCondition?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료OptionalHasValueCondition?이다.
+        없음값을 AST적재자료OptionalHasValueCondition?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료OptionalHasValueCondition?이다.
+    없음값을 AST적재자료OptionalHasValueCondition?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기OptionalNoneExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹6(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류6이다.
+        사례가 OptionalNoneExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료OptionalNoneExpr이다.
+            자료를 AST적재자료OptionalNoneExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료OptionalNoneExpr?이다.
+            없음값을 AST적재자료OptionalNoneExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료OptionalNoneExpr?이다.
+        없음값을 AST적재자료OptionalNoneExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료OptionalNoneExpr?이다.
+    없음값을 AST적재자료OptionalNoneExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기OptionalUnwrapExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹6(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류6이다.
+        사례가 OptionalUnwrapExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료OptionalUnwrapExpr이다.
+            자료를 AST적재자료OptionalUnwrapExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료OptionalUnwrapExpr?이다.
+            없음값을 AST적재자료OptionalUnwrapExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료OptionalUnwrapExpr?이다.
+        없음값을 AST적재자료OptionalUnwrapExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료OptionalUnwrapExpr?이다.
+    없음값을 AST적재자료OptionalUnwrapExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기OverlayBindExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹6(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류6이다.
+        사례가 OverlayBindExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료OverlayBindExpr이다.
+            자료를 AST적재자료OverlayBindExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료OverlayBindExpr?이다.
+            없음값을 AST적재자료OverlayBindExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료OverlayBindExpr?이다.
+        없음값을 AST적재자료OverlayBindExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료OverlayBindExpr?이다.
+    없음값을 AST적재자료OverlayBindExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기Parameter은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹6(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류6이다.
+        사례가 Parameter(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료Parameter이다.
+            자료를 AST적재자료Parameter?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료Parameter?이다.
+            없음값을 AST적재자료Parameter?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료Parameter?이다.
+        없음값을 AST적재자료Parameter?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료Parameter?이다.
+    없음값을 AST적재자료Parameter?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기PinAddress은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹6(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류6이다.
+        사례가 PinAddress(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료PinAddress이다.
+            자료를 AST적재자료PinAddress?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료PinAddress?이다.
+            없음값을 AST적재자료PinAddress?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료PinAddress?이다.
+        없음값을 AST적재자료PinAddress?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료PinAddress?이다.
+    없음값을 AST적재자료PinAddress?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기PreemptDisableBlock은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹6(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류6이다.
+        사례가 PreemptDisableBlock(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료PreemptDisableBlock이다.
+            자료를 AST적재자료PreemptDisableBlock?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료PreemptDisableBlock?이다.
+            없음값을 AST적재자료PreemptDisableBlock?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료PreemptDisableBlock?이다.
+        없음값을 AST적재자료PreemptDisableBlock?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료PreemptDisableBlock?이다.
+    없음값을 AST적재자료PreemptDisableBlock?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기ReferenceDefine은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹7(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류7이다.
+        사례가 ReferenceDefine(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료ReferenceDefine이다.
+            자료를 AST적재자료ReferenceDefine?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료ReferenceDefine?이다.
+            없음값을 AST적재자료ReferenceDefine?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료ReferenceDefine?이다.
+        없음값을 AST적재자료ReferenceDefine?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료ReferenceDefine?이다.
+    없음값을 AST적재자료ReferenceDefine?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기Return은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹7(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류7이다.
+        사례가 Return(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료Return이다.
+            자료를 AST적재자료Return?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료Return?이다.
+            없음값을 AST적재자료Return?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료Return?이다.
+        없음값을 AST적재자료Return?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료Return?이다.
+    없음값을 AST적재자료Return?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기SortDefine은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹7(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류7이다.
+        사례가 SortDefine(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료SortDefine이다.
+            자료를 AST적재자료SortDefine?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료SortDefine?이다.
+            없음값을 AST적재자료SortDefine?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료SortDefine?이다.
+        없음값을 AST적재자료SortDefine?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료SortDefine?이다.
+    없음값을 AST적재자료SortDefine?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기SourceLine은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹7(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류7이다.
+        사례가 SourceLine(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료SourceLine이다.
+            자료를 AST적재자료SourceLine?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료SourceLine?이다.
+            없음값을 AST적재자료SourceLine?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료SourceLine?이다.
+        없음값을 AST적재자료SourceLine?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료SourceLine?이다.
+    없음값을 AST적재자료SourceLine?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기StorageModifierDef은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹7(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류7이다.
+        사례가 StorageModifierDef(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료StorageModifierDef이다.
+            자료를 AST적재자료StorageModifierDef?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료StorageModifierDef?이다.
+            없음값을 AST적재자료StorageModifierDef?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료StorageModifierDef?이다.
+        없음값을 AST적재자료StorageModifierDef?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료StorageModifierDef?이다.
+    없음값을 AST적재자료StorageModifierDef?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기StoredBody은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹7(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류7이다.
+        사례가 StoredBody(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료StoredBody이다.
+            자료를 AST적재자료StoredBody?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료StoredBody?이다.
+            없음값을 AST적재자료StoredBody?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료StoredBody?이다.
+        없음값을 AST적재자료StoredBody?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료StoredBody?이다.
+    없음값을 AST적재자료StoredBody?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기StoredField은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹7(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류7이다.
+        사례가 StoredField(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료StoredField이다.
+            자료를 AST적재자료StoredField?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료StoredField?이다.
+            없음값을 AST적재자료StoredField?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료StoredField?이다.
+        없음값을 AST적재자료StoredField?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료StoredField?이다.
+    없음값을 AST적재자료StoredField?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기StringLiteral은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹7(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류7이다.
+        사례가 StringLiteral(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료StringLiteral이다.
+            자료를 AST적재자료StringLiteral?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료StringLiteral?이다.
+            없음값을 AST적재자료StringLiteral?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료StringLiteral?이다.
+        없음값을 AST적재자료StringLiteral?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료StringLiteral?이다.
+    없음값을 AST적재자료StringLiteral?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기StructDef은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹7(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류7이다.
+        사례가 StructDef(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료StructDef이다.
+            자료를 AST적재자료StructDef?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료StructDef?이다.
+            없음값을 AST적재자료StructDef?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료StructDef?이다.
+        없음값을 AST적재자료StructDef?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료StructDef?이다.
+    없음값을 AST적재자료StructDef?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기StructFieldMetadata은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹7(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류7이다.
+        사례가 StructFieldMetadata(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료StructFieldMetadata이다.
+            자료를 AST적재자료StructFieldMetadata?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료StructFieldMetadata?이다.
+            없음값을 AST적재자료StructFieldMetadata?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료StructFieldMetadata?이다.
+        없음값을 AST적재자료StructFieldMetadata?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료StructFieldMetadata?이다.
+    없음값을 AST적재자료StructFieldMetadata?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기StructInitExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹7(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류7이다.
+        사례가 StructInitExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료StructInitExpr이다.
+            자료를 AST적재자료StructInitExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료StructInitExpr?이다.
+            없음값을 AST적재자료StructInitExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료StructInitExpr?이다.
+        없음값을 AST적재자료StructInitExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료StructInitExpr?이다.
+    없음값을 AST적재자료StructInitExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기StructInitializerAssignment은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹7(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류7이다.
+        사례가 StructInitializerAssignment(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료StructInitializerAssignment이다.
+            자료를 AST적재자료StructInitializerAssignment?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료StructInitializerAssignment?이다.
+            없음값을 AST적재자료StructInitializerAssignment?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료StructInitializerAssignment?이다.
+        없음값을 AST적재자료StructInitializerAssignment?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료StructInitializerAssignment?이다.
+    없음값을 AST적재자료StructInitializerAssignment?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기StructInitializerDef은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹8(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류8이다.
+        사례가 StructInitializerDef(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료StructInitializerDef이다.
+            자료를 AST적재자료StructInitializerDef?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료StructInitializerDef?이다.
+            없음값을 AST적재자료StructInitializerDef?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료StructInitializerDef?이다.
+        없음값을 AST적재자료StructInitializerDef?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료StructInitializerDef?이다.
+    없음값을 AST적재자료StructInitializerDef?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기SurfaceDatabaseBlock은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹8(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류8이다.
+        사례가 SurfaceDatabaseBlock(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseBlock이다.
+            자료를 AST적재자료SurfaceDatabaseBlock?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료SurfaceDatabaseBlock?이다.
+            없음값을 AST적재자료SurfaceDatabaseBlock?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료SurfaceDatabaseBlock?이다.
+        없음값을 AST적재자료SurfaceDatabaseBlock?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료SurfaceDatabaseBlock?이다.
+    없음값을 AST적재자료SurfaceDatabaseBlock?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기SurfaceDatabaseStatement은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹8(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류8이다.
+        사례가 SurfaceDatabaseStatement(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseStatement이다.
+            자료를 AST적재자료SurfaceDatabaseStatement?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료SurfaceDatabaseStatement?이다.
+            없음값을 AST적재자료SurfaceDatabaseStatement?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료SurfaceDatabaseStatement?이다.
+        없음값을 AST적재자료SurfaceDatabaseStatement?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료SurfaceDatabaseStatement?이다.
+    없음값을 AST적재자료SurfaceDatabaseStatement?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기SurfaceDisplayFunctionDef은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹8(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류8이다.
+        사례가 SurfaceDisplayFunctionDef(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+            자료를 AST적재자료SurfaceDisplayFunctionDef?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료SurfaceDisplayFunctionDef?이다.
+            없음값을 AST적재자료SurfaceDisplayFunctionDef?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료SurfaceDisplayFunctionDef?이다.
+        없음값을 AST적재자료SurfaceDisplayFunctionDef?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료SurfaceDisplayFunctionDef?이다.
+    없음값을 AST적재자료SurfaceDisplayFunctionDef?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기SurfaceInheritDef은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹8(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류8이다.
+        사례가 SurfaceInheritDef(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료SurfaceInheritDef이다.
+            자료를 AST적재자료SurfaceInheritDef?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료SurfaceInheritDef?이다.
+            없음값을 AST적재자료SurfaceInheritDef?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료SurfaceInheritDef?이다.
+        없음값을 AST적재자료SurfaceInheritDef?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료SurfaceInheritDef?이다.
+    없음값을 AST적재자료SurfaceInheritDef?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기SurfacePreviewDef은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹8(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류8이다.
+        사례가 SurfacePreviewDef(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료SurfacePreviewDef이다.
+            자료를 AST적재자료SurfacePreviewDef?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료SurfacePreviewDef?이다.
+            없음값을 AST적재자료SurfacePreviewDef?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료SurfacePreviewDef?이다.
+        없음값을 AST적재자료SurfacePreviewDef?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료SurfacePreviewDef?이다.
+    없음값을 AST적재자료SurfacePreviewDef?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기SurfaceRouteBlock은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹8(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류8이다.
+        사례가 SurfaceRouteBlock(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteBlock이다.
+            자료를 AST적재자료SurfaceRouteBlock?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료SurfaceRouteBlock?이다.
+            없음값을 AST적재자료SurfaceRouteBlock?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료SurfaceRouteBlock?이다.
+        없음값을 AST적재자료SurfaceRouteBlock?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료SurfaceRouteBlock?이다.
+    없음값을 AST적재자료SurfaceRouteBlock?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기SurfaceRouteMount은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹8(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류8이다.
+        사례가 SurfaceRouteMount(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteMount이다.
+            자료를 AST적재자료SurfaceRouteMount?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료SurfaceRouteMount?이다.
+            없음값을 AST적재자료SurfaceRouteMount?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료SurfaceRouteMount?이다.
+        없음값을 AST적재자료SurfaceRouteMount?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료SurfaceRouteMount?이다.
+    없음값을 AST적재자료SurfaceRouteMount?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기SurfaceScreenDef은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹8(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류8이다.
+        사례가 SurfaceScreenDef(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료SurfaceScreenDef이다.
+            자료를 AST적재자료SurfaceScreenDef?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료SurfaceScreenDef?이다.
+            없음값을 AST적재자료SurfaceScreenDef?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료SurfaceScreenDef?이다.
+        없음값을 AST적재자료SurfaceScreenDef?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료SurfaceScreenDef?이다.
+    없음값을 AST적재자료SurfaceScreenDef?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기SurfaceWindowFunctionDef은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹8(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류8이다.
+        사례가 SurfaceWindowFunctionDef(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+            자료를 AST적재자료SurfaceWindowFunctionDef?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료SurfaceWindowFunctionDef?이다.
+            없음값을 AST적재자료SurfaceWindowFunctionDef?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료SurfaceWindowFunctionDef?이다.
+        없음값을 AST적재자료SurfaceWindowFunctionDef?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료SurfaceWindowFunctionDef?이다.
+    없음값을 AST적재자료SurfaceWindowFunctionDef?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기Switch은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹8(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류8이다.
+        사례가 Switch(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료Switch이다.
+            자료를 AST적재자료Switch?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료Switch?이다.
+            없음값을 AST적재자료Switch?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료Switch?이다.
+        없음값을 AST적재자료Switch?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료Switch?이다.
+    없음값을 AST적재자료Switch?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기TakeDefine은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹8(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류8이다.
+        사례가 TakeDefine(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료TakeDefine이다.
+            자료를 AST적재자료TakeDefine?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료TakeDefine?이다.
+            없음값을 AST적재자료TakeDefine?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료TakeDefine?이다.
+        없음값을 AST적재자료TakeDefine?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료TakeDefine?이다.
+    없음값을 AST적재자료TakeDefine?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기Throw은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹9(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류9이다.
+        사례가 Throw(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료Throw이다.
+            자료를 AST적재자료Throw?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료Throw?이다.
+            없음값을 AST적재자료Throw?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료Throw?이다.
+        없음값을 AST적재자료Throw?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료Throw?이다.
+    없음값을 AST적재자료Throw?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기TraitDef은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹9(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류9이다.
+        사례가 TraitDef(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료TraitDef이다.
+            자료를 AST적재자료TraitDef?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료TraitDef?이다.
+            없음값을 AST적재자료TraitDef?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료TraitDef?이다.
+        없음값을 AST적재자료TraitDef?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료TraitDef?이다.
+    없음값을 AST적재자료TraitDef?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기TraitRequirement은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹9(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류9이다.
+        사례가 TraitRequirement(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료TraitRequirement이다.
+            자료를 AST적재자료TraitRequirement?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료TraitRequirement?이다.
+            없음값을 AST적재자료TraitRequirement?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료TraitRequirement?이다.
+        없음값을 AST적재자료TraitRequirement?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료TraitRequirement?이다.
+    없음값을 AST적재자료TraitRequirement?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기TransferOwnership은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹9(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류9이다.
+        사례가 TransferOwnership(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료TransferOwnership이다.
+            자료를 AST적재자료TransferOwnership?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료TransferOwnership?이다.
+            없음값을 AST적재자료TransferOwnership?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료TransferOwnership?이다.
+        없음값을 AST적재자료TransferOwnership?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료TransferOwnership?이다.
+    없음값을 AST적재자료TransferOwnership?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기TryBlock은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹9(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류9이다.
+        사례가 TryBlock(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료TryBlock이다.
+            자료를 AST적재자료TryBlock?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료TryBlock?이다.
+            없음값을 AST적재자료TryBlock?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료TryBlock?이다.
+        없음값을 AST적재자료TryBlock?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료TryBlock?이다.
+    없음값을 AST적재자료TryBlock?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기TryExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹9(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류9이다.
+        사례가 TryExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료TryExpr이다.
+            자료를 AST적재자료TryExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료TryExpr?이다.
+            없음값을 AST적재자료TryExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료TryExpr?이다.
+        없음값을 AST적재자료TryExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료TryExpr?이다.
+    없음값을 AST적재자료TryExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기TypeSizeExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹9(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류9이다.
+        사례가 TypeSizeExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료TypeSizeExpr이다.
+            자료를 AST적재자료TypeSizeExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료TypeSizeExpr?이다.
+            없음값을 AST적재자료TypeSizeExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료TypeSizeExpr?이다.
+        없음값을 AST적재자료TypeSizeExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료TypeSizeExpr?이다.
+    없음값을 AST적재자료TypeSizeExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기UnaryExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹9(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류9이다.
+        사례가 UnaryExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료UnaryExpr이다.
+            자료를 AST적재자료UnaryExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료UnaryExpr?이다.
+            없음값을 AST적재자료UnaryExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료UnaryExpr?이다.
+        없음값을 AST적재자료UnaryExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료UnaryExpr?이다.
+    없음값을 AST적재자료UnaryExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기UnsafeBlock은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹9(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류9이다.
+        사례가 UnsafeBlock(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료UnsafeBlock이다.
+            자료를 AST적재자료UnsafeBlock?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료UnsafeBlock?이다.
+            없음값을 AST적재자료UnsafeBlock?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료UnsafeBlock?이다.
+        없음값을 AST적재자료UnsafeBlock?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료UnsafeBlock?이다.
+    없음값을 AST적재자료UnsafeBlock?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기UnstructuredTaskStart은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹9(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류9이다.
+        사례가 UnstructuredTaskStart(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료UnstructuredTaskStart이다.
+            자료를 AST적재자료UnstructuredTaskStart?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료UnstructuredTaskStart?이다.
+            없음값을 AST적재자료UnstructuredTaskStart?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료UnstructuredTaskStart?이다.
+        없음값을 AST적재자료UnstructuredTaskStart?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료UnstructuredTaskStart?이다.
+    없음값을 AST적재자료UnstructuredTaskStart?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기While은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹9(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류9이다.
+        사례가 While(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료While이다.
+            자료를 AST적재자료While?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료While?이다.
+            없음값을 AST적재자료While?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료While?이다.
+        없음값을 AST적재자료While?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료While?이다.
+    없음값을 AST적재자료While?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기DBFailure은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹10(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류10이다.
+        사례가 DBFailure(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료DBFailure이다.
+            자료를 AST적재자료DBFailure?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료DBFailure?이다.
+            없음값을 AST적재자료DBFailure?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료DBFailure?이다.
+        없음값을 AST적재자료DBFailure?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료DBFailure?이다.
+    없음값을 AST적재자료DBFailure?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기EnumInitExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹10(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류10이다.
+        사례가 EnumInitExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료EnumInitExpr이다.
+            자료를 AST적재자료EnumInitExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료EnumInitExpr?이다.
+            없음값을 AST적재자료EnumInitExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료EnumInitExpr?이다.
+        없음값을 AST적재자료EnumInitExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료EnumInitExpr?이다.
+    없음값을 AST적재자료EnumInitExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기StoredClass은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹10(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류10이다.
+        사례가 StoredClass(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료StoredClass이다.
+            자료를 AST적재자료StoredClass?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료StoredClass?이다.
+            없음값을 AST적재자료StoredClass?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료StoredClass?이다.
+        없음값을 AST적재자료StoredClass?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료StoredClass?이다.
+    없음값을 AST적재자료StoredClass?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기ClassMissingFieldExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹10(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류10이다.
+        사례가 ClassMissingFieldExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료ClassMissingFieldExpr이다.
+            자료를 AST적재자료ClassMissingFieldExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료ClassMissingFieldExpr?이다.
+            없음값을 AST적재자료ClassMissingFieldExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료ClassMissingFieldExpr?이다.
+        없음값을 AST적재자료ClassMissingFieldExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료ClassMissingFieldExpr?이다.
+    없음값을 AST적재자료ClassMissingFieldExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기ClosureValueExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹10(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류10이다.
+        사례가 ClosureValueExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료ClosureValueExpr이다.
+            자료를 AST적재자료ClosureValueExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료ClosureValueExpr?이다.
+            없음값을 AST적재자료ClosureValueExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료ClosureValueExpr?이다.
+        없음값을 AST적재자료ClosureValueExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료ClosureValueExpr?이다.
+    없음값을 AST적재자료ClosureValueExpr?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기UIAsyncTaskStart은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹10(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류10이다.
+        사례가 UIAsyncTaskStart(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료UIAsyncTaskStart이다.
+            자료를 AST적재자료UIAsyncTaskStart?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료UIAsyncTaskStart?이다.
+            없음값을 AST적재자료UIAsyncTaskStart?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료UIAsyncTaskStart?이다.
+        없음값을 AST적재자료UIAsyncTaskStart?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료UIAsyncTaskStart?이다.
+    없음값을 AST적재자료UIAsyncTaskStart?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기StoredClassColumn은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹10(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류10이다.
+        사례가 StoredClassColumn(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료StoredClassColumn이다.
+            자료를 AST적재자료StoredClassColumn?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료StoredClassColumn?이다.
+            없음값을 AST적재자료StoredClassColumn?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료StoredClassColumn?이다.
+        없음값을 AST적재자료StoredClassColumn?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료StoredClassColumn?이다.
+    없음값을 AST적재자료StoredClassColumn?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기EnumUnreachable은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹10(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류10이다.
+        사례가 EnumUnreachable(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료EnumUnreachable이다.
+            자료를 AST적재자료EnumUnreachable?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료EnumUnreachable?이다.
+            없음값을 AST적재자료EnumUnreachable?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료EnumUnreachable?이다.
+        없음값을 AST적재자료EnumUnreachable?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료EnumUnreachable?이다.
+    없음값을 AST적재자료EnumUnreachable?로 반환한다.
+
+프로젝트 내부 함수 AST적재꺼내기EnumZeroExpr은 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹10(묶음)인 경우
+        상수 사례는 묶음.내용이고, AST적재묶음종류10이다.
+        사례가 EnumZeroExpr(자료보관)인 경우
+            상수 자료는 자료보관.자료이고, AST적재자료EnumZeroExpr이다.
+            자료를 AST적재자료EnumZeroExpr?로 반환한다.
+        그 밖의 경우
+            상수 없음값은 없음이고, AST적재자료EnumZeroExpr?이다.
+            없음값을 AST적재자료EnumZeroExpr?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재자료EnumZeroExpr?이다.
+        없음값을 AST적재자료EnumZeroExpr?로 반환한다.
+    상수 없음값은 없음이고, AST적재자료EnumZeroExpr?이다.
+    없음값을 AST적재자료EnumZeroExpr?로 반환한다.

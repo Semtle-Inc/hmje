@@ -6,6 +6,7 @@
 #ifndef HMJE_WINDOW_PERSIST_H
 #define HMJE_WINDOW_PERSIST_H
 #include "host_policy_symbols.h"
+#include "hmje_platform_test.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -166,17 +167,36 @@ static void hmje_persist_save(void) {
     rename(temp, hmje_persist_path);
 #endif
 }
+/* Test harnesses provide a scratch HOME, even when the OS or desktop session
+ * also supplies a real LOCALAPPDATA or XDG_STATE_HOME. */
+static int hmje_persist_selftest(void) {
+    const char *background = hmje_test_getenv("HMJE_POSIX_SELFTEST_BACKGROUND");
+    return (background && strcmp(background, "1") == 0) ||
+        hmje_test_getenv("HMJE_POSIX_SELFTEST_POINTER") ||
+        hmje_test_getenv("HMJE_POSIX_SELFTEST_RESIZE") ||
+        hmje_test_getenv("HMJE_POSIX_SELFTEST_LATENCY") ||
+        hmje_test_getenv("HMJE_POSIX_SELFTEST_REOPEN") ||
+        hmje_test_getenv("HMJE_POSIX_SELFTEST_CLIPBOARD") ||
+        hmje_test_getenv("HMJE_WINDOWS_SELFTEST") ||
+        hmje_test_getenv("HMJE_WINDOWS_SELFTEST_RESIZE");
+}
+
 static void hmje_persist_init(void) {
     if (!hmje_policy_persist_begin(HMJE_PERSIST_MODEL)) return;
+    int selftest = hmje_persist_selftest();
 #ifdef _WIN32
     wchar_t executable[32768], directory[32768], old_path[32768], identity[1024];
     DWORD exe_length = GetModuleFileNameW(NULL, executable, 32768);
-    DWORD dir_length = GetEnvironmentVariableW(L"LOCALAPPDATA", directory, 32768);
+    DWORD dir_length = GetEnvironmentVariableW(selftest ? L"HOME" : L"LOCALAPPDATA", directory, 32768);
     if (!exe_length || exe_length >= 32768 || !dir_length || dir_length >= 32000 ||
         !hmje_persist_component((const char *)hmje_window_app_identity)) return;
     int converted = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS,
         (const char *)hmje_window_app_identity, -1, identity, 1024);
     if (!converted) return;
+    if (selftest) {
+        if (wcscat_s(directory, 32768, L"\\.hmje-selftest-windows") != 0 ||
+            !hmje_persist_directory(directory)) return;
+    }
     uint64_t hash = hmje_persist_hash(executable, exe_length * sizeof(wchar_t));
     swprintf_s(old_path, 32768, L"%ls\\hmje-window-%016llx.bin", directory,
                (unsigned long long)hash);
@@ -199,27 +219,32 @@ static void hmje_persist_init(void) {
      * not persist windows; use the executable name until the new linker runs. */
     const char *identity = *hmje_window_app_identity ? (const char *)hmje_window_app_identity : strrchr(executable, '/');
     if (!*hmje_window_app_identity && identity) ++identity;
-    if (!directory || strlen(directory) > 3500 || !hmje_persist_component(identity)) return;
+    if (!directory || !*directory || strlen(directory) > 3500 || !hmje_persist_component(identity)) return;
     uint64_t hash = hmje_persist_hash(executable, strlen(executable));
     char old_path[4096], app_dir[4096];
     snprintf(old_path, sizeof(old_path), "%s/.hmje-window-%016llx.bin", directory,
              (unsigned long long)hash);
+    int length;
+    if (selftest) {
+        length = snprintf(app_dir, sizeof(app_dir), "%s/.hmje-selftest-windows/%s", directory, identity);
+    } else {
 #ifdef __APPLE__
-    int length = snprintf(app_dir, sizeof(app_dir), "%s/Library/Application Support/%s", directory, identity);
+        length = snprintf(app_dir, sizeof(app_dir), "%s/Library/Application Support/%s", directory, identity);
 #else
-    const char *state_home = getenv("XDG_STATE_HOME");
-    char fallback[4096];
-    if (!state_home || !*state_home) {
-        snprintf(fallback, sizeof(fallback), "%s/.local/state", directory);
-        state_home = fallback;
-    }
-    int length = snprintf(app_dir, sizeof(app_dir), "%s/%s", state_home, identity);
+        const char *state_home = getenv("XDG_STATE_HOME");
+        char fallback[4096];
+        if (!state_home || !*state_home) {
+            snprintf(fallback, sizeof(fallback), "%s/.local/state", directory);
+            state_home = fallback;
+        }
+        length = snprintf(app_dir, sizeof(app_dir), "%s/%s", state_home, identity);
 #endif
+    }
     if (length < 0 || (size_t)length >= sizeof(app_dir) || !hmje_persist_directories(app_dir)) return;
     if (snprintf(hmje_persist_path, sizeof(hmje_persist_path), "%s/window-state.bin", app_dir) >=
         (int)sizeof(hmje_persist_path)) return;
 #endif
-    hmje_persist_migrate(old_path);
+    if (!selftest) hmje_persist_migrate(old_path);
     FILE *file = hmje_persist_open("rb", 0);
     if (!file) return;
     uint64_t scratch[4];

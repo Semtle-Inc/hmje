@@ -1,0 +1,2565 @@
+# 생성물: tools/loaded-ast/parser-draft/generate.py. 손으로 고치지 않는다.
+기반을 가져온다.
+컴파일러구문초안을 가져온다.
+컴파일러파서모형을 가져온다.
+
+함수 초안좁힘위험은 (노드: AST초안노드?, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 노드가 없으면
+        거짓을 참거짓으로 반환한다.
+    상수 이름선택은 AST초안꺼내기NameExpr(노드)이고, AST초안자료NameExpr?이다.
+    만약 안전검사 그리고 이름선택이 있으면
+        거짓을 참거짓으로 반환한다.
+    만약 안전검사 그리고 파싱좁힘쓰기종류인가(초안종류이름(노드))이면
+        만약 초안좁힘위험(노드, 이름, 거짓)이면
+            참을 참거짓으로 반환한다.
+    상수 꺼내기는 AST초안꺼내기OptionalUnwrapExpr(노드)이고, AST초안자료OptionalUnwrapExpr?이다.
+    만약 안전검사 그리고 꺼내기가 있으면
+        상수 꺼낼이름은 AST초안꺼내기NameExpr(꺼내기!.값_expr)이고, AST초안자료NameExpr?이다.
+        만약 꺼낼이름이 있으면
+            거짓을 참거짓으로 반환한다.
+    상수 내용은 노드!.내용이고, AST초안내용이다.
+    내용이 그룹0(묶음)인 경우
+        초안좁힘그룹0(묶음, 이름, 안전검사)를 참거짓으로 반환한다.
+    그룹1(묶음)인 경우
+        초안좁힘그룹1(묶음, 이름, 안전검사)를 참거짓으로 반환한다.
+    그룹2(묶음)인 경우
+        초안좁힘그룹2(묶음, 이름, 안전검사)를 참거짓으로 반환한다.
+    그룹3(묶음)인 경우
+        초안좁힘그룹3(묶음, 이름, 안전검사)를 참거짓으로 반환한다.
+    그룹4(묶음)인 경우
+        초안좁힘그룹4(묶음, 이름, 안전검사)를 참거짓으로 반환한다.
+    그룹5(묶음)인 경우
+        초안좁힘그룹5(묶음, 이름, 안전검사)를 참거짓으로 반환한다.
+    그룹6(묶음)인 경우
+        초안좁힘그룹6(묶음, 이름, 안전검사)를 참거짓으로 반환한다.
+    그룹7(묶음)인 경우
+        초안좁힘그룹7(묶음, 이름, 안전검사)를 참거짓으로 반환한다.
+    그룹8(묶음)인 경우
+        초안좁힘그룹8(묶음, 이름, 안전검사)를 참거짓으로 반환한다.
+    그룹9(묶음)인 경우
+        초안좁힘그룹9(묶음, 이름, 안전검사)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘문장위험은 (문장들: AST초안문장줄의 배열, 이름: 문자열, 안전검사: 참거짓)를 받아
+    초안좁힘배열문장줄(문장들, 이름, 안전검사)를 참거짓으로 반환한다.
+
+함수 초안좁힘그룹0은 (묶음: AST초안묶음0, 이름: 문자열, 안전검사: 참거짓)를 받아
+    상수 내용은 묶음.내용이고, AST초안묶음종류0이다.
+    내용이 AddressOfExpr(자료)인 경우
+        초안좁힘자료AddressOfExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    ArrayBufferViewExpr(자료)인 경우
+        초안좁힘자료ArrayBufferViewExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    ArrayLiteral(자료)인 경우
+        초안좁힘자료ArrayLiteral(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    Assign(자료)인 경우
+        초안좁힘자료Assign(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    AsyncRootRun(자료)인 경우
+        초안좁힘자료AsyncRootRun(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    AwaitExpr(자료)인 경우
+        초안좁힘자료AwaitExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    BinaryExpr(자료)인 경우
+        초안좁힘자료BinaryExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    BlockInheritedDecl(자료)인 경우
+        초안좁힘자료BlockInheritedDecl(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    BlockModifierDef(자료)인 경우
+        초안좁힘자료BlockModifierDef(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    BlockModifierParam(자료)인 경우
+        초안좁힘자료BlockModifierParam(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    BoolExprCondition(자료)인 경우
+        초안좁힘자료BoolExprCondition(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    BoolLiteral(자료)인 경우
+        초안좁힘자료BoolLiteral(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘그룹1은 (묶음: AST초안묶음1, 이름: 문자열, 안전검사: 참거짓)를 받아
+    상수 내용은 묶음.내용이고, AST초안묶음종류1이다.
+    내용이 BorrowDefine(자료)인 경우
+        초안좁힘자료BorrowDefine(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    Break(자료)인 경우
+        초안좁힘자료Break(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    CallExpr(자료)인 경우
+        초안좁힘자료CallExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    CastExpr(자료)인 경우
+        초안좁힘자료CastExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    ChannelAsyncReceiveExpr(자료)인 경우
+        초안좁힘자료ChannelAsyncReceiveExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    ChannelAsyncSendExpr(자료)인 경우
+        초안좁힘자료ChannelAsyncSendExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    ChannelClose(자료)인 경우
+        초안좁힘자료ChannelClose(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    ChannelCreate(자료)인 경우
+        초안좁힘자료ChannelCreate(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    ChannelReceiveExpr(자료)인 경우
+        초안좁힘자료ChannelReceiveExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    ChannelSend(자료)인 경우
+        초안좁힘자료ChannelSend(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    ChannelTrySendExpr(자료)인 경우
+        초안좁힘자료ChannelTrySendExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    ClassDef(자료)인 경우
+        초안좁힘자료ClassDef(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘그룹2은 (묶음: AST초안묶음2, 이름: 문자열, 안전검사: 참거짓)를 받아
+    상수 내용은 묶음.내용이고, AST초안묶음종류2이다.
+    내용이 ClassField(자료)인 경우
+        초안좁힘자료ClassField(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    CompareCondition(자료)인 경우
+        초안좁힘자료CompareCondition(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    ConcurrentBlock(자료)인 경우
+        초안좁힘자료ConcurrentBlock(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    Continue(자료)인 경우
+        초안좁힘자료Continue(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    DeadlineBlock(자료)인 경우
+        초안좁힘자료DeadlineBlock(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    DeferredDefaultExpr(자료)인 경우
+        초안좁힘자료DeferredDefaultExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    Define(자료)인 경우
+        초안좁힘자료Define(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    DynamicArrayAppend(자료)인 경우
+        초안좁힘자료DynamicArrayAppend(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    DynamicArrayClear(자료)인 경우
+        초안좁힘자료DynamicArrayClear(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    DynamicArrayInsert(자료)인 경우
+        초안좁힘자료DynamicArrayInsert(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    DynamicArrayPopExpr(자료)인 경우
+        초안좁힘자료DynamicArrayPopExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    DynamicArrayRemove(자료)인 경우
+        초안좁힘자료DynamicArrayRemove(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘그룹3은 (묶음: AST초안묶음3, 이름: 문자열, 안전검사: 참거짓)를 받아
+    상수 내용은 묶음.내용이고, AST초안묶음종류3이다.
+    내용이 DynamicArrayReserve(자료)인 경우
+        초안좁힘자료DynamicArrayReserve(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    EnumDef(자료)인 경우
+        초안좁힘자료EnumDef(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    Execute(자료)인 경우
+        초안좁힘자료Execute(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    ExprStmt(자료)인 경우
+        초안좁힘자료ExprStmt(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    ExtensionDef(자료)인 경우
+        초안좁힘자료ExtensionDef(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    ExternalGlobal(자료)인 경우
+        초안좁힘자료ExternalGlobal(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    FieldAccessExpr(자료)인 경우
+        초안좁힘자료FieldAccessExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    FieldTarget(자료)인 경우
+        초안좁힘자료FieldTarget(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    FileDataExpr(자료)인 경우
+        초안좁힘자료FileDataExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    FilterDefine(자료)인 경우
+        초안좁힘자료FilterDefine(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    FixedArrayFillExpr(자료)인 경우
+        초안좁힘자료FixedArrayFillExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    FloatLiteral(자료)인 경우
+        초안좁힘자료FloatLiteral(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘그룹4은 (묶음: AST초안묶음4, 이름: 문자열, 안전검사: 참거짓)를 받아
+    상수 내용은 묶음.내용이고, AST초안묶음종류4이다.
+    내용이 ForEach(자료)인 경우
+        초안좁힘자료ForEach(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    Forget(자료)인 경우
+        초안좁힘자료Forget(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    FunctionAddressExpr(자료)인 경우
+        초안좁힘자료FunctionAddressExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    FunctionDef(자료)인 경우
+        초안좁힘자료FunctionDef(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    FunctionModifierDef(자료)인 경우
+        초안좁힘자료FunctionModifierDef(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    FunctionValueDefine(자료)인 경우
+        초안좁힘자료FunctionValueDefine(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    GlobalDefine(자료)인 경우
+        초안좁힘자료GlobalDefine(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    IdentityCompareExpr(자료)인 경우
+        초안좁힘자료IdentityCompareExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    If(자료)인 경우
+        초안좁힘자료If(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    Import(자료)인 경우
+        초안좁힘자료Import(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    IndexAccessExpr(자료)인 경우
+        초안좁힘자료IndexAccessExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    IndexTarget(자료)인 경우
+        초안좁힘자료IndexTarget(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘그룹5은 (묶음: AST초안묶음5, 이름: 문자열, 안전검사: 참거짓)를 받아
+    상수 내용은 묶음.내용이고, AST초안묶음종류5이다.
+    내용이 IntLiteral(자료)인 경우
+        초안좁힘자료IntLiteral(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    LogicalCondition(자료)인 경우
+        초안좁힘자료LogicalCondition(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    LoopModifierDef(자료)인 경우
+        초안좁힘자료LoopModifierDef(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    ManualRelease(자료)인 경우
+        초안좁힘자료ManualRelease(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    MapDefine(자료)인 경우
+        초안좁힘자료MapDefine(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    MemoryReadExpr(자료)인 경우
+        초안좁힘자료MemoryReadExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    MemoryTarget(자료)인 경우
+        초안좁힘자료MemoryTarget(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    ModifierDef(자료)인 경우
+        초안좁힘자료ModifierDef(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    ModuleImport(자료)인 경우
+        초안좁힘자료ModuleImport(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    ModuleReexport(자료)인 경우
+        초안좁힘자료ModuleReexport(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    MoveDefine(자료)인 경우
+        초안좁힘자료MoveDefine(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    NameExpr(자료)인 경우
+        초안좁힘자료NameExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘그룹6은 (묶음: AST초안묶음6, 이름: 문자열, 안전검사: 참거짓)를 받아
+    상수 내용은 묶음.내용이고, AST초안묶음종류6이다.
+    내용이 NameTarget(자료)인 경우
+        초안좁힘자료NameTarget(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    NotCondition(자료)인 경우
+        초안좁힘자료NotCondition(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    OffsetMemoryReadExpr(자료)인 경우
+        초안좁힘자료OffsetMemoryReadExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    OffsetMemoryTarget(자료)인 경우
+        초안좁힘자료OffsetMemoryTarget(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    OptionalBindCondition(자료)인 경우
+        초안좁힘자료OptionalBindCondition(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    OptionalHasValueCondition(자료)인 경우
+        초안좁힘자료OptionalHasValueCondition(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    OptionalNoneExpr(자료)인 경우
+        초안좁힘자료OptionalNoneExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    OptionalUnwrapExpr(자료)인 경우
+        초안좁힘자료OptionalUnwrapExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    OverlayBindExpr(자료)인 경우
+        초안좁힘자료OverlayBindExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    Parameter(자료)인 경우
+        초안좁힘자료Parameter(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    PinAddress(자료)인 경우
+        초안좁힘자료PinAddress(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    PreemptDisableBlock(자료)인 경우
+        초안좁힘자료PreemptDisableBlock(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘그룹7은 (묶음: AST초안묶음7, 이름: 문자열, 안전검사: 참거짓)를 받아
+    상수 내용은 묶음.내용이고, AST초안묶음종류7이다.
+    내용이 ReferenceDefine(자료)인 경우
+        초안좁힘자료ReferenceDefine(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    Return(자료)인 경우
+        초안좁힘자료Return(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    SortDefine(자료)인 경우
+        초안좁힘자료SortDefine(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    SourceLine(자료)인 경우
+        초안좁힘자료SourceLine(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    StorageModifierDef(자료)인 경우
+        초안좁힘자료StorageModifierDef(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    StoredBody(자료)인 경우
+        초안좁힘자료StoredBody(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    StoredField(자료)인 경우
+        초안좁힘자료StoredField(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    StringLiteral(자료)인 경우
+        초안좁힘자료StringLiteral(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    StructDef(자료)인 경우
+        초안좁힘자료StructDef(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    StructFieldMetadata(자료)인 경우
+        초안좁힘자료StructFieldMetadata(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    StructInitExpr(자료)인 경우
+        초안좁힘자료StructInitExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    StructInitializerAssignment(자료)인 경우
+        초안좁힘자료StructInitializerAssignment(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘그룹8은 (묶음: AST초안묶음8, 이름: 문자열, 안전검사: 참거짓)를 받아
+    상수 내용은 묶음.내용이고, AST초안묶음종류8이다.
+    내용이 StructInitializerDef(자료)인 경우
+        초안좁힘자료StructInitializerDef(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    SurfaceDatabaseBlock(자료)인 경우
+        초안좁힘자료SurfaceDatabaseBlock(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    SurfaceDatabaseStatement(자료)인 경우
+        초안좁힘자료SurfaceDatabaseStatement(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    SurfaceDisplayFunctionDef(자료)인 경우
+        초안좁힘자료SurfaceDisplayFunctionDef(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    SurfaceInheritDef(자료)인 경우
+        초안좁힘자료SurfaceInheritDef(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    SurfacePreviewDef(자료)인 경우
+        초안좁힘자료SurfacePreviewDef(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    SurfaceRouteBlock(자료)인 경우
+        초안좁힘자료SurfaceRouteBlock(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    SurfaceRouteMount(자료)인 경우
+        초안좁힘자료SurfaceRouteMount(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    SurfaceScreenDef(자료)인 경우
+        초안좁힘자료SurfaceScreenDef(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    SurfaceWindowFunctionDef(자료)인 경우
+        초안좁힘자료SurfaceWindowFunctionDef(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    Switch(자료)인 경우
+        초안좁힘자료Switch(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    TakeDefine(자료)인 경우
+        초안좁힘자료TakeDefine(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘그룹9은 (묶음: AST초안묶음9, 이름: 문자열, 안전검사: 참거짓)를 받아
+    상수 내용은 묶음.내용이고, AST초안묶음종류9이다.
+    내용이 Throw(자료)인 경우
+        초안좁힘자료Throw(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    TraitDef(자료)인 경우
+        초안좁힘자료TraitDef(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    TraitRequirement(자료)인 경우
+        초안좁힘자료TraitRequirement(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    TransferOwnership(자료)인 경우
+        초안좁힘자료TransferOwnership(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    TryBlock(자료)인 경우
+        초안좁힘자료TryBlock(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    TryExpr(자료)인 경우
+        초안좁힘자료TryExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    TypeSizeExpr(자료)인 경우
+        초안좁힘자료TypeSizeExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    UnaryExpr(자료)인 경우
+        초안좁힘자료UnaryExpr(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    UnsafeBlock(자료)인 경우
+        초안좁힘자료UnsafeBlock(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    UnstructuredTaskStart(자료)인 경우
+        초안좁힘자료UnstructuredTaskStart(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    While(자료)인 경우
+        초안좁힘자료While(자료, 이름, 안전검사)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료AddressOfExpr은 (자료: AST초안자료AddressOfExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료ArrayBufferViewExpr은 (자료: AST초안자료ArrayBufferViewExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            만약 초안좁힘선택노드(자료.값_array, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료ArrayLiteral은 (자료: AST초안자료ArrayLiteral, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.elements이면
+            만약 초안좁힘선택배열선택노드(자료.값_elements, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료Assign은 (자료: AST초안자료Assign, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.target이면
+            만약 초안좁힘선택노드(자료.값_target, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.expr이면
+            만약 초안좁힘선택노드(자료.값_expr, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료AsyncRootRun은 (자료: AST초안자료AsyncRootRun, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.call이면
+            만약 초안좁힘선택노드(자료.값_call, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료AwaitExpr은 (자료: AST초안자료AwaitExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.call이면
+            만약 초안좁힘선택노드(자료.값_call, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료BinaryExpr은 (자료: AST초안자료BinaryExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            만약 초안좁힘선택노드(자료.값_left, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.op이면
+            만약 초안좁힘선택문자열(자료.값_op, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.right이면
+            만약 초안좁힘선택노드(자료.값_right, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_line 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_line, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_column 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_column, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_end_line 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_end_line, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_end_column 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_end_column, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_tokens 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_tokens, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료BlockInheritedDecl은 (자료: AST초안자료BlockInheritedDecl, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_name이면
+            만약 초안좁힘선택문자열(자료.값_type_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료BlockModifierDef은 (자료: AST초안자료BlockModifierDef, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.phrase이면
+            만약 초안좁힘선택문자열(자료.값_phrase, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.params이면
+            만약 초안좁힘선택배열선택노드(자료.값_params, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.body이면
+            만약 초안좁힘선택배열문장줄(자료.값_body, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료BlockModifierParam은 (자료: AST초안자료BlockModifierParam, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_name이면
+            만약 초안좁힘선택문자열(자료.값_type_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.default이면
+            만약 초안좁힘선택노드(자료.값_default, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.renamed_from이면
+            만약 초안좁힘선택문자열(자료.값_renamed_from, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.event_value_parameter이면
+            만약 초안좁힘선택문자열(자료.값_event_value_parameter, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.event_connector이면
+            만약 초안좁힘선택문자열(자료.값_event_connector, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료BoolExprCondition은 (자료: AST초안자료BoolExprCondition, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            만약 초안좁힘선택노드(자료.값_expr, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료BoolLiteral은 (자료: AST초안자료BoolLiteral, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료BorrowDefine은 (자료: AST초안자료BorrowDefine, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.address이면
+            만약 초안좁힘선택노드(자료.값_address, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_name이면
+            만약 초안좁힘선택문자열(자료.값_type_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료Break은 (자료: AST초안자료Break, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료CallExpr은 (자료: AST초안자료CallExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.args이면
+            만약 초안좁힘선택배열식인자(자료.값_args, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.deprecated이면
+            만약 초안좁힘선택문자열(자료.값_deprecated, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.module_qualifier이면
+            만약 초안좁힘선택문자열(자료.값_module_qualifier, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_line 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_line, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_column 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_column, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_end_line 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_end_line, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_end_column 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_end_column, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_tokens 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_tokens, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료CastExpr은 (자료: AST초안자료CastExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            만약 초안좁힘선택문자열(자료.값_type_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.expr이면
+            만약 초안좁힘선택노드(자료.값_expr, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_cast_line이면
+            만약 초안좁힘선택문자열(자료.값_source_cast_line, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_cast_column이면
+            만약 초안좁힘선택문자열(자료.값_source_cast_column, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_line 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_line, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_column 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_column, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_end_line 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_end_line, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_end_column 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_end_column, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_tokens 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_tokens, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료ChannelAsyncReceiveExpr은 (자료: AST초안자료ChannelAsyncReceiveExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.receiver이면
+            만약 초안좁힘선택노드(자료.값_receiver, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료ChannelAsyncSendExpr은 (자료: AST초안자료ChannelAsyncSendExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            만약 초안좁힘선택노드(자료.값_value, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sender이면
+            만약 초안좁힘선택노드(자료.값_sender, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료ChannelClose은 (자료: AST초안자료ChannelClose, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.sender이면
+            만약 초안좁힘선택노드(자료.값_sender, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료ChannelCreate은 (자료: AST초안자료ChannelCreate, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.sender_name이면
+            만약 초안좁힘선택문자열(자료.값_sender_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.receiver_name이면
+            만약 초안좁힘선택문자열(자료.값_receiver_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.capacity이면
+            만약 초안좁힘선택노드(자료.값_capacity, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_name이면
+            만약 초안좁힘선택문자열(자료.값_type_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료ChannelReceiveExpr은 (자료: AST초안자료ChannelReceiveExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.receiver이면
+            만약 초안좁힘선택노드(자료.값_receiver, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료ChannelSend은 (자료: AST초안자료ChannelSend, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            만약 초안좁힘선택노드(자료.값_value, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sender이면
+            만약 초안좁힘선택노드(자료.값_sender, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료ChannelTrySendExpr은 (자료: AST초안자료ChannelTrySendExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            만약 초안좁힘선택노드(자료.값_value, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sender이면
+            만약 초안좁힘선택노드(자료.값_sender, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료ClassDef은 (자료: AST초안자료ClassDef, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.visibility이면
+            만약 초안좁힘선택열거원문(자료.값_visibility, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.modifiers이면
+            만약 초안좁힘선택배열문자열(자료.값_modifiers, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_params이면
+            만약 초안좁힘선택배열문자열(자료.값_type_params, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_constraints이면
+            만약 초안좁힘선택배열타입제약(자료.값_type_constraints, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.fields이면
+            만약 초안좁힘선택배열선택노드(자료.값_fields, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.methods이면
+            만약 초안좁힘선택배열문장줄(자료.값_methods, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.init_body이면
+            만약 초안좁힘선택배열문장줄(자료.값_init_body, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.deinit_body이면
+            만약 초안좁힘선택배열문장줄(자료.값_deinit_body, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.db_body이면
+            만약 초안좁힘선택노드(자료.값_db_body, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료ClassField은 (자료: AST초안자료ClassField, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_name이면
+            만약 초안좁힘선택문자열(자료.값_type_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.default이면
+            만약 초안좁힘선택노드(자료.값_default, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.mutability이면
+            만약 초안좁힘선택문자열(자료.값_mutability, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.modifier_words이면
+            만약 초안좁힘선택문자열(자료.값_modifier_words, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.visibility이면
+            만약 초안좁힘선택열거원문(자료.값_visibility, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.line이면
+            만약 초안좁힘선택정수원문(자료.값_line, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.db_field이면
+            만약 초안좁힘선택노드(자료.값_db_field, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료CompareCondition은 (자료: AST초안자료CompareCondition, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            만약 초안좁힘선택노드(자료.값_left, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.op이면
+            만약 초안좁힘선택문자열(자료.값_op, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.right이면
+            만약 초안좁힘선택노드(자료.값_right, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료ConcurrentBlock은 (자료: AST초안자료ConcurrentBlock, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            만약 초안좁힘선택배열문장줄(자료.값_body, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료Continue은 (자료: AST초안자료Continue, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료DeadlineBlock은 (자료: AST초안자료DeadlineBlock, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.milliseconds이면
+            만약 초안좁힘선택노드(자료.값_milliseconds, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.body이면
+            만약 초안좁힘선택배열문장줄(자료.값_body, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료DeferredDefaultExpr은 (자료: AST초안자료DeferredDefaultExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료Define은 (자료: AST초안자료Define, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_name이면
+            만약 초안좁힘선택문자열(자료.값_type_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.expr이면
+            만약 초안좁힘선택노드(자료.값_expr, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.storage_phrase이면
+            만약 초안좁힘선택문자열(자료.값_storage_phrase, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료DynamicArrayAppend은 (자료: AST초안자료DynamicArrayAppend, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.expr이면
+            만약 초안좁힘선택노드(자료.값_expr, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료DynamicArrayClear은 (자료: AST초안자료DynamicArrayClear, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료DynamicArrayInsert은 (자료: AST초안자료DynamicArrayInsert, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.target이면
+            만약 초안좁힘선택노드(자료.값_target, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.expr이면
+            만약 초안좁힘선택노드(자료.값_expr, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료DynamicArrayPopExpr은 (자료: AST초안자료DynamicArrayPopExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료DynamicArrayRemove은 (자료: AST초안자료DynamicArrayRemove, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.target이면
+            만약 초안좁힘선택노드(자료.값_target, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료DynamicArrayReserve은 (자료: AST초안자료DynamicArrayReserve, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.capacity이면
+            만약 초안좁힘선택노드(자료.값_capacity, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료EnumDef은 (자료: AST초안자료EnumDef, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.base_type이면
+            만약 초안좁힘선택문자열(자료.값_base_type, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.cases이면
+            만약 초안좁힘선택배열열거사례(자료.값_cases, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.visibility이면
+            만약 초안좁힘선택열거원문(자료.값_visibility, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료Execute은 (자료: AST초안자료Execute, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.args이면
+            만약 초안좁힘선택배열호출인자(자료.값_args, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.module_qualifier이면
+            만약 초안좁힘선택문자열(자료.값_module_qualifier, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료ExprStmt은 (자료: AST초안자료ExprStmt, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            만약 초안좁힘선택노드(자료.값_expr, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료ExtensionDef은 (자료: AST초안자료ExtensionDef, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.methods이면
+            만약 초안좁힘선택배열문장줄(자료.값_methods, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료ExternalGlobal은 (자료: AST초안자료ExternalGlobal, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_name이면
+            만약 초안좁힘선택문자열(자료.값_type_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료FieldAccessExpr은 (자료: AST초안자료FieldAccessExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            만약 초안좁힘선택노드(자료.값_base, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_line 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_line, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_column 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_column, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_end_line 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_end_line, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_end_column 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_end_column, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_tokens 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_tokens, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료FieldTarget은 (자료: AST초안자료FieldTarget, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            만약 초안좁힘선택노드(자료.값_base, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료FileDataExpr은 (자료: AST초안자료FileDataExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.path이면
+            만약 초안좁힘선택문자열(자료.값_path, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료FilterDefine은 (자료: AST초안자료FilterDefine, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.array이면
+            만약 초안좁힘선택노드(자료.값_array, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.item_name이면
+            만약 초안좁힘선택문자열(자료.값_item_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.position_name이면
+            만약 초안좁힘선택문자열(자료.값_position_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.condition이면
+            만약 초안좁힘선택노드(자료.값_condition, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료FixedArrayFillExpr은 (자료: AST초안자료FixedArrayFillExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            만약 초안좁힘선택노드(자료.값_value, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_name이면
+            만약 초안좁힘선택문자열(자료.값_type_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료FloatLiteral은 (자료: AST초안자료FloatLiteral, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            만약 초안좁힘선택실수원문(자료.값_value, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_line 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_line, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_column 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_column, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_end_line 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_end_line, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_end_column 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_end_column, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_tokens 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_tokens, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료ForEach은 (자료: AST초안자료ForEach, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            만약 초안좁힘선택노드(자료.값_array, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.item_name이면
+            만약 초안좁힘선택문자열(자료.값_item_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.position_name이면
+            만약 초안좁힘선택문자열(자료.값_position_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.body이면
+            만약 초안좁힘선택배열문장줄(자료.값_body, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료Forget은 (자료: AST초안자료Forget, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료FunctionAddressExpr은 (자료: AST초안자료FunctionAddressExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.entry_param_types이면
+            만약 초안좁힘선택배열문자열(자료.값_entry_param_types, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료FunctionDef은 (자료: AST초안자료FunctionDef, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.params이면
+            만약 초안좁힘선택배열선택노드(자료.값_params, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.body이면
+            만약 초안좁힘선택배열문장줄(자료.값_body, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.return_type이면
+            만약 초안좁힘선택문자열(자료.값_return_type, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.external_name이면
+            만약 초안좁힘선택문자열(자료.값_external_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_params이면
+            만약 초안좁힘선택배열문자열(자료.값_type_params, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_constraints이면
+            만약 초안좁힘선택배열타입제약(자료.값_type_constraints, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.visibility이면
+            만약 초안좁힘선택열거원문(자료.값_visibility, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.opaque_trait_name이면
+            만약 초안좁힘선택문자열(자료.값_opaque_trait_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.error_type이면
+            만약 초안좁힘선택문자열(자료.값_error_type, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_path이면
+            만약 초안좁힘선택문자열(자료.값_source_path, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.nominal_owner이면
+            만약 초안좁힘선택문자열(자료.값_nominal_owner, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.nominal_key이면
+            만약 초안좁힘선택문자열(자료.값_nominal_key, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.exported_name이면
+            만약 초안좁힘선택문자열(자료.값_exported_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.exported_thread이면
+            만약 초안좁힘선택문자열(자료.값_exported_thread, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.function_modifiers이면
+            만약 초안좁힘선택문자열(자료.값_function_modifiers, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료FunctionModifierDef은 (자료: AST초안자료FunctionModifierDef, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.phrase이면
+            만약 초안좁힘선택문자열(자료.값_phrase, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.params이면
+            만약 초안좁힘선택배열선택노드(자료.값_params, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.setup이면
+            만약 초안좁힘선택배열문장줄(자료.값_setup, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.finish이면
+            만약 초안좁힘선택배열문장줄(자료.값_finish, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_params이면
+            만약 초안좁힘선택배열문자열(자료.값_type_params, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_constraints이면
+            만약 초안좁힘선택배열타입제약(자료.값_type_constraints, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.conjugation이면
+            만약 초안좁힘선택문자열(자료.값_conjugation, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.fail이면
+            만약 초안좁힘선택배열문장줄(자료.값_fail, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료FunctionValueDefine은 (자료: AST초안자료FunctionValueDefine, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.function_name이면
+            만약 초안좁힘선택문자열(자료.값_function_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.params이면
+            만약 초안좁힘선택배열선택노드(자료.값_params, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.return_type이면
+            만약 초안좁힘선택문자열(자료.값_return_type, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.body이면
+            만약 초안좁힘선택배열문장줄(자료.값_body, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료GlobalDefine은 (자료: AST초안자료GlobalDefine, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_name이면
+            만약 초안좁힘선택문자열(자료.값_type_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.expr이면
+            만약 초안좁힘선택노드(자료.값_expr, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.section이면
+            만약 초안좁힘선택문자열(자료.값_section, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.alignment이면
+            만약 초안좁힘선택정수원문(자료.값_alignment, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.visibility이면
+            만약 초안좁힘선택열거원문(자료.값_visibility, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료IdentityCompareExpr은 (자료: AST초안자료IdentityCompareExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            만약 초안좁힘선택노드(자료.값_left, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.right이면
+            만약 초안좁힘선택노드(자료.값_right, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료If은 (자료: AST초안자료If, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.branches이면
+            만약 초안좁힘선택배열분기(자료.값_branches, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.else_body이면
+            만약 초안좁힘선택배열문장줄(자료.값_else_body, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료Import은 (자료: AST초안자료Import, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.path이면
+            만약 초안좁힘선택문자열(자료.값_path, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료IndexAccessExpr은 (자료: AST초안자료IndexAccessExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            만약 초안좁힘선택노드(자료.값_base, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.index이면
+            만약 초안좁힘선택노드(자료.값_index, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_line 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_line, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_column 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_column, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_end_line 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_end_line, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_end_column 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_end_column, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_tokens 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_tokens, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료IndexTarget은 (자료: AST초안자료IndexTarget, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            만약 초안좁힘선택노드(자료.값_base, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.index이면
+            만약 초안좁힘선택노드(자료.값_index, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료IntLiteral은 (자료: AST초안자료IntLiteral, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            만약 초안좁힘선택정수원문(자료.값_value, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료LogicalCondition은 (자료: AST초안자료LogicalCondition, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            만약 초안좁힘선택노드(자료.값_left, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.op이면
+            만약 초안좁힘선택문자열(자료.값_op, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.right이면
+            만약 초안좁힘선택노드(자료.값_right, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료LoopModifierDef은 (자료: AST초안자료LoopModifierDef, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.phrase이면
+            만약 초안좁힘선택문자열(자료.값_phrase, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.params이면
+            만약 초안좁힘선택배열선택노드(자료.값_params, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.setup이면
+            만약 초안좁힘선택배열문장줄(자료.값_setup, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.step이면
+            만약 초안좁힘선택배열문장줄(자료.값_step, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.finish이면
+            만약 초안좁힘선택배열문장줄(자료.값_finish, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료ManualRelease은 (자료: AST초안자료ManualRelease, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료MapDefine은 (자료: AST초안자료MapDefine, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.array이면
+            만약 초안좁힘선택노드(자료.값_array, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.item_name이면
+            만약 초안좁힘선택문자열(자료.값_item_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.expr이면
+            만약 초안좁힘선택노드(자료.값_expr, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료MemoryReadExpr은 (자료: AST초안자료MemoryReadExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            만약 초안좁힘선택노드(자료.값_base, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.index이면
+            만약 초안좁힘선택노드(자료.값_index, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.value_type이면
+            만약 초안좁힘선택문자열(자료.값_value_type, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료MemoryTarget은 (자료: AST초안자료MemoryTarget, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            만약 초안좁힘선택노드(자료.값_base, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.index이면
+            만약 초안좁힘선택노드(자료.값_index, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.value_type이면
+            만약 초안좁힘선택문자열(자료.값_value_type, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료ModifierDef은 (자료: AST초안자료ModifierDef, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.kind이면
+            만약 초안좁힘선택문자열(자료.값_kind, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.phrase이면
+            만약 초안좁힘선택문자열(자료.값_phrase, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.conjugation이면
+            만약 초안좁힘선택문자열(자료.값_conjugation, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.targets이면
+            만약 초안좁힘선택문자열(자료.값_targets, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.field_type이면
+            만약 초안좁힘선택문자열(자료.값_field_type, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.count이면
+            만약 초안좁힘선택문자열(자료.값_count, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.thread이면
+            만약 초안좁힘선택문자열(자료.값_thread, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.role이면
+            만약 초안좁힘선택문자열(자료.값_role, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.hooks이면
+            만약 초안좁힘선택배열훅(자료.값_hooks, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.visibility이면
+            만약 초안좁힘선택열거원문(자료.값_visibility, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.quoted_properties이면
+            만약 초안좁힘선택배열문자경고(자료.값_quoted_properties, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료ModuleImport은 (자료: AST초안자료ModuleImport, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.module_name이면
+            만약 초안좁힘선택문자열(자료.값_module_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료ModuleReexport은 (자료: AST초안자료ModuleReexport, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.module_name이면
+            만약 초안좁힘선택문자열(자료.값_module_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.names이면
+            만약 초안좁힘선택배열문자열(자료.값_names, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료MoveDefine은 (자료: AST초안자료MoveDefine, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.source이면
+            만약 초안좁힘선택문자열(자료.값_source, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료NameExpr은 (자료: AST초안자료NameExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.module_qualifier이면
+            만약 초안좁힘선택문자열(자료.값_module_qualifier, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_line 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_line, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_column 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_column, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_end_line 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_end_line, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_end_column 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_end_column, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_tokens 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_tokens, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료NameTarget은 (자료: AST초안자료NameTarget, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.module_qualifier이면
+            만약 초안좁힘선택문자열(자료.값_module_qualifier, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료NotCondition은 (자료: AST초안자료NotCondition, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.condition이면
+            만약 초안좁힘선택노드(자료.값_condition, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료OffsetMemoryReadExpr은 (자료: AST초안자료OffsetMemoryReadExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.address이면
+            만약 초안좁힘선택노드(자료.값_address, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.value_type이면
+            만약 초안좁힘선택문자열(자료.값_value_type, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료OffsetMemoryTarget은 (자료: AST초안자료OffsetMemoryTarget, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.address이면
+            만약 초안좁힘선택노드(자료.값_address, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.value_type이면
+            만약 초안좁힘선택문자열(자료.값_value_type, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료OptionalBindCondition은 (자료: AST초안자료OptionalBindCondition, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            만약 초안좁힘선택노드(자료.값_expr, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.deprecated이면
+            만약 초안좁힘선택문자열(자료.값_deprecated, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료OptionalHasValueCondition은 (자료: AST초안자료OptionalHasValueCondition, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            만약 초안좁힘선택노드(자료.값_expr, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료OptionalNoneExpr은 (자료: AST초안자료OptionalNoneExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료OptionalUnwrapExpr은 (자료: AST초안자료OptionalUnwrapExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            만약 초안좁힘선택노드(자료.값_expr, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_line 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_line, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_column 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_column, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_end_line 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_end_line, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_end_column 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_end_column, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_tokens 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_tokens, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료OverlayBindExpr은 (자료: AST초안자료OverlayBindExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.buffer이면
+            만약 초안좁힘선택노드(자료.값_buffer, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.struct_name이면
+            만약 초안좁힘선택문자열(자료.값_struct_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료Parameter은 (자료: AST초안자료Parameter, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_name이면
+            만약 초안좁힘선택문자열(자료.값_type_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료PinAddress은 (자료: AST초안자료PinAddress, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료PreemptDisableBlock은 (자료: AST초안자료PreemptDisableBlock, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            만약 초안좁힘선택배열문장줄(자료.값_body, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료ReferenceDefine은 (자료: AST초안자료ReferenceDefine, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.expr이면
+            만약 초안좁힘선택노드(자료.값_expr, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료Return은 (자료: AST초안자료Return, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            만약 초안좁힘선택노드(자료.값_expr, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_name이면
+            만약 초안좁힘선택문자열(자료.값_type_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.opaque_trait_name이면
+            만약 초안좁힘선택문자열(자료.값_opaque_trait_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료SortDefine은 (자료: AST초안자료SortDefine, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.array이면
+            만약 초안좁힘선택노드(자료.값_array, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.left_name이면
+            만약 초안좁힘선택문자열(자료.값_left_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.right_name이면
+            만약 초안좁힘선택문자열(자료.값_right_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.condition이면
+            만약 초안좁힘선택노드(자료.값_condition, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.item_name이면
+            만약 초안좁힘선택문자열(자료.값_item_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.key_expr이면
+            만약 초안좁힘선택노드(자료.값_key_expr, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료SourceLine은 (자료: AST초안자료SourceLine, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.line_no이면
+            만약 초안좁힘선택정수원문(자료.값_line_no, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.indent이면
+            만약 초안좁힘선택정수원문(자료.값_indent, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.text이면
+            만약 초안좁힘선택문자열(자료.값_text, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료StorageModifierDef은 (자료: AST초안자료StorageModifierDef, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.phrase이면
+            만약 초안좁힘선택문자열(자료.값_phrase, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.params이면
+            만약 초안좁힘선택배열선택노드(자료.값_params, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.setup이면
+            만약 초안좁힘선택배열문장줄(자료.값_setup, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.read이면
+            만약 초안좁힘선택배열문장줄(자료.값_read, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.write이면
+            만약 초안좁힘선택배열문장줄(자료.값_write, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.write_params이면
+            만약 초안좁힘선택배열선택노드(자료.값_write_params, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.finish이면
+            만약 초안좁힘선택배열문장줄(자료.값_finish, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_params이면
+            만약 초안좁힘선택배열문자열(자료.값_type_params, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_constraints이면
+            만약 초안좁힘선택배열타입제약(자료.값_type_constraints, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.animate이면
+            만약 초안좁힘선택배열문장줄(자료.값_animate, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.animate_params이면
+            만약 초안좁힘선택배열선택노드(자료.값_animate_params, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료StoredBody은 (자료: AST초안자료StoredBody, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.table이면
+            만약 초안좁힘선택노드(자료.값_table, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.line이면
+            만약 초안좁힘선택정수원문(자료.값_line, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.unique_sets이면
+            만약 초안좁힘선택배열고유조합(자료.값_unique_sets, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료StoredField은 (자료: AST초안자료StoredField, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.column이면
+            만약 초안좁힘선택문자열(자료.값_column, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.db_default이면
+            만약 초안좁힘선택노드(자료.값_db_default, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.default_case이면
+            만약 초안좁힘선택문자열(자료.값_default_case, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료StringLiteral은 (자료: AST초안자료StringLiteral, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            만약 초안좁힘선택문자열(자료.값_value, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료StructDef은 (자료: AST초안자료StructDef, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.fields이면
+            만약 초안좁힘선택문자지도(자료.값_fields, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.endian이면
+            만약 초안좁힘선택문자열(자료.값_endian, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_params이면
+            만약 초안좁힘선택배열문자열(자료.값_type_params, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_constraints이면
+            만약 초안좁힘선택배열타입제약(자료.값_type_constraints, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.visibility이면
+            만약 초안좁힘선택열거원문(자료.값_visibility, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.field_metadata이면
+            만약 초안좁힘선택배열선택노드(자료.값_field_metadata, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.initializers이면
+            만약 초안좁힘선택배열선택노드(자료.값_initializers, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.member_functions이면
+            만약 초안좁힘선택배열문장줄(자료.값_member_functions, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.compiler_generated_fields이면
+            만약 초안좁힘선택배열문자열(자료.값_compiler_generated_fields, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.modifier_words이면
+            만약 초안좁힘선택배열문자열(자료.값_modifier_words, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료StructFieldMetadata은 (자료: AST초안자료StructFieldMetadata, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_name이면
+            만약 초안좁힘선택문자열(자료.값_type_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.visibility이면
+            만약 초안좁힘선택열거원문(자료.값_visibility, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.mutability이면
+            만약 초안좁힘선택문자열(자료.값_mutability, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.line이면
+            만약 초안좁힘선택정수원문(자료.값_line, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.modifier_words이면
+            만약 초안좁힘선택배열문자열(자료.값_modifier_words, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료StructInitExpr은 (자료: AST초안자료StructInitExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.fields이면
+            만약 초안좁힘선택노드지도(자료.값_fields, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.base이면
+            만약 초안좁힘선택노드(자료.값_base, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.module_qualifier이면
+            만약 초안좁힘선택문자열(자료.값_module_qualifier, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료StructInitializerAssignment은 (자료: AST초안자료StructInitializerAssignment, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.field_name이면
+            만약 초안좁힘선택문자열(자료.값_field_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.expr이면
+            만약 초안좁힘선택노드(자료.값_expr, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료StructInitializerDef은 (자료: AST초안자료StructInitializerDef, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            만약 초안좁힘선택배열선택노드(자료.값_params, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.assignments이면
+            만약 초안좁힘선택배열선택노드(자료.값_assignments, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.visibility이면
+            만약 초안좁힘선택열거원문(자료.값_visibility, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료SurfaceDatabaseBlock은 (자료: AST초안자료SurfaceDatabaseBlock, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.header이면
+            만약 초안좁힘선택문자열(자료.값_header, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.lines이면
+            만약 초안좁힘선택배열선택노드(자료.값_lines, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료SurfaceDatabaseStatement은 (자료: AST초안자료SurfaceDatabaseStatement, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.header이면
+            만약 초안좁힘선택문자열(자료.값_header, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료SurfaceDisplayFunctionDef은 (자료: AST초안자료SurfaceDisplayFunctionDef, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.header이면
+            만약 초안좁힘선택문자열(자료.값_header, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.lines이면
+            만약 초안좁힘선택배열선택노드(자료.값_lines, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.visibility이면
+            만약 초안좁힘선택열거원문(자료.값_visibility, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료SurfaceInheritDef은 (자료: AST초안자료SurfaceInheritDef, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.init이면
+            만약 초안좁힘선택문자열(자료.값_init, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_name이면
+            만약 초안좁힘선택문자열(자료.값_type_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.visibility이면
+            만약 초안좁힘선택열거원문(자료.값_visibility, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.legacy이면
+            만약 초안좁힘선택문자열(자료.값_legacy, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료SurfacePreviewDef은 (자료: AST초안자료SurfacePreviewDef, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.lines이면
+            만약 초안좁힘선택배열선택노드(자료.값_lines, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료SurfaceRouteBlock은 (자료: AST초안자료SurfaceRouteBlock, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.header이면
+            만약 초안좁힘선택문자열(자료.값_header, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.lines이면
+            만약 초안좁힘선택배열선택노드(자료.값_lines, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료SurfaceRouteMount은 (자료: AST초안자료SurfaceRouteMount, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.header이면
+            만약 초안좁힘선택문자열(자료.값_header, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료SurfaceScreenDef은 (자료: AST초안자료SurfaceScreenDef, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.lines이면
+            만약 초안좁힘선택배열선택노드(자료.값_lines, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.visibility이면
+            만약 초안좁힘선택열거원문(자료.값_visibility, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료SurfaceWindowFunctionDef은 (자료: AST초안자료SurfaceWindowFunctionDef, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.header이면
+            만약 초안좁힘선택문자열(자료.값_header, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.params이면
+            만약 초안좁힘선택배열선택노드(자료.값_params, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.lines이면
+            만약 초안좁힘선택배열선택노드(자료.값_lines, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.visibility이면
+            만약 초안좁힘선택열거원문(자료.값_visibility, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료Switch은 (자료: AST초안자료Switch, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.branches이면
+            만약 초안좁힘선택배열분기(자료.값_branches, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.else_body이면
+            만약 초안좁힘선택배열문장줄(자료.값_else_body, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료TakeDefine은 (자료: AST초안자료TakeDefine, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.address이면
+            만약 초안좁힘선택노드(자료.값_address, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.type_name이면
+            만약 초안좁힘선택문자열(자료.값_type_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료Throw은 (자료: AST초안자료Throw, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            만약 초안좁힘선택노드(자료.값_expr, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료TraitDef은 (자료: AST초안자료TraitDef, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.self_type이면
+            만약 초안좁힘선택문자열(자료.값_self_type, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.supertraits이면
+            만약 초안좁힘선택배열문자열(자료.값_supertraits, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.associated_types이면
+            만약 초안좁힘선택배열문자열(자료.값_associated_types, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.associated_type_bounds이면
+            만약 초안좁힘선택배열타입제약(자료.값_associated_type_bounds, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.requirements이면
+            만약 초안좁힘선택배열선택노드(자료.값_requirements, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.visibility이면
+            만약 초안좁힘선택열거원문(자료.값_visibility, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료TraitRequirement은 (자료: AST초안자료TraitRequirement, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.params이면
+            만약 초안좁힘선택배열선택노드(자료.값_params, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.return_type이면
+            만약 초안좁힘선택문자열(자료.값_return_type, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료TransferOwnership은 (자료: AST초안자료TransferOwnership, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 초안좁힘선택문자열(자료.값_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.target이면
+            만약 초안좁힘선택문자열(자료.값_target, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료TryBlock은 (자료: AST초안자료TryBlock, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            만약 초안좁힘선택배열문장줄(자료.값_body, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.failure_body이면
+            만약 초안좁힘선택배열문장줄(자료.값_failure_body, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.finally_body이면
+            만약 초안좁힘선택배열문장줄(자료.값_finally_body, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료TryExpr은 (자료: AST초안자료TryExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            만약 초안좁힘선택노드(자료.값_expr, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료TypeSizeExpr은 (자료: AST초안자료TypeSizeExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            만약 초안좁힘선택문자열(자료.값_type_name, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료UnaryExpr은 (자료: AST초안자료UnaryExpr, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.op이면
+            만약 초안좁힘선택문자열(자료.값_op, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.operand이면
+            만약 초안좁힘선택노드(자료.값_operand, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_line 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_line, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_column 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_column, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_end_line 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_end_line, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_end_column 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_end_column, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.source_expr_tokens 그리고 자료.값_표현식위치가 있으면
+            만약 초안좁힘선택문자열(자료.값_표현식위치!.값_source_expr_tokens, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료UnsafeBlock은 (자료: AST초안자료UnsafeBlock, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            만약 초안좁힘선택배열문장줄(자료.값_body, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료UnstructuredTaskStart은 (자료: AST초안자료UnstructuredTaskStart, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.call이면
+            만약 초안좁힘선택노드(자료.값_call, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘자료While은 (자료: AST초안자료While, 이름: 문자열, 안전검사: 참거짓)를 받아
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.condition이면
+            만약 초안좁힘선택노드(자료.값_condition, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.body이면
+            만약 초안좁힘선택배열문장줄(자료.값_body, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+        만약 키.필드 == AST초안필드.sentence_warnings이면
+            만약 초안좁힘선택배열문장경고(자료.값_sentence_warnings, 이름, 안전검사)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘선택문자열은 (값: 문자열?, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 값이 있으면
+        만약 (값! == 이름)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘선택배열문장경고은 (값: AST초안문장경고의 배열?, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 값이 있으면
+        만약 초안좁힘배열문장경고(값!, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘선택노드은 (값: AST초안노드?, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 값이 있으면
+        만약 초안좁힘위험(값!, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘선택배열선택노드은 (값: AST초안노드?의 배열?, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 값이 있으면
+        만약 초안좁힘배열선택노드(값!, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘선택배열문장줄은 (값: AST초안문장줄의 배열?, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 값이 있으면
+        만약 초안좁힘배열문장줄(값!, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘선택배열식인자은 (값: AST초안식인자의 배열?, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 값이 있으면
+        만약 초안좁힘배열식인자(값!, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘선택열거원문은 (값: AST초안열거원문?, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 값이 있으면
+        만약 초안좁힘열거원문(값!, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘선택배열문자열은 (값: 문자열의 배열?, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 값이 있으면
+        만약 초안좁힘배열문자열(값!, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘선택배열타입제약은 (값: AST초안타입제약의 배열?, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 값이 있으면
+        만약 초안좁힘배열타입제약(값!, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘선택정수원문은 (값: AST초안정수원문?, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 값이 있으면
+        만약 초안좁힘정수원문(값!, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘선택배열열거사례은 (값: AST초안열거사례의 배열?, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 값이 있으면
+        만약 초안좁힘배열열거사례(값!, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘선택배열호출인자은 (값: AST초안호출인자의 배열?, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 값이 있으면
+        만약 초안좁힘배열호출인자(값!, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘선택실수원문은 (값: AST초안실수원문?, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 값이 있으면
+        만약 초안좁힘실수원문(값!, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘선택배열분기은 (값: AST초안분기의 배열?, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 값이 있으면
+        만약 초안좁힘배열분기(값!, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘선택배열훅은 (값: AST초안훅의 배열?, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 값이 있으면
+        만약 초안좁힘배열훅(값!, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘선택배열문자경고은 (값: AST초안문자경고의 배열?, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 값이 있으면
+        만약 초안좁힘배열문자경고(값!, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘선택배열고유조합은 (값: AST초안고유조합의 배열?, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 값이 있으면
+        만약 초안좁힘배열고유조합(값!, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘선택문자지도은 (값: AST초안문자지도?, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 값이 있으면
+        만약 초안좁힘문자지도(값!, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘선택노드지도은 (값: AST초안노드지도?, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 값이 있으면
+        만약 초안좁힘노드지도(값!, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘배열문장줄은 (값: AST초안문장줄의 배열, 이름: 문자열, 안전검사: 참거짓)를 받아
+    값에서 각 원소마다
+        만약 초안좁힘문장줄(원소, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘배열문장경고은 (값: AST초안문장경고의 배열, 이름: 문자열, 안전검사: 참거짓)를 받아
+    값에서 각 원소마다
+        만약 초안좁힘문장경고(원소, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘배열선택노드은 (값: AST초안노드?의 배열, 이름: 문자열, 안전검사: 참거짓)를 받아
+    값에서 각 원소마다
+        만약 초안좁힘선택노드(원소, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘배열식인자은 (값: AST초안식인자의 배열, 이름: 문자열, 안전검사: 참거짓)를 받아
+    값에서 각 원소마다
+        만약 초안좁힘식인자(원소, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘열거원문은 (값: AST초안열거원문, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 (값.값_enum == 이름)이면
+        참을 참거짓으로 반환한다.
+    만약 (값.값_value == 이름)이면
+        참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘배열문자열은 (값: 문자열의 배열, 이름: 문자열, 안전검사: 참거짓)를 받아
+    값에서 각 원소마다
+        만약 (원소 == 이름)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘배열타입제약은 (값: AST초안타입제약의 배열, 이름: 문자열, 안전검사: 참거짓)를 받아
+    값에서 각 원소마다
+        만약 초안좁힘타입제약(원소, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘정수원문은 (값: AST초안정수원문, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 (값.값_raw == 이름)이면
+        참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘배열열거사례은 (값: AST초안열거사례의 배열, 이름: 문자열, 안전검사: 참거짓)를 받아
+    값에서 각 원소마다
+        만약 초안좁힘열거사례(원소, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘배열호출인자은 (값: AST초안호출인자의 배열, 이름: 문자열, 안전검사: 참거짓)를 받아
+    값에서 각 원소마다
+        만약 초안좁힘호출인자(원소, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘실수원문은 (값: AST초안실수원문, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 (값.값_raw == 이름)이면
+        참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘배열분기은 (값: AST초안분기의 배열, 이름: 문자열, 안전검사: 참거짓)를 받아
+    값에서 각 원소마다
+        만약 초안좁힘분기(원소, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘배열훅은 (값: AST초안훅의 배열, 이름: 문자열, 안전검사: 참거짓)를 받아
+    값에서 각 원소마다
+        만약 초안좁힘훅(원소, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘배열문자경고은 (값: AST초안문자경고의 배열, 이름: 문자열, 안전검사: 참거짓)를 받아
+    값에서 각 원소마다
+        만약 초안좁힘문자경고(원소, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘배열고유조합은 (값: AST초안고유조합의 배열, 이름: 문자열, 안전검사: 참거짓)를 받아
+    값에서 각 원소마다
+        만약 초안좁힘고유조합(원소, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘문자지도은 (값: AST초안문자지도, 이름: 문자열, 안전검사: 참거짓)를 받아
+    값.값들에서 각 원소마다
+        만약 (원소 == 이름)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘노드지도은 (값: AST초안노드지도, 이름: 문자열, 안전검사: 참거짓)를 받아
+    값.값들에서 각 원소마다
+        만약 초안좁힘선택노드(원소, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘문장줄은 (값: AST초안문장줄, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 초안좁힘선택줄표기(값.값_line, 이름, 안전검사)이면
+        참을 참거짓으로 반환한다.
+    만약 초안좁힘선택노드(값.값_node, 이름, 안전검사)이면
+        참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘문장경고은 (값: AST초안문장경고, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 초안좁힘정수원문(값.값_line, 이름, 안전검사)이면
+        참을 참거짓으로 반환한다.
+    만약 (값.값_message == 이름)이면
+        참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘식인자은 (값: AST초안식인자, 이름: 문자열, 안전검사: 참거짓)를 받아
+    값이 위치(노드)인 경우
+        만약 초안좁힘선택노드(노드, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    이름(쌍)인 경우
+        만약 초안좁힘호출인자(쌍, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘타입제약은 (값: AST초안타입제약, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 (값.값_name == 이름)이면
+        참을 참거짓으로 반환한다.
+    만약 초안좁힘배열문자열(값.값_traits, 이름, 안전검사)이면
+        참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘열거사례은 (값: AST초안열거사례, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 (값.값_name == 이름)이면
+        참을 참거짓으로 반환한다.
+    만약 초안좁힘선택노드(값.값_value, 이름, 안전검사)이면
+        참을 참거짓으로 반환한다.
+    만약 초안좁힘배열선택노드(값.값_params, 이름, 안전검사)이면
+        참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘호출인자은 (값: AST초안호출인자, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 (값.값_label == 이름)이면
+        참을 참거짓으로 반환한다.
+    만약 초안좁힘선택노드(값.값_value, 이름, 안전검사)이면
+        참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘분기은 (값: AST초안분기, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 초안좁힘선택노드(값.값_condition, 이름, 안전검사)이면
+        참을 참거짓으로 반환한다.
+    만약 초안좁힘배열문장줄(값.값_body, 이름, 안전검사)이면
+        참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘훅은 (값: AST초안훅, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 (값.값_name == 이름)이면
+        참을 참거짓으로 반환한다.
+    만약 초안좁힘배열문장줄(값.값_body, 이름, 안전검사)이면
+        참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘문자경고은 (값: AST초안문자경고, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 (값.값_line == 이름)이면
+        참을 참거짓으로 반환한다.
+    만약 (값.값_message == 이름)이면
+        참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘고유조합은 (값: AST초안고유조합, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 초안좁힘정수원문(값.값_line, 이름, 안전검사)이면
+        참을 참거짓으로 반환한다.
+    만약 초안좁힘배열문자열(값.값_names, 이름, 안전검사)이면
+        참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘선택줄표기은 (값: AST초안줄표기?, 이름: 문자열, 안전검사: 참거짓)를 받아
+    만약 값이 있으면
+        만약 초안좁힘줄표기(값!, 이름, 안전검사)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 초안좁힘줄표기은 (값: AST초안줄표기, 이름: 문자열, 안전검사: 참거짓)를 받아
+    값이 원문정수(원문)인 경우
+        만약 (원문.값_raw == 이름)이면
+            참을 참거짓으로 반환한다.
+    합성숫자(숫자, 원문)인 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.

@@ -24,6 +24,66 @@ typedef struct WindowsWatch {
     int closing;
 } WindowsWatch;
 
+/* Public handles are table ids, never addresses (same contract as
+ * watch_common.h): a call on a stopped handle returns -ECANCELED instead of
+ * touching freed memory, and stop waits for the calls already running. */
+typedef struct WatchSlot {
+    struct WatchSlot *next;
+    int64_t id;
+    WindowsWatch *watch;
+    unsigned uses;
+} WatchSlot;
+static SRWLOCK watch_table_lock = SRWLOCK_INIT;
+static CONDITION_VARIABLE watch_table_idle = CONDITION_VARIABLE_INIT;
+static WatchSlot *watch_table;
+static int64_t watch_last_id;
+static int64_t watch_publish(WindowsWatch *watch) {
+    WatchSlot *slot = calloc(1, sizeof(*slot));
+    if (!slot) return -ENOMEM;
+    slot->watch = watch;
+    AcquireSRWLockExclusive(&watch_table_lock);
+    slot->id = ++watch_last_id;
+    slot->next = watch_table;
+    watch_table = slot;
+    ReleaseSRWLockExclusive(&watch_table_lock);
+    return slot->id;
+}
+static WatchSlot *watch_pin(int64_t id, int *error) {
+    WatchSlot *slot = NULL;
+    *error = EINVAL;
+    if (id <= 0) return NULL;
+    AcquireSRWLockExclusive(&watch_table_lock);
+    for (slot = watch_table; slot && slot->id != id; slot = slot->next) {}
+    if (slot) slot->uses++;
+    else if (id <= watch_last_id) *error = ECANCELED;
+    ReleaseSRWLockExclusive(&watch_table_lock);
+    return slot;
+}
+static void watch_unpin(WatchSlot *slot) {
+    AcquireSRWLockExclusive(&watch_table_lock);
+    if (--slot->uses == 0) WakeAllConditionVariable(&watch_table_idle);
+    ReleaseSRWLockExclusive(&watch_table_lock);
+}
+static WindowsWatch *watch_retire(int64_t id, int *error) {
+    WatchSlot **link;
+    *error = EINVAL;
+    if (id <= 0) return NULL;
+    AcquireSRWLockExclusive(&watch_table_lock);
+    for (link = &watch_table; *link && (*link)->id != id; link = &(*link)->next) {}
+    WatchSlot *slot = *link;
+    if (!slot) {
+        if (id <= watch_last_id) *error = ECANCELED;
+        ReleaseSRWLockExclusive(&watch_table_lock);
+        return NULL;
+    }
+    *link = slot->next;
+    while (slot->uses) SleepConditionVariableSRW(&watch_table_idle, &watch_table_lock, INFINITE, 0);
+    ReleaseSRWLockExclusive(&watch_table_lock);
+    WindowsWatch *watch = slot->watch;
+    free(slot);
+    return watch;
+}
+
 static char *span_copy(const uint8_t *bytes, uint64_t length) {
     if (!bytes || !length || length > 131072 || memchr(bytes, 0, (size_t)length)) return NULL;
     char *copy = malloc((size_t)length + 1);
@@ -180,6 +240,7 @@ static DWORD WINAPI wait_worker(void *pointer) {
     hmje_async_complete_u64(token, 0, ready);
     return 0;
 }
+static void watch_shutdown(WindowsWatch *watch);
 int64_t hmje_ui_watch_start(const uint8_t *root, uint64_t root_length,
     const uint8_t *excludes, uint64_t exclude_length, uint64_t delay_ms) {
     if (!root || !root_length || (exclude_length && !excludes) || delay_ms > 60000) return -EINVAL;
@@ -213,11 +274,12 @@ int64_t hmje_ui_watch_start(const uint8_t *root, uint64_t root_length,
         DeleteCriticalSection(&watch->lock);
         free(path); free(patterns); free(wide); free(watch); return -EIO;
     }
-    return (int64_t)(uintptr_t)watch;
+    int64_t handle = watch_publish(watch);
+    if (handle < 0) { watch_shutdown(watch); return handle; }
+    return handle;
 }
-int64_t hmje_ui_watch_stop(int64_t handle) {
-    if (handle <= 0) return -EINVAL;
-    WindowsWatch *watch = (WindowsWatch *)(uintptr_t)handle;
+/* The handle is already unlinked: no caller can reach the watch any more. */
+static void watch_shutdown(WindowsWatch *watch) {
     EnterCriticalSection(&watch->lock); watch->closing = 1; LeaveCriticalSection(&watch->lock);
     SetEvent(watch->stopped);
     WaitForSingleObject(watch->worker, INFINITE);
@@ -228,43 +290,74 @@ int64_t hmje_ui_watch_stop(int64_t handle) {
     while (event) { WatchEvent *next = event->next; free(event->path); free(event); event = next; }
     DeleteCriticalSection(&watch->lock);
     free(watch->root); free(watch->excludes); free(watch->wide_root); free(watch);
+}
+int64_t hmje_ui_watch_stop(int64_t handle) {
+    int error;
+    WindowsWatch *watch = watch_retire(handle, &error);
+    if (!watch) return -error;
+    watch_shutdown(watch);
     return 0;
 }
-int64_t hmje_ui_watch_next(int64_t handle, uint8_t *output, uint64_t capacity, uint64_t *written) {
+static int64_t watch_next(WindowsWatch *watch, uint8_t *output, uint64_t capacity, uint64_t *written) {
     if (written) *written = 0;
-    if (handle <= 0 || !output || !written || capacity < 8) return -EINVAL;
-    WindowsWatch *watch = (WindowsWatch *)(uintptr_t)handle;
+    if (!output || !written || capacity < 8) return -EINVAL;
     EnterCriticalSection(&watch->lock);
     if (watch->closing) { LeaveCriticalSection(&watch->lock); return -ECANCELED; }
     if (!watch->first || GetTickCount64() - watch->last_ms < watch->delay_ms) {
         LeaveCriticalSection(&watch->lock); return 0;
     }
-    size_t bytes = 8;
-    for (WatchEvent *event = watch->first; event; event = event->next) bytes += 16 + strlen(event->path);
-    if (bytes > capacity) { LeaveCriticalSection(&watch->lock); return -ERANGE; }
-    uint64_t count = watch->count;
-    memcpy(output, &count, 8);
-    size_t offset = 8;
+    /* Same contract as watch_common.h: whole leading events that fit, the rest
+     * stay queued; an event larger than the whole buffer is discarded and
+     * reported once with -ERANGE so the handle stays usable. */
+    size_t size = 8;
+    uint64_t count = 0;
     WatchEvent *event = watch->first;
     while (event) {
-        uint64_t length = strlen(event->path);
-        memcpy(output + offset, &event->kind, 8); offset += 8;
-        memcpy(output + offset, &length, 8); offset += 8;
-        memcpy(output + offset, event->path, (size_t)length); offset += (size_t)length;
-        WatchEvent *next = event->next;
-        free(event->path); free(event); event = next;
+        size_t length = strlen(event->path);
+        if (capacity - size < 16 || length > capacity - size - 16) break;
+        size += 16 + length;
+        count++;
+        event = event->next;
     }
-    watch->first = watch->last = NULL; watch->count = 0;
+    if (!count) {
+        WatchEvent *dropped = watch->first;
+        watch->first = dropped->next;
+        if (!watch->first) watch->last = NULL;
+        watch->count--;
+        free(dropped->path); free(dropped);
+        LeaveCriticalSection(&watch->lock);
+        return -ERANGE;
+    }
+    memcpy(output, &count, 8);
+    size_t offset = 8;
+    for (uint64_t index = 0; index < count; ++index) {
+        WatchEvent *current = watch->first;
+        uint64_t length = strlen(current->path);
+        memcpy(output + offset, &current->kind, 8); offset += 8;
+        memcpy(output + offset, &length, 8); offset += 8;
+        memcpy(output + offset, current->path, (size_t)length); offset += (size_t)length;
+        watch->first = current->next;
+        free(current->path); free(current);
+    }
+    if (!watch->first) watch->last = NULL;
+    watch->count -= (size_t)count;
     *written = offset;
     LeaveCriticalSection(&watch->lock);
     return 1;
 }
-void hmje_ui_watch_wait_async(int64_t handle, uint64_t token) {
-    if (handle <= 0) { hmje_async_complete_u64(token, EINVAL, 0); return; }
-    WindowsWatch *watch = (WindowsWatch *)(uintptr_t)handle;
+int64_t hmje_ui_watch_next(int64_t handle, uint8_t *output, uint64_t capacity, uint64_t *written) {
+    int error;
+    WatchSlot *slot = watch_pin(handle, &error);
+    if (!slot) { if (written) *written = 0; return -error; }
+    int64_t status = watch_next(slot->watch, output, capacity, written);
+    watch_unpin(slot);
+    return status;
+}
+/* Returns 0 once the worker owns the completion, else the error to complete with. */
+static int watch_wait_begin(WindowsWatch *watch, uint64_t token) {
     EnterCriticalSection(&watch->lock);
     if (watch->closing || (watch->waiter && WaitForSingleObject(watch->waiter, 0) == WAIT_TIMEOUT)) {
-        LeaveCriticalSection(&watch->lock); hmje_async_complete_u64(token, EBUSY, 0); return;
+        LeaveCriticalSection(&watch->lock); return EBUSY;
     }
     if (watch->waiter) { CloseHandle(watch->waiter); watch->waiter = NULL; }
     struct WaitRequest { WindowsWatch *watch; uint64_t token; } *request = malloc(sizeof(*request));
@@ -273,5 +366,15 @@ void hmje_ui_watch_wait_async(int64_t handle, uint64_t token) {
         created = CreateThread(NULL, 0, wait_worker, request, 0, NULL);
         watch->waiter = created; }
     LeaveCriticalSection(&watch->lock);
-    if (!created) { free(request); hmje_async_complete_u64(token, ENOMEM, 0); }
+    if (!created) { free(request); return ENOMEM; }
+    return 0;
+}
+void hmje_ui_watch_wait_async(int64_t handle, uint64_t token) {
+    int error;
+    WatchSlot *slot = watch_pin(handle, &error);
+    /* A stopped handle ends the await like a stop does (ready = 0). */
+    if (!slot) { hmje_async_complete_u64(token, error == ECANCELED ? 0 : error, 0); return; }
+    int status = watch_wait_begin(slot->watch, token);
+    watch_unpin(slot);
+    if (status) hmje_async_complete_u64(token, status, 0);
 }

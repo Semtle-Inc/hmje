@@ -1,0 +1,5081 @@
+# 생성물: tools/loaded-ast/generate_statement_parser.py. 손으로 고치지 않는다.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러구문초안을 가져온다.
+컴파일러타입표기를 가져온다.
+컴파일러파서모형을 가져온다.
+
+함수 초안선택base은 (노드: AST초안노드?)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 FieldAccessExpr인 경우
+        초안선택base종류FieldAccessExpr(노드)를 AST초안노드?로 반환한다.
+    FieldTarget인 경우
+        초안선택base종류FieldTarget(노드)를 AST초안노드?로 반환한다.
+    IndexAccessExpr인 경우
+        초안선택base종류IndexAccessExpr(노드)를 AST초안노드?로 반환한다.
+    IndexTarget인 경우
+        초안선택base종류IndexTarget(노드)를 AST초안노드?로 반환한다.
+    MemoryReadExpr인 경우
+        초안선택base종류MemoryReadExpr(노드)를 AST초안노드?로 반환한다.
+    MemoryTarget인 경우
+        초안선택base종류MemoryTarget(노드)를 AST초안노드?로 반환한다.
+    StructInitExpr인 경우
+        초안선택base종류StructInitExpr(노드)를 AST초안노드?로 반환한다.
+    그 밖의 경우
+        없음을 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택base종류FieldAccessExpr은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기FieldAccessExpr(노드)이고, AST초안자료FieldAccessExpr?이다.
+    만약 선택이 있으면
+        선택!.값_base를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택base종류FieldTarget은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기FieldTarget(노드)이고, AST초안자료FieldTarget?이다.
+    만약 선택이 있으면
+        선택!.값_base를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택base종류IndexAccessExpr은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기IndexAccessExpr(노드)이고, AST초안자료IndexAccessExpr?이다.
+    만약 선택이 있으면
+        선택!.값_base를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택base종류IndexTarget은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기IndexTarget(노드)이고, AST초안자료IndexTarget?이다.
+    만약 선택이 있으면
+        선택!.값_base를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택base종류MemoryReadExpr은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기MemoryReadExpr(노드)이고, AST초안자료MemoryReadExpr?이다.
+    만약 선택이 있으면
+        선택!.값_base를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택base종류MemoryTarget은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기MemoryTarget(노드)이고, AST초안자료MemoryTarget?이다.
+    만약 선택이 있으면
+        선택!.값_base를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택base종류StructInitExpr은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기StructInitExpr(노드)이고, AST초안자료StructInitExpr?이다.
+    만약 선택이 있으면
+        선택!.값_base를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택body은 (노드: AST초안노드?)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 BlockModifierDef인 경우
+        초안선택body종류BlockModifierDef(노드)를 AST초안문장줄의 배열?로 반환한다.
+    ConcurrentBlock인 경우
+        초안선택body종류ConcurrentBlock(노드)를 AST초안문장줄의 배열?로 반환한다.
+    DeadlineBlock인 경우
+        초안선택body종류DeadlineBlock(노드)를 AST초안문장줄의 배열?로 반환한다.
+    ForEach인 경우
+        초안선택body종류ForEach(노드)를 AST초안문장줄의 배열?로 반환한다.
+    FunctionDef인 경우
+        초안선택body종류FunctionDef(노드)를 AST초안문장줄의 배열?로 반환한다.
+    FunctionValueDefine인 경우
+        초안선택body종류FunctionValueDefine(노드)를 AST초안문장줄의 배열?로 반환한다.
+    PreemptDisableBlock인 경우
+        초안선택body종류PreemptDisableBlock(노드)를 AST초안문장줄의 배열?로 반환한다.
+    TryBlock인 경우
+        초안선택body종류TryBlock(노드)를 AST초안문장줄의 배열?로 반환한다.
+    UnsafeBlock인 경우
+        초안선택body종류UnsafeBlock(노드)를 AST초안문장줄의 배열?로 반환한다.
+    While인 경우
+        초안선택body종류While(노드)를 AST초안문장줄의 배열?로 반환한다.
+    그 밖의 경우
+        없음을 AST초안문장줄의 배열?로 반환한다.
+    없음을 AST초안문장줄의 배열?로 반환한다.
+
+함수 초안선택body종류BlockModifierDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기BlockModifierDef(노드)이고, AST초안자료BlockModifierDef?이다.
+    만약 선택이 있으면
+        선택!.값_body를 AST초안문장줄의 배열?로 반환한다.
+    없음을 AST초안문장줄의 배열?로 반환한다.
+
+함수 초안선택body종류ConcurrentBlock은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기ConcurrentBlock(노드)이고, AST초안자료ConcurrentBlock?이다.
+    만약 선택이 있으면
+        선택!.값_body를 AST초안문장줄의 배열?로 반환한다.
+    없음을 AST초안문장줄의 배열?로 반환한다.
+
+함수 초안선택body종류DeadlineBlock은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기DeadlineBlock(노드)이고, AST초안자료DeadlineBlock?이다.
+    만약 선택이 있으면
+        선택!.값_body를 AST초안문장줄의 배열?로 반환한다.
+    없음을 AST초안문장줄의 배열?로 반환한다.
+
+함수 초안선택body종류ForEach은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기ForEach(노드)이고, AST초안자료ForEach?이다.
+    만약 선택이 있으면
+        선택!.값_body를 AST초안문장줄의 배열?로 반환한다.
+    없음을 AST초안문장줄의 배열?로 반환한다.
+
+함수 초안선택body종류FunctionDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기FunctionDef(노드)이고, AST초안자료FunctionDef?이다.
+    만약 선택이 있으면
+        선택!.값_body를 AST초안문장줄의 배열?로 반환한다.
+    없음을 AST초안문장줄의 배열?로 반환한다.
+
+함수 초안선택body종류FunctionValueDefine은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기FunctionValueDefine(노드)이고, AST초안자료FunctionValueDefine?이다.
+    만약 선택이 있으면
+        선택!.값_body를 AST초안문장줄의 배열?로 반환한다.
+    없음을 AST초안문장줄의 배열?로 반환한다.
+
+함수 초안선택body종류PreemptDisableBlock은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기PreemptDisableBlock(노드)이고, AST초안자료PreemptDisableBlock?이다.
+    만약 선택이 있으면
+        선택!.값_body를 AST초안문장줄의 배열?로 반환한다.
+    없음을 AST초안문장줄의 배열?로 반환한다.
+
+함수 초안선택body종류TryBlock은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기TryBlock(노드)이고, AST초안자료TryBlock?이다.
+    만약 선택이 있으면
+        선택!.값_body를 AST초안문장줄의 배열?로 반환한다.
+    없음을 AST초안문장줄의 배열?로 반환한다.
+
+함수 초안선택body종류UnsafeBlock은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기UnsafeBlock(노드)이고, AST초안자료UnsafeBlock?이다.
+    만약 선택이 있으면
+        선택!.값_body를 AST초안문장줄의 배열?로 반환한다.
+    없음을 AST초안문장줄의 배열?로 반환한다.
+
+함수 초안선택body종류While은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기While(노드)이고, AST초안자료While?이다.
+    만약 선택이 있으면
+        선택!.값_body를 AST초안문장줄의 배열?로 반환한다.
+    없음을 AST초안문장줄의 배열?로 반환한다.
+
+함수 초안선택conjugation은 (노드: AST초안노드?)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 FunctionModifierDef인 경우
+        초안선택conjugation종류FunctionModifierDef(노드)를 문자열?로 반환한다.
+    ModifierDef인 경우
+        초안선택conjugation종류ModifierDef(노드)를 문자열?로 반환한다.
+    그 밖의 경우
+        없음을 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택conjugation종류FunctionModifierDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기FunctionModifierDef(노드)이고, AST초안자료FunctionModifierDef?이다.
+    만약 선택이 있으면
+        선택!.값_conjugation를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택conjugation종류ModifierDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기ModifierDef(노드)이고, AST초안자료ModifierDef?이다.
+    만약 선택이 있으면
+        선택!.값_conjugation를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안값conjugation은 (노드: AST초안노드?)를 받아
+    상수 값은 초안선택conjugation(노드)이고, 문자열?이다.
+    만약 값이 있으면
+        값!을 문자열로 반환한다.
+    ""을 문자열로 반환한다.
+
+함수 초안쓰기db_body은 (노드: AST초안노드?, 새값: AST초안노드?, 넣기: 참거짓)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 ClassDef인 경우
+        초안쓰기db_body종류ClassDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    그 밖의 경우
+        노드를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기db_body종류ClassDef은 (노드: AST초안노드?, 새값: AST초안노드?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ClassDef(노드)이고, AST초안자료ClassDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ClassDef이다.
+        상수 키는 AST초안키(AST초안필드.db_body)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_db_body는 새값이다.
+        상수 결과는 AST초안만들기ClassDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안선택event_connector은 (노드: AST초안노드?)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 BlockModifierParam인 경우
+        초안선택event_connector종류BlockModifierParam(노드)를 문자열?로 반환한다.
+    그 밖의 경우
+        없음을 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택event_connector종류BlockModifierParam은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기BlockModifierParam(노드)이고, AST초안자료BlockModifierParam?이다.
+    만약 선택이 있으면
+        선택!.값_event_connector를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안값event_connector은 (노드: AST초안노드?)를 받아
+    상수 값은 초안선택event_connector(노드)이고, 문자열?이다.
+    만약 값이 있으면
+        값!을 문자열로 반환한다.
+    ""을 문자열로 반환한다.
+
+함수 초안선택event_value_parameter은 (노드: AST초안노드?)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 BlockModifierParam인 경우
+        초안선택event_value_parameter종류BlockModifierParam(노드)를 문자열?로 반환한다.
+    그 밖의 경우
+        없음을 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택event_value_parameter종류BlockModifierParam은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기BlockModifierParam(노드)이고, AST초안자료BlockModifierParam?이다.
+    만약 선택이 있으면
+        선택!.값_event_value_parameter를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안값event_value_parameter은 (노드: AST초안노드?)를 받아
+    상수 값은 초안선택event_value_parameter(노드)이고, 문자열?이다.
+    만약 값이 있으면
+        값!을 문자열로 반환한다.
+    ""을 문자열로 반환한다.
+
+함수 초안선택expr은 (노드: AST초안노드?)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 Assign인 경우
+        초안선택expr종류Assign(노드)를 AST초안노드?로 반환한다.
+    BoolExprCondition인 경우
+        초안선택expr종류BoolExprCondition(노드)를 AST초안노드?로 반환한다.
+    CastExpr인 경우
+        초안선택expr종류CastExpr(노드)를 AST초안노드?로 반환한다.
+    Define인 경우
+        초안선택expr종류Define(노드)를 AST초안노드?로 반환한다.
+    DynamicArrayAppend인 경우
+        초안선택expr종류DynamicArrayAppend(노드)를 AST초안노드?로 반환한다.
+    DynamicArrayInsert인 경우
+        초안선택expr종류DynamicArrayInsert(노드)를 AST초안노드?로 반환한다.
+    ExprStmt인 경우
+        초안선택expr종류ExprStmt(노드)를 AST초안노드?로 반환한다.
+    GlobalDefine인 경우
+        초안선택expr종류GlobalDefine(노드)를 AST초안노드?로 반환한다.
+    MapDefine인 경우
+        초안선택expr종류MapDefine(노드)를 AST초안노드?로 반환한다.
+    OptionalBindCondition인 경우
+        초안선택expr종류OptionalBindCondition(노드)를 AST초안노드?로 반환한다.
+    OptionalHasValueCondition인 경우
+        초안선택expr종류OptionalHasValueCondition(노드)를 AST초안노드?로 반환한다.
+    OptionalUnwrapExpr인 경우
+        초안선택expr종류OptionalUnwrapExpr(노드)를 AST초안노드?로 반환한다.
+    ReferenceDefine인 경우
+        초안선택expr종류ReferenceDefine(노드)를 AST초안노드?로 반환한다.
+    Return인 경우
+        초안선택expr종류Return(노드)를 AST초안노드?로 반환한다.
+    StructInitializerAssignment인 경우
+        초안선택expr종류StructInitializerAssignment(노드)를 AST초안노드?로 반환한다.
+    Throw인 경우
+        초안선택expr종류Throw(노드)를 AST초안노드?로 반환한다.
+    TryExpr인 경우
+        초안선택expr종류TryExpr(노드)를 AST초안노드?로 반환한다.
+    그 밖의 경우
+        없음을 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택expr종류Assign은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기Assign(노드)이고, AST초안자료Assign?이다.
+    만약 선택이 있으면
+        선택!.값_expr를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택expr종류BoolExprCondition은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기BoolExprCondition(노드)이고, AST초안자료BoolExprCondition?이다.
+    만약 선택이 있으면
+        선택!.값_expr를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택expr종류CastExpr은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기CastExpr(노드)이고, AST초안자료CastExpr?이다.
+    만약 선택이 있으면
+        선택!.값_expr를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택expr종류Define은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기Define(노드)이고, AST초안자료Define?이다.
+    만약 선택이 있으면
+        선택!.값_expr를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택expr종류DynamicArrayAppend은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기DynamicArrayAppend(노드)이고, AST초안자료DynamicArrayAppend?이다.
+    만약 선택이 있으면
+        선택!.값_expr를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택expr종류DynamicArrayInsert은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기DynamicArrayInsert(노드)이고, AST초안자료DynamicArrayInsert?이다.
+    만약 선택이 있으면
+        선택!.값_expr를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택expr종류ExprStmt은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기ExprStmt(노드)이고, AST초안자료ExprStmt?이다.
+    만약 선택이 있으면
+        선택!.값_expr를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택expr종류GlobalDefine은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기GlobalDefine(노드)이고, AST초안자료GlobalDefine?이다.
+    만약 선택이 있으면
+        선택!.값_expr를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택expr종류MapDefine은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기MapDefine(노드)이고, AST초안자료MapDefine?이다.
+    만약 선택이 있으면
+        선택!.값_expr를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택expr종류OptionalBindCondition은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기OptionalBindCondition(노드)이고, AST초안자료OptionalBindCondition?이다.
+    만약 선택이 있으면
+        선택!.값_expr를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택expr종류OptionalHasValueCondition은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기OptionalHasValueCondition(노드)이고, AST초안자료OptionalHasValueCondition?이다.
+    만약 선택이 있으면
+        선택!.값_expr를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택expr종류OptionalUnwrapExpr은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기OptionalUnwrapExpr(노드)이고, AST초안자료OptionalUnwrapExpr?이다.
+    만약 선택이 있으면
+        선택!.값_expr를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택expr종류ReferenceDefine은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기ReferenceDefine(노드)이고, AST초안자료ReferenceDefine?이다.
+    만약 선택이 있으면
+        선택!.값_expr를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택expr종류Return은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기Return(노드)이고, AST초안자료Return?이다.
+    만약 선택이 있으면
+        선택!.값_expr를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택expr종류StructInitializerAssignment은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기StructInitializerAssignment(노드)이고, AST초안자료StructInitializerAssignment?이다.
+    만약 선택이 있으면
+        선택!.값_expr를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택expr종류Throw은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기Throw(노드)이고, AST초안자료Throw?이다.
+    만약 선택이 있으면
+        선택!.값_expr를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택expr종류TryExpr은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기TryExpr(노드)이고, AST초안자료TryExpr?이다.
+    만약 선택이 있으면
+        선택!.값_expr를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안쓰기expr은 (노드: AST초안노드?, 새값: AST초안노드?, 넣기: 참거짓)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 Assign인 경우
+        초안쓰기expr종류Assign(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    BoolExprCondition인 경우
+        초안쓰기expr종류BoolExprCondition(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    CastExpr인 경우
+        초안쓰기expr종류CastExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    Define인 경우
+        초안쓰기expr종류Define(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    DynamicArrayAppend인 경우
+        초안쓰기expr종류DynamicArrayAppend(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    DynamicArrayInsert인 경우
+        초안쓰기expr종류DynamicArrayInsert(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ExprStmt인 경우
+        초안쓰기expr종류ExprStmt(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    GlobalDefine인 경우
+        초안쓰기expr종류GlobalDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    MapDefine인 경우
+        초안쓰기expr종류MapDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    OptionalBindCondition인 경우
+        초안쓰기expr종류OptionalBindCondition(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    OptionalHasValueCondition인 경우
+        초안쓰기expr종류OptionalHasValueCondition(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    OptionalUnwrapExpr인 경우
+        초안쓰기expr종류OptionalUnwrapExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ReferenceDefine인 경우
+        초안쓰기expr종류ReferenceDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    Return인 경우
+        초안쓰기expr종류Return(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    StructInitializerAssignment인 경우
+        초안쓰기expr종류StructInitializerAssignment(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    Throw인 경우
+        초안쓰기expr종류Throw(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    TryExpr인 경우
+        초안쓰기expr종류TryExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    그 밖의 경우
+        노드를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기expr종류Assign은 (노드: AST초안노드?, 새값: AST초안노드?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기Assign(노드)이고, AST초안자료Assign?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료Assign이다.
+        상수 키는 AST초안키(AST초안필드.expr)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_expr는 새값이다.
+        상수 결과는 AST초안만들기Assign(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기expr종류BoolExprCondition은 (노드: AST초안노드?, 새값: AST초안노드?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기BoolExprCondition(노드)이고, AST초안자료BoolExprCondition?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료BoolExprCondition이다.
+        상수 키는 AST초안키(AST초안필드.expr)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_expr는 새값이다.
+        상수 결과는 AST초안만들기BoolExprCondition(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기expr종류CastExpr은 (노드: AST초안노드?, 새값: AST초안노드?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기CastExpr(노드)이고, AST초안자료CastExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료CastExpr이다.
+        상수 키는 AST초안키(AST초안필드.expr)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_expr는 새값이다.
+        상수 결과는 AST초안만들기CastExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기expr종류Define은 (노드: AST초안노드?, 새값: AST초안노드?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기Define(노드)이고, AST초안자료Define?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료Define이다.
+        상수 키는 AST초안키(AST초안필드.expr)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_expr는 새값이다.
+        상수 결과는 AST초안만들기Define(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기expr종류DynamicArrayAppend은 (노드: AST초안노드?, 새값: AST초안노드?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기DynamicArrayAppend(노드)이고, AST초안자료DynamicArrayAppend?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료DynamicArrayAppend이다.
+        상수 키는 AST초안키(AST초안필드.expr)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_expr는 새값이다.
+        상수 결과는 AST초안만들기DynamicArrayAppend(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기expr종류DynamicArrayInsert은 (노드: AST초안노드?, 새값: AST초안노드?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기DynamicArrayInsert(노드)이고, AST초안자료DynamicArrayInsert?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료DynamicArrayInsert이다.
+        상수 키는 AST초안키(AST초안필드.expr)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_expr는 새값이다.
+        상수 결과는 AST초안만들기DynamicArrayInsert(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기expr종류ExprStmt은 (노드: AST초안노드?, 새값: AST초안노드?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ExprStmt(노드)이고, AST초안자료ExprStmt?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ExprStmt이다.
+        상수 키는 AST초안키(AST초안필드.expr)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_expr는 새값이다.
+        상수 결과는 AST초안만들기ExprStmt(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기expr종류GlobalDefine은 (노드: AST초안노드?, 새값: AST초안노드?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기GlobalDefine(노드)이고, AST초안자료GlobalDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료GlobalDefine이다.
+        상수 키는 AST초안키(AST초안필드.expr)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_expr는 새값이다.
+        상수 결과는 AST초안만들기GlobalDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기expr종류MapDefine은 (노드: AST초안노드?, 새값: AST초안노드?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기MapDefine(노드)이고, AST초안자료MapDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료MapDefine이다.
+        상수 키는 AST초안키(AST초안필드.expr)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_expr는 새값이다.
+        상수 결과는 AST초안만들기MapDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기expr종류OptionalBindCondition은 (노드: AST초안노드?, 새값: AST초안노드?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기OptionalBindCondition(노드)이고, AST초안자료OptionalBindCondition?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료OptionalBindCondition이다.
+        상수 키는 AST초안키(AST초안필드.expr)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_expr는 새값이다.
+        상수 결과는 AST초안만들기OptionalBindCondition(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기expr종류OptionalHasValueCondition은 (노드: AST초안노드?, 새값: AST초안노드?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기OptionalHasValueCondition(노드)이고, AST초안자료OptionalHasValueCondition?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료OptionalHasValueCondition이다.
+        상수 키는 AST초안키(AST초안필드.expr)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_expr는 새값이다.
+        상수 결과는 AST초안만들기OptionalHasValueCondition(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기expr종류OptionalUnwrapExpr은 (노드: AST초안노드?, 새값: AST초안노드?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기OptionalUnwrapExpr(노드)이고, AST초안자료OptionalUnwrapExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료OptionalUnwrapExpr이다.
+        상수 키는 AST초안키(AST초안필드.expr)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_expr는 새값이다.
+        상수 결과는 AST초안만들기OptionalUnwrapExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기expr종류ReferenceDefine은 (노드: AST초안노드?, 새값: AST초안노드?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ReferenceDefine(노드)이고, AST초안자료ReferenceDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ReferenceDefine이다.
+        상수 키는 AST초안키(AST초안필드.expr)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_expr는 새값이다.
+        상수 결과는 AST초안만들기ReferenceDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기expr종류Return은 (노드: AST초안노드?, 새값: AST초안노드?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기Return(노드)이고, AST초안자료Return?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료Return이다.
+        상수 키는 AST초안키(AST초안필드.expr)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_expr는 새값이다.
+        상수 결과는 AST초안만들기Return(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기expr종류StructInitializerAssignment은 (노드: AST초안노드?, 새값: AST초안노드?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기StructInitializerAssignment(노드)이고, AST초안자료StructInitializerAssignment?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료StructInitializerAssignment이다.
+        상수 키는 AST초안키(AST초안필드.expr)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_expr는 새값이다.
+        상수 결과는 AST초안만들기StructInitializerAssignment(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기expr종류Throw은 (노드: AST초안노드?, 새값: AST초안노드?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기Throw(노드)이고, AST초안자료Throw?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료Throw이다.
+        상수 키는 AST초안키(AST초안필드.expr)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_expr는 새값이다.
+        상수 결과는 AST초안만들기Throw(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기expr종류TryExpr은 (노드: AST초안노드?, 새값: AST초안노드?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기TryExpr(노드)이고, AST초안자료TryExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료TryExpr이다.
+        상수 키는 AST초안키(AST초안필드.expr)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_expr는 새값이다.
+        상수 결과는 AST초안만들기TryExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안선택finish은 (노드: AST초안노드?)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 FunctionModifierDef인 경우
+        초안선택finish종류FunctionModifierDef(노드)를 AST초안문장줄의 배열?로 반환한다.
+    LoopModifierDef인 경우
+        초안선택finish종류LoopModifierDef(노드)를 AST초안문장줄의 배열?로 반환한다.
+    StorageModifierDef인 경우
+        초안선택finish종류StorageModifierDef(노드)를 AST초안문장줄의 배열?로 반환한다.
+    그 밖의 경우
+        없음을 AST초안문장줄의 배열?로 반환한다.
+    없음을 AST초안문장줄의 배열?로 반환한다.
+
+함수 초안선택finish종류FunctionModifierDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기FunctionModifierDef(노드)이고, AST초안자료FunctionModifierDef?이다.
+    만약 선택이 있으면
+        선택!.값_finish를 AST초안문장줄의 배열?로 반환한다.
+    없음을 AST초안문장줄의 배열?로 반환한다.
+
+함수 초안선택finish종류LoopModifierDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기LoopModifierDef(노드)이고, AST초안자료LoopModifierDef?이다.
+    만약 선택이 있으면
+        선택!.값_finish를 AST초안문장줄의 배열?로 반환한다.
+    없음을 AST초안문장줄의 배열?로 반환한다.
+
+함수 초안선택finish종류StorageModifierDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기StorageModifierDef(노드)이고, AST초안자료StorageModifierDef?이다.
+    만약 선택이 있으면
+        선택!.값_finish를 AST초안문장줄의 배열?로 반환한다.
+    없음을 AST초안문장줄의 배열?로 반환한다.
+
+함수 초안선택left은 (노드: AST초안노드?)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 BinaryExpr인 경우
+        초안선택left종류BinaryExpr(노드)를 AST초안노드?로 반환한다.
+    CompareCondition인 경우
+        초안선택left종류CompareCondition(노드)를 AST초안노드?로 반환한다.
+    IdentityCompareExpr인 경우
+        초안선택left종류IdentityCompareExpr(노드)를 AST초안노드?로 반환한다.
+    LogicalCondition인 경우
+        초안선택left종류LogicalCondition(노드)를 AST초안노드?로 반환한다.
+    그 밖의 경우
+        없음을 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택left종류BinaryExpr은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기BinaryExpr(노드)이고, AST초안자료BinaryExpr?이다.
+    만약 선택이 있으면
+        선택!.값_left를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택left종류CompareCondition은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기CompareCondition(노드)이고, AST초안자료CompareCondition?이다.
+    만약 선택이 있으면
+        선택!.값_left를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택left종류IdentityCompareExpr은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기IdentityCompareExpr(노드)이고, AST초안자료IdentityCompareExpr?이다.
+    만약 선택이 있으면
+        선택!.값_left를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택left종류LogicalCondition은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기LogicalCondition(노드)이고, AST초안자료LogicalCondition?이다.
+    만약 선택이 있으면
+        선택!.값_left를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안쓰기method_call은 (노드: AST초안노드?, 새값: 참거짓?, 넣기: 참거짓)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 CallExpr인 경우
+        초안쓰기method_call종류CallExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    Execute인 경우
+        초안쓰기method_call종류Execute(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    그 밖의 경우
+        노드를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기method_call종류CallExpr은 (노드: AST초안노드?, 새값: 참거짓?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기CallExpr(노드)이고, AST초안자료CallExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료CallExpr이다.
+        상수 키는 AST초안키(AST초안필드.method_call)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_method_call는 새값이다.
+        상수 결과는 AST초안만들기CallExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기method_call종류Execute은 (노드: AST초안노드?, 새값: 참거짓?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기Execute(노드)이고, AST초안자료Execute?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료Execute이다.
+        상수 키는 AST초안키(AST초안필드.method_call)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_method_call는 새값이다.
+        상수 결과는 AST초안만들기Execute(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안선택module_qualifier은 (노드: AST초안노드?)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 CallExpr인 경우
+        초안선택module_qualifier종류CallExpr(노드)를 문자열?로 반환한다.
+    Execute인 경우
+        초안선택module_qualifier종류Execute(노드)를 문자열?로 반환한다.
+    NameExpr인 경우
+        초안선택module_qualifier종류NameExpr(노드)를 문자열?로 반환한다.
+    NameTarget인 경우
+        초안선택module_qualifier종류NameTarget(노드)를 문자열?로 반환한다.
+    StructInitExpr인 경우
+        초안선택module_qualifier종류StructInitExpr(노드)를 문자열?로 반환한다.
+    그 밖의 경우
+        없음을 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택module_qualifier종류CallExpr은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기CallExpr(노드)이고, AST초안자료CallExpr?이다.
+    만약 선택이 있으면
+        선택!.값_module_qualifier를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택module_qualifier종류Execute은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기Execute(노드)이고, AST초안자료Execute?이다.
+    만약 선택이 있으면
+        선택!.값_module_qualifier를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택module_qualifier종류NameExpr은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기NameExpr(노드)이고, AST초안자료NameExpr?이다.
+    만약 선택이 있으면
+        선택!.값_module_qualifier를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택module_qualifier종류NameTarget은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기NameTarget(노드)이고, AST초안자료NameTarget?이다.
+    만약 선택이 있으면
+        선택!.값_module_qualifier를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택module_qualifier종류StructInitExpr은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기StructInitExpr(노드)이고, AST초안자료StructInitExpr?이다.
+    만약 선택이 있으면
+        선택!.값_module_qualifier를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안값module_qualifier은 (노드: AST초안노드?)를 받아
+    상수 값은 초안선택module_qualifier(노드)이고, 문자열?이다.
+    만약 값이 있으면
+        값!을 문자열로 반환한다.
+    ""을 문자열로 반환한다.
+
+함수 초안쓰기module_qualifier은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 CallExpr인 경우
+        초안쓰기module_qualifier종류CallExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    Execute인 경우
+        초안쓰기module_qualifier종류Execute(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    NameExpr인 경우
+        초안쓰기module_qualifier종류NameExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    NameTarget인 경우
+        초안쓰기module_qualifier종류NameTarget(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    StructInitExpr인 경우
+        초안쓰기module_qualifier종류StructInitExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    그 밖의 경우
+        노드를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기module_qualifier종류CallExpr은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기CallExpr(노드)이고, AST초안자료CallExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료CallExpr이다.
+        상수 키는 AST초안키(AST초안필드.module_qualifier)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_module_qualifier는 새값이다.
+        상수 결과는 AST초안만들기CallExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기module_qualifier종류Execute은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기Execute(노드)이고, AST초안자료Execute?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료Execute이다.
+        상수 키는 AST초안키(AST초안필드.module_qualifier)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_module_qualifier는 새값이다.
+        상수 결과는 AST초안만들기Execute(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기module_qualifier종류NameExpr은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기NameExpr(노드)이고, AST초안자료NameExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료NameExpr이다.
+        상수 키는 AST초안키(AST초안필드.module_qualifier)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_module_qualifier는 새값이다.
+        상수 결과는 AST초안만들기NameExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기module_qualifier종류NameTarget은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기NameTarget(노드)이고, AST초안자료NameTarget?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료NameTarget이다.
+        상수 키는 AST초안키(AST초안필드.module_qualifier)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_module_qualifier는 새값이다.
+        상수 결과는 AST초안만들기NameTarget(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기module_qualifier종류StructInitExpr은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기StructInitExpr(노드)이고, AST초안자료StructInitExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료StructInitExpr이다.
+        상수 키는 AST초안키(AST초안필드.module_qualifier)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_module_qualifier는 새값이다.
+        상수 결과는 AST초안만들기StructInitExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기mutable은 (노드: AST초안노드?, 새값: 참거짓?, 넣기: 참거짓)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 Define인 경우
+        초안쓰기mutable종류Define(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    FilterDefine인 경우
+        초안쓰기mutable종류FilterDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    FunctionValueDefine인 경우
+        초안쓰기mutable종류FunctionValueDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    GlobalDefine인 경우
+        초안쓰기mutable종류GlobalDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    MapDefine인 경우
+        초안쓰기mutable종류MapDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    SortDefine인 경우
+        초안쓰기mutable종류SortDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    그 밖의 경우
+        노드를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기mutable종류Define은 (노드: AST초안노드?, 새값: 참거짓?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기Define(노드)이고, AST초안자료Define?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료Define이다.
+        상수 키는 AST초안키(AST초안필드.mutable)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_mutable는 새값이다.
+        상수 결과는 AST초안만들기Define(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기mutable종류FilterDefine은 (노드: AST초안노드?, 새값: 참거짓?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기FilterDefine(노드)이고, AST초안자료FilterDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료FilterDefine이다.
+        상수 키는 AST초안키(AST초안필드.mutable)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_mutable는 새값이다.
+        상수 결과는 AST초안만들기FilterDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기mutable종류FunctionValueDefine은 (노드: AST초안노드?, 새값: 참거짓?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기FunctionValueDefine(노드)이고, AST초안자료FunctionValueDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료FunctionValueDefine이다.
+        상수 키는 AST초안키(AST초안필드.mutable)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_mutable는 새값이다.
+        상수 결과는 AST초안만들기FunctionValueDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기mutable종류GlobalDefine은 (노드: AST초안노드?, 새값: 참거짓?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기GlobalDefine(노드)이고, AST초안자료GlobalDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료GlobalDefine이다.
+        상수 키는 AST초안키(AST초안필드.mutable)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_mutable는 새값이다.
+        상수 결과는 AST초안만들기GlobalDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기mutable종류MapDefine은 (노드: AST초안노드?, 새값: 참거짓?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기MapDefine(노드)이고, AST초안자료MapDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료MapDefine이다.
+        상수 키는 AST초안키(AST초안필드.mutable)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_mutable는 새값이다.
+        상수 결과는 AST초안만들기MapDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기mutable종류SortDefine은 (노드: AST초안노드?, 새값: 참거짓?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기SortDefine(노드)이고, AST초안자료SortDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료SortDefine이다.
+        상수 키는 AST초안키(AST초안필드.mutable)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_mutable는 새값이다.
+        상수 결과는 AST초안만들기SortDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안선택name은 (노드: AST초안노드?)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 AddressOfExpr인 경우
+        초안선택name종류AddressOfExpr(노드)를 문자열?로 반환한다.
+    BlockInheritedDecl인 경우
+        초안선택name종류BlockInheritedDecl(노드)를 문자열?로 반환한다.
+    BlockModifierParam인 경우
+        초안선택name종류BlockModifierParam(노드)를 문자열?로 반환한다.
+    BorrowDefine인 경우
+        초안선택name종류BorrowDefine(노드)를 문자열?로 반환한다.
+    CallExpr인 경우
+        초안선택name종류CallExpr(노드)를 문자열?로 반환한다.
+    ClassDef인 경우
+        초안선택name종류ClassDef(노드)를 문자열?로 반환한다.
+    ClassField인 경우
+        초안선택name종류ClassField(노드)를 문자열?로 반환한다.
+    Define인 경우
+        초안선택name종류Define(노드)를 문자열?로 반환한다.
+    DynamicArrayAppend인 경우
+        초안선택name종류DynamicArrayAppend(노드)를 문자열?로 반환한다.
+    DynamicArrayClear인 경우
+        초안선택name종류DynamicArrayClear(노드)를 문자열?로 반환한다.
+    DynamicArrayPopExpr인 경우
+        초안선택name종류DynamicArrayPopExpr(노드)를 문자열?로 반환한다.
+    DynamicArrayReserve인 경우
+        초안선택name종류DynamicArrayReserve(노드)를 문자열?로 반환한다.
+    EnumDef인 경우
+        초안선택name종류EnumDef(노드)를 문자열?로 반환한다.
+    Execute인 경우
+        초안선택name종류Execute(노드)를 문자열?로 반환한다.
+    ExtensionDef인 경우
+        초안선택name종류ExtensionDef(노드)를 문자열?로 반환한다.
+    ExternalGlobal인 경우
+        초안선택name종류ExternalGlobal(노드)를 문자열?로 반환한다.
+    FilterDefine인 경우
+        초안선택name종류FilterDefine(노드)를 문자열?로 반환한다.
+    Forget인 경우
+        초안선택name종류Forget(노드)를 문자열?로 반환한다.
+    FunctionAddressExpr인 경우
+        초안선택name종류FunctionAddressExpr(노드)를 문자열?로 반환한다.
+    FunctionDef인 경우
+        초안선택name종류FunctionDef(노드)를 문자열?로 반환한다.
+    FunctionValueDefine인 경우
+        초안선택name종류FunctionValueDefine(노드)를 문자열?로 반환한다.
+    GlobalDefine인 경우
+        초안선택name종류GlobalDefine(노드)를 문자열?로 반환한다.
+    ManualRelease인 경우
+        초안선택name종류ManualRelease(노드)를 문자열?로 반환한다.
+    MapDefine인 경우
+        초안선택name종류MapDefine(노드)를 문자열?로 반환한다.
+    MoveDefine인 경우
+        초안선택name종류MoveDefine(노드)를 문자열?로 반환한다.
+    NameExpr인 경우
+        초안선택name종류NameExpr(노드)를 문자열?로 반환한다.
+    NameTarget인 경우
+        초안선택name종류NameTarget(노드)를 문자열?로 반환한다.
+    OptionalBindCondition인 경우
+        초안선택name종류OptionalBindCondition(노드)를 문자열?로 반환한다.
+    Parameter인 경우
+        초안선택name종류Parameter(노드)를 문자열?로 반환한다.
+    PinAddress인 경우
+        초안선택name종류PinAddress(노드)를 문자열?로 반환한다.
+    ReferenceDefine인 경우
+        초안선택name종류ReferenceDefine(노드)를 문자열?로 반환한다.
+    SortDefine인 경우
+        초안선택name종류SortDefine(노드)를 문자열?로 반환한다.
+    StructDef인 경우
+        초안선택name종류StructDef(노드)를 문자열?로 반환한다.
+    StructFieldMetadata인 경우
+        초안선택name종류StructFieldMetadata(노드)를 문자열?로 반환한다.
+    StructInitExpr인 경우
+        초안선택name종류StructInitExpr(노드)를 문자열?로 반환한다.
+    SurfaceDisplayFunctionDef인 경우
+        초안선택name종류SurfaceDisplayFunctionDef(노드)를 문자열?로 반환한다.
+    SurfaceInheritDef인 경우
+        초안선택name종류SurfaceInheritDef(노드)를 문자열?로 반환한다.
+    SurfacePreviewDef인 경우
+        초안선택name종류SurfacePreviewDef(노드)를 문자열?로 반환한다.
+    SurfaceScreenDef인 경우
+        초안선택name종류SurfaceScreenDef(노드)를 문자열?로 반환한다.
+    SurfaceWindowFunctionDef인 경우
+        초안선택name종류SurfaceWindowFunctionDef(노드)를 문자열?로 반환한다.
+    TakeDefine인 경우
+        초안선택name종류TakeDefine(노드)를 문자열?로 반환한다.
+    TraitDef인 경우
+        초안선택name종류TraitDef(노드)를 문자열?로 반환한다.
+    TraitRequirement인 경우
+        초안선택name종류TraitRequirement(노드)를 문자열?로 반환한다.
+    TransferOwnership인 경우
+        초안선택name종류TransferOwnership(노드)를 문자열?로 반환한다.
+    그 밖의 경우
+        없음을 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류AddressOfExpr은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기AddressOfExpr(노드)이고, AST초안자료AddressOfExpr?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류BlockInheritedDecl은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기BlockInheritedDecl(노드)이고, AST초안자료BlockInheritedDecl?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류BlockModifierParam은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기BlockModifierParam(노드)이고, AST초안자료BlockModifierParam?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류BorrowDefine은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기BorrowDefine(노드)이고, AST초안자료BorrowDefine?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류CallExpr은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기CallExpr(노드)이고, AST초안자료CallExpr?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류ClassDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기ClassDef(노드)이고, AST초안자료ClassDef?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류ClassField은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기ClassField(노드)이고, AST초안자료ClassField?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류Define은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기Define(노드)이고, AST초안자료Define?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류DynamicArrayAppend은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기DynamicArrayAppend(노드)이고, AST초안자료DynamicArrayAppend?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류DynamicArrayClear은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기DynamicArrayClear(노드)이고, AST초안자료DynamicArrayClear?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류DynamicArrayPopExpr은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기DynamicArrayPopExpr(노드)이고, AST초안자료DynamicArrayPopExpr?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류DynamicArrayReserve은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기DynamicArrayReserve(노드)이고, AST초안자료DynamicArrayReserve?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류EnumDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기EnumDef(노드)이고, AST초안자료EnumDef?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류Execute은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기Execute(노드)이고, AST초안자료Execute?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류ExtensionDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기ExtensionDef(노드)이고, AST초안자료ExtensionDef?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류ExternalGlobal은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기ExternalGlobal(노드)이고, AST초안자료ExternalGlobal?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류FilterDefine은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기FilterDefine(노드)이고, AST초안자료FilterDefine?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류Forget은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기Forget(노드)이고, AST초안자료Forget?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류FunctionAddressExpr은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기FunctionAddressExpr(노드)이고, AST초안자료FunctionAddressExpr?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류FunctionDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기FunctionDef(노드)이고, AST초안자료FunctionDef?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류FunctionValueDefine은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기FunctionValueDefine(노드)이고, AST초안자료FunctionValueDefine?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류GlobalDefine은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기GlobalDefine(노드)이고, AST초안자료GlobalDefine?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류ManualRelease은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기ManualRelease(노드)이고, AST초안자료ManualRelease?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류MapDefine은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기MapDefine(노드)이고, AST초안자료MapDefine?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류MoveDefine은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기MoveDefine(노드)이고, AST초안자료MoveDefine?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류NameExpr은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기NameExpr(노드)이고, AST초안자료NameExpr?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류NameTarget은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기NameTarget(노드)이고, AST초안자료NameTarget?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류OptionalBindCondition은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기OptionalBindCondition(노드)이고, AST초안자료OptionalBindCondition?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류Parameter은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기Parameter(노드)이고, AST초안자료Parameter?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류PinAddress은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기PinAddress(노드)이고, AST초안자료PinAddress?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류ReferenceDefine은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기ReferenceDefine(노드)이고, AST초안자료ReferenceDefine?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류SortDefine은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기SortDefine(노드)이고, AST초안자료SortDefine?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류StructDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기StructDef(노드)이고, AST초안자료StructDef?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류StructFieldMetadata은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기StructFieldMetadata(노드)이고, AST초안자료StructFieldMetadata?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류StructInitExpr은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기StructInitExpr(노드)이고, AST초안자료StructInitExpr?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류SurfaceDisplayFunctionDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기SurfaceDisplayFunctionDef(노드)이고, AST초안자료SurfaceDisplayFunctionDef?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류SurfaceInheritDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기SurfaceInheritDef(노드)이고, AST초안자료SurfaceInheritDef?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류SurfacePreviewDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기SurfacePreviewDef(노드)이고, AST초안자료SurfacePreviewDef?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류SurfaceScreenDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기SurfaceScreenDef(노드)이고, AST초안자료SurfaceScreenDef?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류SurfaceWindowFunctionDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기SurfaceWindowFunctionDef(노드)이고, AST초안자료SurfaceWindowFunctionDef?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류TakeDefine은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기TakeDefine(노드)이고, AST초안자료TakeDefine?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류TraitDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기TraitDef(노드)이고, AST초안자료TraitDef?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류TraitRequirement은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기TraitRequirement(노드)이고, AST초안자료TraitRequirement?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택name종류TransferOwnership은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기TransferOwnership(노드)이고, AST초안자료TransferOwnership?이다.
+    만약 선택이 있으면
+        선택!.값_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안값name은 (노드: AST초안노드?)를 받아
+    상수 값은 초안선택name(노드)이고, 문자열?이다.
+    만약 값이 있으면
+        값!을 문자열로 반환한다.
+    ""을 문자열로 반환한다.
+
+함수 초안쓰기name은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 AddressOfExpr인 경우
+        초안쓰기name종류AddressOfExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    BlockInheritedDecl인 경우
+        초안쓰기name종류BlockInheritedDecl(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    BlockModifierParam인 경우
+        초안쓰기name종류BlockModifierParam(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    BorrowDefine인 경우
+        초안쓰기name종류BorrowDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    CallExpr인 경우
+        초안쓰기name종류CallExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ClassDef인 경우
+        초안쓰기name종류ClassDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ClassField인 경우
+        초안쓰기name종류ClassField(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    Define인 경우
+        초안쓰기name종류Define(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    DynamicArrayAppend인 경우
+        초안쓰기name종류DynamicArrayAppend(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    DynamicArrayClear인 경우
+        초안쓰기name종류DynamicArrayClear(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    DynamicArrayPopExpr인 경우
+        초안쓰기name종류DynamicArrayPopExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    DynamicArrayReserve인 경우
+        초안쓰기name종류DynamicArrayReserve(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    EnumDef인 경우
+        초안쓰기name종류EnumDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    Execute인 경우
+        초안쓰기name종류Execute(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ExtensionDef인 경우
+        초안쓰기name종류ExtensionDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ExternalGlobal인 경우
+        초안쓰기name종류ExternalGlobal(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    FilterDefine인 경우
+        초안쓰기name종류FilterDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    Forget인 경우
+        초안쓰기name종류Forget(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    FunctionAddressExpr인 경우
+        초안쓰기name종류FunctionAddressExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    FunctionDef인 경우
+        초안쓰기name종류FunctionDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    FunctionValueDefine인 경우
+        초안쓰기name종류FunctionValueDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    GlobalDefine인 경우
+        초안쓰기name종류GlobalDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ManualRelease인 경우
+        초안쓰기name종류ManualRelease(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    MapDefine인 경우
+        초안쓰기name종류MapDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    MoveDefine인 경우
+        초안쓰기name종류MoveDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    NameExpr인 경우
+        초안쓰기name종류NameExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    NameTarget인 경우
+        초안쓰기name종류NameTarget(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    OptionalBindCondition인 경우
+        초안쓰기name종류OptionalBindCondition(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    Parameter인 경우
+        초안쓰기name종류Parameter(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    PinAddress인 경우
+        초안쓰기name종류PinAddress(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ReferenceDefine인 경우
+        초안쓰기name종류ReferenceDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    SortDefine인 경우
+        초안쓰기name종류SortDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    StructDef인 경우
+        초안쓰기name종류StructDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    StructFieldMetadata인 경우
+        초안쓰기name종류StructFieldMetadata(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    StructInitExpr인 경우
+        초안쓰기name종류StructInitExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    SurfaceDisplayFunctionDef인 경우
+        초안쓰기name종류SurfaceDisplayFunctionDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    SurfaceInheritDef인 경우
+        초안쓰기name종류SurfaceInheritDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    SurfacePreviewDef인 경우
+        초안쓰기name종류SurfacePreviewDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    SurfaceScreenDef인 경우
+        초안쓰기name종류SurfaceScreenDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    SurfaceWindowFunctionDef인 경우
+        초안쓰기name종류SurfaceWindowFunctionDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    TakeDefine인 경우
+        초안쓰기name종류TakeDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    TraitDef인 경우
+        초안쓰기name종류TraitDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    TraitRequirement인 경우
+        초안쓰기name종류TraitRequirement(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    TransferOwnership인 경우
+        초안쓰기name종류TransferOwnership(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    그 밖의 경우
+        노드를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류AddressOfExpr은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기AddressOfExpr(노드)이고, AST초안자료AddressOfExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료AddressOfExpr이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기AddressOfExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류BlockInheritedDecl은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기BlockInheritedDecl(노드)이고, AST초안자료BlockInheritedDecl?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료BlockInheritedDecl이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기BlockInheritedDecl(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류BlockModifierParam은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기BlockModifierParam(노드)이고, AST초안자료BlockModifierParam?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료BlockModifierParam이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기BlockModifierParam(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류BorrowDefine은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기BorrowDefine(노드)이고, AST초안자료BorrowDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료BorrowDefine이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기BorrowDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류CallExpr은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기CallExpr(노드)이고, AST초안자료CallExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료CallExpr이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기CallExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류ClassDef은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ClassDef(노드)이고, AST초안자료ClassDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ClassDef이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기ClassDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류ClassField은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ClassField(노드)이고, AST초안자료ClassField?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ClassField이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기ClassField(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류Define은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기Define(노드)이고, AST초안자료Define?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료Define이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기Define(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류DynamicArrayAppend은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기DynamicArrayAppend(노드)이고, AST초안자료DynamicArrayAppend?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료DynamicArrayAppend이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기DynamicArrayAppend(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류DynamicArrayClear은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기DynamicArrayClear(노드)이고, AST초안자료DynamicArrayClear?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료DynamicArrayClear이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기DynamicArrayClear(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류DynamicArrayPopExpr은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기DynamicArrayPopExpr(노드)이고, AST초안자료DynamicArrayPopExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료DynamicArrayPopExpr이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기DynamicArrayPopExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류DynamicArrayReserve은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기DynamicArrayReserve(노드)이고, AST초안자료DynamicArrayReserve?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료DynamicArrayReserve이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기DynamicArrayReserve(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류EnumDef은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기EnumDef(노드)이고, AST초안자료EnumDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료EnumDef이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기EnumDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류Execute은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기Execute(노드)이고, AST초안자료Execute?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료Execute이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기Execute(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류ExtensionDef은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ExtensionDef(노드)이고, AST초안자료ExtensionDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ExtensionDef이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기ExtensionDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류ExternalGlobal은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ExternalGlobal(노드)이고, AST초안자료ExternalGlobal?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ExternalGlobal이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기ExternalGlobal(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류FilterDefine은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기FilterDefine(노드)이고, AST초안자료FilterDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료FilterDefine이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기FilterDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류Forget은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기Forget(노드)이고, AST초안자료Forget?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료Forget이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기Forget(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류FunctionAddressExpr은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기FunctionAddressExpr(노드)이고, AST초안자료FunctionAddressExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료FunctionAddressExpr이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기FunctionAddressExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류FunctionDef은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기FunctionDef(노드)이고, AST초안자료FunctionDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료FunctionDef이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기FunctionDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류FunctionValueDefine은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기FunctionValueDefine(노드)이고, AST초안자료FunctionValueDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료FunctionValueDefine이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기FunctionValueDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류GlobalDefine은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기GlobalDefine(노드)이고, AST초안자료GlobalDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료GlobalDefine이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기GlobalDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류ManualRelease은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ManualRelease(노드)이고, AST초안자료ManualRelease?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ManualRelease이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기ManualRelease(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류MapDefine은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기MapDefine(노드)이고, AST초안자료MapDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료MapDefine이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기MapDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류MoveDefine은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기MoveDefine(노드)이고, AST초안자료MoveDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료MoveDefine이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기MoveDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류NameExpr은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기NameExpr(노드)이고, AST초안자료NameExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료NameExpr이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기NameExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류NameTarget은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기NameTarget(노드)이고, AST초안자료NameTarget?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료NameTarget이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기NameTarget(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류OptionalBindCondition은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기OptionalBindCondition(노드)이고, AST초안자료OptionalBindCondition?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료OptionalBindCondition이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기OptionalBindCondition(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류Parameter은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기Parameter(노드)이고, AST초안자료Parameter?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료Parameter이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기Parameter(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류PinAddress은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기PinAddress(노드)이고, AST초안자료PinAddress?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료PinAddress이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기PinAddress(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류ReferenceDefine은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ReferenceDefine(노드)이고, AST초안자료ReferenceDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ReferenceDefine이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기ReferenceDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류SortDefine은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기SortDefine(노드)이고, AST초안자료SortDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료SortDefine이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기SortDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류StructDef은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기StructDef(노드)이고, AST초안자료StructDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료StructDef이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기StructDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류StructFieldMetadata은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기StructFieldMetadata(노드)이고, AST초안자료StructFieldMetadata?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료StructFieldMetadata이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기StructFieldMetadata(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류StructInitExpr은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기StructInitExpr(노드)이고, AST초안자료StructInitExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료StructInitExpr이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기StructInitExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류SurfaceDisplayFunctionDef은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기SurfaceDisplayFunctionDef(노드)이고, AST초안자료SurfaceDisplayFunctionDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료SurfaceDisplayFunctionDef이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기SurfaceDisplayFunctionDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류SurfaceInheritDef은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기SurfaceInheritDef(노드)이고, AST초안자료SurfaceInheritDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료SurfaceInheritDef이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기SurfaceInheritDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류SurfacePreviewDef은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기SurfacePreviewDef(노드)이고, AST초안자료SurfacePreviewDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료SurfacePreviewDef이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기SurfacePreviewDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류SurfaceScreenDef은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기SurfaceScreenDef(노드)이고, AST초안자료SurfaceScreenDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료SurfaceScreenDef이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기SurfaceScreenDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류SurfaceWindowFunctionDef은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기SurfaceWindowFunctionDef(노드)이고, AST초안자료SurfaceWindowFunctionDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료SurfaceWindowFunctionDef이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기SurfaceWindowFunctionDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류TakeDefine은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기TakeDefine(노드)이고, AST초안자료TakeDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료TakeDefine이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기TakeDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류TraitDef은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기TraitDef(노드)이고, AST초안자료TraitDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료TraitDef이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기TraitDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류TraitRequirement은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기TraitRequirement(노드)이고, AST초안자료TraitRequirement?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료TraitRequirement이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기TraitRequirement(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기name종류TransferOwnership은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기TransferOwnership(노드)이고, AST초안자료TransferOwnership?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료TransferOwnership이다.
+        상수 키는 AST초안키(AST초안필드.name)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_name는 새값이다.
+        상수 결과는 AST초안만들기TransferOwnership(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안선택params은 (노드: AST초안노드?)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 BlockModifierDef인 경우
+        초안선택params종류BlockModifierDef(노드)를 AST초안노드?의 배열?로 반환한다.
+    FunctionDef인 경우
+        초안선택params종류FunctionDef(노드)를 AST초안노드?의 배열?로 반환한다.
+    FunctionModifierDef인 경우
+        초안선택params종류FunctionModifierDef(노드)를 AST초안노드?의 배열?로 반환한다.
+    FunctionValueDefine인 경우
+        초안선택params종류FunctionValueDefine(노드)를 AST초안노드?의 배열?로 반환한다.
+    LoopModifierDef인 경우
+        초안선택params종류LoopModifierDef(노드)를 AST초안노드?의 배열?로 반환한다.
+    StorageModifierDef인 경우
+        초안선택params종류StorageModifierDef(노드)를 AST초안노드?의 배열?로 반환한다.
+    StructInitializerDef인 경우
+        초안선택params종류StructInitializerDef(노드)를 AST초안노드?의 배열?로 반환한다.
+    SurfaceWindowFunctionDef인 경우
+        초안선택params종류SurfaceWindowFunctionDef(노드)를 AST초안노드?의 배열?로 반환한다.
+    TraitRequirement인 경우
+        초안선택params종류TraitRequirement(노드)를 AST초안노드?의 배열?로 반환한다.
+    그 밖의 경우
+        없음을 AST초안노드?의 배열?로 반환한다.
+    없음을 AST초안노드?의 배열?로 반환한다.
+
+함수 초안선택params종류BlockModifierDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기BlockModifierDef(노드)이고, AST초안자료BlockModifierDef?이다.
+    만약 선택이 있으면
+        선택!.값_params를 AST초안노드?의 배열?로 반환한다.
+    없음을 AST초안노드?의 배열?로 반환한다.
+
+함수 초안선택params종류FunctionDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기FunctionDef(노드)이고, AST초안자료FunctionDef?이다.
+    만약 선택이 있으면
+        선택!.값_params를 AST초안노드?의 배열?로 반환한다.
+    없음을 AST초안노드?의 배열?로 반환한다.
+
+함수 초안선택params종류FunctionModifierDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기FunctionModifierDef(노드)이고, AST초안자료FunctionModifierDef?이다.
+    만약 선택이 있으면
+        선택!.값_params를 AST초안노드?의 배열?로 반환한다.
+    없음을 AST초안노드?의 배열?로 반환한다.
+
+함수 초안선택params종류FunctionValueDefine은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기FunctionValueDefine(노드)이고, AST초안자료FunctionValueDefine?이다.
+    만약 선택이 있으면
+        선택!.값_params를 AST초안노드?의 배열?로 반환한다.
+    없음을 AST초안노드?의 배열?로 반환한다.
+
+함수 초안선택params종류LoopModifierDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기LoopModifierDef(노드)이고, AST초안자료LoopModifierDef?이다.
+    만약 선택이 있으면
+        선택!.값_params를 AST초안노드?의 배열?로 반환한다.
+    없음을 AST초안노드?의 배열?로 반환한다.
+
+함수 초안선택params종류StorageModifierDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기StorageModifierDef(노드)이고, AST초안자료StorageModifierDef?이다.
+    만약 선택이 있으면
+        선택!.값_params를 AST초안노드?의 배열?로 반환한다.
+    없음을 AST초안노드?의 배열?로 반환한다.
+
+함수 초안선택params종류StructInitializerDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기StructInitializerDef(노드)이고, AST초안자료StructInitializerDef?이다.
+    만약 선택이 있으면
+        선택!.값_params를 AST초안노드?의 배열?로 반환한다.
+    없음을 AST초안노드?의 배열?로 반환한다.
+
+함수 초안선택params종류SurfaceWindowFunctionDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기SurfaceWindowFunctionDef(노드)이고, AST초안자료SurfaceWindowFunctionDef?이다.
+    만약 선택이 있으면
+        선택!.값_params를 AST초안노드?의 배열?로 반환한다.
+    없음을 AST초안노드?의 배열?로 반환한다.
+
+함수 초안선택params종류TraitRequirement은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기TraitRequirement(노드)이고, AST초안자료TraitRequirement?이다.
+    만약 선택이 있으면
+        선택!.값_params를 AST초안노드?의 배열?로 반환한다.
+    없음을 AST초안노드?의 배열?로 반환한다.
+
+함수 초안선택phrase은 (노드: AST초안노드?)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 BlockModifierDef인 경우
+        초안선택phrase종류BlockModifierDef(노드)를 문자열?로 반환한다.
+    FunctionModifierDef인 경우
+        초안선택phrase종류FunctionModifierDef(노드)를 문자열?로 반환한다.
+    LoopModifierDef인 경우
+        초안선택phrase종류LoopModifierDef(노드)를 문자열?로 반환한다.
+    ModifierDef인 경우
+        초안선택phrase종류ModifierDef(노드)를 문자열?로 반환한다.
+    StorageModifierDef인 경우
+        초안선택phrase종류StorageModifierDef(노드)를 문자열?로 반환한다.
+    그 밖의 경우
+        없음을 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택phrase종류BlockModifierDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기BlockModifierDef(노드)이고, AST초안자료BlockModifierDef?이다.
+    만약 선택이 있으면
+        선택!.값_phrase를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택phrase종류FunctionModifierDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기FunctionModifierDef(노드)이고, AST초안자료FunctionModifierDef?이다.
+    만약 선택이 있으면
+        선택!.값_phrase를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택phrase종류LoopModifierDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기LoopModifierDef(노드)이고, AST초안자료LoopModifierDef?이다.
+    만약 선택이 있으면
+        선택!.값_phrase를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택phrase종류ModifierDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기ModifierDef(노드)이고, AST초안자료ModifierDef?이다.
+    만약 선택이 있으면
+        선택!.값_phrase를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택phrase종류StorageModifierDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기StorageModifierDef(노드)이고, AST초안자료StorageModifierDef?이다.
+    만약 선택이 있으면
+        선택!.값_phrase를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안값phrase은 (노드: AST초안노드?)를 받아
+    상수 값은 초안선택phrase(노드)이고, 문자열?이다.
+    만약 값이 있으면
+        값!을 문자열로 반환한다.
+    ""을 문자열로 반환한다.
+
+함수 초안선택right은 (노드: AST초안노드?)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 BinaryExpr인 경우
+        초안선택right종류BinaryExpr(노드)를 AST초안노드?로 반환한다.
+    CompareCondition인 경우
+        초안선택right종류CompareCondition(노드)를 AST초안노드?로 반환한다.
+    IdentityCompareExpr인 경우
+        초안선택right종류IdentityCompareExpr(노드)를 AST초안노드?로 반환한다.
+    LogicalCondition인 경우
+        초안선택right종류LogicalCondition(노드)를 AST초안노드?로 반환한다.
+    그 밖의 경우
+        없음을 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택right종류BinaryExpr은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기BinaryExpr(노드)이고, AST초안자료BinaryExpr?이다.
+    만약 선택이 있으면
+        선택!.값_right를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택right종류CompareCondition은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기CompareCondition(노드)이고, AST초안자료CompareCondition?이다.
+    만약 선택이 있으면
+        선택!.값_right를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택right종류IdentityCompareExpr은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기IdentityCompareExpr(노드)이고, AST초안자료IdentityCompareExpr?이다.
+    만약 선택이 있으면
+        선택!.값_right를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안선택right종류LogicalCondition은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기LogicalCondition(노드)이고, AST초안자료LogicalCondition?이다.
+    만약 선택이 있으면
+        선택!.값_right를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 AddressOfExpr인 경우
+        초안쓰기sentence_warnings종류AddressOfExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ArrayBufferViewExpr인 경우
+        초안쓰기sentence_warnings종류ArrayBufferViewExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ArrayLiteral인 경우
+        초안쓰기sentence_warnings종류ArrayLiteral(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    Assign인 경우
+        초안쓰기sentence_warnings종류Assign(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    AsyncRootRun인 경우
+        초안쓰기sentence_warnings종류AsyncRootRun(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    AwaitExpr인 경우
+        초안쓰기sentence_warnings종류AwaitExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    BinaryExpr인 경우
+        초안쓰기sentence_warnings종류BinaryExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    BlockInheritedDecl인 경우
+        초안쓰기sentence_warnings종류BlockInheritedDecl(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    BlockModifierDef인 경우
+        초안쓰기sentence_warnings종류BlockModifierDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    BlockModifierParam인 경우
+        초안쓰기sentence_warnings종류BlockModifierParam(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    BoolExprCondition인 경우
+        초안쓰기sentence_warnings종류BoolExprCondition(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    BoolLiteral인 경우
+        초안쓰기sentence_warnings종류BoolLiteral(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    BorrowDefine인 경우
+        초안쓰기sentence_warnings종류BorrowDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    Break인 경우
+        초안쓰기sentence_warnings종류Break(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    CallExpr인 경우
+        초안쓰기sentence_warnings종류CallExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    CastExpr인 경우
+        초안쓰기sentence_warnings종류CastExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ChannelAsyncReceiveExpr인 경우
+        초안쓰기sentence_warnings종류ChannelAsyncReceiveExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ChannelAsyncSendExpr인 경우
+        초안쓰기sentence_warnings종류ChannelAsyncSendExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ChannelClose인 경우
+        초안쓰기sentence_warnings종류ChannelClose(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ChannelCreate인 경우
+        초안쓰기sentence_warnings종류ChannelCreate(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ChannelReceiveExpr인 경우
+        초안쓰기sentence_warnings종류ChannelReceiveExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ChannelSend인 경우
+        초안쓰기sentence_warnings종류ChannelSend(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ChannelTrySendExpr인 경우
+        초안쓰기sentence_warnings종류ChannelTrySendExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ClassDef인 경우
+        초안쓰기sentence_warnings종류ClassDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ClassField인 경우
+        초안쓰기sentence_warnings종류ClassField(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    CompareCondition인 경우
+        초안쓰기sentence_warnings종류CompareCondition(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ConcurrentBlock인 경우
+        초안쓰기sentence_warnings종류ConcurrentBlock(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    Continue인 경우
+        초안쓰기sentence_warnings종류Continue(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    DeadlineBlock인 경우
+        초안쓰기sentence_warnings종류DeadlineBlock(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    DeferredDefaultExpr인 경우
+        초안쓰기sentence_warnings종류DeferredDefaultExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    Define인 경우
+        초안쓰기sentence_warnings종류Define(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    DynamicArrayAppend인 경우
+        초안쓰기sentence_warnings종류DynamicArrayAppend(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    DynamicArrayClear인 경우
+        초안쓰기sentence_warnings종류DynamicArrayClear(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    DynamicArrayInsert인 경우
+        초안쓰기sentence_warnings종류DynamicArrayInsert(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    DynamicArrayPopExpr인 경우
+        초안쓰기sentence_warnings종류DynamicArrayPopExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    DynamicArrayRemove인 경우
+        초안쓰기sentence_warnings종류DynamicArrayRemove(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    DynamicArrayReserve인 경우
+        초안쓰기sentence_warnings종류DynamicArrayReserve(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    EnumDef인 경우
+        초안쓰기sentence_warnings종류EnumDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    Execute인 경우
+        초안쓰기sentence_warnings종류Execute(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ExprStmt인 경우
+        초안쓰기sentence_warnings종류ExprStmt(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ExtensionDef인 경우
+        초안쓰기sentence_warnings종류ExtensionDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ExternalGlobal인 경우
+        초안쓰기sentence_warnings종류ExternalGlobal(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    FieldAccessExpr인 경우
+        초안쓰기sentence_warnings종류FieldAccessExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    FieldTarget인 경우
+        초안쓰기sentence_warnings종류FieldTarget(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    FileDataExpr인 경우
+        초안쓰기sentence_warnings종류FileDataExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    FilterDefine인 경우
+        초안쓰기sentence_warnings종류FilterDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    FixedArrayFillExpr인 경우
+        초안쓰기sentence_warnings종류FixedArrayFillExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    FloatLiteral인 경우
+        초안쓰기sentence_warnings종류FloatLiteral(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ForEach인 경우
+        초안쓰기sentence_warnings종류ForEach(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    Forget인 경우
+        초안쓰기sentence_warnings종류Forget(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    FunctionAddressExpr인 경우
+        초안쓰기sentence_warnings종류FunctionAddressExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    FunctionDef인 경우
+        초안쓰기sentence_warnings종류FunctionDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    FunctionModifierDef인 경우
+        초안쓰기sentence_warnings종류FunctionModifierDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    FunctionValueDefine인 경우
+        초안쓰기sentence_warnings종류FunctionValueDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    GlobalDefine인 경우
+        초안쓰기sentence_warnings종류GlobalDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    IdentityCompareExpr인 경우
+        초안쓰기sentence_warnings종류IdentityCompareExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    If인 경우
+        초안쓰기sentence_warnings종류If(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    Import인 경우
+        초안쓰기sentence_warnings종류Import(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    IndexAccessExpr인 경우
+        초안쓰기sentence_warnings종류IndexAccessExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    IndexTarget인 경우
+        초안쓰기sentence_warnings종류IndexTarget(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    IntLiteral인 경우
+        초안쓰기sentence_warnings종류IntLiteral(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    LogicalCondition인 경우
+        초안쓰기sentence_warnings종류LogicalCondition(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    LoopModifierDef인 경우
+        초안쓰기sentence_warnings종류LoopModifierDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ManualRelease인 경우
+        초안쓰기sentence_warnings종류ManualRelease(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    MapDefine인 경우
+        초안쓰기sentence_warnings종류MapDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    MemoryReadExpr인 경우
+        초안쓰기sentence_warnings종류MemoryReadExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    MemoryTarget인 경우
+        초안쓰기sentence_warnings종류MemoryTarget(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ModifierDef인 경우
+        초안쓰기sentence_warnings종류ModifierDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ModuleImport인 경우
+        초안쓰기sentence_warnings종류ModuleImport(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ModuleReexport인 경우
+        초안쓰기sentence_warnings종류ModuleReexport(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    MoveDefine인 경우
+        초안쓰기sentence_warnings종류MoveDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    NameExpr인 경우
+        초안쓰기sentence_warnings종류NameExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    NameTarget인 경우
+        초안쓰기sentence_warnings종류NameTarget(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    NotCondition인 경우
+        초안쓰기sentence_warnings종류NotCondition(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    OffsetMemoryReadExpr인 경우
+        초안쓰기sentence_warnings종류OffsetMemoryReadExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    OffsetMemoryTarget인 경우
+        초안쓰기sentence_warnings종류OffsetMemoryTarget(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    OptionalBindCondition인 경우
+        초안쓰기sentence_warnings종류OptionalBindCondition(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    OptionalHasValueCondition인 경우
+        초안쓰기sentence_warnings종류OptionalHasValueCondition(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    OptionalNoneExpr인 경우
+        초안쓰기sentence_warnings종류OptionalNoneExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    OptionalUnwrapExpr인 경우
+        초안쓰기sentence_warnings종류OptionalUnwrapExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    OverlayBindExpr인 경우
+        초안쓰기sentence_warnings종류OverlayBindExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    Parameter인 경우
+        초안쓰기sentence_warnings종류Parameter(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    PinAddress인 경우
+        초안쓰기sentence_warnings종류PinAddress(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    PreemptDisableBlock인 경우
+        초안쓰기sentence_warnings종류PreemptDisableBlock(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    ReferenceDefine인 경우
+        초안쓰기sentence_warnings종류ReferenceDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    Return인 경우
+        초안쓰기sentence_warnings종류Return(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    SortDefine인 경우
+        초안쓰기sentence_warnings종류SortDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    SourceLine인 경우
+        초안쓰기sentence_warnings종류SourceLine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    StorageModifierDef인 경우
+        초안쓰기sentence_warnings종류StorageModifierDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    StoredBody인 경우
+        초안쓰기sentence_warnings종류StoredBody(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    StoredField인 경우
+        초안쓰기sentence_warnings종류StoredField(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    StringLiteral인 경우
+        초안쓰기sentence_warnings종류StringLiteral(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    StructDef인 경우
+        초안쓰기sentence_warnings종류StructDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    StructFieldMetadata인 경우
+        초안쓰기sentence_warnings종류StructFieldMetadata(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    StructInitExpr인 경우
+        초안쓰기sentence_warnings종류StructInitExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    StructInitializerAssignment인 경우
+        초안쓰기sentence_warnings종류StructInitializerAssignment(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    StructInitializerDef인 경우
+        초안쓰기sentence_warnings종류StructInitializerDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    SurfaceDatabaseBlock인 경우
+        초안쓰기sentence_warnings종류SurfaceDatabaseBlock(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    SurfaceDatabaseStatement인 경우
+        초안쓰기sentence_warnings종류SurfaceDatabaseStatement(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    SurfaceDisplayFunctionDef인 경우
+        초안쓰기sentence_warnings종류SurfaceDisplayFunctionDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    SurfaceInheritDef인 경우
+        초안쓰기sentence_warnings종류SurfaceInheritDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    SurfacePreviewDef인 경우
+        초안쓰기sentence_warnings종류SurfacePreviewDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    SurfaceRouteBlock인 경우
+        초안쓰기sentence_warnings종류SurfaceRouteBlock(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    SurfaceRouteMount인 경우
+        초안쓰기sentence_warnings종류SurfaceRouteMount(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    SurfaceScreenDef인 경우
+        초안쓰기sentence_warnings종류SurfaceScreenDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    SurfaceWindowFunctionDef인 경우
+        초안쓰기sentence_warnings종류SurfaceWindowFunctionDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    Switch인 경우
+        초안쓰기sentence_warnings종류Switch(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    TakeDefine인 경우
+        초안쓰기sentence_warnings종류TakeDefine(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    Throw인 경우
+        초안쓰기sentence_warnings종류Throw(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    TraitDef인 경우
+        초안쓰기sentence_warnings종류TraitDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    TraitRequirement인 경우
+        초안쓰기sentence_warnings종류TraitRequirement(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    TransferOwnership인 경우
+        초안쓰기sentence_warnings종류TransferOwnership(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    TryBlock인 경우
+        초안쓰기sentence_warnings종류TryBlock(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    TryExpr인 경우
+        초안쓰기sentence_warnings종류TryExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    TypeSizeExpr인 경우
+        초안쓰기sentence_warnings종류TypeSizeExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    UnaryExpr인 경우
+        초안쓰기sentence_warnings종류UnaryExpr(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    UnsafeBlock인 경우
+        초안쓰기sentence_warnings종류UnsafeBlock(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    UnstructuredTaskStart인 경우
+        초안쓰기sentence_warnings종류UnstructuredTaskStart(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    While인 경우
+        초안쓰기sentence_warnings종류While(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    그 밖의 경우
+        노드를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류AddressOfExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기AddressOfExpr(노드)이고, AST초안자료AddressOfExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료AddressOfExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기AddressOfExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류ArrayBufferViewExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ArrayBufferViewExpr(노드)이고, AST초안자료ArrayBufferViewExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ArrayBufferViewExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기ArrayBufferViewExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류ArrayLiteral은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ArrayLiteral(노드)이고, AST초안자료ArrayLiteral?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ArrayLiteral이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기ArrayLiteral(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류Assign은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기Assign(노드)이고, AST초안자료Assign?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료Assign이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기Assign(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류AsyncRootRun은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기AsyncRootRun(노드)이고, AST초안자료AsyncRootRun?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료AsyncRootRun이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기AsyncRootRun(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류AwaitExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기AwaitExpr(노드)이고, AST초안자료AwaitExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료AwaitExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기AwaitExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류BinaryExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기BinaryExpr(노드)이고, AST초안자료BinaryExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료BinaryExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기BinaryExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류BlockInheritedDecl은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기BlockInheritedDecl(노드)이고, AST초안자료BlockInheritedDecl?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료BlockInheritedDecl이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기BlockInheritedDecl(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류BlockModifierDef은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기BlockModifierDef(노드)이고, AST초안자료BlockModifierDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료BlockModifierDef이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기BlockModifierDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류BlockModifierParam은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기BlockModifierParam(노드)이고, AST초안자료BlockModifierParam?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료BlockModifierParam이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기BlockModifierParam(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류BoolExprCondition은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기BoolExprCondition(노드)이고, AST초안자료BoolExprCondition?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료BoolExprCondition이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기BoolExprCondition(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류BoolLiteral은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기BoolLiteral(노드)이고, AST초안자료BoolLiteral?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료BoolLiteral이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기BoolLiteral(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류BorrowDefine은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기BorrowDefine(노드)이고, AST초안자료BorrowDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료BorrowDefine이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기BorrowDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류Break은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기Break(노드)이고, AST초안자료Break?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료Break이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기Break(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류CallExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기CallExpr(노드)이고, AST초안자료CallExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료CallExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기CallExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류CastExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기CastExpr(노드)이고, AST초안자료CastExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료CastExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기CastExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류ChannelAsyncReceiveExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ChannelAsyncReceiveExpr(노드)이고, AST초안자료ChannelAsyncReceiveExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ChannelAsyncReceiveExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기ChannelAsyncReceiveExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류ChannelAsyncSendExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ChannelAsyncSendExpr(노드)이고, AST초안자료ChannelAsyncSendExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ChannelAsyncSendExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기ChannelAsyncSendExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류ChannelClose은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ChannelClose(노드)이고, AST초안자료ChannelClose?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ChannelClose이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기ChannelClose(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류ChannelCreate은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ChannelCreate(노드)이고, AST초안자료ChannelCreate?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ChannelCreate이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기ChannelCreate(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류ChannelReceiveExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ChannelReceiveExpr(노드)이고, AST초안자료ChannelReceiveExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ChannelReceiveExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기ChannelReceiveExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류ChannelSend은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ChannelSend(노드)이고, AST초안자료ChannelSend?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ChannelSend이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기ChannelSend(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류ChannelTrySendExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ChannelTrySendExpr(노드)이고, AST초안자료ChannelTrySendExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ChannelTrySendExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기ChannelTrySendExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류ClassDef은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ClassDef(노드)이고, AST초안자료ClassDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ClassDef이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기ClassDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류ClassField은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ClassField(노드)이고, AST초안자료ClassField?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ClassField이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기ClassField(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류CompareCondition은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기CompareCondition(노드)이고, AST초안자료CompareCondition?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료CompareCondition이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기CompareCondition(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류ConcurrentBlock은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ConcurrentBlock(노드)이고, AST초안자료ConcurrentBlock?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ConcurrentBlock이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기ConcurrentBlock(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류Continue은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기Continue(노드)이고, AST초안자료Continue?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료Continue이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기Continue(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류DeadlineBlock은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기DeadlineBlock(노드)이고, AST초안자료DeadlineBlock?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료DeadlineBlock이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기DeadlineBlock(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류DeferredDefaultExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기DeferredDefaultExpr(노드)이고, AST초안자료DeferredDefaultExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료DeferredDefaultExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기DeferredDefaultExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류Define은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기Define(노드)이고, AST초안자료Define?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료Define이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기Define(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류DynamicArrayAppend은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기DynamicArrayAppend(노드)이고, AST초안자료DynamicArrayAppend?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료DynamicArrayAppend이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기DynamicArrayAppend(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류DynamicArrayClear은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기DynamicArrayClear(노드)이고, AST초안자료DynamicArrayClear?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료DynamicArrayClear이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기DynamicArrayClear(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류DynamicArrayInsert은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기DynamicArrayInsert(노드)이고, AST초안자료DynamicArrayInsert?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료DynamicArrayInsert이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기DynamicArrayInsert(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류DynamicArrayPopExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기DynamicArrayPopExpr(노드)이고, AST초안자료DynamicArrayPopExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료DynamicArrayPopExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기DynamicArrayPopExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류DynamicArrayRemove은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기DynamicArrayRemove(노드)이고, AST초안자료DynamicArrayRemove?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료DynamicArrayRemove이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기DynamicArrayRemove(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류DynamicArrayReserve은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기DynamicArrayReserve(노드)이고, AST초안자료DynamicArrayReserve?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료DynamicArrayReserve이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기DynamicArrayReserve(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류EnumDef은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기EnumDef(노드)이고, AST초안자료EnumDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료EnumDef이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기EnumDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류Execute은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기Execute(노드)이고, AST초안자료Execute?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료Execute이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기Execute(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류ExprStmt은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ExprStmt(노드)이고, AST초안자료ExprStmt?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ExprStmt이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기ExprStmt(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류ExtensionDef은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ExtensionDef(노드)이고, AST초안자료ExtensionDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ExtensionDef이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기ExtensionDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류ExternalGlobal은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ExternalGlobal(노드)이고, AST초안자료ExternalGlobal?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ExternalGlobal이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기ExternalGlobal(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류FieldAccessExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기FieldAccessExpr(노드)이고, AST초안자료FieldAccessExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료FieldAccessExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기FieldAccessExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류FieldTarget은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기FieldTarget(노드)이고, AST초안자료FieldTarget?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료FieldTarget이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기FieldTarget(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류FileDataExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기FileDataExpr(노드)이고, AST초안자료FileDataExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료FileDataExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기FileDataExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류FilterDefine은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기FilterDefine(노드)이고, AST초안자료FilterDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료FilterDefine이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기FilterDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류FixedArrayFillExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기FixedArrayFillExpr(노드)이고, AST초안자료FixedArrayFillExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료FixedArrayFillExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기FixedArrayFillExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류FloatLiteral은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기FloatLiteral(노드)이고, AST초안자료FloatLiteral?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료FloatLiteral이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기FloatLiteral(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류ForEach은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ForEach(노드)이고, AST초안자료ForEach?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ForEach이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기ForEach(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류Forget은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기Forget(노드)이고, AST초안자료Forget?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료Forget이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기Forget(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류FunctionAddressExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기FunctionAddressExpr(노드)이고, AST초안자료FunctionAddressExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료FunctionAddressExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기FunctionAddressExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류FunctionDef은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기FunctionDef(노드)이고, AST초안자료FunctionDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료FunctionDef이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기FunctionDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류FunctionModifierDef은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기FunctionModifierDef(노드)이고, AST초안자료FunctionModifierDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료FunctionModifierDef이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기FunctionModifierDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류FunctionValueDefine은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기FunctionValueDefine(노드)이고, AST초안자료FunctionValueDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료FunctionValueDefine이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기FunctionValueDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류GlobalDefine은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기GlobalDefine(노드)이고, AST초안자료GlobalDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료GlobalDefine이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기GlobalDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류IdentityCompareExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기IdentityCompareExpr(노드)이고, AST초안자료IdentityCompareExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료IdentityCompareExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기IdentityCompareExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류If은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기If(노드)이고, AST초안자료If?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료If이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기If(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류Import은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기Import(노드)이고, AST초안자료Import?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료Import이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기Import(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류IndexAccessExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기IndexAccessExpr(노드)이고, AST초안자료IndexAccessExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료IndexAccessExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기IndexAccessExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류IndexTarget은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기IndexTarget(노드)이고, AST초안자료IndexTarget?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료IndexTarget이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기IndexTarget(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류IntLiteral은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기IntLiteral(노드)이고, AST초안자료IntLiteral?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료IntLiteral이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기IntLiteral(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류LogicalCondition은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기LogicalCondition(노드)이고, AST초안자료LogicalCondition?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료LogicalCondition이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기LogicalCondition(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류LoopModifierDef은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기LoopModifierDef(노드)이고, AST초안자료LoopModifierDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료LoopModifierDef이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기LoopModifierDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류ManualRelease은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ManualRelease(노드)이고, AST초안자료ManualRelease?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ManualRelease이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기ManualRelease(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류MapDefine은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기MapDefine(노드)이고, AST초안자료MapDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료MapDefine이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기MapDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류MemoryReadExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기MemoryReadExpr(노드)이고, AST초안자료MemoryReadExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료MemoryReadExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기MemoryReadExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류MemoryTarget은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기MemoryTarget(노드)이고, AST초안자료MemoryTarget?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료MemoryTarget이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기MemoryTarget(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류ModifierDef은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ModifierDef(노드)이고, AST초안자료ModifierDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ModifierDef이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기ModifierDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류ModuleImport은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ModuleImport(노드)이고, AST초안자료ModuleImport?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ModuleImport이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기ModuleImport(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류ModuleReexport은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ModuleReexport(노드)이고, AST초안자료ModuleReexport?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ModuleReexport이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기ModuleReexport(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류MoveDefine은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기MoveDefine(노드)이고, AST초안자료MoveDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료MoveDefine이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기MoveDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류NameExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기NameExpr(노드)이고, AST초안자료NameExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료NameExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기NameExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류NameTarget은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기NameTarget(노드)이고, AST초안자료NameTarget?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료NameTarget이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기NameTarget(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류NotCondition은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기NotCondition(노드)이고, AST초안자료NotCondition?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료NotCondition이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기NotCondition(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류OffsetMemoryReadExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기OffsetMemoryReadExpr(노드)이고, AST초안자료OffsetMemoryReadExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료OffsetMemoryReadExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기OffsetMemoryReadExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류OffsetMemoryTarget은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기OffsetMemoryTarget(노드)이고, AST초안자료OffsetMemoryTarget?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료OffsetMemoryTarget이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기OffsetMemoryTarget(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류OptionalBindCondition은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기OptionalBindCondition(노드)이고, AST초안자료OptionalBindCondition?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료OptionalBindCondition이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기OptionalBindCondition(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류OptionalHasValueCondition은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기OptionalHasValueCondition(노드)이고, AST초안자료OptionalHasValueCondition?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료OptionalHasValueCondition이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기OptionalHasValueCondition(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류OptionalNoneExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기OptionalNoneExpr(노드)이고, AST초안자료OptionalNoneExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료OptionalNoneExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기OptionalNoneExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류OptionalUnwrapExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기OptionalUnwrapExpr(노드)이고, AST초안자료OptionalUnwrapExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료OptionalUnwrapExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기OptionalUnwrapExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류OverlayBindExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기OverlayBindExpr(노드)이고, AST초안자료OverlayBindExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료OverlayBindExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기OverlayBindExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류Parameter은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기Parameter(노드)이고, AST초안자료Parameter?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료Parameter이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기Parameter(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류PinAddress은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기PinAddress(노드)이고, AST초안자료PinAddress?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료PinAddress이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기PinAddress(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류PreemptDisableBlock은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기PreemptDisableBlock(노드)이고, AST초안자료PreemptDisableBlock?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료PreemptDisableBlock이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기PreemptDisableBlock(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류ReferenceDefine은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ReferenceDefine(노드)이고, AST초안자료ReferenceDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ReferenceDefine이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기ReferenceDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류Return은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기Return(노드)이고, AST초안자료Return?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료Return이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기Return(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류SortDefine은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기SortDefine(노드)이고, AST초안자료SortDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료SortDefine이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기SortDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류SourceLine은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기SourceLine(노드)이고, AST초안자료SourceLine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료SourceLine이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기SourceLine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류StorageModifierDef은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기StorageModifierDef(노드)이고, AST초안자료StorageModifierDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료StorageModifierDef이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기StorageModifierDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류StoredBody은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기StoredBody(노드)이고, AST초안자료StoredBody?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료StoredBody이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기StoredBody(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류StoredField은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기StoredField(노드)이고, AST초안자료StoredField?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료StoredField이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기StoredField(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류StringLiteral은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기StringLiteral(노드)이고, AST초안자료StringLiteral?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료StringLiteral이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기StringLiteral(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류StructDef은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기StructDef(노드)이고, AST초안자료StructDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료StructDef이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기StructDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류StructFieldMetadata은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기StructFieldMetadata(노드)이고, AST초안자료StructFieldMetadata?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료StructFieldMetadata이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기StructFieldMetadata(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류StructInitExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기StructInitExpr(노드)이고, AST초안자료StructInitExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료StructInitExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기StructInitExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류StructInitializerAssignment은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기StructInitializerAssignment(노드)이고, AST초안자료StructInitializerAssignment?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료StructInitializerAssignment이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기StructInitializerAssignment(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류StructInitializerDef은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기StructInitializerDef(노드)이고, AST초안자료StructInitializerDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료StructInitializerDef이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기StructInitializerDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류SurfaceDatabaseBlock은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기SurfaceDatabaseBlock(노드)이고, AST초안자료SurfaceDatabaseBlock?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료SurfaceDatabaseBlock이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기SurfaceDatabaseBlock(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류SurfaceDatabaseStatement은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기SurfaceDatabaseStatement(노드)이고, AST초안자료SurfaceDatabaseStatement?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료SurfaceDatabaseStatement이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기SurfaceDatabaseStatement(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류SurfaceDisplayFunctionDef은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기SurfaceDisplayFunctionDef(노드)이고, AST초안자료SurfaceDisplayFunctionDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료SurfaceDisplayFunctionDef이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기SurfaceDisplayFunctionDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류SurfaceInheritDef은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기SurfaceInheritDef(노드)이고, AST초안자료SurfaceInheritDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료SurfaceInheritDef이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기SurfaceInheritDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류SurfacePreviewDef은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기SurfacePreviewDef(노드)이고, AST초안자료SurfacePreviewDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료SurfacePreviewDef이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기SurfacePreviewDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류SurfaceRouteBlock은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기SurfaceRouteBlock(노드)이고, AST초안자료SurfaceRouteBlock?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료SurfaceRouteBlock이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기SurfaceRouteBlock(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류SurfaceRouteMount은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기SurfaceRouteMount(노드)이고, AST초안자료SurfaceRouteMount?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료SurfaceRouteMount이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기SurfaceRouteMount(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류SurfaceScreenDef은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기SurfaceScreenDef(노드)이고, AST초안자료SurfaceScreenDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료SurfaceScreenDef이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기SurfaceScreenDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류SurfaceWindowFunctionDef은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기SurfaceWindowFunctionDef(노드)이고, AST초안자료SurfaceWindowFunctionDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료SurfaceWindowFunctionDef이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기SurfaceWindowFunctionDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류Switch은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기Switch(노드)이고, AST초안자료Switch?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료Switch이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기Switch(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류TakeDefine은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기TakeDefine(노드)이고, AST초안자료TakeDefine?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료TakeDefine이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기TakeDefine(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류Throw은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기Throw(노드)이고, AST초안자료Throw?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료Throw이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기Throw(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류TraitDef은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기TraitDef(노드)이고, AST초안자료TraitDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료TraitDef이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기TraitDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류TraitRequirement은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기TraitRequirement(노드)이고, AST초안자료TraitRequirement?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료TraitRequirement이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기TraitRequirement(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류TransferOwnership은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기TransferOwnership(노드)이고, AST초안자료TransferOwnership?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료TransferOwnership이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기TransferOwnership(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류TryBlock은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기TryBlock(노드)이고, AST초안자료TryBlock?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료TryBlock이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기TryBlock(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류TryExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기TryExpr(노드)이고, AST초안자료TryExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료TryExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기TryExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류TypeSizeExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기TypeSizeExpr(노드)이고, AST초안자료TypeSizeExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료TypeSizeExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기TypeSizeExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류UnaryExpr은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기UnaryExpr(노드)이고, AST초안자료UnaryExpr?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료UnaryExpr이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기UnaryExpr(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류UnsafeBlock은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기UnsafeBlock(노드)이고, AST초안자료UnsafeBlock?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료UnsafeBlock이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기UnsafeBlock(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류UnstructuredTaskStart은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기UnstructuredTaskStart(노드)이고, AST초안자료UnstructuredTaskStart?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료UnstructuredTaskStart이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기UnstructuredTaskStart(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기sentence_warnings종류While은 (노드: AST초안노드?, 새값: AST초안문장경고의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기While(노드)이고, AST초안자료While?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료While이다.
+        상수 키는 AST초안키(AST초안필드.sentence_warnings)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_sentence_warnings는 새값이다.
+        상수 결과는 AST초안만들기While(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안선택setup은 (노드: AST초안노드?)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 FunctionModifierDef인 경우
+        초안선택setup종류FunctionModifierDef(노드)를 AST초안문장줄의 배열?로 반환한다.
+    LoopModifierDef인 경우
+        초안선택setup종류LoopModifierDef(노드)를 AST초안문장줄의 배열?로 반환한다.
+    StorageModifierDef인 경우
+        초안선택setup종류StorageModifierDef(노드)를 AST초안문장줄의 배열?로 반환한다.
+    그 밖의 경우
+        없음을 AST초안문장줄의 배열?로 반환한다.
+    없음을 AST초안문장줄의 배열?로 반환한다.
+
+함수 초안선택setup종류FunctionModifierDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기FunctionModifierDef(노드)이고, AST초안자료FunctionModifierDef?이다.
+    만약 선택이 있으면
+        선택!.값_setup를 AST초안문장줄의 배열?로 반환한다.
+    없음을 AST초안문장줄의 배열?로 반환한다.
+
+함수 초안선택setup종류LoopModifierDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기LoopModifierDef(노드)이고, AST초안자료LoopModifierDef?이다.
+    만약 선택이 있으면
+        선택!.값_setup를 AST초안문장줄의 배열?로 반환한다.
+    없음을 AST초안문장줄의 배열?로 반환한다.
+
+함수 초안선택setup종류StorageModifierDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기StorageModifierDef(노드)이고, AST초안자료StorageModifierDef?이다.
+    만약 선택이 있으면
+        선택!.값_setup를 AST초안문장줄의 배열?로 반환한다.
+    없음을 AST초안문장줄의 배열?로 반환한다.
+
+함수 초안선택step은 (노드: AST초안노드?)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 LoopModifierDef인 경우
+        초안선택step종류LoopModifierDef(노드)를 AST초안문장줄의 배열?로 반환한다.
+    그 밖의 경우
+        없음을 AST초안문장줄의 배열?로 반환한다.
+    없음을 AST초안문장줄의 배열?로 반환한다.
+
+함수 초안선택step종류LoopModifierDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기LoopModifierDef(노드)이고, AST초안자료LoopModifierDef?이다.
+    만약 선택이 있으면
+        선택!.값_step를 AST초안문장줄의 배열?로 반환한다.
+    없음을 AST초안문장줄의 배열?로 반환한다.
+
+함수 초안쓰기storage_phrase은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 Define인 경우
+        초안쓰기storage_phrase종류Define(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    그 밖의 경우
+        노드를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기storage_phrase종류Define은 (노드: AST초안노드?, 새값: 문자열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기Define(노드)이고, AST초안자료Define?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료Define이다.
+        상수 키는 AST초안키(AST초안필드.storage_phrase)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_storage_phrase는 새값이다.
+        상수 결과는 AST초안만들기Define(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안선택type_constraints은 (노드: AST초안노드?)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 ClassDef인 경우
+        초안선택type_constraints종류ClassDef(노드)를 AST초안타입제약의 배열?로 반환한다.
+    FunctionDef인 경우
+        초안선택type_constraints종류FunctionDef(노드)를 AST초안타입제약의 배열?로 반환한다.
+    FunctionModifierDef인 경우
+        초안선택type_constraints종류FunctionModifierDef(노드)를 AST초안타입제약의 배열?로 반환한다.
+    StorageModifierDef인 경우
+        초안선택type_constraints종류StorageModifierDef(노드)를 AST초안타입제약의 배열?로 반환한다.
+    StructDef인 경우
+        초안선택type_constraints종류StructDef(노드)를 AST초안타입제약의 배열?로 반환한다.
+    그 밖의 경우
+        없음을 AST초안타입제약의 배열?로 반환한다.
+    없음을 AST초안타입제약의 배열?로 반환한다.
+
+함수 초안선택type_constraints종류ClassDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기ClassDef(노드)이고, AST초안자료ClassDef?이다.
+    만약 선택이 있으면
+        선택!.값_type_constraints를 AST초안타입제약의 배열?로 반환한다.
+    없음을 AST초안타입제약의 배열?로 반환한다.
+
+함수 초안선택type_constraints종류FunctionDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기FunctionDef(노드)이고, AST초안자료FunctionDef?이다.
+    만약 선택이 있으면
+        선택!.값_type_constraints를 AST초안타입제약의 배열?로 반환한다.
+    없음을 AST초안타입제약의 배열?로 반환한다.
+
+함수 초안선택type_constraints종류FunctionModifierDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기FunctionModifierDef(노드)이고, AST초안자료FunctionModifierDef?이다.
+    만약 선택이 있으면
+        선택!.값_type_constraints를 AST초안타입제약의 배열?로 반환한다.
+    없음을 AST초안타입제약의 배열?로 반환한다.
+
+함수 초안선택type_constraints종류StorageModifierDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기StorageModifierDef(노드)이고, AST초안자료StorageModifierDef?이다.
+    만약 선택이 있으면
+        선택!.값_type_constraints를 AST초안타입제약의 배열?로 반환한다.
+    없음을 AST초안타입제약의 배열?로 반환한다.
+
+함수 초안선택type_constraints종류StructDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기StructDef(노드)이고, AST초안자료StructDef?이다.
+    만약 선택이 있으면
+        선택!.값_type_constraints를 AST초안타입제약의 배열?로 반환한다.
+    없음을 AST초안타입제약의 배열?로 반환한다.
+
+함수 초안쓰기type_constraints은 (노드: AST초안노드?, 새값: AST초안타입제약의 배열?, 넣기: 참거짓)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 ClassDef인 경우
+        초안쓰기type_constraints종류ClassDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    FunctionDef인 경우
+        초안쓰기type_constraints종류FunctionDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    FunctionModifierDef인 경우
+        초안쓰기type_constraints종류FunctionModifierDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    StorageModifierDef인 경우
+        초안쓰기type_constraints종류StorageModifierDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    StructDef인 경우
+        초안쓰기type_constraints종류StructDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    그 밖의 경우
+        노드를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기type_constraints종류ClassDef은 (노드: AST초안노드?, 새값: AST초안타입제약의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ClassDef(노드)이고, AST초안자료ClassDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ClassDef이다.
+        상수 키는 AST초안키(AST초안필드.type_constraints)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_type_constraints는 새값이다.
+        상수 결과는 AST초안만들기ClassDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기type_constraints종류FunctionDef은 (노드: AST초안노드?, 새값: AST초안타입제약의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기FunctionDef(노드)이고, AST초안자료FunctionDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료FunctionDef이다.
+        상수 키는 AST초안키(AST초안필드.type_constraints)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_type_constraints는 새값이다.
+        상수 결과는 AST초안만들기FunctionDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기type_constraints종류FunctionModifierDef은 (노드: AST초안노드?, 새값: AST초안타입제약의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기FunctionModifierDef(노드)이고, AST초안자료FunctionModifierDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료FunctionModifierDef이다.
+        상수 키는 AST초안키(AST초안필드.type_constraints)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_type_constraints는 새값이다.
+        상수 결과는 AST초안만들기FunctionModifierDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기type_constraints종류StorageModifierDef은 (노드: AST초안노드?, 새값: AST초안타입제약의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기StorageModifierDef(노드)이고, AST초안자료StorageModifierDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료StorageModifierDef이다.
+        상수 키는 AST초안키(AST초안필드.type_constraints)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_type_constraints는 새값이다.
+        상수 결과는 AST초안만들기StorageModifierDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기type_constraints종류StructDef은 (노드: AST초안노드?, 새값: AST초안타입제약의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기StructDef(노드)이고, AST초안자료StructDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료StructDef이다.
+        상수 키는 AST초안키(AST초안필드.type_constraints)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_type_constraints는 새값이다.
+        상수 결과는 AST초안만들기StructDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안선택type_name은 (노드: AST초안노드?)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 BlockInheritedDecl인 경우
+        초안선택type_name종류BlockInheritedDecl(노드)를 문자열?로 반환한다.
+    BlockModifierParam인 경우
+        초안선택type_name종류BlockModifierParam(노드)를 문자열?로 반환한다.
+    BorrowDefine인 경우
+        초안선택type_name종류BorrowDefine(노드)를 문자열?로 반환한다.
+    CastExpr인 경우
+        초안선택type_name종류CastExpr(노드)를 문자열?로 반환한다.
+    ChannelCreate인 경우
+        초안선택type_name종류ChannelCreate(노드)를 문자열?로 반환한다.
+    ClassField인 경우
+        초안선택type_name종류ClassField(노드)를 문자열?로 반환한다.
+    Define인 경우
+        초안선택type_name종류Define(노드)를 문자열?로 반환한다.
+    ExternalGlobal인 경우
+        초안선택type_name종류ExternalGlobal(노드)를 문자열?로 반환한다.
+    FixedArrayFillExpr인 경우
+        초안선택type_name종류FixedArrayFillExpr(노드)를 문자열?로 반환한다.
+    GlobalDefine인 경우
+        초안선택type_name종류GlobalDefine(노드)를 문자열?로 반환한다.
+    Parameter인 경우
+        초안선택type_name종류Parameter(노드)를 문자열?로 반환한다.
+    Return인 경우
+        초안선택type_name종류Return(노드)를 문자열?로 반환한다.
+    StructFieldMetadata인 경우
+        초안선택type_name종류StructFieldMetadata(노드)를 문자열?로 반환한다.
+    SurfaceInheritDef인 경우
+        초안선택type_name종류SurfaceInheritDef(노드)를 문자열?로 반환한다.
+    TakeDefine인 경우
+        초안선택type_name종류TakeDefine(노드)를 문자열?로 반환한다.
+    TypeSizeExpr인 경우
+        초안선택type_name종류TypeSizeExpr(노드)를 문자열?로 반환한다.
+    그 밖의 경우
+        없음을 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택type_name종류BlockInheritedDecl은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기BlockInheritedDecl(노드)이고, AST초안자료BlockInheritedDecl?이다.
+    만약 선택이 있으면
+        선택!.값_type_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택type_name종류BlockModifierParam은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기BlockModifierParam(노드)이고, AST초안자료BlockModifierParam?이다.
+    만약 선택이 있으면
+        선택!.값_type_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택type_name종류BorrowDefine은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기BorrowDefine(노드)이고, AST초안자료BorrowDefine?이다.
+    만약 선택이 있으면
+        선택!.값_type_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택type_name종류CastExpr은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기CastExpr(노드)이고, AST초안자료CastExpr?이다.
+    만약 선택이 있으면
+        선택!.값_type_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택type_name종류ChannelCreate은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기ChannelCreate(노드)이고, AST초안자료ChannelCreate?이다.
+    만약 선택이 있으면
+        선택!.값_type_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택type_name종류ClassField은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기ClassField(노드)이고, AST초안자료ClassField?이다.
+    만약 선택이 있으면
+        선택!.값_type_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택type_name종류Define은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기Define(노드)이고, AST초안자료Define?이다.
+    만약 선택이 있으면
+        선택!.값_type_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택type_name종류ExternalGlobal은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기ExternalGlobal(노드)이고, AST초안자료ExternalGlobal?이다.
+    만약 선택이 있으면
+        선택!.값_type_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택type_name종류FixedArrayFillExpr은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기FixedArrayFillExpr(노드)이고, AST초안자료FixedArrayFillExpr?이다.
+    만약 선택이 있으면
+        선택!.값_type_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택type_name종류GlobalDefine은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기GlobalDefine(노드)이고, AST초안자료GlobalDefine?이다.
+    만약 선택이 있으면
+        선택!.값_type_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택type_name종류Parameter은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기Parameter(노드)이고, AST초안자료Parameter?이다.
+    만약 선택이 있으면
+        선택!.값_type_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택type_name종류Return은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기Return(노드)이고, AST초안자료Return?이다.
+    만약 선택이 있으면
+        선택!.값_type_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택type_name종류StructFieldMetadata은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기StructFieldMetadata(노드)이고, AST초안자료StructFieldMetadata?이다.
+    만약 선택이 있으면
+        선택!.값_type_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택type_name종류SurfaceInheritDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기SurfaceInheritDef(노드)이고, AST초안자료SurfaceInheritDef?이다.
+    만약 선택이 있으면
+        선택!.값_type_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택type_name종류TakeDefine은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기TakeDefine(노드)이고, AST초안자료TakeDefine?이다.
+    만약 선택이 있으면
+        선택!.값_type_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안선택type_name종류TypeSizeExpr은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기TypeSizeExpr(노드)이고, AST초안자료TypeSizeExpr?이다.
+    만약 선택이 있으면
+        선택!.값_type_name를 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 초안값type_name은 (노드: AST초안노드?)를 받아
+    상수 값은 초안선택type_name(노드)이고, 문자열?이다.
+    만약 값이 있으면
+        값!을 문자열로 반환한다.
+    ""을 문자열로 반환한다.
+
+함수 초안선택type_params은 (노드: AST초안노드?)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 ClassDef인 경우
+        초안선택type_params종류ClassDef(노드)를 문자열의 배열?로 반환한다.
+    FunctionDef인 경우
+        초안선택type_params종류FunctionDef(노드)를 문자열의 배열?로 반환한다.
+    FunctionModifierDef인 경우
+        초안선택type_params종류FunctionModifierDef(노드)를 문자열의 배열?로 반환한다.
+    StorageModifierDef인 경우
+        초안선택type_params종류StorageModifierDef(노드)를 문자열의 배열?로 반환한다.
+    StructDef인 경우
+        초안선택type_params종류StructDef(노드)를 문자열의 배열?로 반환한다.
+    그 밖의 경우
+        없음을 문자열의 배열?로 반환한다.
+    없음을 문자열의 배열?로 반환한다.
+
+함수 초안선택type_params종류ClassDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기ClassDef(노드)이고, AST초안자료ClassDef?이다.
+    만약 선택이 있으면
+        선택!.값_type_params를 문자열의 배열?로 반환한다.
+    없음을 문자열의 배열?로 반환한다.
+
+함수 초안선택type_params종류FunctionDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기FunctionDef(노드)이고, AST초안자료FunctionDef?이다.
+    만약 선택이 있으면
+        선택!.값_type_params를 문자열의 배열?로 반환한다.
+    없음을 문자열의 배열?로 반환한다.
+
+함수 초안선택type_params종류FunctionModifierDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기FunctionModifierDef(노드)이고, AST초안자료FunctionModifierDef?이다.
+    만약 선택이 있으면
+        선택!.값_type_params를 문자열의 배열?로 반환한다.
+    없음을 문자열의 배열?로 반환한다.
+
+함수 초안선택type_params종류StorageModifierDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기StorageModifierDef(노드)이고, AST초안자료StorageModifierDef?이다.
+    만약 선택이 있으면
+        선택!.값_type_params를 문자열의 배열?로 반환한다.
+    없음을 문자열의 배열?로 반환한다.
+
+함수 초안선택type_params종류StructDef은 (노드: AST초안노드?)를 받아
+    상수 선택은 AST초안꺼내기StructDef(노드)이고, AST초안자료StructDef?이다.
+    만약 선택이 있으면
+        선택!.값_type_params를 문자열의 배열?로 반환한다.
+    없음을 문자열의 배열?로 반환한다.
+
+함수 초안쓰기type_params은 (노드: AST초안노드?, 새값: 문자열의 배열?, 넣기: 참거짓)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 ClassDef인 경우
+        초안쓰기type_params종류ClassDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    FunctionDef인 경우
+        초안쓰기type_params종류FunctionDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    FunctionModifierDef인 경우
+        초안쓰기type_params종류FunctionModifierDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    StorageModifierDef인 경우
+        초안쓰기type_params종류StorageModifierDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    StructDef인 경우
+        초안쓰기type_params종류StructDef(노드, 새값, 넣기)를 AST초안노드?로 반환한다.
+    그 밖의 경우
+        노드를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기type_params종류ClassDef은 (노드: AST초안노드?, 새값: 문자열의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기ClassDef(노드)이고, AST초안자료ClassDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료ClassDef이다.
+        상수 키는 AST초안키(AST초안필드.type_params)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_type_params는 새값이다.
+        상수 결과는 AST초안만들기ClassDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기type_params종류FunctionDef은 (노드: AST초안노드?, 새값: 문자열의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기FunctionDef(노드)이고, AST초안자료FunctionDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료FunctionDef이다.
+        상수 키는 AST초안키(AST초안필드.type_params)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_type_params는 새값이다.
+        상수 결과는 AST초안만들기FunctionDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기type_params종류FunctionModifierDef은 (노드: AST초안노드?, 새값: 문자열의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기FunctionModifierDef(노드)이고, AST초안자료FunctionModifierDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료FunctionModifierDef이다.
+        상수 키는 AST초안키(AST초안필드.type_params)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_type_params는 새값이다.
+        상수 결과는 AST초안만들기FunctionModifierDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기type_params종류StorageModifierDef은 (노드: AST초안노드?, 새값: 문자열의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기StorageModifierDef(노드)이고, AST초안자료StorageModifierDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료StorageModifierDef이다.
+        상수 키는 AST초안키(AST초안필드.type_params)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_type_params는 새값이다.
+        상수 결과는 AST초안만들기StorageModifierDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안쓰기type_params종류StructDef은 (노드: AST초안노드?, 새값: 문자열의 배열?, 넣기: 참거짓)를 받아
+    상수 선택은 AST초안꺼내기StructDef(노드)이고, AST초안자료StructDef?이다.
+    만약 선택이 있으면
+        변수 자료는 선택!이고, AST초안자료StructDef이다.
+        상수 키는 AST초안키(AST초안필드.type_params)이고, AST초안키표기이다.
+        상수 있음은 초안키있는가(자료.키순서, 키)이고, 참거짓이다.
+        만약 있음 == 거짓 그리고 넣기 == 거짓이면
+            노드를 AST초안노드?로 반환한다.
+        만약 있음 == 거짓이면
+            자료.키순서에 키를 추가한다.
+        자료.값_type_params는 새값이다.
+        상수 결과는 AST초안만들기StructDef(자료)이고, AST초안노드이다.
+        AST초안출처붙이기(결과, 노드!.원본출처)를 AST초안노드?로 반환한다.
+    노드를 AST초안노드?로 반환한다.
+
+함수 초안종류이름은 (노드: AST초안노드?)를 받아
+    상수 종류는 AST초안종류읽기(노드)이고, AST초안종류이다.
+    종류가 AddressOfExpr인 경우
+        "AddressOfExpr"를 문자열로 반환한다.
+    ArrayBufferViewExpr인 경우
+        "ArrayBufferViewExpr"를 문자열로 반환한다.
+    ArrayLiteral인 경우
+        "ArrayLiteral"를 문자열로 반환한다.
+    Assign인 경우
+        "Assign"를 문자열로 반환한다.
+    AsyncRootRun인 경우
+        "AsyncRootRun"를 문자열로 반환한다.
+    AwaitExpr인 경우
+        "AwaitExpr"를 문자열로 반환한다.
+    BinaryExpr인 경우
+        "BinaryExpr"를 문자열로 반환한다.
+    BlockInheritedDecl인 경우
+        "BlockInheritedDecl"를 문자열로 반환한다.
+    BlockModifierDef인 경우
+        "BlockModifierDef"를 문자열로 반환한다.
+    BlockModifierParam인 경우
+        "BlockModifierParam"를 문자열로 반환한다.
+    BoolExprCondition인 경우
+        "BoolExprCondition"를 문자열로 반환한다.
+    BoolLiteral인 경우
+        "BoolLiteral"를 문자열로 반환한다.
+    BorrowDefine인 경우
+        "BorrowDefine"를 문자열로 반환한다.
+    Break인 경우
+        "Break"를 문자열로 반환한다.
+    CallExpr인 경우
+        "CallExpr"를 문자열로 반환한다.
+    CastExpr인 경우
+        "CastExpr"를 문자열로 반환한다.
+    ChannelAsyncReceiveExpr인 경우
+        "ChannelAsyncReceiveExpr"를 문자열로 반환한다.
+    ChannelAsyncSendExpr인 경우
+        "ChannelAsyncSendExpr"를 문자열로 반환한다.
+    ChannelClose인 경우
+        "ChannelClose"를 문자열로 반환한다.
+    ChannelCreate인 경우
+        "ChannelCreate"를 문자열로 반환한다.
+    ChannelReceiveExpr인 경우
+        "ChannelReceiveExpr"를 문자열로 반환한다.
+    ChannelSend인 경우
+        "ChannelSend"를 문자열로 반환한다.
+    ChannelTrySendExpr인 경우
+        "ChannelTrySendExpr"를 문자열로 반환한다.
+    ClassDef인 경우
+        "ClassDef"를 문자열로 반환한다.
+    ClassField인 경우
+        "ClassField"를 문자열로 반환한다.
+    CompareCondition인 경우
+        "CompareCondition"를 문자열로 반환한다.
+    ConcurrentBlock인 경우
+        "ConcurrentBlock"를 문자열로 반환한다.
+    Continue인 경우
+        "Continue"를 문자열로 반환한다.
+    DeadlineBlock인 경우
+        "DeadlineBlock"를 문자열로 반환한다.
+    DeferredDefaultExpr인 경우
+        "DeferredDefaultExpr"를 문자열로 반환한다.
+    Define인 경우
+        "Define"를 문자열로 반환한다.
+    DynamicArrayAppend인 경우
+        "DynamicArrayAppend"를 문자열로 반환한다.
+    DynamicArrayClear인 경우
+        "DynamicArrayClear"를 문자열로 반환한다.
+    DynamicArrayInsert인 경우
+        "DynamicArrayInsert"를 문자열로 반환한다.
+    DynamicArrayPopExpr인 경우
+        "DynamicArrayPopExpr"를 문자열로 반환한다.
+    DynamicArrayRemove인 경우
+        "DynamicArrayRemove"를 문자열로 반환한다.
+    DynamicArrayReserve인 경우
+        "DynamicArrayReserve"를 문자열로 반환한다.
+    EnumDef인 경우
+        "EnumDef"를 문자열로 반환한다.
+    Execute인 경우
+        "Execute"를 문자열로 반환한다.
+    ExprStmt인 경우
+        "ExprStmt"를 문자열로 반환한다.
+    ExtensionDef인 경우
+        "ExtensionDef"를 문자열로 반환한다.
+    ExternalGlobal인 경우
+        "ExternalGlobal"를 문자열로 반환한다.
+    FieldAccessExpr인 경우
+        "FieldAccessExpr"를 문자열로 반환한다.
+    FieldTarget인 경우
+        "FieldTarget"를 문자열로 반환한다.
+    FileDataExpr인 경우
+        "FileDataExpr"를 문자열로 반환한다.
+    FilterDefine인 경우
+        "FilterDefine"를 문자열로 반환한다.
+    FixedArrayFillExpr인 경우
+        "FixedArrayFillExpr"를 문자열로 반환한다.
+    FloatLiteral인 경우
+        "FloatLiteral"를 문자열로 반환한다.
+    ForEach인 경우
+        "ForEach"를 문자열로 반환한다.
+    Forget인 경우
+        "Forget"를 문자열로 반환한다.
+    FunctionAddressExpr인 경우
+        "FunctionAddressExpr"를 문자열로 반환한다.
+    FunctionDef인 경우
+        "FunctionDef"를 문자열로 반환한다.
+    FunctionModifierDef인 경우
+        "FunctionModifierDef"를 문자열로 반환한다.
+    FunctionValueDefine인 경우
+        "FunctionValueDefine"를 문자열로 반환한다.
+    GlobalDefine인 경우
+        "GlobalDefine"를 문자열로 반환한다.
+    IdentityCompareExpr인 경우
+        "IdentityCompareExpr"를 문자열로 반환한다.
+    If인 경우
+        "If"를 문자열로 반환한다.
+    Import인 경우
+        "Import"를 문자열로 반환한다.
+    IndexAccessExpr인 경우
+        "IndexAccessExpr"를 문자열로 반환한다.
+    IndexTarget인 경우
+        "IndexTarget"를 문자열로 반환한다.
+    IntLiteral인 경우
+        "IntLiteral"를 문자열로 반환한다.
+    LogicalCondition인 경우
+        "LogicalCondition"를 문자열로 반환한다.
+    LoopModifierDef인 경우
+        "LoopModifierDef"를 문자열로 반환한다.
+    ManualRelease인 경우
+        "ManualRelease"를 문자열로 반환한다.
+    MapDefine인 경우
+        "MapDefine"를 문자열로 반환한다.
+    MemoryReadExpr인 경우
+        "MemoryReadExpr"를 문자열로 반환한다.
+    MemoryTarget인 경우
+        "MemoryTarget"를 문자열로 반환한다.
+    ModifierDef인 경우
+        "ModifierDef"를 문자열로 반환한다.
+    ModuleImport인 경우
+        "ModuleImport"를 문자열로 반환한다.
+    ModuleReexport인 경우
+        "ModuleReexport"를 문자열로 반환한다.
+    MoveDefine인 경우
+        "MoveDefine"를 문자열로 반환한다.
+    NameExpr인 경우
+        "NameExpr"를 문자열로 반환한다.
+    NameTarget인 경우
+        "NameTarget"를 문자열로 반환한다.
+    NotCondition인 경우
+        "NotCondition"를 문자열로 반환한다.
+    OffsetMemoryReadExpr인 경우
+        "OffsetMemoryReadExpr"를 문자열로 반환한다.
+    OffsetMemoryTarget인 경우
+        "OffsetMemoryTarget"를 문자열로 반환한다.
+    OptionalBindCondition인 경우
+        "OptionalBindCondition"를 문자열로 반환한다.
+    OptionalHasValueCondition인 경우
+        "OptionalHasValueCondition"를 문자열로 반환한다.
+    OptionalNoneExpr인 경우
+        "OptionalNoneExpr"를 문자열로 반환한다.
+    OptionalUnwrapExpr인 경우
+        "OptionalUnwrapExpr"를 문자열로 반환한다.
+    OverlayBindExpr인 경우
+        "OverlayBindExpr"를 문자열로 반환한다.
+    Parameter인 경우
+        "Parameter"를 문자열로 반환한다.
+    PinAddress인 경우
+        "PinAddress"를 문자열로 반환한다.
+    PreemptDisableBlock인 경우
+        "PreemptDisableBlock"를 문자열로 반환한다.
+    ReferenceDefine인 경우
+        "ReferenceDefine"를 문자열로 반환한다.
+    Return인 경우
+        "Return"를 문자열로 반환한다.
+    SortDefine인 경우
+        "SortDefine"를 문자열로 반환한다.
+    SourceLine인 경우
+        "SourceLine"를 문자열로 반환한다.
+    StorageModifierDef인 경우
+        "StorageModifierDef"를 문자열로 반환한다.
+    StoredBody인 경우
+        "StoredBody"를 문자열로 반환한다.
+    StoredField인 경우
+        "StoredField"를 문자열로 반환한다.
+    StringLiteral인 경우
+        "StringLiteral"를 문자열로 반환한다.
+    StructDef인 경우
+        "StructDef"를 문자열로 반환한다.
+    StructFieldMetadata인 경우
+        "StructFieldMetadata"를 문자열로 반환한다.
+    StructInitExpr인 경우
+        "StructInitExpr"를 문자열로 반환한다.
+    StructInitializerAssignment인 경우
+        "StructInitializerAssignment"를 문자열로 반환한다.
+    StructInitializerDef인 경우
+        "StructInitializerDef"를 문자열로 반환한다.
+    SurfaceDatabaseBlock인 경우
+        "SurfaceDatabaseBlock"를 문자열로 반환한다.
+    SurfaceDatabaseStatement인 경우
+        "SurfaceDatabaseStatement"를 문자열로 반환한다.
+    SurfaceDisplayFunctionDef인 경우
+        "SurfaceDisplayFunctionDef"를 문자열로 반환한다.
+    SurfaceInheritDef인 경우
+        "SurfaceInheritDef"를 문자열로 반환한다.
+    SurfacePreviewDef인 경우
+        "SurfacePreviewDef"를 문자열로 반환한다.
+    SurfaceRouteBlock인 경우
+        "SurfaceRouteBlock"를 문자열로 반환한다.
+    SurfaceRouteMount인 경우
+        "SurfaceRouteMount"를 문자열로 반환한다.
+    SurfaceScreenDef인 경우
+        "SurfaceScreenDef"를 문자열로 반환한다.
+    SurfaceWindowFunctionDef인 경우
+        "SurfaceWindowFunctionDef"를 문자열로 반환한다.
+    Switch인 경우
+        "Switch"를 문자열로 반환한다.
+    TakeDefine인 경우
+        "TakeDefine"를 문자열로 반환한다.
+    Throw인 경우
+        "Throw"를 문자열로 반환한다.
+    TraitDef인 경우
+        "TraitDef"를 문자열로 반환한다.
+    TraitRequirement인 경우
+        "TraitRequirement"를 문자열로 반환한다.
+    TransferOwnership인 경우
+        "TransferOwnership"를 문자열로 반환한다.
+    TryBlock인 경우
+        "TryBlock"를 문자열로 반환한다.
+    TryExpr인 경우
+        "TryExpr"를 문자열로 반환한다.
+    TypeSizeExpr인 경우
+        "TypeSizeExpr"를 문자열로 반환한다.
+    UnaryExpr인 경우
+        "UnaryExpr"를 문자열로 반환한다.
+    UnsafeBlock인 경우
+        "UnsafeBlock"를 문자열로 반환한다.
+    UnstructuredTaskStart인 경우
+        "UnstructuredTaskStart"를 문자열로 반환한다.
+    While인 경우
+        "While"를 문자열로 반환한다.
+    알수없음인 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.

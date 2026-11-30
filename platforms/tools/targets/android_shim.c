@@ -64,6 +64,8 @@
 #include <time.h>
 #include <unistd.h>
 
+#include "host_stdout.inc"
+
 #define HMJE_ANDROID_ENOSYS (-38LL)
 
 typedef long long i64;
@@ -277,12 +279,22 @@ __attribute__((weak)) i64 hmje_android_asset_close(i64 handle) {
 int32_t hmje_async_sleep_until_wake_ms(uint64_t timeout_ms);
 
 static i64 sleep_ns(i64 ns) {
+    /* 음수는 nanosleep이 EINVAL을 돌려줘 아래 반복이 끝나지 않는다. */
+    if (ns <= 0) return 0;
     struct timespec req;
     req.tv_sec = (time_t)(ns / 1000000000LL);
     req.tv_nsec = (long)(ns % 1000000000LL);
     while (nanosleep(&req, &req) != 0) {
+        if (errno != EINTR) break;
     }
     return 0;
+}
+
+/* 단위 변환 곱셈의 부호 있는 넘침(UB)을 막고 i64 최댓값으로 포화한다. */
+static i64 sleep_scaled_ns(i64 value, i64 unit_ns) {
+    if (value <= 0) return 0;
+    if (value > INT64_MAX / unit_ns) return INT64_MAX;
+    return value * unit_ns;
 }
 
 /* HMJE 할당 래퍼는 반환값을 부호 있는 i64로 해석하여 <=0이면 실패로 본다.
@@ -322,6 +334,8 @@ struct vm_reservation {
     struct vm_reservation *next;
 };
 static struct vm_reservation *vm_reservations = NULL;
+/* 예약·해제는 여러 스레드에서 올 수 있다(POSIX·Windows 판과 같은 계약). */
+static pthread_mutex_t vm_reservations_lock = PTHREAD_MUTEX_INITIALIZER;
 
 static i64 vm_reserve(u64 size) {
     if (size == 0) {
@@ -338,124 +352,36 @@ static i64 vm_reserve(u64 size) {
     }
     node->addr = addr;
     node->size = (size_t)size;
+    pthread_mutex_lock(&vm_reservations_lock);
     node->next = vm_reservations;
     vm_reservations = node;
+    pthread_mutex_unlock(&vm_reservations_lock);
     return (i64)(u64)(uintptr_t)addr;
 }
 
-/* ---- SYS_ALLOC: 낮은 주소 arena free-list ------------------------------
- * Bionic malloc 주소를 HMJE의 부호 있는 syscall 반환값으로 쓸 수 없어 낮은
- * mmap arena를 유지한다. 정렬된 블록 목록에서 first-fit, split, 인접 빈
- * 블록 coalescing을 해 할당·해제 계약을 만족한다. */
-
-
-#define HMJE_ANDROID_ARENA_SIZE (256u * 1024u * 1024u)
-
-struct android_heap_block {
-    size_t size;
-    struct android_heap_block *next;
-    int free;
-    int padding;
-    u64 reserved;
-};
-
-static unsigned char *g_arena_base = NULL;
-static struct android_heap_block *g_arena_blocks = NULL;
-static pthread_mutex_t g_arena_lock = PTHREAD_MUTEX_INITIALIZER;
-
-static size_t android_heap_align(size_t size) {
-    return (size + 15u) & ~(size_t)15u;
-}
-
-static i64 android_alloc(u64 size) {
-    if (size == 0 || (u64)(size_t)size != size || (size_t)size > HMJE_ANDROID_ARENA_SIZE) {
-        return 0;
-    }
-    pthread_mutex_lock(&g_arena_lock);
-    if (g_arena_base == NULL) {
-        g_arena_base = (unsigned char *)mmap_low_address(HMJE_ANDROID_ARENA_SIZE);
-        if (g_arena_base == NULL) {
-            pthread_mutex_unlock(&g_arena_lock);
-            return 0;
-        }
-        g_arena_blocks = (struct android_heap_block *)g_arena_base;
-        g_arena_blocks->size = HMJE_ANDROID_ARENA_SIZE - sizeof(*g_arena_blocks);
-        g_arena_blocks->next = NULL;
-        g_arena_blocks->free = 1;
-        g_arena_blocks->padding = 0;
-        g_arena_blocks->reserved = 0;
-    }
-    size_t aligned_size = android_heap_align((size_t)size);
-    struct android_heap_block *block = g_arena_blocks;
-    while (block != NULL && (!block->free || block->size < aligned_size)) {
-        block = block->next;
-    }
-    if (block == NULL) {
-        pthread_mutex_unlock(&g_arena_lock);
-        return 0;
-    }
-    if (block->size >= aligned_size + sizeof(*block) + 16u) {
-        struct android_heap_block *split = (struct android_heap_block *)
-            ((unsigned char *)(block + 1) + aligned_size);
-        split->size = block->size - aligned_size - sizeof(*block);
-        split->next = block->next;
-        split->free = 1;
-        split->padding = 0;
-        split->reserved = 0;
-        block->size = aligned_size;
-        block->next = split;
-    }
-    block->free = 0;
-    void *result = (void *)(block + 1);
-    pthread_mutex_unlock(&g_arena_lock);
-    return (i64)(u64)(uintptr_t)result;
-}
-
-static void android_free(u64 address) {
-    if (address == 0) return;
-    pthread_mutex_lock(&g_arena_lock);
-    unsigned char *pointer = (unsigned char *)(uintptr_t)address;
-    if (g_arena_base == NULL || pointer <= g_arena_base ||
-        pointer >= g_arena_base + HMJE_ANDROID_ARENA_SIZE) {
-        pthread_mutex_unlock(&g_arena_lock);
-        return;
-    }
-    struct android_heap_block *target = ((struct android_heap_block *)pointer) - 1;
-    struct android_heap_block *block = g_arena_blocks;
-    struct android_heap_block *previous = NULL;
-    while (block != NULL && block != target) {
-        previous = block;
-        block = block->next;
-    }
-    if (block == NULL || block->free) {
-        pthread_mutex_unlock(&g_arena_lock);
-        return;
-    }
-    block->free = 1;
-    if (block->next != NULL && block->next->free) {
-        block->size += sizeof(*block) + block->next->size;
-        block->next = block->next->next;
-    }
-    if (previous != NULL && previous->free) {
-        previous->size += sizeof(*previous) + block->size;
-        previous->next = block->next;
-    }
-    pthread_mutex_unlock(&g_arena_lock);
-}
+/* ---- SYS_ALLOC: 낮은 주소 arena (크기별 자유 목록) ---------------------- */
+#include "android_arena.inc"
 
 static i64 vm_release(u64 addr) {
+    struct vm_reservation *found = NULL;
+    pthread_mutex_lock(&vm_reservations_lock);
     struct vm_reservation **link = &vm_reservations;
     while (*link != NULL) {
         struct vm_reservation *node = *link;
         if ((u64)(uintptr_t)node->addr == addr) {
             *link = node->next;
-            munmap(node->addr, node->size);
-            free(node);
-            return 0;
+            found = node;
+            break;
         }
         link = &node->next;
     }
-    return HMJE_ANDROID_ENOSYS;
+    pthread_mutex_unlock(&vm_reservations_lock);
+    if (found == NULL) {
+        return HMJE_ANDROID_ENOSYS;
+    }
+    munmap(found->addr, found->size);
+    free(found);
+    return 0;
 }
 
 /* ---- SYS_OBJECT_OPEN_GRAPH_WALK: "/system/fonts/{name}" 프리픽스만 인정 ---- */
@@ -657,21 +583,28 @@ __attribute__((weak)) i64 hmje_android_gpu_command(i64 kind, i64 request_address
 static i64 hmje_posix_dispatch(i64 number, i64 a1, i64 a2, i64 a3, i64 a4, i64 a5, i64 a6) {
     switch (number) {
     case SYS_EXIT:
+        hmje_host_stdout_flush();
         exit((int)a1);
     case SYS_WRITE: {
+        if (a1 == STDERR_FILENO) hmje_host_stdout_flush();
         hmje_android_debug_write((const char *)(uintptr_t)(u64)a2, (size_t)a3);
+        if (a1 == STDOUT_FILENO && a3 >= 0)
+            return hmje_stdout_write((const unsigned char *)(uintptr_t)(u64)a2, (size_t)a3);
         return (i64)write((int)a1, (const void *)(uintptr_t)(u64)a2, (size_t)a3);
     }
     case SYS_READ:
+        if (a1 == STDIN_FILENO) hmje_host_stdout_flush();
         return hmje_android_asset_read(a1, a2, a3);
     case SYS_SLEEP_MS:
+        hmje_host_stdout_flush();
         /* 앱 루프가 프레임 사이에 자는 동안 native async 완료가 오면 즉시 깨운다.
          * 완료가 없으면 요청한 시간을 그대로 잔다(비동기 작업이 없는 프로그램은 변화 없음). */
         if (a1 <= 0) return 0;
         (void)hmje_async_sleep_until_wake_ms((uint64_t)a1);
         return 0;
     case SYS_SLEEP_US:
-        return sleep_ns(a1 * 1000LL);
+        hmje_host_stdout_flush();
+        return sleep_ns(sleep_scaled_ns(a1, 1000LL));
     case SYS_ALLOC: {
         i64 block = android_alloc((u64)a1);
         hmje_android_debug_alloc((u64)a1, (void *)(uintptr_t)(u64)block);

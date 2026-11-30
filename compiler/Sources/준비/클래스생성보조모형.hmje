@@ -1,0 +1,23 @@
+# 생성물: tools/loaded-ast/generate_class_inline_builders.py. 손으로 고치지 않는다.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러파서모형을 가져온다.
+컴파일러타입표기를 가져온다.
+
+함수 닫힌클래스대입노드은 (대상: AST적재노드, 식: AST적재노드)를 받아
+    AST적재만들기Assign(AST적재자료Assign(키순서: [AST초안키(AST초안필드.target), AST초안키(AST초안필드.expr)], 값_target: 대상, 값_expr: 식, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_assignment_error: 없음, 값_compiler_storage_raw: 없음, 값_compiler_storage_move: 없음, 값_compiler_self_update: 없음))을 AST적재노드로 반환한다.
+
+함수 닫힌클래스위험문은 (문장들: AST적재문장줄의 배열)를 받아
+    AST적재만들기UnsafeBlock(AST적재자료UnsafeBlock(키순서: [AST초안키(AST초안필드.body), AST초안키(AST초안필드.compiler_generated)], 값_body: 문장들, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 참))을 AST적재노드로 반환한다.
+
+함수 닫힌클래스자신반환은 (타입이름: 문자열)를 받아
+    AST적재만들기Return(AST적재자료Return(키순서: [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.opaque_trait_name)], 값_expr: 닫힌클래스이름식("자신"), 값_type_name: 타입숫자표기정규화(타입이름), 값_compiler_generated: 참, 값_opaque_trait_name: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))을 AST적재노드로 반환한다.
+
+함수 닫힌클래스훅원형은 (함수이름: 문자열, 정보: 닫힌클래스정보, 몸통: AST적재문장줄의 배열)를 받아
+    AST적재만들기FunctionDef(AST적재자료FunctionDef(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.params), AST초안키(AST초안필드.body), AST초안키(AST초안필드.return_type), AST초안키(AST초안필드.external_name), AST초안키(AST초안필드.unsafe), AST초안키(AST초안필드.can_fail), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.is_async), AST초안키(AST초안필드.opaque_trait_name)], 값_name: 함수이름, 값_params: [닫힌클래스매개("자신", 정보.이름, 거짓)], 값_body: 몸통, 값_return_type: 없음, 값_external_name: 없음, 값_unsafe: 거짓, 값_can_fail: 거짓, 값_type_params: [], 값_type_constraints: [], 값_visibility: AST적재열거원문(값_enum: "Visibility", 값_value: 정보.가시성), 값_compiler_generated: 거짓, 값_is_async: 거짓, 값_opaque_trait_name: 없음, 값_error_type: 없음, 값_공통: 없음, 값_exported_name: 없음, 값_exported_thread: 없음, 값_function_modifiers: 없음, 값_sentence_warnings: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_class_owner: 없음, 값_method_of: 없음, 값_source_declaration_line: 없음, 값_mutating_receiver: 없음, 값_extension_method: 없음, 값_emit_name: 없음, 값_untyped_failure_output: 없음, 값_body_inspection: 없음, 값_body_warnings: 없음, 값_optimization_body: 없음, 값_compiler_closure_hoisted: 없음, 값_compiler_generic_specialization: 없음, 값_specialization_parameters: 없음, 값_specialization_arguments: 없음, 값_specialization_constraints: 없음))을 AST적재노드로 반환한다.
+
+함수 닫힌저장열노드은 (열: 닫힌저장열)를 받아
+    AST적재만들기StoredClassColumn(AST적재자료StoredClassColumn(키순서: [AST초안키(AST초안필드.field), AST초안키(AST초안필드.column), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.nullable), AST초안키(AST초안필드.primary_key), AST초안키(AST초안필드.unique), AST초안키(AST초안필드.auto), AST초안키(AST초안필드.default), AST초안키(AST초안필드.relation), AST초안키(AST초안필드.ref_table), AST초안키(AST초안필드.ref_column), AST초안키(AST초안필드.enum), AST초안키(AST초안필드.enum_cases)], 값_field: 열.필드, 값_column: 열.열, 값_type_name: 타입숫자표기정규화(열.타입), 값_nullable: 열.널허용, 값_primary_key: 열.기본키, 값_unique: 열.고유, 값_auto: 열.자동, 값_default: 열.기본값, 값_relation: 열.갈래, 값_ref_table: "", 값_ref_column: "", 값_enum: 열.열거, 값_enum_cases: 열.열거사례들, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+
+함수 닫힌저장메타노드은 (이름: 문자열, 테이블: 문자열, 열들: AST적재노드의 배열, 역관계들: AST적재역관계의 배열, 조합들: AST적재고유집합의 배열)를 받아
+    AST적재만들기StoredClass(AST적재자료StoredClass(키순서: [AST초안키(AST초안필드.class), AST초안키(AST초안필드.table), AST초안키(AST초안필드.columns), AST초안키(AST초안필드.one_to_many), AST초안키(AST초안필드.unique_sets)], 값_class: 이름, 값_table: 테이블, 값_columns: 열들, 값_one_to_many: 역관계들, 값_unique_sets: 조합들, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.

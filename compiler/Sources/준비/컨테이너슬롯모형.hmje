@@ -1,0 +1,1781 @@
+# 생성물: tools/loaded-ast/container/generate_slots.py. 손으로 고치지 않는다.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러파서모형을 가져온다.
+컴파일러타입표기를 가져온다.
+
+프로젝트 내부 구조체 그릇노드표지의
+    프로젝트 내부 이름은 문자열이고,
+    프로젝트 내부 타입은 문자열이고,
+    프로젝트 내부 내부의존은 참거짓이고,
+    프로젝트 내부 생성됨은 참거짓이고,
+    프로젝트 내부 공유됨은 참거짓이고,
+    프로젝트 내부 출처는 문자열이고,
+    프로젝트 내부 준비출처는 문자열이고,
+    프로젝트 내부 단계는 문자열이고,
+    프로젝트 내부 ID는 문자열이다.
+
+함수 그릇표지그룹0은 (묶음: AST적재묶음0)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류0이다.
+    내용이 AddressOfExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AddressOfExpr이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    ArrayBufferViewExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayBufferViewExpr이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    ArrayLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayLiteral이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    Assign(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Assign이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    AsyncRootRun(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AsyncRootRun이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 자료.값_compiler_generated, 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    AwaitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AwaitExpr이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    BinaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BinaryExpr이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    BlockInheritedDecl(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockInheritedDecl이다.
+        그릇노드표지(이름: 자료.값_name, 타입: 자료.값_type_name, 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    BlockModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierDef이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    BlockModifierParam(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierParam이다.
+        그릇노드표지(이름: 자료.값_name, 타입: 자료.값_type_name, 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    BoolExprCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolExprCondition이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    BoolLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolLiteral이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    그릇노드표지(이름: "", 타입: "", 내부의존: 거짓, 생성됨: 거짓, 공유됨: 거짓, 출처: "", 준비출처: "", 단계: "", ID: "")를 그릇노드표지로 반환한다.
+
+함수 그릇표지그룹1은 (묶음: AST적재묶음1)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류1이다.
+    내용이 BorrowDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BorrowDefine이다.
+        그릇노드표지(이름: 자료.값_name, 타입: 자료.값_type_name, 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    Break(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Break이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    CallExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CallExpr이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    CastExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CastExpr이다.
+        그릇노드표지(이름: "", 타입: 자료.값_type_name, 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 자료.값_compiler_generated, 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    ChannelAsyncReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    ChannelAsyncSendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    ChannelClose(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelClose이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    ChannelCreate(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelCreate이다.
+        그릇노드표지(이름: "", 타입: 자료.값_type_name, 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    ChannelReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelReceiveExpr이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    ChannelSend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelSend이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    ChannelTrySendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelTrySendExpr이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    ClassDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassDef이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    그릇노드표지(이름: "", 타입: "", 내부의존: 거짓, 생성됨: 거짓, 공유됨: 거짓, 출처: "", 준비출처: "", 단계: "", ID: "")를 그릇노드표지로 반환한다.
+
+함수 그릇표지그룹2은 (묶음: AST적재묶음2)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류2이다.
+    내용이 ClassField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassField이다.
+        그릇노드표지(이름: 자료.값_name, 타입: 자료.값_type_name, 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    CompareCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CompareCondition이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    ConcurrentBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ConcurrentBlock이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    Continue(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Continue이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    DeadlineBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeadlineBlock이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    DeferredDefaultExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeferredDefaultExpr이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    Define(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Define이다.
+        그릇노드표지(이름: 자료.값_name, 타입: 그릇문자(자료.값_type_name), 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 자료.값_compiler_generated, 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    DynamicArrayAppend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayAppend이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    DynamicArrayClear(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayClear이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    DynamicArrayInsert(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayInsert이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    DynamicArrayPopExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayPopExpr이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    DynamicArrayRemove(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayRemove이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    그릇노드표지(이름: "", 타입: "", 내부의존: 거짓, 생성됨: 거짓, 공유됨: 거짓, 출처: "", 준비출처: "", 단계: "", ID: "")를 그릇노드표지로 반환한다.
+
+함수 그릇표지그룹3은 (묶음: AST적재묶음3)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류3이다.
+    내용이 DynamicArrayReserve(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayReserve이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    EnumDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumDef이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    Execute(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Execute이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    ExprStmt(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExprStmt이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    ExtensionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExtensionDef이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    ExternalGlobal(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExternalGlobal이다.
+        그릇노드표지(이름: 자료.값_name, 타입: 자료.값_type_name, 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    FieldAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldAccessExpr이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    FieldTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldTarget이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    FileDataExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FileDataExpr이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    FilterDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FilterDefine이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    FixedArrayFillExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FixedArrayFillExpr이다.
+        그릇노드표지(이름: "", 타입: 자료.값_type_name, 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    FloatLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FloatLiteral이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    그릇노드표지(이름: "", 타입: "", 내부의존: 거짓, 생성됨: 거짓, 공유됨: 거짓, 출처: "", 준비출처: "", 단계: "", ID: "")를 그릇노드표지로 반환한다.
+
+함수 그릇표지그룹4은 (묶음: AST적재묶음4)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류4이다.
+    내용이 ForEach(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ForEach이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    Forget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Forget이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    FunctionAddressExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionAddressExpr이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    FunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionDef이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 자료.값_compiler_generated, 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    FunctionModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionModifierDef이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    FunctionValueDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionValueDefine이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 자료.값_compiler_generated, 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    GlobalDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료GlobalDefine이다.
+        그릇노드표지(이름: 자료.값_name, 타입: 자료.값_type_name, 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    IdentityCompareExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IdentityCompareExpr이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    If(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료If이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    Import(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Import이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    IndexAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexAccessExpr이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    IndexTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexTarget이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    그릇노드표지(이름: "", 타입: "", 내부의존: 거짓, 생성됨: 거짓, 공유됨: 거짓, 출처: "", 준비출처: "", 단계: "", ID: "")를 그릇노드표지로 반환한다.
+
+함수 그릇표지그룹5은 (묶음: AST적재묶음5)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류5이다.
+    내용이 IntLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IntLiteral이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    LogicalCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LogicalCondition이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    LoopModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LoopModifierDef이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    ManualRelease(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ManualRelease이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    MapDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MapDefine이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    MemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryReadExpr이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    MemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryTarget이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    ModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModifierDef이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    ModuleImport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleImport이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    ModuleReexport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleReexport이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    MoveDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MoveDefine이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    NameExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameExpr이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    그릇노드표지(이름: "", 타입: "", 내부의존: 거짓, 생성됨: 거짓, 공유됨: 거짓, 출처: "", 준비출처: "", 단계: "", ID: "")를 그릇노드표지로 반환한다.
+
+함수 그릇표지그룹6은 (묶음: AST적재묶음6)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류6이다.
+    내용이 NameTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameTarget이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    NotCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NotCondition이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    OffsetMemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    OffsetMemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryTarget이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    OptionalBindCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalBindCondition이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    OptionalHasValueCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalHasValueCondition이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    OptionalNoneExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalNoneExpr이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    OptionalUnwrapExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalUnwrapExpr이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    OverlayBindExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OverlayBindExpr이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    Parameter(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Parameter이다.
+        그릇노드표지(이름: 자료.값_name, 타입: 자료.값_type_name, 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 자료.값_compiler_generated, 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    PinAddress(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PinAddress이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    PreemptDisableBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PreemptDisableBlock이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    그릇노드표지(이름: "", 타입: "", 내부의존: 거짓, 생성됨: 거짓, 공유됨: 거짓, 출처: "", 준비출처: "", 단계: "", ID: "")를 그릇노드표지로 반환한다.
+
+함수 그릇표지그룹7은 (묶음: AST적재묶음7)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류7이다.
+    내용이 ReferenceDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ReferenceDefine이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    Return(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Return이다.
+        그릇노드표지(이름: "", 타입: 그릇문자(자료.값_type_name), 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    SortDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SortDefine이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    SourceLine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SourceLine이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    StorageModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StorageModifierDef이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    StoredBody(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredBody이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    StoredField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredField이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    StringLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StringLiteral이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    StructDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructDef이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 자료.값_compiler_generated, 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    StructFieldMetadata(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructFieldMetadata이다.
+        그릇노드표지(이름: 자료.값_name, 타입: 자료.값_type_name, 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    StructInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitExpr이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 자료.값_compiler_generated, 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    StructInitializerAssignment(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerAssignment이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    그릇노드표지(이름: "", 타입: "", 내부의존: 거짓, 생성됨: 거짓, 공유됨: 거짓, 출처: "", 준비출처: "", 단계: "", ID: "")를 그릇노드표지로 반환한다.
+
+함수 그릇표지그룹8은 (묶음: AST적재묶음8)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류8이다.
+    내용이 StructInitializerDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerDef이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    SurfaceDatabaseBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    SurfaceDatabaseStatement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    SurfaceDisplayFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    SurfaceInheritDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceInheritDef이다.
+        그릇노드표지(이름: 자료.값_name, 타입: 자료.값_type_name, 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    SurfacePreviewDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfacePreviewDef이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    SurfaceRouteBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteBlock이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    SurfaceRouteMount(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteMount이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    SurfaceScreenDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceScreenDef이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    SurfaceWindowFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    Switch(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Switch이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    TakeDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TakeDefine이다.
+        그릇노드표지(이름: 자료.값_name, 타입: 자료.값_type_name, 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    그릇노드표지(이름: "", 타입: "", 내부의존: 거짓, 생성됨: 거짓, 공유됨: 거짓, 출처: "", 준비출처: "", 단계: "", ID: "")를 그릇노드표지로 반환한다.
+
+함수 그릇표지그룹9은 (묶음: AST적재묶음9)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류9이다.
+    내용이 Throw(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Throw이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    TraitDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitDef이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    TraitRequirement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitRequirement이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    TransferOwnership(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TransferOwnership이다.
+        그릇노드표지(이름: 자료.값_name, 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    TryBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryBlock이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    TryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryExpr이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    TypeSizeExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TypeSizeExpr이다.
+        그릇노드표지(이름: "", 타입: 자료.값_type_name, 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    UnaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnaryExpr이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    UnsafeBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnsafeBlock이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    UnstructuredTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnstructuredTaskStart이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 자료.값_compiler_generated, 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    While(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료While이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    그릇노드표지(이름: "", 타입: "", 내부의존: 거짓, 생성됨: 거짓, 공유됨: 거짓, 출처: "", 준비출처: "", 단계: "", ID: "")를 그릇노드표지로 반환한다.
+
+함수 그릇표지그룹10은 (묶음: AST적재묶음10)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류10이다.
+    내용이 DBFailure(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DBFailure이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    EnumInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumInitExpr이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 거짓, 생성됨: 거짓, 공유됨: 거짓, 출처: "", 준비출처: "", 단계: "", ID: "")를 그릇노드표지로 반환한다.
+    StoredClass(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClass이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    ClassMissingFieldExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassMissingFieldExpr이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    ClosureValueExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClosureValueExpr이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    UIAsyncTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UIAsyncTaskStart이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 자료.값_compiler_generated, 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    StoredClassColumn(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClassColumn이다.
+        그릇노드표지(이름: "", 타입: 자료.값_type_name, 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    EnumUnreachable(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumUnreachable이다.
+        그릇노드표지(이름: "", 타입: "", 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    EnumZeroExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumZeroExpr이다.
+        그릇노드표지(이름: "", 타입: 자료.값_type_name, 내부의존: 그릇논리(자료.값_compiler_internal_dependency), 생성됨: 그릇논리(자료.값_compiler_generated), 공유됨: 그릇논리(자료.값_prepare_shared), 출처: 그릇문자(공통값_source_path(자료.값_공통)), 준비출처: 그릇문자(공통값_prepare_source_path(자료.값_공통)), 단계: 그릇문자(공통값_compiler_generation_phase(자료.값_공통)), ID: 그릇문자(공통값_declaration_id(자료.값_공통)))를 그릇노드표지로 반환한다.
+    그릇노드표지(이름: "", 타입: "", 내부의존: 거짓, 생성됨: 거짓, 공유됨: 거짓, 출처: "", 준비출처: "", 단계: "", ID: "")를 그릇노드표지로 반환한다.
+
+함수 그릇표지읽기는 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        그릇표지그룹0(묶음)를 그릇노드표지로 반환한다.
+    그룹1(묶음)인 경우
+        그릇표지그룹1(묶음)를 그릇노드표지로 반환한다.
+    그룹2(묶음)인 경우
+        그릇표지그룹2(묶음)를 그릇노드표지로 반환한다.
+    그룹3(묶음)인 경우
+        그릇표지그룹3(묶음)를 그릇노드표지로 반환한다.
+    그룹4(묶음)인 경우
+        그릇표지그룹4(묶음)를 그릇노드표지로 반환한다.
+    그룹5(묶음)인 경우
+        그릇표지그룹5(묶음)를 그릇노드표지로 반환한다.
+    그룹6(묶음)인 경우
+        그릇표지그룹6(묶음)를 그릇노드표지로 반환한다.
+    그룹7(묶음)인 경우
+        그릇표지그룹7(묶음)를 그릇노드표지로 반환한다.
+    그룹8(묶음)인 경우
+        그릇표지그룹8(묶음)를 그릇노드표지로 반환한다.
+    그룹9(묶음)인 경우
+        그릇표지그룹9(묶음)를 그릇노드표지로 반환한다.
+    그룹10(묶음)인 경우
+        그릇표지그룹10(묶음)를 그릇노드표지로 반환한다.
+    그릇노드표지(이름: "", 타입: "", 내부의존: 거짓, 생성됨: 거짓, 공유됨: 거짓, 출처: "", 준비출처: "", 단계: "", ID: "")를 그릇노드표지로 반환한다.
+
+
+함수 그릇종류그룹0은 (묶음: AST적재묶음0)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류0이다.
+    내용이 AddressOfExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AddressOfExpr이다.
+        AST적재종류.AddressOfExpr를 AST적재종류로 반환한다.
+    ArrayBufferViewExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayBufferViewExpr이다.
+        AST적재종류.ArrayBufferViewExpr를 AST적재종류로 반환한다.
+    ArrayLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayLiteral이다.
+        AST적재종류.ArrayLiteral를 AST적재종류로 반환한다.
+    Assign(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Assign이다.
+        AST적재종류.Assign를 AST적재종류로 반환한다.
+    AsyncRootRun(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AsyncRootRun이다.
+        AST적재종류.AsyncRootRun를 AST적재종류로 반환한다.
+    AwaitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AwaitExpr이다.
+        AST적재종류.AwaitExpr를 AST적재종류로 반환한다.
+    BinaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BinaryExpr이다.
+        AST적재종류.BinaryExpr를 AST적재종류로 반환한다.
+    BlockInheritedDecl(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockInheritedDecl이다.
+        AST적재종류.BlockInheritedDecl를 AST적재종류로 반환한다.
+    BlockModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierDef이다.
+        AST적재종류.BlockModifierDef를 AST적재종류로 반환한다.
+    BlockModifierParam(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierParam이다.
+        AST적재종류.BlockModifierParam를 AST적재종류로 반환한다.
+    BoolExprCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolExprCondition이다.
+        AST적재종류.BoolExprCondition를 AST적재종류로 반환한다.
+    BoolLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolLiteral이다.
+        AST적재종류.BoolLiteral를 AST적재종류로 반환한다.
+    AST적재종류.AddressOfExpr을 AST적재종류로 반환한다.
+
+함수 그릇종류그룹1은 (묶음: AST적재묶음1)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류1이다.
+    내용이 BorrowDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BorrowDefine이다.
+        AST적재종류.BorrowDefine를 AST적재종류로 반환한다.
+    Break(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Break이다.
+        AST적재종류.Break를 AST적재종류로 반환한다.
+    CallExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CallExpr이다.
+        AST적재종류.CallExpr를 AST적재종류로 반환한다.
+    CastExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CastExpr이다.
+        AST적재종류.CastExpr를 AST적재종류로 반환한다.
+    ChannelAsyncReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        AST적재종류.ChannelAsyncReceiveExpr를 AST적재종류로 반환한다.
+    ChannelAsyncSendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        AST적재종류.ChannelAsyncSendExpr를 AST적재종류로 반환한다.
+    ChannelClose(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelClose이다.
+        AST적재종류.ChannelClose를 AST적재종류로 반환한다.
+    ChannelCreate(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelCreate이다.
+        AST적재종류.ChannelCreate를 AST적재종류로 반환한다.
+    ChannelReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelReceiveExpr이다.
+        AST적재종류.ChannelReceiveExpr를 AST적재종류로 반환한다.
+    ChannelSend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelSend이다.
+        AST적재종류.ChannelSend를 AST적재종류로 반환한다.
+    ChannelTrySendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelTrySendExpr이다.
+        AST적재종류.ChannelTrySendExpr를 AST적재종류로 반환한다.
+    ClassDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassDef이다.
+        AST적재종류.ClassDef를 AST적재종류로 반환한다.
+    AST적재종류.AddressOfExpr을 AST적재종류로 반환한다.
+
+함수 그릇종류그룹2은 (묶음: AST적재묶음2)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류2이다.
+    내용이 ClassField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassField이다.
+        AST적재종류.ClassField를 AST적재종류로 반환한다.
+    CompareCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CompareCondition이다.
+        AST적재종류.CompareCondition를 AST적재종류로 반환한다.
+    ConcurrentBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ConcurrentBlock이다.
+        AST적재종류.ConcurrentBlock를 AST적재종류로 반환한다.
+    Continue(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Continue이다.
+        AST적재종류.Continue를 AST적재종류로 반환한다.
+    DeadlineBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeadlineBlock이다.
+        AST적재종류.DeadlineBlock를 AST적재종류로 반환한다.
+    DeferredDefaultExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeferredDefaultExpr이다.
+        AST적재종류.DeferredDefaultExpr를 AST적재종류로 반환한다.
+    Define(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Define이다.
+        AST적재종류.Define를 AST적재종류로 반환한다.
+    DynamicArrayAppend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayAppend이다.
+        AST적재종류.DynamicArrayAppend를 AST적재종류로 반환한다.
+    DynamicArrayClear(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayClear이다.
+        AST적재종류.DynamicArrayClear를 AST적재종류로 반환한다.
+    DynamicArrayInsert(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayInsert이다.
+        AST적재종류.DynamicArrayInsert를 AST적재종류로 반환한다.
+    DynamicArrayPopExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayPopExpr이다.
+        AST적재종류.DynamicArrayPopExpr를 AST적재종류로 반환한다.
+    DynamicArrayRemove(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayRemove이다.
+        AST적재종류.DynamicArrayRemove를 AST적재종류로 반환한다.
+    AST적재종류.AddressOfExpr을 AST적재종류로 반환한다.
+
+함수 그릇종류그룹3은 (묶음: AST적재묶음3)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류3이다.
+    내용이 DynamicArrayReserve(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayReserve이다.
+        AST적재종류.DynamicArrayReserve를 AST적재종류로 반환한다.
+    EnumDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumDef이다.
+        AST적재종류.EnumDef를 AST적재종류로 반환한다.
+    Execute(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Execute이다.
+        AST적재종류.Execute를 AST적재종류로 반환한다.
+    ExprStmt(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExprStmt이다.
+        AST적재종류.ExprStmt를 AST적재종류로 반환한다.
+    ExtensionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExtensionDef이다.
+        AST적재종류.ExtensionDef를 AST적재종류로 반환한다.
+    ExternalGlobal(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExternalGlobal이다.
+        AST적재종류.ExternalGlobal를 AST적재종류로 반환한다.
+    FieldAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldAccessExpr이다.
+        AST적재종류.FieldAccessExpr를 AST적재종류로 반환한다.
+    FieldTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldTarget이다.
+        AST적재종류.FieldTarget를 AST적재종류로 반환한다.
+    FileDataExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FileDataExpr이다.
+        AST적재종류.FileDataExpr를 AST적재종류로 반환한다.
+    FilterDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FilterDefine이다.
+        AST적재종류.FilterDefine를 AST적재종류로 반환한다.
+    FixedArrayFillExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FixedArrayFillExpr이다.
+        AST적재종류.FixedArrayFillExpr를 AST적재종류로 반환한다.
+    FloatLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FloatLiteral이다.
+        AST적재종류.FloatLiteral를 AST적재종류로 반환한다.
+    AST적재종류.AddressOfExpr을 AST적재종류로 반환한다.
+
+함수 그릇종류그룹4은 (묶음: AST적재묶음4)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류4이다.
+    내용이 ForEach(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ForEach이다.
+        AST적재종류.ForEach를 AST적재종류로 반환한다.
+    Forget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Forget이다.
+        AST적재종류.Forget를 AST적재종류로 반환한다.
+    FunctionAddressExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionAddressExpr이다.
+        AST적재종류.FunctionAddressExpr를 AST적재종류로 반환한다.
+    FunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionDef이다.
+        AST적재종류.FunctionDef를 AST적재종류로 반환한다.
+    FunctionModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionModifierDef이다.
+        AST적재종류.FunctionModifierDef를 AST적재종류로 반환한다.
+    FunctionValueDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionValueDefine이다.
+        AST적재종류.FunctionValueDefine를 AST적재종류로 반환한다.
+    GlobalDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료GlobalDefine이다.
+        AST적재종류.GlobalDefine를 AST적재종류로 반환한다.
+    IdentityCompareExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IdentityCompareExpr이다.
+        AST적재종류.IdentityCompareExpr를 AST적재종류로 반환한다.
+    If(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료If이다.
+        AST적재종류.If를 AST적재종류로 반환한다.
+    Import(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Import이다.
+        AST적재종류.Import를 AST적재종류로 반환한다.
+    IndexAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexAccessExpr이다.
+        AST적재종류.IndexAccessExpr를 AST적재종류로 반환한다.
+    IndexTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexTarget이다.
+        AST적재종류.IndexTarget를 AST적재종류로 반환한다.
+    AST적재종류.AddressOfExpr을 AST적재종류로 반환한다.
+
+함수 그릇종류그룹5은 (묶음: AST적재묶음5)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류5이다.
+    내용이 IntLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IntLiteral이다.
+        AST적재종류.IntLiteral를 AST적재종류로 반환한다.
+    LogicalCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LogicalCondition이다.
+        AST적재종류.LogicalCondition를 AST적재종류로 반환한다.
+    LoopModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LoopModifierDef이다.
+        AST적재종류.LoopModifierDef를 AST적재종류로 반환한다.
+    ManualRelease(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ManualRelease이다.
+        AST적재종류.ManualRelease를 AST적재종류로 반환한다.
+    MapDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MapDefine이다.
+        AST적재종류.MapDefine를 AST적재종류로 반환한다.
+    MemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryReadExpr이다.
+        AST적재종류.MemoryReadExpr를 AST적재종류로 반환한다.
+    MemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryTarget이다.
+        AST적재종류.MemoryTarget를 AST적재종류로 반환한다.
+    ModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModifierDef이다.
+        AST적재종류.ModifierDef를 AST적재종류로 반환한다.
+    ModuleImport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleImport이다.
+        AST적재종류.ModuleImport를 AST적재종류로 반환한다.
+    ModuleReexport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleReexport이다.
+        AST적재종류.ModuleReexport를 AST적재종류로 반환한다.
+    MoveDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MoveDefine이다.
+        AST적재종류.MoveDefine를 AST적재종류로 반환한다.
+    NameExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameExpr이다.
+        AST적재종류.NameExpr를 AST적재종류로 반환한다.
+    AST적재종류.AddressOfExpr을 AST적재종류로 반환한다.
+
+함수 그릇종류그룹6은 (묶음: AST적재묶음6)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류6이다.
+    내용이 NameTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameTarget이다.
+        AST적재종류.NameTarget를 AST적재종류로 반환한다.
+    NotCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NotCondition이다.
+        AST적재종류.NotCondition를 AST적재종류로 반환한다.
+    OffsetMemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        AST적재종류.OffsetMemoryReadExpr를 AST적재종류로 반환한다.
+    OffsetMemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryTarget이다.
+        AST적재종류.OffsetMemoryTarget를 AST적재종류로 반환한다.
+    OptionalBindCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalBindCondition이다.
+        AST적재종류.OptionalBindCondition를 AST적재종류로 반환한다.
+    OptionalHasValueCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalHasValueCondition이다.
+        AST적재종류.OptionalHasValueCondition를 AST적재종류로 반환한다.
+    OptionalNoneExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalNoneExpr이다.
+        AST적재종류.OptionalNoneExpr를 AST적재종류로 반환한다.
+    OptionalUnwrapExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalUnwrapExpr이다.
+        AST적재종류.OptionalUnwrapExpr를 AST적재종류로 반환한다.
+    OverlayBindExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OverlayBindExpr이다.
+        AST적재종류.OverlayBindExpr를 AST적재종류로 반환한다.
+    Parameter(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Parameter이다.
+        AST적재종류.Parameter를 AST적재종류로 반환한다.
+    PinAddress(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PinAddress이다.
+        AST적재종류.PinAddress를 AST적재종류로 반환한다.
+    PreemptDisableBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PreemptDisableBlock이다.
+        AST적재종류.PreemptDisableBlock를 AST적재종류로 반환한다.
+    AST적재종류.AddressOfExpr을 AST적재종류로 반환한다.
+
+함수 그릇종류그룹7은 (묶음: AST적재묶음7)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류7이다.
+    내용이 ReferenceDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ReferenceDefine이다.
+        AST적재종류.ReferenceDefine를 AST적재종류로 반환한다.
+    Return(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Return이다.
+        AST적재종류.Return를 AST적재종류로 반환한다.
+    SortDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SortDefine이다.
+        AST적재종류.SortDefine를 AST적재종류로 반환한다.
+    SourceLine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SourceLine이다.
+        AST적재종류.SourceLine를 AST적재종류로 반환한다.
+    StorageModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StorageModifierDef이다.
+        AST적재종류.StorageModifierDef를 AST적재종류로 반환한다.
+    StoredBody(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredBody이다.
+        AST적재종류.StoredBody를 AST적재종류로 반환한다.
+    StoredField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredField이다.
+        AST적재종류.StoredField를 AST적재종류로 반환한다.
+    StringLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StringLiteral이다.
+        AST적재종류.StringLiteral를 AST적재종류로 반환한다.
+    StructDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructDef이다.
+        AST적재종류.StructDef를 AST적재종류로 반환한다.
+    StructFieldMetadata(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructFieldMetadata이다.
+        AST적재종류.StructFieldMetadata를 AST적재종류로 반환한다.
+    StructInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitExpr이다.
+        AST적재종류.StructInitExpr를 AST적재종류로 반환한다.
+    StructInitializerAssignment(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerAssignment이다.
+        AST적재종류.StructInitializerAssignment를 AST적재종류로 반환한다.
+    AST적재종류.AddressOfExpr을 AST적재종류로 반환한다.
+
+함수 그릇종류그룹8은 (묶음: AST적재묶음8)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류8이다.
+    내용이 StructInitializerDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerDef이다.
+        AST적재종류.StructInitializerDef를 AST적재종류로 반환한다.
+    SurfaceDatabaseBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        AST적재종류.SurfaceDatabaseBlock를 AST적재종류로 반환한다.
+    SurfaceDatabaseStatement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        AST적재종류.SurfaceDatabaseStatement를 AST적재종류로 반환한다.
+    SurfaceDisplayFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        AST적재종류.SurfaceDisplayFunctionDef를 AST적재종류로 반환한다.
+    SurfaceInheritDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceInheritDef이다.
+        AST적재종류.SurfaceInheritDef를 AST적재종류로 반환한다.
+    SurfacePreviewDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfacePreviewDef이다.
+        AST적재종류.SurfacePreviewDef를 AST적재종류로 반환한다.
+    SurfaceRouteBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteBlock이다.
+        AST적재종류.SurfaceRouteBlock를 AST적재종류로 반환한다.
+    SurfaceRouteMount(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteMount이다.
+        AST적재종류.SurfaceRouteMount를 AST적재종류로 반환한다.
+    SurfaceScreenDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceScreenDef이다.
+        AST적재종류.SurfaceScreenDef를 AST적재종류로 반환한다.
+    SurfaceWindowFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        AST적재종류.SurfaceWindowFunctionDef를 AST적재종류로 반환한다.
+    Switch(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Switch이다.
+        AST적재종류.Switch를 AST적재종류로 반환한다.
+    TakeDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TakeDefine이다.
+        AST적재종류.TakeDefine를 AST적재종류로 반환한다.
+    AST적재종류.AddressOfExpr을 AST적재종류로 반환한다.
+
+함수 그릇종류그룹9은 (묶음: AST적재묶음9)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류9이다.
+    내용이 Throw(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Throw이다.
+        AST적재종류.Throw를 AST적재종류로 반환한다.
+    TraitDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitDef이다.
+        AST적재종류.TraitDef를 AST적재종류로 반환한다.
+    TraitRequirement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitRequirement이다.
+        AST적재종류.TraitRequirement를 AST적재종류로 반환한다.
+    TransferOwnership(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TransferOwnership이다.
+        AST적재종류.TransferOwnership를 AST적재종류로 반환한다.
+    TryBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryBlock이다.
+        AST적재종류.TryBlock를 AST적재종류로 반환한다.
+    TryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryExpr이다.
+        AST적재종류.TryExpr를 AST적재종류로 반환한다.
+    TypeSizeExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TypeSizeExpr이다.
+        AST적재종류.TypeSizeExpr를 AST적재종류로 반환한다.
+    UnaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnaryExpr이다.
+        AST적재종류.UnaryExpr를 AST적재종류로 반환한다.
+    UnsafeBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnsafeBlock이다.
+        AST적재종류.UnsafeBlock를 AST적재종류로 반환한다.
+    UnstructuredTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnstructuredTaskStart이다.
+        AST적재종류.UnstructuredTaskStart를 AST적재종류로 반환한다.
+    While(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료While이다.
+        AST적재종류.While를 AST적재종류로 반환한다.
+    AST적재종류.AddressOfExpr을 AST적재종류로 반환한다.
+
+함수 그릇종류그룹10은 (묶음: AST적재묶음10)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류10이다.
+    내용이 DBFailure(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DBFailure이다.
+        AST적재종류.DBFailure를 AST적재종류로 반환한다.
+    EnumInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumInitExpr이다.
+        AST적재종류.EnumInitExpr를 AST적재종류로 반환한다.
+    StoredClass(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClass이다.
+        AST적재종류.StoredClass를 AST적재종류로 반환한다.
+    ClassMissingFieldExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassMissingFieldExpr이다.
+        AST적재종류.ClassMissingFieldExpr를 AST적재종류로 반환한다.
+    ClosureValueExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClosureValueExpr이다.
+        AST적재종류.ClosureValueExpr를 AST적재종류로 반환한다.
+    UIAsyncTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UIAsyncTaskStart이다.
+        AST적재종류.UIAsyncTaskStart를 AST적재종류로 반환한다.
+    StoredClassColumn(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClassColumn이다.
+        AST적재종류.StoredClassColumn를 AST적재종류로 반환한다.
+    EnumUnreachable(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumUnreachable이다.
+        AST적재종류.EnumUnreachable를 AST적재종류로 반환한다.
+    EnumZeroExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumZeroExpr이다.
+        AST적재종류.EnumZeroExpr를 AST적재종류로 반환한다.
+    AST적재종류.AddressOfExpr을 AST적재종류로 반환한다.
+
+함수 그릇종류읽기는 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        그릇종류그룹0(묶음)를 AST적재종류로 반환한다.
+    그룹1(묶음)인 경우
+        그릇종류그룹1(묶음)를 AST적재종류로 반환한다.
+    그룹2(묶음)인 경우
+        그릇종류그룹2(묶음)를 AST적재종류로 반환한다.
+    그룹3(묶음)인 경우
+        그릇종류그룹3(묶음)를 AST적재종류로 반환한다.
+    그룹4(묶음)인 경우
+        그릇종류그룹4(묶음)를 AST적재종류로 반환한다.
+    그룹5(묶음)인 경우
+        그릇종류그룹5(묶음)를 AST적재종류로 반환한다.
+    그룹6(묶음)인 경우
+        그릇종류그룹6(묶음)를 AST적재종류로 반환한다.
+    그룹7(묶음)인 경우
+        그릇종류그룹7(묶음)를 AST적재종류로 반환한다.
+    그룹8(묶음)인 경우
+        그릇종류그룹8(묶음)를 AST적재종류로 반환한다.
+    그룹9(묶음)인 경우
+        그릇종류그룹9(묶음)를 AST적재종류로 반환한다.
+    그룹10(묶음)인 경우
+        그릇종류그룹10(묶음)를 AST적재종류로 반환한다.
+    AST적재종류.AddressOfExpr을 AST적재종류로 반환한다.
+
+함수 그릇생성이름바꾸기는 (노드: AST적재노드, 이름: 문자열)를 받아
+    상수 선택CallExpr은 AST적재꺼내기CallExpr(노드)이고, AST적재자료CallExpr?이다.
+    만약 선택CallExpr이 있으면
+        상수 자료는 선택CallExpr!이고, AST적재자료CallExpr이다.
+        AST적재만들기CallExpr(AST적재자료CallExpr(키순서: 자료.키순서, 값_name: 이름, 값_args: 자료.값_args, 값_compiler_generated: 자료.값_compiler_generated, 값_natural: 자료.값_natural, 값_subject_value: 자료.값_subject_value, 값_deprecated: 자료.값_deprecated, 값_module_qualifier: 자료.값_module_qualifier, 값_method_call: 자료.값_method_call, 값_wait_statement: 자료.값_wait_statement, 값_named_args: 자료.값_named_args, 값_sentence_warnings: 자료.값_sentence_warnings, 값_표현식위치: 자료.값_표현식위치, 값_공통: AST적재공통값(값_source_path: 공통값_source_path(자료.값_공통), 값_source_line_base: 공통값_source_line_base(자료.값_공통), 값_source_hash: 공통값_source_hash(자료.값_공통), 값_prepare_owner: 공통값_prepare_owner(자료.값_공통), 값_prepare_source_path: 공통값_prepare_source_path(자료.값_공통), 값_declaration_id: 공통값_declaration_id(자료.값_공통), 값_access_owner: 공통값_access_owner(자료.값_공통), 값_access_imports: 공통값_access_imports(자료.값_공통), 값_storage_use_owner: 공통값_storage_use_owner(자료.값_공통), 값_storage_use_imports: 공통값_storage_use_imports(자료.값_공통), 값_nominal_owner: 공통값_nominal_owner(자료.값_공통), 값_nominal_key: 공통값_nominal_key(자료.값_공통), 값_compiler_generation_phase: 공통값_compiler_generation_phase(자료.값_공통), 값_diagnostic_source_path: 공통값_diagnostic_source_path(자료.값_공통), 값_diagnostic_source_line: 공통값_diagnostic_source_line(자료.값_공통), 값_dependency_module_id: 공통값_dependency_module_id(자료.값_공통), 값_dependency_global_storage: 공통값_dependency_global_storage(자료.값_공통), 값_reexport_name: 공통값_reexport_name(자료.값_공통), 값_compiler_replay: 공통값_compiler_replay(자료.값_공통)), 값_prepare_shared: 자료.값_prepare_shared, 값_compiler_internal_dependency: 자료.값_compiler_internal_dependency, 값_compiler_module_dependency: 자료.값_compiler_module_dependency, 값_module_renamed: 자료.값_module_renamed, 값_compiler_inferred_context: 자료.값_compiler_inferred_context, 값_class_construct: 자료.값_class_construct, 값_callee: 자료.값_callee, 값_compiler_discarded_result: 자료.값_compiler_discarded_result))를 AST적재노드로 반환한다.
+    상수 선택StructInitExpr은 AST적재꺼내기StructInitExpr(노드)이고, AST적재자료StructInitExpr?이다.
+    만약 선택StructInitExpr이 있으면
+        상수 자료는 선택StructInitExpr!이고, AST적재자료StructInitExpr이다.
+        AST적재만들기StructInitExpr(AST적재자료StructInitExpr(키순서: 자료.키순서, 값_name: 이름, 값_fields: 자료.값_fields, 값_unsafe: 자료.값_unsafe, 값_base: 자료.값_base, 값_compiler_generated: 자료.값_compiler_generated, 값_module_qualifier: 자료.값_module_qualifier, 값_sentence_warnings: 자료.값_sentence_warnings, 값_공통: AST적재공통값(값_source_path: 공통값_source_path(자료.값_공통), 값_source_line_base: 공통값_source_line_base(자료.값_공통), 값_source_hash: 공통값_source_hash(자료.값_공통), 값_prepare_owner: 공통값_prepare_owner(자료.값_공통), 값_prepare_source_path: 공통값_prepare_source_path(자료.값_공통), 값_declaration_id: 공통값_declaration_id(자료.값_공통), 값_access_owner: 공통값_access_owner(자료.값_공통), 값_access_imports: 공통값_access_imports(자료.값_공통), 값_storage_use_owner: 공통값_storage_use_owner(자료.값_공통), 값_storage_use_imports: 공통값_storage_use_imports(자료.값_공통), 값_nominal_owner: 공통값_nominal_owner(자료.값_공통), 값_nominal_key: 공통값_nominal_key(자료.값_공통), 값_compiler_generation_phase: 공통값_compiler_generation_phase(자료.값_공통), 값_diagnostic_source_path: 공통값_diagnostic_source_path(자료.값_공통), 값_diagnostic_source_line: 공통값_diagnostic_source_line(자료.값_공통), 값_dependency_module_id: 공통값_dependency_module_id(자료.값_공통), 값_dependency_global_storage: 공통값_dependency_global_storage(자료.값_공통), 값_reexport_name: 공통값_reexport_name(자료.값_공통), 값_compiler_replay: 공통값_compiler_replay(자료.값_공통)), 값_prepare_shared: 자료.값_prepare_shared, 값_compiler_internal_dependency: 자료.값_compiler_internal_dependency, 값_compiler_module_dependency: 자료.값_compiler_module_dependency, 값_module_renamed: 자료.값_module_renamed, 값_compiler_inferred_context: 자료.값_compiler_inferred_context))를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 그릇생성표시그룹0은 (묶음: AST적재묶음0)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류0이다.
+    내용이 AddressOfExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료AddressOfExpr이다.
+        변수 자료는 원본이고, AST적재자료AddressOfExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기AddressOfExpr(자료)를 AST적재노드로 반환한다.
+    ArrayBufferViewExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료ArrayBufferViewExpr이다.
+        변수 자료는 원본이고, AST적재자료ArrayBufferViewExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기ArrayBufferViewExpr(자료)를 AST적재노드로 반환한다.
+    ArrayLiteral(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료ArrayLiteral이다.
+        변수 자료는 원본이고, AST적재자료ArrayLiteral이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기ArrayLiteral(자료)를 AST적재노드로 반환한다.
+    Assign(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료Assign이다.
+        변수 자료는 원본이고, AST적재자료Assign이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기Assign(자료)를 AST적재노드로 반환한다.
+    AsyncRootRun(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료AsyncRootRun이다.
+        변수 자료는 원본이고, AST적재자료AsyncRootRun이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기AsyncRootRun(자료)를 AST적재노드로 반환한다.
+    AwaitExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료AwaitExpr이다.
+        변수 자료는 원본이고, AST적재자료AwaitExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기AwaitExpr(자료)를 AST적재노드로 반환한다.
+    BinaryExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료BinaryExpr이다.
+        변수 자료는 원본이고, AST적재자료BinaryExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기BinaryExpr(자료)를 AST적재노드로 반환한다.
+    BlockInheritedDecl(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료BlockInheritedDecl이다.
+        변수 자료는 원본이고, AST적재자료BlockInheritedDecl이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기BlockInheritedDecl(자료)를 AST적재노드로 반환한다.
+    BlockModifierDef(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료BlockModifierDef이다.
+        변수 자료는 원본이고, AST적재자료BlockModifierDef이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기BlockModifierDef(자료)를 AST적재노드로 반환한다.
+    BlockModifierParam(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료BlockModifierParam이다.
+        변수 자료는 원본이고, AST적재자료BlockModifierParam이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기BlockModifierParam(자료)를 AST적재노드로 반환한다.
+    BoolExprCondition(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료BoolExprCondition이다.
+        변수 자료는 원본이고, AST적재자료BoolExprCondition이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기BoolExprCondition(자료)를 AST적재노드로 반환한다.
+    BoolLiteral(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료BoolLiteral이다.
+        변수 자료는 원본이고, AST적재자료BoolLiteral이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기BoolLiteral(자료)를 AST적재노드로 반환한다.
+    AST적재노드(내용: AST적재내용.그룹0(묶음))를 AST적재노드로 반환한다.
+
+함수 그릇생성표시그룹1은 (묶음: AST적재묶음1)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류1이다.
+    내용이 BorrowDefine(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료BorrowDefine이다.
+        변수 자료는 원본이고, AST적재자료BorrowDefine이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기BorrowDefine(자료)를 AST적재노드로 반환한다.
+    Break(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료Break이다.
+        변수 자료는 원본이고, AST적재자료Break이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기Break(자료)를 AST적재노드로 반환한다.
+    CallExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료CallExpr이다.
+        변수 자료는 원본이고, AST적재자료CallExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기CallExpr(자료)를 AST적재노드로 반환한다.
+    CastExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료CastExpr이다.
+        변수 자료는 원본이고, AST적재자료CastExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기CastExpr(자료)를 AST적재노드로 반환한다.
+    ChannelAsyncReceiveExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        변수 자료는 원본이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기ChannelAsyncReceiveExpr(자료)를 AST적재노드로 반환한다.
+    ChannelAsyncSendExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        변수 자료는 원본이고, AST적재자료ChannelAsyncSendExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기ChannelAsyncSendExpr(자료)를 AST적재노드로 반환한다.
+    ChannelClose(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료ChannelClose이다.
+        변수 자료는 원본이고, AST적재자료ChannelClose이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기ChannelClose(자료)를 AST적재노드로 반환한다.
+    ChannelCreate(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료ChannelCreate이다.
+        변수 자료는 원본이고, AST적재자료ChannelCreate이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기ChannelCreate(자료)를 AST적재노드로 반환한다.
+    ChannelReceiveExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료ChannelReceiveExpr이다.
+        변수 자료는 원본이고, AST적재자료ChannelReceiveExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기ChannelReceiveExpr(자료)를 AST적재노드로 반환한다.
+    ChannelSend(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료ChannelSend이다.
+        변수 자료는 원본이고, AST적재자료ChannelSend이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기ChannelSend(자료)를 AST적재노드로 반환한다.
+    ChannelTrySendExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료ChannelTrySendExpr이다.
+        변수 자료는 원본이고, AST적재자료ChannelTrySendExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기ChannelTrySendExpr(자료)를 AST적재노드로 반환한다.
+    ClassDef(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료ClassDef이다.
+        변수 자료는 원본이고, AST적재자료ClassDef이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기ClassDef(자료)를 AST적재노드로 반환한다.
+    AST적재노드(내용: AST적재내용.그룹1(묶음))를 AST적재노드로 반환한다.
+
+함수 그릇생성표시그룹2은 (묶음: AST적재묶음2)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류2이다.
+    내용이 ClassField(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료ClassField이다.
+        변수 자료는 원본이고, AST적재자료ClassField이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기ClassField(자료)를 AST적재노드로 반환한다.
+    CompareCondition(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료CompareCondition이다.
+        변수 자료는 원본이고, AST적재자료CompareCondition이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기CompareCondition(자료)를 AST적재노드로 반환한다.
+    ConcurrentBlock(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료ConcurrentBlock이다.
+        변수 자료는 원본이고, AST적재자료ConcurrentBlock이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기ConcurrentBlock(자료)를 AST적재노드로 반환한다.
+    Continue(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료Continue이다.
+        변수 자료는 원본이고, AST적재자료Continue이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기Continue(자료)를 AST적재노드로 반환한다.
+    DeadlineBlock(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료DeadlineBlock이다.
+        변수 자료는 원본이고, AST적재자료DeadlineBlock이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기DeadlineBlock(자료)를 AST적재노드로 반환한다.
+    DeferredDefaultExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료DeferredDefaultExpr이다.
+        변수 자료는 원본이고, AST적재자료DeferredDefaultExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기DeferredDefaultExpr(자료)를 AST적재노드로 반환한다.
+    Define(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료Define이다.
+        변수 자료는 원본이고, AST적재자료Define이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기Define(자료)를 AST적재노드로 반환한다.
+    DynamicArrayAppend(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료DynamicArrayAppend이다.
+        변수 자료는 원본이고, AST적재자료DynamicArrayAppend이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기DynamicArrayAppend(자료)를 AST적재노드로 반환한다.
+    DynamicArrayClear(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료DynamicArrayClear이다.
+        변수 자료는 원본이고, AST적재자료DynamicArrayClear이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기DynamicArrayClear(자료)를 AST적재노드로 반환한다.
+    DynamicArrayInsert(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료DynamicArrayInsert이다.
+        변수 자료는 원본이고, AST적재자료DynamicArrayInsert이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기DynamicArrayInsert(자료)를 AST적재노드로 반환한다.
+    DynamicArrayPopExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료DynamicArrayPopExpr이다.
+        변수 자료는 원본이고, AST적재자료DynamicArrayPopExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기DynamicArrayPopExpr(자료)를 AST적재노드로 반환한다.
+    DynamicArrayRemove(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료DynamicArrayRemove이다.
+        변수 자료는 원본이고, AST적재자료DynamicArrayRemove이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기DynamicArrayRemove(자료)를 AST적재노드로 반환한다.
+    AST적재노드(내용: AST적재내용.그룹2(묶음))를 AST적재노드로 반환한다.
+
+함수 그릇생성표시그룹3은 (묶음: AST적재묶음3)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류3이다.
+    내용이 DynamicArrayReserve(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료DynamicArrayReserve이다.
+        변수 자료는 원본이고, AST적재자료DynamicArrayReserve이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기DynamicArrayReserve(자료)를 AST적재노드로 반환한다.
+    EnumDef(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료EnumDef이다.
+        변수 자료는 원본이고, AST적재자료EnumDef이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기EnumDef(자료)를 AST적재노드로 반환한다.
+    Execute(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료Execute이다.
+        변수 자료는 원본이고, AST적재자료Execute이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기Execute(자료)를 AST적재노드로 반환한다.
+    ExprStmt(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료ExprStmt이다.
+        변수 자료는 원본이고, AST적재자료ExprStmt이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기ExprStmt(자료)를 AST적재노드로 반환한다.
+    ExtensionDef(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료ExtensionDef이다.
+        변수 자료는 원본이고, AST적재자료ExtensionDef이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기ExtensionDef(자료)를 AST적재노드로 반환한다.
+    ExternalGlobal(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료ExternalGlobal이다.
+        변수 자료는 원본이고, AST적재자료ExternalGlobal이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기ExternalGlobal(자료)를 AST적재노드로 반환한다.
+    FieldAccessExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료FieldAccessExpr이다.
+        변수 자료는 원본이고, AST적재자료FieldAccessExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기FieldAccessExpr(자료)를 AST적재노드로 반환한다.
+    FieldTarget(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료FieldTarget이다.
+        변수 자료는 원본이고, AST적재자료FieldTarget이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기FieldTarget(자료)를 AST적재노드로 반환한다.
+    FileDataExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료FileDataExpr이다.
+        변수 자료는 원본이고, AST적재자료FileDataExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기FileDataExpr(자료)를 AST적재노드로 반환한다.
+    FilterDefine(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료FilterDefine이다.
+        변수 자료는 원본이고, AST적재자료FilterDefine이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기FilterDefine(자료)를 AST적재노드로 반환한다.
+    FixedArrayFillExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료FixedArrayFillExpr이다.
+        변수 자료는 원본이고, AST적재자료FixedArrayFillExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기FixedArrayFillExpr(자료)를 AST적재노드로 반환한다.
+    FloatLiteral(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료FloatLiteral이다.
+        변수 자료는 원본이고, AST적재자료FloatLiteral이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기FloatLiteral(자료)를 AST적재노드로 반환한다.
+    AST적재노드(내용: AST적재내용.그룹3(묶음))를 AST적재노드로 반환한다.
+
+함수 그릇생성표시그룹4은 (묶음: AST적재묶음4)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류4이다.
+    내용이 ForEach(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료ForEach이다.
+        변수 자료는 원본이고, AST적재자료ForEach이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기ForEach(자료)를 AST적재노드로 반환한다.
+    Forget(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료Forget이다.
+        변수 자료는 원본이고, AST적재자료Forget이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기Forget(자료)를 AST적재노드로 반환한다.
+    FunctionAddressExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료FunctionAddressExpr이다.
+        변수 자료는 원본이고, AST적재자료FunctionAddressExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기FunctionAddressExpr(자료)를 AST적재노드로 반환한다.
+    FunctionDef(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료FunctionDef이다.
+        변수 자료는 원본이고, AST적재자료FunctionDef이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기FunctionDef(자료)를 AST적재노드로 반환한다.
+    FunctionModifierDef(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료FunctionModifierDef이다.
+        변수 자료는 원본이고, AST적재자료FunctionModifierDef이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기FunctionModifierDef(자료)를 AST적재노드로 반환한다.
+    FunctionValueDefine(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료FunctionValueDefine이다.
+        변수 자료는 원본이고, AST적재자료FunctionValueDefine이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기FunctionValueDefine(자료)를 AST적재노드로 반환한다.
+    GlobalDefine(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료GlobalDefine이다.
+        변수 자료는 원본이고, AST적재자료GlobalDefine이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기GlobalDefine(자료)를 AST적재노드로 반환한다.
+    IdentityCompareExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료IdentityCompareExpr이다.
+        변수 자료는 원본이고, AST적재자료IdentityCompareExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기IdentityCompareExpr(자료)를 AST적재노드로 반환한다.
+    If(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료If이다.
+        변수 자료는 원본이고, AST적재자료If이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기If(자료)를 AST적재노드로 반환한다.
+    Import(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료Import이다.
+        변수 자료는 원본이고, AST적재자료Import이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기Import(자료)를 AST적재노드로 반환한다.
+    IndexAccessExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료IndexAccessExpr이다.
+        변수 자료는 원본이고, AST적재자료IndexAccessExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기IndexAccessExpr(자료)를 AST적재노드로 반환한다.
+    IndexTarget(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료IndexTarget이다.
+        변수 자료는 원본이고, AST적재자료IndexTarget이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기IndexTarget(자료)를 AST적재노드로 반환한다.
+    AST적재노드(내용: AST적재내용.그룹4(묶음))를 AST적재노드로 반환한다.
+
+함수 그릇생성표시그룹5은 (묶음: AST적재묶음5)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류5이다.
+    내용이 IntLiteral(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료IntLiteral이다.
+        변수 자료는 원본이고, AST적재자료IntLiteral이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기IntLiteral(자료)를 AST적재노드로 반환한다.
+    LogicalCondition(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료LogicalCondition이다.
+        변수 자료는 원본이고, AST적재자료LogicalCondition이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기LogicalCondition(자료)를 AST적재노드로 반환한다.
+    LoopModifierDef(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료LoopModifierDef이다.
+        변수 자료는 원본이고, AST적재자료LoopModifierDef이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기LoopModifierDef(자료)를 AST적재노드로 반환한다.
+    ManualRelease(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료ManualRelease이다.
+        변수 자료는 원본이고, AST적재자료ManualRelease이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기ManualRelease(자료)를 AST적재노드로 반환한다.
+    MapDefine(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료MapDefine이다.
+        변수 자료는 원본이고, AST적재자료MapDefine이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기MapDefine(자료)를 AST적재노드로 반환한다.
+    MemoryReadExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료MemoryReadExpr이다.
+        변수 자료는 원본이고, AST적재자료MemoryReadExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기MemoryReadExpr(자료)를 AST적재노드로 반환한다.
+    MemoryTarget(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료MemoryTarget이다.
+        변수 자료는 원본이고, AST적재자료MemoryTarget이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기MemoryTarget(자료)를 AST적재노드로 반환한다.
+    ModifierDef(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료ModifierDef이다.
+        변수 자료는 원본이고, AST적재자료ModifierDef이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기ModifierDef(자료)를 AST적재노드로 반환한다.
+    ModuleImport(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료ModuleImport이다.
+        변수 자료는 원본이고, AST적재자료ModuleImport이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기ModuleImport(자료)를 AST적재노드로 반환한다.
+    ModuleReexport(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료ModuleReexport이다.
+        변수 자료는 원본이고, AST적재자료ModuleReexport이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기ModuleReexport(자료)를 AST적재노드로 반환한다.
+    MoveDefine(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료MoveDefine이다.
+        변수 자료는 원본이고, AST적재자료MoveDefine이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기MoveDefine(자료)를 AST적재노드로 반환한다.
+    NameExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료NameExpr이다.
+        변수 자료는 원본이고, AST적재자료NameExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기NameExpr(자료)를 AST적재노드로 반환한다.
+    AST적재노드(내용: AST적재내용.그룹5(묶음))를 AST적재노드로 반환한다.
+
+함수 그릇생성표시그룹6은 (묶음: AST적재묶음6)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류6이다.
+    내용이 NameTarget(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료NameTarget이다.
+        변수 자료는 원본이고, AST적재자료NameTarget이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기NameTarget(자료)를 AST적재노드로 반환한다.
+    NotCondition(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료NotCondition이다.
+        변수 자료는 원본이고, AST적재자료NotCondition이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기NotCondition(자료)를 AST적재노드로 반환한다.
+    OffsetMemoryReadExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        변수 자료는 원본이고, AST적재자료OffsetMemoryReadExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기OffsetMemoryReadExpr(자료)를 AST적재노드로 반환한다.
+    OffsetMemoryTarget(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료OffsetMemoryTarget이다.
+        변수 자료는 원본이고, AST적재자료OffsetMemoryTarget이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기OffsetMemoryTarget(자료)를 AST적재노드로 반환한다.
+    OptionalBindCondition(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료OptionalBindCondition이다.
+        변수 자료는 원본이고, AST적재자료OptionalBindCondition이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기OptionalBindCondition(자료)를 AST적재노드로 반환한다.
+    OptionalHasValueCondition(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료OptionalHasValueCondition이다.
+        변수 자료는 원본이고, AST적재자료OptionalHasValueCondition이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기OptionalHasValueCondition(자료)를 AST적재노드로 반환한다.
+    OptionalNoneExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료OptionalNoneExpr이다.
+        변수 자료는 원본이고, AST적재자료OptionalNoneExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기OptionalNoneExpr(자료)를 AST적재노드로 반환한다.
+    OptionalUnwrapExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료OptionalUnwrapExpr이다.
+        변수 자료는 원본이고, AST적재자료OptionalUnwrapExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기OptionalUnwrapExpr(자료)를 AST적재노드로 반환한다.
+    OverlayBindExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료OverlayBindExpr이다.
+        변수 자료는 원본이고, AST적재자료OverlayBindExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기OverlayBindExpr(자료)를 AST적재노드로 반환한다.
+    Parameter(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료Parameter이다.
+        변수 자료는 원본이고, AST적재자료Parameter이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기Parameter(자료)를 AST적재노드로 반환한다.
+    PinAddress(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료PinAddress이다.
+        변수 자료는 원본이고, AST적재자료PinAddress이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기PinAddress(자료)를 AST적재노드로 반환한다.
+    PreemptDisableBlock(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료PreemptDisableBlock이다.
+        변수 자료는 원본이고, AST적재자료PreemptDisableBlock이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기PreemptDisableBlock(자료)를 AST적재노드로 반환한다.
+    AST적재노드(내용: AST적재내용.그룹6(묶음))를 AST적재노드로 반환한다.
+
+함수 그릇생성표시그룹7은 (묶음: AST적재묶음7)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류7이다.
+    내용이 ReferenceDefine(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료ReferenceDefine이다.
+        변수 자료는 원본이고, AST적재자료ReferenceDefine이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기ReferenceDefine(자료)를 AST적재노드로 반환한다.
+    Return(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료Return이다.
+        변수 자료는 원본이고, AST적재자료Return이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기Return(자료)를 AST적재노드로 반환한다.
+    SortDefine(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료SortDefine이다.
+        변수 자료는 원본이고, AST적재자료SortDefine이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기SortDefine(자료)를 AST적재노드로 반환한다.
+    SourceLine(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료SourceLine이다.
+        변수 자료는 원본이고, AST적재자료SourceLine이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기SourceLine(자료)를 AST적재노드로 반환한다.
+    StorageModifierDef(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료StorageModifierDef이다.
+        변수 자료는 원본이고, AST적재자료StorageModifierDef이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기StorageModifierDef(자료)를 AST적재노드로 반환한다.
+    StoredBody(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료StoredBody이다.
+        변수 자료는 원본이고, AST적재자료StoredBody이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기StoredBody(자료)를 AST적재노드로 반환한다.
+    StoredField(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료StoredField이다.
+        변수 자료는 원본이고, AST적재자료StoredField이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기StoredField(자료)를 AST적재노드로 반환한다.
+    StringLiteral(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료StringLiteral이다.
+        변수 자료는 원본이고, AST적재자료StringLiteral이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기StringLiteral(자료)를 AST적재노드로 반환한다.
+    StructDef(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료StructDef이다.
+        변수 자료는 원본이고, AST적재자료StructDef이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기StructDef(자료)를 AST적재노드로 반환한다.
+    StructFieldMetadata(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료StructFieldMetadata이다.
+        변수 자료는 원본이고, AST적재자료StructFieldMetadata이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기StructFieldMetadata(자료)를 AST적재노드로 반환한다.
+    StructInitExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료StructInitExpr이다.
+        변수 자료는 원본이고, AST적재자료StructInitExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기StructInitExpr(자료)를 AST적재노드로 반환한다.
+    StructInitializerAssignment(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료StructInitializerAssignment이다.
+        변수 자료는 원본이고, AST적재자료StructInitializerAssignment이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기StructInitializerAssignment(자료)를 AST적재노드로 반환한다.
+    AST적재노드(내용: AST적재내용.그룹7(묶음))를 AST적재노드로 반환한다.
+
+함수 그릇생성표시그룹8은 (묶음: AST적재묶음8)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류8이다.
+    내용이 StructInitializerDef(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료StructInitializerDef이다.
+        변수 자료는 원본이고, AST적재자료StructInitializerDef이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기StructInitializerDef(자료)를 AST적재노드로 반환한다.
+    SurfaceDatabaseBlock(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        변수 자료는 원본이고, AST적재자료SurfaceDatabaseBlock이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기SurfaceDatabaseBlock(자료)를 AST적재노드로 반환한다.
+    SurfaceDatabaseStatement(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        변수 자료는 원본이고, AST적재자료SurfaceDatabaseStatement이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기SurfaceDatabaseStatement(자료)를 AST적재노드로 반환한다.
+    SurfaceDisplayFunctionDef(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        변수 자료는 원본이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기SurfaceDisplayFunctionDef(자료)를 AST적재노드로 반환한다.
+    SurfaceInheritDef(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료SurfaceInheritDef이다.
+        변수 자료는 원본이고, AST적재자료SurfaceInheritDef이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기SurfaceInheritDef(자료)를 AST적재노드로 반환한다.
+    SurfacePreviewDef(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료SurfacePreviewDef이다.
+        변수 자료는 원본이고, AST적재자료SurfacePreviewDef이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기SurfacePreviewDef(자료)를 AST적재노드로 반환한다.
+    SurfaceRouteBlock(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료SurfaceRouteBlock이다.
+        변수 자료는 원본이고, AST적재자료SurfaceRouteBlock이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기SurfaceRouteBlock(자료)를 AST적재노드로 반환한다.
+    SurfaceRouteMount(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료SurfaceRouteMount이다.
+        변수 자료는 원본이고, AST적재자료SurfaceRouteMount이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기SurfaceRouteMount(자료)를 AST적재노드로 반환한다.
+    SurfaceScreenDef(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료SurfaceScreenDef이다.
+        변수 자료는 원본이고, AST적재자료SurfaceScreenDef이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기SurfaceScreenDef(자료)를 AST적재노드로 반환한다.
+    SurfaceWindowFunctionDef(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        변수 자료는 원본이고, AST적재자료SurfaceWindowFunctionDef이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기SurfaceWindowFunctionDef(자료)를 AST적재노드로 반환한다.
+    Switch(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료Switch이다.
+        변수 자료는 원본이고, AST적재자료Switch이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기Switch(자료)를 AST적재노드로 반환한다.
+    TakeDefine(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료TakeDefine이다.
+        변수 자료는 원본이고, AST적재자료TakeDefine이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기TakeDefine(자료)를 AST적재노드로 반환한다.
+    AST적재노드(내용: AST적재내용.그룹8(묶음))를 AST적재노드로 반환한다.
+
+함수 그릇생성표시그룹9은 (묶음: AST적재묶음9)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류9이다.
+    내용이 Throw(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료Throw이다.
+        변수 자료는 원본이고, AST적재자료Throw이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기Throw(자료)를 AST적재노드로 반환한다.
+    TraitDef(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료TraitDef이다.
+        변수 자료는 원본이고, AST적재자료TraitDef이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기TraitDef(자료)를 AST적재노드로 반환한다.
+    TraitRequirement(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료TraitRequirement이다.
+        변수 자료는 원본이고, AST적재자료TraitRequirement이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기TraitRequirement(자료)를 AST적재노드로 반환한다.
+    TransferOwnership(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료TransferOwnership이다.
+        변수 자료는 원본이고, AST적재자료TransferOwnership이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기TransferOwnership(자료)를 AST적재노드로 반환한다.
+    TryBlock(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료TryBlock이다.
+        변수 자료는 원본이고, AST적재자료TryBlock이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기TryBlock(자료)를 AST적재노드로 반환한다.
+    TryExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료TryExpr이다.
+        변수 자료는 원본이고, AST적재자료TryExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기TryExpr(자료)를 AST적재노드로 반환한다.
+    TypeSizeExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료TypeSizeExpr이다.
+        변수 자료는 원본이고, AST적재자료TypeSizeExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기TypeSizeExpr(자료)를 AST적재노드로 반환한다.
+    UnaryExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료UnaryExpr이다.
+        변수 자료는 원본이고, AST적재자료UnaryExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기UnaryExpr(자료)를 AST적재노드로 반환한다.
+    UnsafeBlock(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료UnsafeBlock이다.
+        변수 자료는 원본이고, AST적재자료UnsafeBlock이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기UnsafeBlock(자료)를 AST적재노드로 반환한다.
+    UnstructuredTaskStart(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료UnstructuredTaskStart이다.
+        변수 자료는 원본이고, AST적재자료UnstructuredTaskStart이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기UnstructuredTaskStart(자료)를 AST적재노드로 반환한다.
+    While(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료While이다.
+        변수 자료는 원본이고, AST적재자료While이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기While(자료)를 AST적재노드로 반환한다.
+    AST적재노드(내용: AST적재내용.그룹9(묶음))를 AST적재노드로 반환한다.
+
+함수 그릇생성표시그룹10은 (묶음: AST적재묶음10)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류10이다.
+    내용이 DBFailure(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료DBFailure이다.
+        변수 자료는 원본이고, AST적재자료DBFailure이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기DBFailure(자료)를 AST적재노드로 반환한다.
+    EnumInitExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료EnumInitExpr이다.
+        변수 자료는 원본이고, AST적재자료EnumInitExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_초기화가 구조체(초기자료)인 경우
+            변수 초기화는 초기자료이고, AST적재자료StructInitExpr이다.
+            초기화.값_compiler_generated는 참이다.
+            자료.값_초기화는 AST적재열거초기화내용.구조체(초기화)이다.
+        호출(초기자료)인 경우
+            변수 초기화는 초기자료이고, AST적재자료CallExpr이다.
+            초기화.값_compiler_generated는 참이다.
+            자료.값_초기화는 AST적재열거초기화내용.호출(초기화)이다.
+        AST적재만들기EnumInitExpr(자료)를 AST적재노드로 반환한다.
+    StoredClass(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료StoredClass이다.
+        변수 자료는 원본이고, AST적재자료StoredClass이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기StoredClass(자료)를 AST적재노드로 반환한다.
+    ClassMissingFieldExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료ClassMissingFieldExpr이다.
+        변수 자료는 원본이고, AST적재자료ClassMissingFieldExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기ClassMissingFieldExpr(자료)를 AST적재노드로 반환한다.
+    ClosureValueExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료ClosureValueExpr이다.
+        변수 자료는 원본이고, AST적재자료ClosureValueExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기ClosureValueExpr(자료)를 AST적재노드로 반환한다.
+    UIAsyncTaskStart(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료UIAsyncTaskStart이다.
+        변수 자료는 원본이고, AST적재자료UIAsyncTaskStart이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기UIAsyncTaskStart(자료)를 AST적재노드로 반환한다.
+    StoredClassColumn(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료StoredClassColumn이다.
+        변수 자료는 원본이고, AST적재자료StoredClassColumn이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기StoredClassColumn(자료)를 AST적재노드로 반환한다.
+    EnumUnreachable(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료EnumUnreachable이다.
+        변수 자료는 원본이고, AST적재자료EnumUnreachable이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기EnumUnreachable(자료)를 AST적재노드로 반환한다.
+    EnumZeroExpr(원본보관)인 경우
+        상수 원본는 원본보관.자료이고, AST적재자료EnumZeroExpr이다.
+        변수 자료는 원본이고, AST적재자료EnumZeroExpr이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_generated)이다.
+        자료.값_compiler_generated는 참이다.
+        AST적재만들기EnumZeroExpr(자료)를 AST적재노드로 반환한다.
+    AST적재노드(내용: AST적재내용.그룹10(묶음))를 AST적재노드로 반환한다.
+
+함수 그릇생성표시는 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        그릇생성표시그룹0(묶음)를 AST적재노드로 반환한다.
+    그룹1(묶음)인 경우
+        그릇생성표시그룹1(묶음)를 AST적재노드로 반환한다.
+    그룹2(묶음)인 경우
+        그릇생성표시그룹2(묶음)를 AST적재노드로 반환한다.
+    그룹3(묶음)인 경우
+        그릇생성표시그룹3(묶음)를 AST적재노드로 반환한다.
+    그룹4(묶음)인 경우
+        그릇생성표시그룹4(묶음)를 AST적재노드로 반환한다.
+    그룹5(묶음)인 경우
+        그릇생성표시그룹5(묶음)를 AST적재노드로 반환한다.
+    그룹6(묶음)인 경우
+        그릇생성표시그룹6(묶음)를 AST적재노드로 반환한다.
+    그룹7(묶음)인 경우
+        그릇생성표시그룹7(묶음)를 AST적재노드로 반환한다.
+    그룹8(묶음)인 경우
+        그릇생성표시그룹8(묶음)를 AST적재노드로 반환한다.
+    그룹9(묶음)인 경우
+        그릇생성표시그룹9(묶음)를 AST적재노드로 반환한다.
+    그룹10(묶음)인 경우
+        그릇생성표시그룹10(묶음)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.

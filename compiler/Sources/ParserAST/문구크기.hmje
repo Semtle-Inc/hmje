@@ -1,0 +1,2140 @@
+# 생성물: tools/loaded-ast/typecheck/generate_wire_size.py.
+기반을 가져온다.
+
+함수 검사문구크기더하기는 (앞: 자연수, 뒤: 자연수)를 받아
+    만약 앞 > 4096 또는 뒤 > 4096 또는 앞 + 뒤 > 4096이면
+        자연수(4097)을 자연수로 반환한다.
+    앞 + 뒤를 자연수로 반환한다.
+
+함수 검사문구문자크기는 (값: 문자열)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    번 < 문자열바이트길이(값)일 동안
+        상수 바이트는 문자열바이트(값, 번)이고, 자연수8이다.
+        변수 추가는 자연수(1)이고, 자연수이다.
+        만약 바이트 == 34 또는 바이트 == 92 또는 바이트 == 8 또는 바이트 == 9 또는 바이트 == 10 또는 바이트 == 12 또는 바이트 == 13이면
+            추가는 2이다.
+        그렇지 않고 바이트 < 32이면
+            추가는 6이다.
+        크기는 검사문구크기더하기(크기, 추가)이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구논리크기는 (값: 참거짓)를 받아
+    만약 값이면
+        자연수(4)를 자연수로 반환한다.
+    자연수(5)를 자연수로 반환한다.
+
+함수 검사문구숫자크기는 (값: 실수, 원문: 문자열)를 받아
+    만약 문자열바이트길이(원문) > 0이면
+        문자열바이트길이(원문)을 자연수로 반환한다.
+    상수 버퍼는 JSON숫자를배열에추가(자연수8동적배열생성(), 값)이고, 자연수8동적배열형이다.
+    문자열바이트길이(JSON바이트배열을문자열로(버퍼))를 자연수로 반환한다.
+
+함수 검사문구필드크기Assign은 (자료: AST적재자료Assign, 키: AST초안키표기)를 받아
+    만약 키.필드 == AST초안필드.target이면
+        검사문구노드크기(자료.값_target)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.expr이면
+        검사문구노드크기(자료.값_expr)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.sentence_warnings이면
+        검사문구값크기0(자료.값_sentence_warnings)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_path이면
+        검사문구값크기1(공통값_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_line_base이면
+        검사문구값크기1(공통값_source_line_base(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_hash이면
+        검사문구값크기1(공통값_source_hash(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_owner이면
+        검사문구값크기1(공통값_prepare_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_source_path이면
+        검사문구값크기1(공통값_prepare_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.declaration_id이면
+        검사문구값크기1(공통값_declaration_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_owner이면
+        검사문구값크기1(공통값_access_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_imports이면
+        검사문구값크기1(공통값_access_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_owner이면
+        검사문구값크기1(공통값_storage_use_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_imports이면
+        검사문구값크기1(공통값_storage_use_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_owner이면
+        검사문구값크기1(공통값_nominal_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_key이면
+        검사문구값크기1(공통값_nominal_key(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_shared이면
+        검사문구값크기2(자료.값_prepare_shared)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_internal_dependency이면
+        검사문구값크기2(자료.값_compiler_internal_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generation_phase이면
+        검사문구값크기1(공통값_compiler_generation_phase(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_path이면
+        검사문구값크기1(공통값_diagnostic_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_line이면
+        검사문구값크기1(공통값_diagnostic_source_line(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_module_dependency이면
+        검사문구값크기2(자료.값_compiler_module_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_module_id이면
+        검사문구값크기1(공통값_dependency_module_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_global_storage이면
+        검사문구값크기1(공통값_dependency_global_storage(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.reexport_name이면
+        검사문구값크기1(공통값_reexport_name(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.module_renamed이면
+        검사문구값크기2(자료.값_module_renamed)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_inferred_context이면
+        검사문구값크기2(자료.값_compiler_inferred_context)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generated이면
+        검사문구값크기2(자료.값_compiler_generated)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_replay이면
+        검사문구값크기3(공통값_compiler_replay(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.assignment_error이면
+        검사문구값크기1(자료.값_assignment_error)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_storage_raw이면
+        검사문구값크기2(자료.값_compiler_storage_raw)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_storage_move이면
+        검사문구값크기2(자료.값_compiler_storage_move)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_self_update이면
+        검사문구값크기2(자료.값_compiler_self_update)를 자연수로 반환한다.
+    "닫힌 AST 크기 계산의 필드 누락"를 오류로 출력한다.
+    코드 1로 종료한다.
+
+함수 검사문구필드크기BinaryExpr은 (자료: AST적재자료BinaryExpr, 키: AST초안키표기)를 받아
+    만약 키.필드 == AST초안필드.left이면
+        검사문구노드크기(자료.값_left)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.op이면
+        검사문구문자크기(자료.값_op)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.right이면
+        검사문구노드크기(자료.값_right)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.sentence_warnings이면
+        검사문구값크기0(자료.값_sentence_warnings)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_line이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_line)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_column이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_column)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_end_line이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_end_line)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_end_column이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_end_column)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_tokens이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_tokens)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_path이면
+        검사문구값크기1(공통값_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_line_base이면
+        검사문구값크기1(공통값_source_line_base(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_hash이면
+        검사문구값크기1(공통값_source_hash(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_owner이면
+        검사문구값크기1(공통값_prepare_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_source_path이면
+        검사문구값크기1(공통값_prepare_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.declaration_id이면
+        검사문구값크기1(공통값_declaration_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_owner이면
+        검사문구값크기1(공통값_access_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_imports이면
+        검사문구값크기1(공통값_access_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_owner이면
+        검사문구값크기1(공통값_storage_use_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_imports이면
+        검사문구값크기1(공통값_storage_use_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_owner이면
+        검사문구값크기1(공통값_nominal_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_key이면
+        검사문구값크기1(공통값_nominal_key(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_shared이면
+        검사문구값크기2(자료.값_prepare_shared)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_internal_dependency이면
+        검사문구값크기2(자료.값_compiler_internal_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generation_phase이면
+        검사문구값크기1(공통값_compiler_generation_phase(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_path이면
+        검사문구값크기1(공통값_diagnostic_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_line이면
+        검사문구값크기1(공통값_diagnostic_source_line(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_module_dependency이면
+        검사문구값크기2(자료.값_compiler_module_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_module_id이면
+        검사문구값크기1(공통값_dependency_module_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_global_storage이면
+        검사문구값크기1(공통값_dependency_global_storage(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.reexport_name이면
+        검사문구값크기1(공통값_reexport_name(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.module_renamed이면
+        검사문구값크기2(자료.값_module_renamed)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_inferred_context이면
+        검사문구값크기2(자료.값_compiler_inferred_context)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generated이면
+        검사문구값크기2(자료.값_compiler_generated)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_replay이면
+        검사문구값크기3(공통값_compiler_replay(자료.값_공통))를 자연수로 반환한다.
+    "닫힌 AST 크기 계산의 필드 누락"를 오류로 출력한다.
+    코드 1로 종료한다.
+
+함수 검사문구필드크기BoolExprCondition은 (자료: AST적재자료BoolExprCondition, 키: AST초안키표기)를 받아
+    만약 키.필드 == AST초안필드.expr이면
+        검사문구노드크기(자료.값_expr)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.sentence_warnings이면
+        검사문구값크기0(자료.값_sentence_warnings)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_path이면
+        검사문구값크기1(공통값_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_line_base이면
+        검사문구값크기1(공통값_source_line_base(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_hash이면
+        검사문구값크기1(공통값_source_hash(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_owner이면
+        검사문구값크기1(공통값_prepare_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_source_path이면
+        검사문구값크기1(공통값_prepare_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.declaration_id이면
+        검사문구값크기1(공통값_declaration_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_owner이면
+        검사문구값크기1(공통값_access_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_imports이면
+        검사문구값크기1(공통값_access_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_owner이면
+        검사문구값크기1(공통값_storage_use_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_imports이면
+        검사문구값크기1(공통값_storage_use_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_owner이면
+        검사문구값크기1(공통값_nominal_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_key이면
+        검사문구값크기1(공통값_nominal_key(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_shared이면
+        검사문구값크기2(자료.값_prepare_shared)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_internal_dependency이면
+        검사문구값크기2(자료.값_compiler_internal_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generation_phase이면
+        검사문구값크기1(공통값_compiler_generation_phase(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_path이면
+        검사문구값크기1(공통값_diagnostic_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_line이면
+        검사문구값크기1(공통값_diagnostic_source_line(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_module_dependency이면
+        검사문구값크기2(자료.값_compiler_module_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_module_id이면
+        검사문구값크기1(공통값_dependency_module_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_global_storage이면
+        검사문구값크기1(공통값_dependency_global_storage(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.reexport_name이면
+        검사문구값크기1(공통값_reexport_name(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.module_renamed이면
+        검사문구값크기2(자료.값_module_renamed)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_inferred_context이면
+        검사문구값크기2(자료.값_compiler_inferred_context)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generated이면
+        검사문구값크기2(자료.값_compiler_generated)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_replay이면
+        검사문구값크기3(공통값_compiler_replay(자료.값_공통))를 자연수로 반환한다.
+    "닫힌 AST 크기 계산의 필드 누락"를 오류로 출력한다.
+    코드 1로 종료한다.
+
+함수 검사문구필드크기BoolLiteral은 (자료: AST적재자료BoolLiteral, 키: AST초안키표기)를 받아
+    만약 키.필드 == AST초안필드.value이면
+        검사문구논리크기(자료.값_value)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.sentence_warnings이면
+        검사문구값크기0(자료.값_sentence_warnings)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_path이면
+        검사문구값크기1(공통값_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_line_base이면
+        검사문구값크기1(공통값_source_line_base(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_hash이면
+        검사문구값크기1(공통값_source_hash(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_owner이면
+        검사문구값크기1(공통값_prepare_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_source_path이면
+        검사문구값크기1(공통값_prepare_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.declaration_id이면
+        검사문구값크기1(공통값_declaration_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_owner이면
+        검사문구값크기1(공통값_access_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_imports이면
+        검사문구값크기1(공통값_access_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_owner이면
+        검사문구값크기1(공통값_storage_use_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_imports이면
+        검사문구값크기1(공통값_storage_use_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_owner이면
+        검사문구값크기1(공통값_nominal_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_key이면
+        검사문구값크기1(공통값_nominal_key(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_shared이면
+        검사문구값크기2(자료.값_prepare_shared)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_internal_dependency이면
+        검사문구값크기2(자료.값_compiler_internal_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generation_phase이면
+        검사문구값크기1(공통값_compiler_generation_phase(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_path이면
+        검사문구값크기1(공통값_diagnostic_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_line이면
+        검사문구값크기1(공통값_diagnostic_source_line(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_module_dependency이면
+        검사문구값크기2(자료.값_compiler_module_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_module_id이면
+        검사문구값크기1(공통값_dependency_module_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_global_storage이면
+        검사문구값크기1(공통값_dependency_global_storage(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.reexport_name이면
+        검사문구값크기1(공통값_reexport_name(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.module_renamed이면
+        검사문구값크기2(자료.값_module_renamed)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_inferred_context이면
+        검사문구값크기2(자료.값_compiler_inferred_context)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generated이면
+        검사문구값크기2(자료.값_compiler_generated)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_replay이면
+        검사문구값크기3(공통값_compiler_replay(자료.값_공통))를 자연수로 반환한다.
+    "닫힌 AST 크기 계산의 필드 누락"를 오류로 출력한다.
+    코드 1로 종료한다.
+
+함수 검사문구필드크기Break은 (자료: AST적재자료Break, 키: AST초안키표기)를 받아
+    만약 키.필드 == AST초안필드.sentence_warnings이면
+        검사문구값크기0(자료.값_sentence_warnings)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_path이면
+        검사문구값크기1(공통값_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_line_base이면
+        검사문구값크기1(공통값_source_line_base(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_hash이면
+        검사문구값크기1(공통값_source_hash(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_owner이면
+        검사문구값크기1(공통값_prepare_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_source_path이면
+        검사문구값크기1(공통값_prepare_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.declaration_id이면
+        검사문구값크기1(공통값_declaration_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_owner이면
+        검사문구값크기1(공통값_access_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_imports이면
+        검사문구값크기1(공통값_access_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_owner이면
+        검사문구값크기1(공통값_storage_use_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_imports이면
+        검사문구값크기1(공통값_storage_use_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_owner이면
+        검사문구값크기1(공통값_nominal_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_key이면
+        검사문구값크기1(공통값_nominal_key(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_shared이면
+        검사문구값크기2(자료.값_prepare_shared)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_internal_dependency이면
+        검사문구값크기2(자료.값_compiler_internal_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generation_phase이면
+        검사문구값크기1(공통값_compiler_generation_phase(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_path이면
+        검사문구값크기1(공통값_diagnostic_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_line이면
+        검사문구값크기1(공통값_diagnostic_source_line(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_module_dependency이면
+        검사문구값크기2(자료.값_compiler_module_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_module_id이면
+        검사문구값크기1(공통값_dependency_module_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_global_storage이면
+        검사문구값크기1(공통값_dependency_global_storage(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.reexport_name이면
+        검사문구값크기1(공통값_reexport_name(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.module_renamed이면
+        검사문구값크기2(자료.값_module_renamed)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_inferred_context이면
+        검사문구값크기2(자료.값_compiler_inferred_context)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generated이면
+        검사문구값크기2(자료.값_compiler_generated)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_replay이면
+        검사문구값크기3(공통값_compiler_replay(자료.값_공통))를 자연수로 반환한다.
+    "닫힌 AST 크기 계산의 필드 누락"를 오류로 출력한다.
+    코드 1로 종료한다.
+
+함수 검사문구필드크기CastExpr은 (자료: AST적재자료CastExpr, 키: AST초안키표기)를 받아
+    만약 키.필드 == AST초안필드.type_name이면
+        검사문구문자크기(자료.값_type_name)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.expr이면
+        검사문구노드크기(자료.값_expr)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generated이면
+        검사문구논리크기(자료.값_compiler_generated)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_cast_line이면
+        검사문구값크기1(자료.값_source_cast_line)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_cast_column이면
+        검사문구값크기1(자료.값_source_cast_column)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.sentence_warnings이면
+        검사문구값크기0(자료.값_sentence_warnings)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_line이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_line)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_column이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_column)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_end_line이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_end_line)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_end_column이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_end_column)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_tokens이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_tokens)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_path이면
+        검사문구값크기1(공통값_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_line_base이면
+        검사문구값크기1(공통값_source_line_base(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_hash이면
+        검사문구값크기1(공통값_source_hash(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_owner이면
+        검사문구값크기1(공통값_prepare_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_source_path이면
+        검사문구값크기1(공통값_prepare_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.declaration_id이면
+        검사문구값크기1(공통값_declaration_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_owner이면
+        검사문구값크기1(공통값_access_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_imports이면
+        검사문구값크기1(공통값_access_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_owner이면
+        검사문구값크기1(공통값_storage_use_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_imports이면
+        검사문구값크기1(공통값_storage_use_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_owner이면
+        검사문구값크기1(공통값_nominal_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_key이면
+        검사문구값크기1(공통값_nominal_key(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_shared이면
+        검사문구값크기2(자료.값_prepare_shared)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_internal_dependency이면
+        검사문구값크기2(자료.값_compiler_internal_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generation_phase이면
+        검사문구값크기1(공통값_compiler_generation_phase(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_path이면
+        검사문구값크기1(공통값_diagnostic_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_line이면
+        검사문구값크기1(공통값_diagnostic_source_line(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_module_dependency이면
+        검사문구값크기2(자료.값_compiler_module_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_module_id이면
+        검사문구값크기1(공통값_dependency_module_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_global_storage이면
+        검사문구값크기1(공통값_dependency_global_storage(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.reexport_name이면
+        검사문구값크기1(공통값_reexport_name(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.module_renamed이면
+        검사문구값크기2(자료.값_module_renamed)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_inferred_context이면
+        검사문구값크기2(자료.값_compiler_inferred_context)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_replay이면
+        검사문구값크기3(공통값_compiler_replay(자료.값_공통))를 자연수로 반환한다.
+    "닫힌 AST 크기 계산의 필드 누락"를 오류로 출력한다.
+    코드 1로 종료한다.
+
+함수 검사문구필드크기CompareCondition은 (자료: AST적재자료CompareCondition, 키: AST초안키표기)를 받아
+    만약 키.필드 == AST초안필드.left이면
+        검사문구노드크기(자료.값_left)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.op이면
+        검사문구문자크기(자료.값_op)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.right이면
+        검사문구노드크기(자료.값_right)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.sentence_warnings이면
+        검사문구값크기0(자료.값_sentence_warnings)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_path이면
+        검사문구값크기1(공통값_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_line_base이면
+        검사문구값크기1(공통값_source_line_base(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_hash이면
+        검사문구값크기1(공통값_source_hash(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_owner이면
+        검사문구값크기1(공통값_prepare_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_source_path이면
+        검사문구값크기1(공통값_prepare_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.declaration_id이면
+        검사문구값크기1(공통값_declaration_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_owner이면
+        검사문구값크기1(공통값_access_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_imports이면
+        검사문구값크기1(공통값_access_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_owner이면
+        검사문구값크기1(공통값_storage_use_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_imports이면
+        검사문구값크기1(공통값_storage_use_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_owner이면
+        검사문구값크기1(공통값_nominal_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_key이면
+        검사문구값크기1(공통값_nominal_key(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_shared이면
+        검사문구값크기2(자료.값_prepare_shared)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_internal_dependency이면
+        검사문구값크기2(자료.값_compiler_internal_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generation_phase이면
+        검사문구값크기1(공통값_compiler_generation_phase(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_path이면
+        검사문구값크기1(공통값_diagnostic_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_line이면
+        검사문구값크기1(공통값_diagnostic_source_line(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_module_dependency이면
+        검사문구값크기2(자료.값_compiler_module_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_module_id이면
+        검사문구값크기1(공통값_dependency_module_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_global_storage이면
+        검사문구값크기1(공통값_dependency_global_storage(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.reexport_name이면
+        검사문구값크기1(공통값_reexport_name(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.module_renamed이면
+        검사문구값크기2(자료.값_module_renamed)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_inferred_context이면
+        검사문구값크기2(자료.값_compiler_inferred_context)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generated이면
+        검사문구값크기2(자료.값_compiler_generated)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_replay이면
+        검사문구값크기3(공통값_compiler_replay(자료.값_공통))를 자연수로 반환한다.
+    "닫힌 AST 크기 계산의 필드 누락"를 오류로 출력한다.
+    코드 1로 종료한다.
+
+함수 검사문구필드크기Continue은 (자료: AST적재자료Continue, 키: AST초안키표기)를 받아
+    만약 키.필드 == AST초안필드.sentence_warnings이면
+        검사문구값크기0(자료.값_sentence_warnings)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_path이면
+        검사문구값크기1(공통값_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_line_base이면
+        검사문구값크기1(공통값_source_line_base(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_hash이면
+        검사문구값크기1(공통값_source_hash(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_owner이면
+        검사문구값크기1(공통값_prepare_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_source_path이면
+        검사문구값크기1(공통값_prepare_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.declaration_id이면
+        검사문구값크기1(공통값_declaration_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_owner이면
+        검사문구값크기1(공통값_access_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_imports이면
+        검사문구값크기1(공통값_access_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_owner이면
+        검사문구값크기1(공통값_storage_use_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_imports이면
+        검사문구값크기1(공통값_storage_use_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_owner이면
+        검사문구값크기1(공통값_nominal_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_key이면
+        검사문구값크기1(공통값_nominal_key(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_shared이면
+        검사문구값크기2(자료.값_prepare_shared)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_internal_dependency이면
+        검사문구값크기2(자료.값_compiler_internal_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generation_phase이면
+        검사문구값크기1(공통값_compiler_generation_phase(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_path이면
+        검사문구값크기1(공통값_diagnostic_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_line이면
+        검사문구값크기1(공통값_diagnostic_source_line(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_module_dependency이면
+        검사문구값크기2(자료.값_compiler_module_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_module_id이면
+        검사문구값크기1(공통값_dependency_module_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_global_storage이면
+        검사문구값크기1(공통값_dependency_global_storage(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.reexport_name이면
+        검사문구값크기1(공통값_reexport_name(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.module_renamed이면
+        검사문구값크기2(자료.값_module_renamed)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_inferred_context이면
+        검사문구값크기2(자료.값_compiler_inferred_context)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generated이면
+        검사문구값크기2(자료.값_compiler_generated)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_replay이면
+        검사문구값크기3(공통값_compiler_replay(자료.값_공통))를 자연수로 반환한다.
+    "닫힌 AST 크기 계산의 필드 누락"를 오류로 출력한다.
+    코드 1로 종료한다.
+
+함수 검사문구필드크기Define은 (자료: AST적재자료Define, 키: AST초안키표기)를 받아
+    만약 키.필드 == AST초안필드.mutable이면
+        검사문구논리크기(자료.값_mutable)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.name이면
+        검사문구문자크기(자료.값_name)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.type_name이면
+        검사문구값크기1(자료.값_type_name)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.expr이면
+        검사문구노드크기(자료.값_expr)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.retain_borrowed_owner이면
+        검사문구논리크기(자료.값_retain_borrowed_owner)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generated이면
+        검사문구논리크기(자료.값_compiler_generated)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_phrase이면
+        검사문구값크기1(자료.값_storage_phrase)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.sentence_warnings이면
+        검사문구값크기0(자료.값_sentence_warnings)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_path이면
+        검사문구값크기1(공통값_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_line_base이면
+        검사문구값크기1(공통값_source_line_base(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_hash이면
+        검사문구값크기1(공통값_source_hash(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_owner이면
+        검사문구값크기1(공통값_prepare_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_source_path이면
+        검사문구값크기1(공통값_prepare_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.declaration_id이면
+        검사문구값크기1(공통값_declaration_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_owner이면
+        검사문구값크기1(공통값_access_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_imports이면
+        검사문구값크기1(공통값_access_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_owner이면
+        검사문구값크기1(공통값_storage_use_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_imports이면
+        검사문구값크기1(공통값_storage_use_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_owner이면
+        검사문구값크기1(공통값_nominal_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_key이면
+        검사문구값크기1(공통값_nominal_key(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_shared이면
+        검사문구값크기2(자료.값_prepare_shared)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_internal_dependency이면
+        검사문구값크기2(자료.값_compiler_internal_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generation_phase이면
+        검사문구값크기1(공통값_compiler_generation_phase(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_path이면
+        검사문구값크기1(공통값_diagnostic_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_line이면
+        검사문구값크기1(공통값_diagnostic_source_line(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_module_dependency이면
+        검사문구값크기2(자료.값_compiler_module_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_module_id이면
+        검사문구값크기1(공통값_dependency_module_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_global_storage이면
+        검사문구값크기1(공통값_dependency_global_storage(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.reexport_name이면
+        검사문구값크기1(공통값_reexport_name(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.module_renamed이면
+        검사문구값크기2(자료.값_module_renamed)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_inferred_context이면
+        검사문구값크기2(자료.값_compiler_inferred_context)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_replay이면
+        검사문구값크기3(공통값_compiler_replay(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_storage_move이면
+        검사문구값크기2(자료.값_compiler_storage_move)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_storage_projection이면
+        검사문구값크기2(자료.값_compiler_storage_projection)를 자연수로 반환한다.
+    "닫힌 AST 크기 계산의 필드 누락"를 오류로 출력한다.
+    코드 1로 종료한다.
+
+함수 검사문구필드크기ExprStmt은 (자료: AST적재자료ExprStmt, 키: AST초안키표기)를 받아
+    만약 키.필드 == AST초안필드.expr이면
+        검사문구노드크기(자료.값_expr)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.deprecated_bare_call이면
+        검사문구값크기2(자료.값_deprecated_bare_call)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.sentence_warnings이면
+        검사문구값크기0(자료.값_sentence_warnings)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_path이면
+        검사문구값크기1(공통값_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_line_base이면
+        검사문구값크기1(공통값_source_line_base(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_hash이면
+        검사문구값크기1(공통값_source_hash(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_owner이면
+        검사문구값크기1(공통값_prepare_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_source_path이면
+        검사문구값크기1(공통값_prepare_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.declaration_id이면
+        검사문구값크기1(공통값_declaration_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_owner이면
+        검사문구값크기1(공통값_access_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_imports이면
+        검사문구값크기1(공통값_access_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_owner이면
+        검사문구값크기1(공통값_storage_use_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_imports이면
+        검사문구값크기1(공통값_storage_use_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_owner이면
+        검사문구값크기1(공통값_nominal_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_key이면
+        검사문구값크기1(공통값_nominal_key(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_shared이면
+        검사문구값크기2(자료.값_prepare_shared)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_internal_dependency이면
+        검사문구값크기2(자료.값_compiler_internal_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generation_phase이면
+        검사문구값크기1(공통값_compiler_generation_phase(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_path이면
+        검사문구값크기1(공통값_diagnostic_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_line이면
+        검사문구값크기1(공통값_diagnostic_source_line(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_module_dependency이면
+        검사문구값크기2(자료.값_compiler_module_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_module_id이면
+        검사문구값크기1(공통값_dependency_module_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_global_storage이면
+        검사문구값크기1(공통값_dependency_global_storage(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.reexport_name이면
+        검사문구값크기1(공통값_reexport_name(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.module_renamed이면
+        검사문구값크기2(자료.값_module_renamed)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_inferred_context이면
+        검사문구값크기2(자료.값_compiler_inferred_context)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generated이면
+        검사문구값크기2(자료.값_compiler_generated)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_replay이면
+        검사문구값크기3(공통값_compiler_replay(자료.값_공통))를 자연수로 반환한다.
+    "닫힌 AST 크기 계산의 필드 누락"를 오류로 출력한다.
+    코드 1로 종료한다.
+
+함수 검사문구필드크기FloatLiteral은 (자료: AST적재자료FloatLiteral, 키: AST초안키표기)를 받아
+    만약 키.필드 == AST초안필드.value이면
+        검사문구값크기4(자료.값_value)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.sentence_warnings이면
+        검사문구값크기0(자료.값_sentence_warnings)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_line이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_line)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_column이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_column)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_end_line이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_end_line)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_end_column이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_end_column)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_tokens이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_tokens)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_path이면
+        검사문구값크기1(공통값_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_line_base이면
+        검사문구값크기1(공통값_source_line_base(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_hash이면
+        검사문구값크기1(공통값_source_hash(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_owner이면
+        검사문구값크기1(공통값_prepare_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_source_path이면
+        검사문구값크기1(공통값_prepare_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.declaration_id이면
+        검사문구값크기1(공통값_declaration_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_owner이면
+        검사문구값크기1(공통값_access_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_imports이면
+        검사문구값크기1(공통값_access_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_owner이면
+        검사문구값크기1(공통값_storage_use_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_imports이면
+        검사문구값크기1(공통값_storage_use_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_owner이면
+        검사문구값크기1(공통값_nominal_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_key이면
+        검사문구값크기1(공통값_nominal_key(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_shared이면
+        검사문구값크기2(자료.값_prepare_shared)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_internal_dependency이면
+        검사문구값크기2(자료.값_compiler_internal_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generation_phase이면
+        검사문구값크기1(공통값_compiler_generation_phase(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_path이면
+        검사문구값크기1(공통값_diagnostic_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_line이면
+        검사문구값크기1(공통값_diagnostic_source_line(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_module_dependency이면
+        검사문구값크기2(자료.값_compiler_module_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_module_id이면
+        검사문구값크기1(공통값_dependency_module_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_global_storage이면
+        검사문구값크기1(공통값_dependency_global_storage(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.reexport_name이면
+        검사문구값크기1(공통값_reexport_name(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.module_renamed이면
+        검사문구값크기2(자료.값_module_renamed)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_inferred_context이면
+        검사문구값크기2(자료.값_compiler_inferred_context)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generated이면
+        검사문구값크기2(자료.값_compiler_generated)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_replay이면
+        검사문구값크기3(공통값_compiler_replay(자료.값_공통))를 자연수로 반환한다.
+    "닫힌 AST 크기 계산의 필드 누락"를 오류로 출력한다.
+    코드 1로 종료한다.
+
+함수 검사문구필드크기If은 (자료: AST적재자료If, 키: AST초안키표기)를 받아
+    만약 키.필드 == AST초안필드.branches이면
+        검사문구값크기5(자료.값_branches)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.else_body이면
+        검사문구값크기6(자료.값_else_body)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.sentence_warnings이면
+        검사문구값크기0(자료.값_sentence_warnings)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_path이면
+        검사문구값크기1(공통값_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_line_base이면
+        검사문구값크기1(공통값_source_line_base(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_hash이면
+        검사문구값크기1(공통값_source_hash(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_owner이면
+        검사문구값크기1(공통값_prepare_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_source_path이면
+        검사문구값크기1(공통값_prepare_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.declaration_id이면
+        검사문구값크기1(공통값_declaration_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_owner이면
+        검사문구값크기1(공통값_access_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_imports이면
+        검사문구값크기1(공통값_access_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_owner이면
+        검사문구값크기1(공통값_storage_use_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_imports이면
+        검사문구값크기1(공통값_storage_use_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_owner이면
+        검사문구값크기1(공통값_nominal_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_key이면
+        검사문구값크기1(공통값_nominal_key(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_shared이면
+        검사문구값크기2(자료.값_prepare_shared)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_internal_dependency이면
+        검사문구값크기2(자료.값_compiler_internal_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generation_phase이면
+        검사문구값크기1(공통값_compiler_generation_phase(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_path이면
+        검사문구값크기1(공통값_diagnostic_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_line이면
+        검사문구값크기1(공통값_diagnostic_source_line(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_module_dependency이면
+        검사문구값크기2(자료.값_compiler_module_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_module_id이면
+        검사문구값크기1(공통값_dependency_module_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_global_storage이면
+        검사문구값크기1(공통값_dependency_global_storage(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.reexport_name이면
+        검사문구값크기1(공통값_reexport_name(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.module_renamed이면
+        검사문구값크기2(자료.값_module_renamed)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_inferred_context이면
+        검사문구값크기2(자료.값_compiler_inferred_context)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generated이면
+        검사문구값크기2(자료.값_compiler_generated)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_replay이면
+        검사문구값크기3(공통값_compiler_replay(자료.값_공통))를 자연수로 반환한다.
+    "닫힌 AST 크기 계산의 필드 누락"를 오류로 출력한다.
+    코드 1로 종료한다.
+
+함수 검사문구필드크기IntLiteral은 (자료: AST적재자료IntLiteral, 키: AST초안키표기)를 받아
+    만약 키.필드 == AST초안필드.value이면
+        검사문구값크기7(자료.값_value)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.sentence_warnings이면
+        검사문구값크기0(자료.값_sentence_warnings)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_path이면
+        검사문구값크기1(공통값_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_line_base이면
+        검사문구값크기1(공통값_source_line_base(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_hash이면
+        검사문구값크기1(공통값_source_hash(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_owner이면
+        검사문구값크기1(공통값_prepare_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_source_path이면
+        검사문구값크기1(공통값_prepare_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.declaration_id이면
+        검사문구값크기1(공통값_declaration_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_owner이면
+        검사문구값크기1(공통값_access_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_imports이면
+        검사문구값크기1(공통값_access_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_owner이면
+        검사문구값크기1(공통값_storage_use_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_imports이면
+        검사문구값크기1(공통값_storage_use_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_owner이면
+        검사문구값크기1(공통값_nominal_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_key이면
+        검사문구값크기1(공통값_nominal_key(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_shared이면
+        검사문구값크기2(자료.값_prepare_shared)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_internal_dependency이면
+        검사문구값크기2(자료.값_compiler_internal_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generation_phase이면
+        검사문구값크기1(공통값_compiler_generation_phase(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_path이면
+        검사문구값크기1(공통값_diagnostic_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_line이면
+        검사문구값크기1(공통값_diagnostic_source_line(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_module_dependency이면
+        검사문구값크기2(자료.값_compiler_module_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_module_id이면
+        검사문구값크기1(공통값_dependency_module_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_global_storage이면
+        검사문구값크기1(공통값_dependency_global_storage(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.reexport_name이면
+        검사문구값크기1(공통값_reexport_name(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.module_renamed이면
+        검사문구값크기2(자료.값_module_renamed)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_inferred_context이면
+        검사문구값크기2(자료.값_compiler_inferred_context)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generated이면
+        검사문구값크기2(자료.값_compiler_generated)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_replay이면
+        검사문구값크기3(공통값_compiler_replay(자료.값_공통))를 자연수로 반환한다.
+    "닫힌 AST 크기 계산의 필드 누락"를 오류로 출력한다.
+    코드 1로 종료한다.
+
+함수 검사문구필드크기LogicalCondition은 (자료: AST적재자료LogicalCondition, 키: AST초안키표기)를 받아
+    만약 키.필드 == AST초안필드.left이면
+        검사문구노드크기(자료.값_left)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.op이면
+        검사문구문자크기(자료.값_op)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.right이면
+        검사문구노드크기(자료.값_right)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.sentence_warnings이면
+        검사문구값크기0(자료.값_sentence_warnings)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_path이면
+        검사문구값크기1(공통값_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_line_base이면
+        검사문구값크기1(공통값_source_line_base(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_hash이면
+        검사문구값크기1(공통값_source_hash(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_owner이면
+        검사문구값크기1(공통값_prepare_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_source_path이면
+        검사문구값크기1(공통값_prepare_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.declaration_id이면
+        검사문구값크기1(공통값_declaration_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_owner이면
+        검사문구값크기1(공통값_access_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_imports이면
+        검사문구값크기1(공통값_access_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_owner이면
+        검사문구값크기1(공통값_storage_use_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_imports이면
+        검사문구값크기1(공통값_storage_use_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_owner이면
+        검사문구값크기1(공통값_nominal_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_key이면
+        검사문구값크기1(공통값_nominal_key(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_shared이면
+        검사문구값크기2(자료.값_prepare_shared)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_internal_dependency이면
+        검사문구값크기2(자료.값_compiler_internal_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generation_phase이면
+        검사문구값크기1(공통값_compiler_generation_phase(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_path이면
+        검사문구값크기1(공통값_diagnostic_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_line이면
+        검사문구값크기1(공통값_diagnostic_source_line(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_module_dependency이면
+        검사문구값크기2(자료.값_compiler_module_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_module_id이면
+        검사문구값크기1(공통값_dependency_module_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_global_storage이면
+        검사문구값크기1(공통값_dependency_global_storage(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.reexport_name이면
+        검사문구값크기1(공통값_reexport_name(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.module_renamed이면
+        검사문구값크기2(자료.값_module_renamed)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_inferred_context이면
+        검사문구값크기2(자료.값_compiler_inferred_context)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generated이면
+        검사문구값크기2(자료.값_compiler_generated)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_replay이면
+        검사문구값크기3(공통값_compiler_replay(자료.값_공통))를 자연수로 반환한다.
+    "닫힌 AST 크기 계산의 필드 누락"를 오류로 출력한다.
+    코드 1로 종료한다.
+
+함수 검사문구필드크기NameExpr은 (자료: AST적재자료NameExpr, 키: AST초안키표기)를 받아
+    만약 키.필드 == AST초안필드.name이면
+        검사문구문자크기(자료.값_name)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generated이면
+        검사문구값크기2(자료.값_compiler_generated)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.module_qualifier이면
+        검사문구값크기1(자료.값_module_qualifier)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.sentence_warnings이면
+        검사문구값크기0(자료.값_sentence_warnings)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_line이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_line)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_column이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_column)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_end_line이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_end_line)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_end_column이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_end_column)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_tokens이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_tokens)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_path이면
+        검사문구값크기1(공통값_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_line_base이면
+        검사문구값크기1(공통값_source_line_base(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_hash이면
+        검사문구값크기1(공통값_source_hash(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_owner이면
+        검사문구값크기1(공통값_prepare_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_source_path이면
+        검사문구값크기1(공통값_prepare_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.declaration_id이면
+        검사문구값크기1(공통값_declaration_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_owner이면
+        검사문구값크기1(공통값_access_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_imports이면
+        검사문구값크기1(공통값_access_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_owner이면
+        검사문구값크기1(공통값_storage_use_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_imports이면
+        검사문구값크기1(공통값_storage_use_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_owner이면
+        검사문구값크기1(공통값_nominal_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_key이면
+        검사문구값크기1(공통값_nominal_key(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_shared이면
+        검사문구값크기2(자료.값_prepare_shared)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_internal_dependency이면
+        검사문구값크기2(자료.값_compiler_internal_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generation_phase이면
+        검사문구값크기1(공통값_compiler_generation_phase(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_path이면
+        검사문구값크기1(공통값_diagnostic_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_line이면
+        검사문구값크기1(공통값_diagnostic_source_line(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_module_dependency이면
+        검사문구값크기2(자료.값_compiler_module_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_module_id이면
+        검사문구값크기1(공통값_dependency_module_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_global_storage이면
+        검사문구값크기1(공통값_dependency_global_storage(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.reexport_name이면
+        검사문구값크기1(공통값_reexport_name(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.module_renamed이면
+        검사문구값크기2(자료.값_module_renamed)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_inferred_context이면
+        검사문구값크기2(자료.값_compiler_inferred_context)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_replay이면
+        검사문구값크기3(공통값_compiler_replay(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.move_global이면
+        검사문구값크기2(자료.값_move_global)를 자연수로 반환한다.
+    "닫힌 AST 크기 계산의 필드 누락"를 오류로 출력한다.
+    코드 1로 종료한다.
+
+함수 검사문구필드크기NameTarget은 (자료: AST적재자료NameTarget, 키: AST초안키표기)를 받아
+    만약 키.필드 == AST초안필드.name이면
+        검사문구문자크기(자료.값_name)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.module_qualifier이면
+        검사문구값크기1(자료.값_module_qualifier)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.sentence_warnings이면
+        검사문구값크기0(자료.값_sentence_warnings)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_path이면
+        검사문구값크기1(공통값_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_line_base이면
+        검사문구값크기1(공통값_source_line_base(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_hash이면
+        검사문구값크기1(공통값_source_hash(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_owner이면
+        검사문구값크기1(공통값_prepare_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_source_path이면
+        검사문구값크기1(공통값_prepare_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.declaration_id이면
+        검사문구값크기1(공통값_declaration_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_owner이면
+        검사문구값크기1(공통값_access_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_imports이면
+        검사문구값크기1(공통값_access_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_owner이면
+        검사문구값크기1(공통값_storage_use_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_imports이면
+        검사문구값크기1(공통값_storage_use_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_owner이면
+        검사문구값크기1(공통값_nominal_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_key이면
+        검사문구값크기1(공통값_nominal_key(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_shared이면
+        검사문구값크기2(자료.값_prepare_shared)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_internal_dependency이면
+        검사문구값크기2(자료.값_compiler_internal_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generation_phase이면
+        검사문구값크기1(공통값_compiler_generation_phase(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_path이면
+        검사문구값크기1(공통값_diagnostic_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_line이면
+        검사문구값크기1(공통값_diagnostic_source_line(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_module_dependency이면
+        검사문구값크기2(자료.값_compiler_module_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_module_id이면
+        검사문구값크기1(공통값_dependency_module_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_global_storage이면
+        검사문구값크기1(공통값_dependency_global_storage(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.reexport_name이면
+        검사문구값크기1(공통값_reexport_name(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.module_renamed이면
+        검사문구값크기2(자료.값_module_renamed)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_inferred_context이면
+        검사문구값크기2(자료.값_compiler_inferred_context)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generated이면
+        검사문구값크기2(자료.값_compiler_generated)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_replay이면
+        검사문구값크기3(공통값_compiler_replay(자료.값_공통))를 자연수로 반환한다.
+    "닫힌 AST 크기 계산의 필드 누락"를 오류로 출력한다.
+    코드 1로 종료한다.
+
+함수 검사문구필드크기NotCondition은 (자료: AST적재자료NotCondition, 키: AST초안키표기)를 받아
+    만약 키.필드 == AST초안필드.condition이면
+        검사문구노드크기(자료.값_condition)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.sentence_warnings이면
+        검사문구값크기0(자료.값_sentence_warnings)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_path이면
+        검사문구값크기1(공통값_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_line_base이면
+        검사문구값크기1(공통값_source_line_base(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_hash이면
+        검사문구값크기1(공통값_source_hash(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_owner이면
+        검사문구값크기1(공통값_prepare_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_source_path이면
+        검사문구값크기1(공통값_prepare_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.declaration_id이면
+        검사문구값크기1(공통값_declaration_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_owner이면
+        검사문구값크기1(공통값_access_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_imports이면
+        검사문구값크기1(공통값_access_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_owner이면
+        검사문구값크기1(공통값_storage_use_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_imports이면
+        검사문구값크기1(공통값_storage_use_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_owner이면
+        검사문구값크기1(공통값_nominal_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_key이면
+        검사문구값크기1(공통값_nominal_key(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_shared이면
+        검사문구값크기2(자료.값_prepare_shared)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_internal_dependency이면
+        검사문구값크기2(자료.값_compiler_internal_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generation_phase이면
+        검사문구값크기1(공통값_compiler_generation_phase(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_path이면
+        검사문구값크기1(공통값_diagnostic_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_line이면
+        검사문구값크기1(공통값_diagnostic_source_line(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_module_dependency이면
+        검사문구값크기2(자료.값_compiler_module_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_module_id이면
+        검사문구값크기1(공통값_dependency_module_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_global_storage이면
+        검사문구값크기1(공통값_dependency_global_storage(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.reexport_name이면
+        검사문구값크기1(공통값_reexport_name(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.module_renamed이면
+        검사문구값크기2(자료.값_module_renamed)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_inferred_context이면
+        검사문구값크기2(자료.값_compiler_inferred_context)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generated이면
+        검사문구값크기2(자료.값_compiler_generated)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_replay이면
+        검사문구값크기3(공통값_compiler_replay(자료.값_공통))를 자연수로 반환한다.
+    "닫힌 AST 크기 계산의 필드 누락"를 오류로 출력한다.
+    코드 1로 종료한다.
+
+함수 검사문구필드크기Return은 (자료: AST적재자료Return, 키: AST초안키표기)를 받아
+    만약 키.필드 == AST초안필드.expr이면
+        검사문구값크기8(자료.값_expr)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.type_name이면
+        검사문구값크기1(자료.값_type_name)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generated이면
+        검사문구값크기2(자료.값_compiler_generated)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.opaque_trait_name이면
+        검사문구값크기1(자료.값_opaque_trait_name)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.sentence_warnings이면
+        검사문구값크기0(자료.값_sentence_warnings)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_path이면
+        검사문구값크기1(공통값_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_line_base이면
+        검사문구값크기1(공통값_source_line_base(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_hash이면
+        검사문구값크기1(공통값_source_hash(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_owner이면
+        검사문구값크기1(공통값_prepare_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_source_path이면
+        검사문구값크기1(공통값_prepare_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.declaration_id이면
+        검사문구값크기1(공통값_declaration_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_owner이면
+        검사문구값크기1(공통값_access_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_imports이면
+        검사문구값크기1(공통값_access_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_owner이면
+        검사문구값크기1(공통값_storage_use_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_imports이면
+        검사문구값크기1(공통값_storage_use_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_owner이면
+        검사문구값크기1(공통값_nominal_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_key이면
+        검사문구값크기1(공통값_nominal_key(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_shared이면
+        검사문구값크기2(자료.값_prepare_shared)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_internal_dependency이면
+        검사문구값크기2(자료.값_compiler_internal_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generation_phase이면
+        검사문구값크기1(공통값_compiler_generation_phase(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_path이면
+        검사문구값크기1(공통값_diagnostic_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_line이면
+        검사문구값크기1(공통값_diagnostic_source_line(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_module_dependency이면
+        검사문구값크기2(자료.값_compiler_module_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_module_id이면
+        검사문구값크기1(공통값_dependency_module_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_global_storage이면
+        검사문구값크기1(공통값_dependency_global_storage(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.reexport_name이면
+        검사문구값크기1(공통값_reexport_name(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.module_renamed이면
+        검사문구값크기2(자료.값_module_renamed)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_inferred_context이면
+        검사문구값크기2(자료.값_compiler_inferred_context)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_replay이면
+        검사문구값크기3(공통값_compiler_replay(자료.값_공통))를 자연수로 반환한다.
+    "닫힌 AST 크기 계산의 필드 누락"를 오류로 출력한다.
+    코드 1로 종료한다.
+
+함수 검사문구필드크기UnaryExpr은 (자료: AST적재자료UnaryExpr, 키: AST초안키표기)를 받아
+    만약 키.필드 == AST초안필드.op이면
+        검사문구문자크기(자료.값_op)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.operand이면
+        검사문구노드크기(자료.값_operand)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.sentence_warnings이면
+        검사문구값크기0(자료.값_sentence_warnings)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_line이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_line)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_column이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_column)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_end_line이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_end_line)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_end_column이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_end_column)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_expr_tokens이면
+        만약 자료.값_표현식위치가 있으면
+            검사문구값크기1(자료.값_표현식위치!.값_source_expr_tokens)를 자연수로 반환한다.
+        자연수(4)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_path이면
+        검사문구값크기1(공통값_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_line_base이면
+        검사문구값크기1(공통값_source_line_base(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_hash이면
+        검사문구값크기1(공통값_source_hash(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_owner이면
+        검사문구값크기1(공통값_prepare_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_source_path이면
+        검사문구값크기1(공통값_prepare_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.declaration_id이면
+        검사문구값크기1(공통값_declaration_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_owner이면
+        검사문구값크기1(공통값_access_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_imports이면
+        검사문구값크기1(공통값_access_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_owner이면
+        검사문구값크기1(공통값_storage_use_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_imports이면
+        검사문구값크기1(공통값_storage_use_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_owner이면
+        검사문구값크기1(공통값_nominal_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_key이면
+        검사문구값크기1(공통값_nominal_key(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_shared이면
+        검사문구값크기2(자료.값_prepare_shared)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_internal_dependency이면
+        검사문구값크기2(자료.값_compiler_internal_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generation_phase이면
+        검사문구값크기1(공통값_compiler_generation_phase(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_path이면
+        검사문구값크기1(공통값_diagnostic_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_line이면
+        검사문구값크기1(공통값_diagnostic_source_line(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_module_dependency이면
+        검사문구값크기2(자료.값_compiler_module_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_module_id이면
+        검사문구값크기1(공통값_dependency_module_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_global_storage이면
+        검사문구값크기1(공통값_dependency_global_storage(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.reexport_name이면
+        검사문구값크기1(공통값_reexport_name(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.module_renamed이면
+        검사문구값크기2(자료.값_module_renamed)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_inferred_context이면
+        검사문구값크기2(자료.값_compiler_inferred_context)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generated이면
+        검사문구값크기2(자료.값_compiler_generated)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_replay이면
+        검사문구값크기3(공통값_compiler_replay(자료.값_공통))를 자연수로 반환한다.
+    "닫힌 AST 크기 계산의 필드 누락"를 오류로 출력한다.
+    코드 1로 종료한다.
+
+함수 검사문구필드크기UnsafeBlock은 (자료: AST적재자료UnsafeBlock, 키: AST초안키표기)를 받아
+    만약 키.필드 == AST초안필드.body이면
+        검사문구값크기9(자료.값_body)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.sentence_warnings이면
+        검사문구값크기0(자료.값_sentence_warnings)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_path이면
+        검사문구값크기1(공통값_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_line_base이면
+        검사문구값크기1(공통값_source_line_base(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_hash이면
+        검사문구값크기1(공통값_source_hash(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_owner이면
+        검사문구값크기1(공통값_prepare_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_source_path이면
+        검사문구값크기1(공통값_prepare_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.declaration_id이면
+        검사문구값크기1(공통값_declaration_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_owner이면
+        검사문구값크기1(공통값_access_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_imports이면
+        검사문구값크기1(공통값_access_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_owner이면
+        검사문구값크기1(공통값_storage_use_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_imports이면
+        검사문구값크기1(공통값_storage_use_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_owner이면
+        검사문구값크기1(공통값_nominal_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_key이면
+        검사문구값크기1(공통값_nominal_key(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_shared이면
+        검사문구값크기2(자료.값_prepare_shared)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_internal_dependency이면
+        검사문구값크기2(자료.값_compiler_internal_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generation_phase이면
+        검사문구값크기1(공통값_compiler_generation_phase(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_path이면
+        검사문구값크기1(공통값_diagnostic_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_line이면
+        검사문구값크기1(공통값_diagnostic_source_line(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_module_dependency이면
+        검사문구값크기2(자료.값_compiler_module_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_module_id이면
+        검사문구값크기1(공통값_dependency_module_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_global_storage이면
+        검사문구값크기1(공통값_dependency_global_storage(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.reexport_name이면
+        검사문구값크기1(공통값_reexport_name(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.module_renamed이면
+        검사문구값크기2(자료.값_module_renamed)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_inferred_context이면
+        검사문구값크기2(자료.값_compiler_inferred_context)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generated이면
+        검사문구값크기2(자료.값_compiler_generated)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_replay이면
+        검사문구값크기3(공통값_compiler_replay(자료.값_공통))를 자연수로 반환한다.
+    "닫힌 AST 크기 계산의 필드 누락"를 오류로 출력한다.
+    코드 1로 종료한다.
+
+함수 검사문구필드크기While은 (자료: AST적재자료While, 키: AST초안키표기)를 받아
+    만약 키.필드 == AST초안필드.condition이면
+        검사문구노드크기(자료.값_condition)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.body이면
+        검사문구값크기9(자료.값_body)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.sentence_warnings이면
+        검사문구값크기0(자료.값_sentence_warnings)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_path이면
+        검사문구값크기1(공통값_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_line_base이면
+        검사문구값크기1(공통값_source_line_base(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.source_hash이면
+        검사문구값크기1(공통값_source_hash(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_owner이면
+        검사문구값크기1(공통값_prepare_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_source_path이면
+        검사문구값크기1(공통값_prepare_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.declaration_id이면
+        검사문구값크기1(공통값_declaration_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_owner이면
+        검사문구값크기1(공통값_access_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.access_imports이면
+        검사문구값크기1(공통값_access_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_owner이면
+        검사문구값크기1(공통값_storage_use_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.storage_use_imports이면
+        검사문구값크기1(공통값_storage_use_imports(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_owner이면
+        검사문구값크기1(공통값_nominal_owner(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.nominal_key이면
+        검사문구값크기1(공통값_nominal_key(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.prepare_shared이면
+        검사문구값크기2(자료.값_prepare_shared)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_internal_dependency이면
+        검사문구값크기2(자료.값_compiler_internal_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generation_phase이면
+        검사문구값크기1(공통값_compiler_generation_phase(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_path이면
+        검사문구값크기1(공통값_diagnostic_source_path(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.diagnostic_source_line이면
+        검사문구값크기1(공통값_diagnostic_source_line(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_module_dependency이면
+        검사문구값크기2(자료.값_compiler_module_dependency)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_module_id이면
+        검사문구값크기1(공통값_dependency_module_id(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.dependency_global_storage이면
+        검사문구값크기1(공통값_dependency_global_storage(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.reexport_name이면
+        검사문구값크기1(공통값_reexport_name(자료.값_공통))를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.module_renamed이면
+        검사문구값크기2(자료.값_module_renamed)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_inferred_context이면
+        검사문구값크기2(자료.값_compiler_inferred_context)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_generated이면
+        검사문구값크기2(자료.값_compiler_generated)를 자연수로 반환한다.
+    만약 키.필드 == AST초안필드.compiler_replay이면
+        검사문구값크기3(공통값_compiler_replay(자료.값_공통))를 자연수로 반환한다.
+    "닫힌 AST 크기 계산의 필드 누락"를 오류로 출력한다.
+    코드 1로 종료한다.
+
+함수 검사문구자료크기Assign은 (자료: AST적재자료Assign)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    자료.키순서에서 각 키마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구문자크기(AST초안필드문자열(키.필드)) + 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구필드크기Assign(자료, 키))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구자료크기BinaryExpr은 (자료: AST적재자료BinaryExpr)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    자료.키순서에서 각 키마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구문자크기(AST초안필드문자열(키.필드)) + 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구필드크기BinaryExpr(자료, 키))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구자료크기BoolExprCondition은 (자료: AST적재자료BoolExprCondition)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    자료.키순서에서 각 키마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구문자크기(AST초안필드문자열(키.필드)) + 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구필드크기BoolExprCondition(자료, 키))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구자료크기BoolLiteral은 (자료: AST적재자료BoolLiteral)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    자료.키순서에서 각 키마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구문자크기(AST초안필드문자열(키.필드)) + 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구필드크기BoolLiteral(자료, 키))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구자료크기Break은 (자료: AST적재자료Break)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    자료.키순서에서 각 키마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구문자크기(AST초안필드문자열(키.필드)) + 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구필드크기Break(자료, 키))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구자료크기CastExpr은 (자료: AST적재자료CastExpr)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    자료.키순서에서 각 키마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구문자크기(AST초안필드문자열(키.필드)) + 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구필드크기CastExpr(자료, 키))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구자료크기CompareCondition은 (자료: AST적재자료CompareCondition)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    자료.키순서에서 각 키마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구문자크기(AST초안필드문자열(키.필드)) + 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구필드크기CompareCondition(자료, 키))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구자료크기Continue은 (자료: AST적재자료Continue)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    자료.키순서에서 각 키마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구문자크기(AST초안필드문자열(키.필드)) + 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구필드크기Continue(자료, 키))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구자료크기Define은 (자료: AST적재자료Define)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    자료.키순서에서 각 키마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구문자크기(AST초안필드문자열(키.필드)) + 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구필드크기Define(자료, 키))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구자료크기ExprStmt은 (자료: AST적재자료ExprStmt)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    자료.키순서에서 각 키마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구문자크기(AST초안필드문자열(키.필드)) + 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구필드크기ExprStmt(자료, 키))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구자료크기FloatLiteral은 (자료: AST적재자료FloatLiteral)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    자료.키순서에서 각 키마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구문자크기(AST초안필드문자열(키.필드)) + 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구필드크기FloatLiteral(자료, 키))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구자료크기If은 (자료: AST적재자료If)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    자료.키순서에서 각 키마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구문자크기(AST초안필드문자열(키.필드)) + 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구필드크기If(자료, 키))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구자료크기IntLiteral은 (자료: AST적재자료IntLiteral)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    자료.키순서에서 각 키마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구문자크기(AST초안필드문자열(키.필드)) + 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구필드크기IntLiteral(자료, 키))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구자료크기LogicalCondition은 (자료: AST적재자료LogicalCondition)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    자료.키순서에서 각 키마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구문자크기(AST초안필드문자열(키.필드)) + 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구필드크기LogicalCondition(자료, 키))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구자료크기NameExpr은 (자료: AST적재자료NameExpr)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    자료.키순서에서 각 키마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구문자크기(AST초안필드문자열(키.필드)) + 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구필드크기NameExpr(자료, 키))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구자료크기NameTarget은 (자료: AST적재자료NameTarget)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    자료.키순서에서 각 키마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구문자크기(AST초안필드문자열(키.필드)) + 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구필드크기NameTarget(자료, 키))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구자료크기NotCondition은 (자료: AST적재자료NotCondition)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    자료.키순서에서 각 키마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구문자크기(AST초안필드문자열(키.필드)) + 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구필드크기NotCondition(자료, 키))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구자료크기Return은 (자료: AST적재자료Return)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    자료.키순서에서 각 키마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구문자크기(AST초안필드문자열(키.필드)) + 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구필드크기Return(자료, 키))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구자료크기UnaryExpr은 (자료: AST적재자료UnaryExpr)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    자료.키순서에서 각 키마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구문자크기(AST초안필드문자열(키.필드)) + 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구필드크기UnaryExpr(자료, 키))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구자료크기UnsafeBlock은 (자료: AST적재자료UnsafeBlock)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    자료.키순서에서 각 키마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구문자크기(AST초안필드문자열(키.필드)) + 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구필드크기UnsafeBlock(자료, 키))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구자료크기While은 (자료: AST적재자료While)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    자료.키순서에서 각 키마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구문자크기(AST초안필드문자열(키.필드)) + 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구필드크기While(자료, 키))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구그룹크기0은 (묶음: AST적재묶음0)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류0이다.
+    내용이 AddressOfExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    ArrayBufferViewExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    ArrayLiteral(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    Assign(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Assign이다.
+        검사문구크기더하기(27, 검사문구자료크기Assign(자료))를 자연수로 반환한다.
+    AsyncRootRun(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    AwaitExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    BinaryExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료BinaryExpr이다.
+        검사문구크기더하기(31, 검사문구자료크기BinaryExpr(자료))를 자연수로 반환한다.
+    BlockInheritedDecl(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    BlockModifierDef(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    BlockModifierParam(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    BoolExprCondition(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료BoolExprCondition이다.
+        검사문구크기더하기(38, 검사문구자료크기BoolExprCondition(자료))를 자연수로 반환한다.
+    BoolLiteral(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료BoolLiteral이다.
+        검사문구크기더하기(32, 검사문구자료크기BoolLiteral(자료))를 자연수로 반환한다.
+
+함수 검사문구그룹크기1은 (묶음: AST적재묶음1)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류1이다.
+    내용이 BorrowDefine(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    Break(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Break이다.
+        검사문구크기더하기(26, 검사문구자료크기Break(자료))를 자연수로 반환한다.
+    CallExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    CastExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료CastExpr이다.
+        검사문구크기더하기(29, 검사문구자료크기CastExpr(자료))를 자연수로 반환한다.
+    ChannelAsyncReceiveExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    ChannelAsyncSendExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    ChannelClose(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    ChannelCreate(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    ChannelReceiveExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    ChannelSend(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    ChannelTrySendExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    ClassDef(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+
+함수 검사문구그룹크기2은 (묶음: AST적재묶음2)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류2이다.
+    내용이 ClassField(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    CompareCondition(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료CompareCondition이다.
+        검사문구크기더하기(37, 검사문구자료크기CompareCondition(자료))를 자연수로 반환한다.
+    ConcurrentBlock(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    Continue(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Continue이다.
+        검사문구크기더하기(29, 검사문구자료크기Continue(자료))를 자연수로 반환한다.
+    DeadlineBlock(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    DeferredDefaultExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    Define(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Define이다.
+        검사문구크기더하기(27, 검사문구자료크기Define(자료))를 자연수로 반환한다.
+    DynamicArrayAppend(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    DynamicArrayClear(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    DynamicArrayInsert(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    DynamicArrayPopExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    DynamicArrayRemove(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+
+함수 검사문구그룹크기3은 (묶음: AST적재묶음3)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류3이다.
+    내용이 DynamicArrayReserve(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    EnumDef(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    Execute(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    ExprStmt(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ExprStmt이다.
+        검사문구크기더하기(29, 검사문구자료크기ExprStmt(자료))를 자연수로 반환한다.
+    ExtensionDef(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    ExternalGlobal(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    FieldAccessExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    FieldTarget(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    FileDataExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    FilterDefine(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    FixedArrayFillExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    FloatLiteral(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료FloatLiteral이다.
+        검사문구크기더하기(33, 검사문구자료크기FloatLiteral(자료))를 자연수로 반환한다.
+
+함수 검사문구그룹크기4은 (묶음: AST적재묶음4)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류4이다.
+    내용이 ForEach(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    Forget(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    FunctionAddressExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    FunctionDef(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    FunctionModifierDef(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    FunctionValueDefine(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    GlobalDefine(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    IdentityCompareExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    If(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료If이다.
+        검사문구크기더하기(23, 검사문구자료크기If(자료))를 자연수로 반환한다.
+    Import(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    IndexAccessExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    IndexTarget(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+
+함수 검사문구그룹크기5은 (묶음: AST적재묶음5)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류5이다.
+    내용이 IntLiteral(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료IntLiteral이다.
+        검사문구크기더하기(31, 검사문구자료크기IntLiteral(자료))를 자연수로 반환한다.
+    LogicalCondition(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료LogicalCondition이다.
+        검사문구크기더하기(37, 검사문구자료크기LogicalCondition(자료))를 자연수로 반환한다.
+    LoopModifierDef(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    ManualRelease(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    MapDefine(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    MemoryReadExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    MemoryTarget(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    ModifierDef(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    ModuleImport(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    ModuleReexport(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    MoveDefine(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    NameExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료NameExpr이다.
+        검사문구크기더하기(29, 검사문구자료크기NameExpr(자료))를 자연수로 반환한다.
+
+함수 검사문구그룹크기6은 (묶음: AST적재묶음6)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류6이다.
+    내용이 NameTarget(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료NameTarget이다.
+        검사문구크기더하기(31, 검사문구자료크기NameTarget(자료))를 자연수로 반환한다.
+    NotCondition(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료NotCondition이다.
+        검사문구크기더하기(33, 검사문구자료크기NotCondition(자료))를 자연수로 반환한다.
+    OffsetMemoryReadExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    OffsetMemoryTarget(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    OptionalBindCondition(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    OptionalHasValueCondition(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    OptionalNoneExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    OptionalUnwrapExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    OverlayBindExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    Parameter(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    PinAddress(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    PreemptDisableBlock(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+
+함수 검사문구그룹크기7은 (묶음: AST적재묶음7)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류7이다.
+    내용이 ReferenceDefine(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    Return(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Return이다.
+        검사문구크기더하기(27, 검사문구자료크기Return(자료))를 자연수로 반환한다.
+    SortDefine(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    SourceLine(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    StorageModifierDef(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    StoredBody(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    StoredField(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    StringLiteral(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    StructDef(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    StructFieldMetadata(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    StructInitExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    StructInitializerAssignment(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+
+함수 검사문구그룹크기8은 (묶음: AST적재묶음8)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류8이다.
+    내용이 StructInitializerDef(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    SurfaceDatabaseBlock(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    SurfaceDatabaseStatement(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    SurfaceDisplayFunctionDef(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    SurfaceInheritDef(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    SurfacePreviewDef(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    SurfaceRouteBlock(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    SurfaceRouteMount(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    SurfaceScreenDef(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    SurfaceWindowFunctionDef(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    Switch(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    TakeDefine(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+
+함수 검사문구그룹크기9은 (묶음: AST적재묶음9)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류9이다.
+    내용이 Throw(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    TraitDef(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    TraitRequirement(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    TransferOwnership(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    TryBlock(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    TryExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    TypeSizeExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    UnaryExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료UnaryExpr이다.
+        검사문구크기더하기(30, 검사문구자료크기UnaryExpr(자료))를 자연수로 반환한다.
+    UnsafeBlock(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료UnsafeBlock이다.
+        검사문구크기더하기(32, 검사문구자료크기UnsafeBlock(자료))를 자연수로 반환한다.
+    UnstructuredTaskStart(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    While(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료While이다.
+        검사문구크기더하기(26, 검사문구자료크기While(자료))를 자연수로 반환한다.
+
+함수 검사문구그룹크기10은 (묶음: AST적재묶음10)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류10이다.
+    내용이 DBFailure(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    EnumInitExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    StoredClass(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    ClassMissingFieldExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    ClosureValueExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    UIAsyncTaskStart(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    StoredClassColumn(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    EnumUnreachable(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+    EnumZeroExpr(보관)인 경우
+        자연수(4097)을 자연수로 반환한다.
+
+함수 검사문구노드크기는 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        검사문구그룹크기0(묶음)를 자연수로 반환한다.
+    그룹1(묶음)인 경우
+        검사문구그룹크기1(묶음)를 자연수로 반환한다.
+    그룹2(묶음)인 경우
+        검사문구그룹크기2(묶음)를 자연수로 반환한다.
+    그룹3(묶음)인 경우
+        검사문구그룹크기3(묶음)를 자연수로 반환한다.
+    그룹4(묶음)인 경우
+        검사문구그룹크기4(묶음)를 자연수로 반환한다.
+    그룹5(묶음)인 경우
+        검사문구그룹크기5(묶음)를 자연수로 반환한다.
+    그룹6(묶음)인 경우
+        검사문구그룹크기6(묶음)를 자연수로 반환한다.
+    그룹7(묶음)인 경우
+        검사문구그룹크기7(묶음)를 자연수로 반환한다.
+    그룹8(묶음)인 경우
+        검사문구그룹크기8(묶음)를 자연수로 반환한다.
+    그룹9(묶음)인 경우
+        검사문구그룹크기9(묶음)를 자연수로 반환한다.
+    그룹10(묶음)인 경우
+        검사문구그룹크기10(묶음)를 자연수로 반환한다.
+
+프로젝트 내부 함수 검사문구문장들크기는 (값: AST적재문장줄의 배열)를 받아
+    검사문구값크기9(값)를 자연수로 반환한다.
+
+함수 검사문구값크기0은 (값: AST적재문장경고의 배열?)를 받아
+    만약 값이 있으면
+        검사문구값크기10(값!)를 자연수로 반환한다.
+    자연수(4)를 자연수로 반환한다.
+
+함수 검사문구값크기1은 (값: 문자열?)를 받아
+    만약 값이 있으면
+        검사문구문자크기(값!)를 자연수로 반환한다.
+    자연수(4)를 자연수로 반환한다.
+
+함수 검사문구값크기2은 (값: 참거짓?)를 받아
+    만약 값이 있으면
+        검사문구논리크기(값!)를 자연수로 반환한다.
+    자연수(4)를 자연수로 반환한다.
+
+함수 검사문구값크기3은 (값: AST적재선언재생?)를 받아
+    만약 값이 있으면
+        검사문구값크기11(값!)를 자연수로 반환한다.
+    자연수(4)를 자연수로 반환한다.
+
+함수 검사문구값크기4은 (값: AST적재실수원문)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    크기는 검사문구크기더하기(크기, 검사문구문자크기(값.값_raw) + 8)이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구값크기5은 (값: AST적재분기의 배열)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    값에서 각 원소마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구값크기12(원소))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구값크기6은 (값: AST적재문장줄의 배열?)를 받아
+    만약 값이 있으면
+        검사문구값크기9(값!)를 자연수로 반환한다.
+    자연수(4)를 자연수로 반환한다.
+
+함수 검사문구값크기7은 (값: AST적재정수원문)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    크기는 검사문구크기더하기(크기, 검사문구문자크기(값.값_raw) + 10)이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구값크기8은 (값: AST적재노드?)를 받아
+    만약 값이 있으면
+        검사문구노드크기(값!)를 자연수로 반환한다.
+    자연수(4)를 자연수로 반환한다.
+
+함수 검사문구값크기9은 (값: AST적재문장줄의 배열)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    값에서 각 원소마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구값크기13(원소))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구값크기10은 (값: AST적재문장경고의 배열)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    값에서 각 원소마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구값크기14(원소))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구값크기11은 (값: AST적재선언재생)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    크기는 검사문구크기더하기(크기, 검사문구값크기15(값.값_generic) + 0)이다.
+    크기는 검사문구크기더하기(크기, 검사문구값크기15(값.값_closures) + 1)이다.
+    크기는 검사문구크기더하기(크기, 검사문구값크기15(값.값_display_arrays) + 1)이다.
+    크기는 검사문구크기더하기(크기, 검사문구값크기15(AST초안필드들문자열(값.키순서)) + 1)이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구값크기12은 (값: AST적재분기)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    크기는 검사문구크기더하기(크기, 검사문구노드크기(값.값_condition) + 0)이다.
+    크기는 검사문구크기더하기(크기, 검사문구값크기9(값.값_body) + 1)이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구값크기13은 (값: AST적재문장줄)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    크기는 검사문구크기더하기(크기, 검사문구값크기16(값.값_line) + 0)이다.
+    크기는 검사문구크기더하기(크기, 검사문구노드크기(값.값_node) + 1)이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구값크기14은 (값: AST적재문장경고)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    크기는 검사문구크기더하기(크기, 검사문구값크기7(값.값_line) + 0)이다.
+    크기는 검사문구크기더하기(크기, 검사문구문자크기(값.값_message) + 1)이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구값크기15은 (값: 문자열의 배열)를 받아
+    변수 크기는 자연수(2)이고, 자연수이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    값에서 각 원소마다
+        만약 번 > 0이면
+            크기는 검사문구크기더하기(크기, 1)이다.
+        크기는 검사문구크기더하기(크기, 검사문구문자크기(원소))이다.
+        만약 크기 > 4096이면
+            크기를 자연수로 반환한다.
+        번은 번 + 1이다.
+    크기를 자연수로 반환한다.
+
+함수 검사문구값크기16은 (값: AST적재줄표기)를 받아
+    값이 원문정수(자료)인 경우
+        검사문구값크기7(자료)를 자연수로 반환한다.
+    합성숫자(숫자, 원문)인 경우
+        검사문구숫자크기(숫자, 원문)를 자연수로 반환한다.
+

@@ -1,0 +1,115 @@
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러파서모형을 가져온다.
+
+함수 UI기다림들었나모형은 (노드: AST적재노드)를 받아
+    상수 방문은 (하위: AST적재노드)를 받아
+        (AST검사노드종류(하위) == AST적재종류.AwaitExpr)을 참거짓으로 반환한다.
+    AST적재전위노드방문(노드, 방문)을 참거짓으로 반환한다.
+
+# UI의 원문 줄 태그만 줄 번호다. 합성 실수 줄은 기존 기본줄을 쓴다.
+함수 UI작업줄모형은 (문장: AST적재문장줄, 기본줄: 자연수)를 받아
+    상수 내용은 문장.값_line이고, AST적재줄표기이다.
+    내용이 원문정수(원문)인 경우
+        상수 읽기는 자연수64파싱(원문.값_raw)이고, 자연수?이다.
+        만약 읽기가 있으면
+            읽기!을 자연수로 반환한다.
+    합성숫자(값, 원문)인 경우
+        기본줄을 자연수로 반환한다.
+    기본줄을 자연수로 반환한다.
+
+함수 UI작업취소검사모형은 (줄: 자연수)를 받아
+    상수 검사식은 표면모형호출("UI비동기작업취소되었나", [표면모형이름("__ui_작업토큰")])이고, AST적재노드이다.
+    상수 조건은 AST적재만들기BoolExprCondition(AST적재자료BoolExprCondition(키순서: [AST초안키(AST초안필드.expr)], 값_expr: 검사식, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))이고, AST적재노드이다.
+    상수 만약노드는 AST적재만들기If(AST적재자료If(키순서: [AST초안키(AST초안필드.branches), AST초안키(AST초안필드.else_body)], 값_branches: [AST적재분기(값_condition: 조건, 값_body: [표면모형줄(줄, 표면모형반환(없음, 없음))])], 값_else_body: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))이고, AST적재노드이다.
+    표면모형줄(줄, 만약노드)를 AST적재문장줄로 반환한다.
+
+# If/Try의 선택 본문은 원래 존재·키 순서를 유지한다.
+함수 UI작업제어다시쓰기모형은 (노드: AST적재노드, 줄: 자연수, 취소: 참거짓)를 받아
+    상수 만약선택은 AST적재꺼내기If(노드)이고, AST적재자료If?이다.
+    만약 만약선택이 있으면
+        변수 자료는 만약선택!이고, AST적재자료If이다.
+        변수 가지들은 []이고, AST적재분기의 배열이다.
+        자료.값_branches에서 각 가지마다
+            가지들에 AST적재분기(값_condition: 가지.값_condition, 값_body: UI작업문장다시쓰기모형(가지.값_body, 줄, 취소))를 추가한다.
+        자료.값_branches는 가지들이다.
+        만약 자료.값_else_body가 있으면
+            자료.값_else_body는 UI작업문장다시쓰기모형(자료.값_else_body!, 줄, 취소)이다.
+        AST적재만들기If(자료)를 AST적재노드로 반환한다.
+    상수 시도선택은 AST적재꺼내기TryBlock(노드)이고, AST적재자료TryBlock?이다.
+    만약 시도선택이 있으면
+        변수 자료는 시도선택!이고, AST적재자료TryBlock이다.
+        자료.값_body는 UI작업문장다시쓰기모형(자료.값_body, 줄, 취소)이다.
+        만약 자료.값_failure_body가 있으면
+            자료.값_failure_body는 UI작업문장다시쓰기모형(자료.값_failure_body!, 줄, 취소)이다.
+        만약 자료.값_finally_body가 있으면
+            자료.값_finally_body는 UI작업문장다시쓰기모형(자료.값_finally_body!, 줄, 취소)이다.
+        AST적재만들기TryBlock(자료)를 AST적재노드로 반환한다.
+    상수 선택While은 AST적재꺼내기While(노드)이고, AST적재자료While?이다.
+    만약 선택While이 있으면
+        변수 자료는 선택While!이고, AST적재자료While이다.
+        자료.값_body는 UI작업문장다시쓰기모형(자료.값_body, 줄, 취소)이다.
+        AST적재만들기While(자료)를 AST적재노드로 반환한다.
+    상수 선택ForEach은 AST적재꺼내기ForEach(노드)이고, AST적재자료ForEach?이다.
+    만약 선택ForEach이 있으면
+        변수 자료는 선택ForEach!이고, AST적재자료ForEach이다.
+        자료.값_body는 UI작업문장다시쓰기모형(자료.값_body, 줄, 취소)이다.
+        AST적재만들기ForEach(자료)를 AST적재노드로 반환한다.
+    상수 선택UnsafeBlock은 AST적재꺼내기UnsafeBlock(노드)이고, AST적재자료UnsafeBlock?이다.
+    만약 선택UnsafeBlock이 있으면
+        변수 자료는 선택UnsafeBlock!이고, AST적재자료UnsafeBlock이다.
+        자료.값_body는 UI작업문장다시쓰기모형(자료.값_body, 줄, 취소)이다.
+        AST적재만들기UnsafeBlock(자료)를 AST적재노드로 반환한다.
+    상수 선택PreemptDisableBlock은 AST적재꺼내기PreemptDisableBlock(노드)이고, AST적재자료PreemptDisableBlock?이다.
+    만약 선택PreemptDisableBlock이 있으면
+        변수 자료는 선택PreemptDisableBlock!이고, AST적재자료PreemptDisableBlock이다.
+        자료.값_body는 UI작업문장다시쓰기모형(자료.값_body, 줄, 취소)이다.
+        AST적재만들기PreemptDisableBlock(자료)를 AST적재노드로 반환한다.
+    상수 선택ConcurrentBlock은 AST적재꺼내기ConcurrentBlock(노드)이고, AST적재자료ConcurrentBlock?이다.
+    만약 선택ConcurrentBlock이 있으면
+        변수 자료는 선택ConcurrentBlock!이고, AST적재자료ConcurrentBlock이다.
+        자료.값_body는 UI작업문장다시쓰기모형(자료.값_body, 줄, 취소)이다.
+        AST적재만들기ConcurrentBlock(자료)를 AST적재노드로 반환한다.
+    상수 선택DeadlineBlock은 AST적재꺼내기DeadlineBlock(노드)이고, AST적재자료DeadlineBlock?이다.
+    만약 선택DeadlineBlock이 있으면
+        변수 자료는 선택DeadlineBlock!이고, AST적재자료DeadlineBlock이다.
+        자료.값_body는 UI작업문장다시쓰기모형(자료.값_body, 줄, 취소)이다.
+        AST적재만들기DeadlineBlock(자료)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 UI작업제어본문모형인가는 (종류: AST적재종류)를 받아
+    (종류 == AST적재종류.If 또는 종류 == AST적재종류.TryBlock 또는 종류 == AST적재종류.While 또는 종류 == AST적재종류.ForEach 또는 종류 == AST적재종류.UnsafeBlock 또는 종류 == AST적재종류.PreemptDisableBlock 또는 종류 == AST적재종류.ConcurrentBlock 또는 종류 == AST적재종류.DeadlineBlock)을 참거짓으로 반환한다.
+
+함수 UI작업문장다시쓰기모형은 (문장들: AST적재문장줄의 배열, 기본줄: 자연수, 취소: 참거짓)를 받아
+    변수 결과들은 []이고, AST적재문장줄의 배열이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    문장들에서 각 문장마다
+        상수 줄은 UI작업줄모형(문장, 기본줄)이고, 자연수이다.
+        상수 노드는 문장.값_node이고, AST적재노드이다.
+        상수 종류는 AST검사노드종류(노드)이고, AST적재종류이다.
+        변수 분리함은 거짓이고, 참거짓이다.
+        만약 취소 == 거짓이면
+            상수 대입은 AST적재꺼내기Assign(노드)이고, AST적재자료Assign?이다.
+            만약 대입이 있으면
+                만약 UI기다림들었나모형(대입!.값_expr)이면
+                    변수 자료는 대입!이고, AST적재자료Assign이다.
+                    상수 이름은 "__ui_기다림값_\(줄)_\(번)"이고, 문자열이다.
+                    결과들에 표면모형줄(줄, 표면모형정의(이름, 없음, 자료.값_expr))를 추가한다.
+                    자료.값_expr는 표면모형이름(이름)이다.
+                    결과들에 표면모형줄(줄, AST적재만들기Assign(자료))를 추가한다.
+                    분리함은 참이다.
+        만약 분리함 == 거짓이면
+            만약 취소 또는 UI작업제어본문모형인가(종류)이면
+                결과들에 표면모형줄(줄, UI작업제어다시쓰기모형(노드, 줄, 취소))를 추가한다.
+            아니면
+                결과들에 문장을 추가한다.
+        만약 취소 그리고 (UI기다림들었나모형(노드) 또는 종류 == AST적재종류.ConcurrentBlock)이면
+            결과들에 UI작업취소검사모형(줄)을 추가한다.
+        번은 번 + 1이다.
+    결과들을 AST적재문장줄의 배열로 반환한다.
+
+프로젝트 내부 함수 UI작업기다림대입분리모형은 (문장들: AST적재문장줄의 배열, 기본줄: 자연수)를 받아
+    UI작업문장다시쓰기모형(문장들, 기본줄, 거짓)을 AST적재문장줄의 배열로 반환한다.
+
+프로젝트 내부 함수 UI작업취소끼우기모형은 (문장들: AST적재문장줄의 배열, 기본줄: 자연수)를 받아
+    UI작업문장다시쓰기모형(문장들, 기본줄, 참)을 AST적재문장줄의 배열로 반환한다.

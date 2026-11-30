@@ -44,6 +44,8 @@ static int click_waiter_active;
        willPresentNotification:(UNNotification *)notification
          withCompletionHandler:(void (^)(UNNotificationPresentationOptions))completionHandler {
     (void)center; (void)notification;
+    /* Shown while the app is active on every target; apps that want to skip it
+     * check the app state before posting (docs/notifications.md). */
     completionHandler(UNNotificationPresentationOptionBanner | UNNotificationPresentationOptionSound);
 }
 @end

@@ -1,0 +1,3508 @@
+# 생성물: tools/loaded-ast/generate_load_slots.py. 손으로 고치지 않는다.
+기반을 가져온다.
+컴파일러파서모형을 가져온다.
+
+# 옛 적재문장출처붙이기와 같은 세 키를 붙인다. 출처 슬롯이 없는 종류는 그대로 둔다.
+프로젝트 내부 함수 적재출처슬롯붙이기는 (노드: AST적재노드, 경로: 문자열, 줄기준: 문자열, 지문: 문자열)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        적재출처슬롯붙이기그룹0(묶음, 노드, 경로, 줄기준, 지문)를 AST적재노드로 반환한다.
+    그룹1(묶음)인 경우
+        적재출처슬롯붙이기그룹1(묶음, 노드, 경로, 줄기준, 지문)를 AST적재노드로 반환한다.
+    그룹2(묶음)인 경우
+        적재출처슬롯붙이기그룹2(묶음, 노드, 경로, 줄기준, 지문)를 AST적재노드로 반환한다.
+    그룹3(묶음)인 경우
+        적재출처슬롯붙이기그룹3(묶음, 노드, 경로, 줄기준, 지문)를 AST적재노드로 반환한다.
+    그룹4(묶음)인 경우
+        적재출처슬롯붙이기그룹4(묶음, 노드, 경로, 줄기준, 지문)를 AST적재노드로 반환한다.
+    그룹5(묶음)인 경우
+        적재출처슬롯붙이기그룹5(묶음, 노드, 경로, 줄기준, 지문)를 AST적재노드로 반환한다.
+    그룹6(묶음)인 경우
+        적재출처슬롯붙이기그룹6(묶음, 노드, 경로, 줄기준, 지문)를 AST적재노드로 반환한다.
+    그룹7(묶음)인 경우
+        적재출처슬롯붙이기그룹7(묶음, 노드, 경로, 줄기준, 지문)를 AST적재노드로 반환한다.
+    그룹8(묶음)인 경우
+        적재출처슬롯붙이기그룹8(묶음, 노드, 경로, 줄기준, 지문)를 AST적재노드로 반환한다.
+    그룹9(묶음)인 경우
+        적재출처슬롯붙이기그룹9(묶음, 노드, 경로, 줄기준, 지문)를 AST적재노드로 반환한다.
+    그룹10(묶음)인 경우
+        적재출처슬롯붙이기그룹10(묶음, 노드, 경로, 줄기준, 지문)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 적재출처슬롯붙이기그룹0은 (묶음: AST적재묶음0, 노드: AST적재노드, 경로: 문자열, 줄기준: 문자열, 지문: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류0이다.
+    내용이 AddressOfExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AddressOfExpr이다.
+        변수 새자료는 자료이고, AST적재자료AddressOfExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기AddressOfExpr(새자료)를 AST적재노드로 반환한다.
+    ArrayBufferViewExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayBufferViewExpr이다.
+        변수 새자료는 자료이고, AST적재자료ArrayBufferViewExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기ArrayBufferViewExpr(새자료)를 AST적재노드로 반환한다.
+    ArrayLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayLiteral이다.
+        변수 새자료는 자료이고, AST적재자료ArrayLiteral이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기ArrayLiteral(새자료)를 AST적재노드로 반환한다.
+    Assign(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Assign이다.
+        변수 새자료는 자료이고, AST적재자료Assign이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기Assign(새자료)를 AST적재노드로 반환한다.
+    AsyncRootRun(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AsyncRootRun이다.
+        변수 새자료는 자료이고, AST적재자료AsyncRootRun이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기AsyncRootRun(새자료)를 AST적재노드로 반환한다.
+    AwaitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AwaitExpr이다.
+        변수 새자료는 자료이고, AST적재자료AwaitExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기AwaitExpr(새자료)를 AST적재노드로 반환한다.
+    BinaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BinaryExpr이다.
+        변수 새자료는 자료이고, AST적재자료BinaryExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기BinaryExpr(새자료)를 AST적재노드로 반환한다.
+    BlockInheritedDecl(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockInheritedDecl이다.
+        변수 새자료는 자료이고, AST적재자료BlockInheritedDecl이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기BlockInheritedDecl(새자료)를 AST적재노드로 반환한다.
+    BlockModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierDef이다.
+        변수 새자료는 자료이고, AST적재자료BlockModifierDef이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기BlockModifierDef(새자료)를 AST적재노드로 반환한다.
+    BlockModifierParam(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierParam이다.
+        변수 새자료는 자료이고, AST적재자료BlockModifierParam이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기BlockModifierParam(새자료)를 AST적재노드로 반환한다.
+    BoolExprCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolExprCondition이다.
+        변수 새자료는 자료이고, AST적재자료BoolExprCondition이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기BoolExprCondition(새자료)를 AST적재노드로 반환한다.
+    BoolLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolLiteral이다.
+        변수 새자료는 자료이고, AST적재자료BoolLiteral이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기BoolLiteral(새자료)를 AST적재노드로 반환한다.
+    그 밖의 경우
+        노드를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 적재출처슬롯붙이기그룹1은 (묶음: AST적재묶음1, 노드: AST적재노드, 경로: 문자열, 줄기준: 문자열, 지문: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류1이다.
+    내용이 BorrowDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BorrowDefine이다.
+        변수 새자료는 자료이고, AST적재자료BorrowDefine이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기BorrowDefine(새자료)를 AST적재노드로 반환한다.
+    Break(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Break이다.
+        변수 새자료는 자료이고, AST적재자료Break이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기Break(새자료)를 AST적재노드로 반환한다.
+    CallExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CallExpr이다.
+        변수 새자료는 자료이고, AST적재자료CallExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기CallExpr(새자료)를 AST적재노드로 반환한다.
+    CastExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CastExpr이다.
+        변수 새자료는 자료이고, AST적재자료CastExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기CastExpr(새자료)를 AST적재노드로 반환한다.
+    ChannelAsyncReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        변수 새자료는 자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기ChannelAsyncReceiveExpr(새자료)를 AST적재노드로 반환한다.
+    ChannelAsyncSendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        변수 새자료는 자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기ChannelAsyncSendExpr(새자료)를 AST적재노드로 반환한다.
+    ChannelClose(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelClose이다.
+        변수 새자료는 자료이고, AST적재자료ChannelClose이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기ChannelClose(새자료)를 AST적재노드로 반환한다.
+    ChannelCreate(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelCreate이다.
+        변수 새자료는 자료이고, AST적재자료ChannelCreate이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기ChannelCreate(새자료)를 AST적재노드로 반환한다.
+    ChannelReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelReceiveExpr이다.
+        변수 새자료는 자료이고, AST적재자료ChannelReceiveExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기ChannelReceiveExpr(새자료)를 AST적재노드로 반환한다.
+    ChannelSend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelSend이다.
+        변수 새자료는 자료이고, AST적재자료ChannelSend이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기ChannelSend(새자료)를 AST적재노드로 반환한다.
+    ChannelTrySendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelTrySendExpr이다.
+        변수 새자료는 자료이고, AST적재자료ChannelTrySendExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기ChannelTrySendExpr(새자료)를 AST적재노드로 반환한다.
+    ClassDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassDef이다.
+        변수 새자료는 자료이고, AST적재자료ClassDef이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기ClassDef(새자료)를 AST적재노드로 반환한다.
+    그 밖의 경우
+        노드를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 적재출처슬롯붙이기그룹2은 (묶음: AST적재묶음2, 노드: AST적재노드, 경로: 문자열, 줄기준: 문자열, 지문: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류2이다.
+    내용이 ClassField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassField이다.
+        변수 새자료는 자료이고, AST적재자료ClassField이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기ClassField(새자료)를 AST적재노드로 반환한다.
+    CompareCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CompareCondition이다.
+        변수 새자료는 자료이고, AST적재자료CompareCondition이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기CompareCondition(새자료)를 AST적재노드로 반환한다.
+    ConcurrentBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ConcurrentBlock이다.
+        변수 새자료는 자료이고, AST적재자료ConcurrentBlock이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기ConcurrentBlock(새자료)를 AST적재노드로 반환한다.
+    Continue(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Continue이다.
+        변수 새자료는 자료이고, AST적재자료Continue이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기Continue(새자료)를 AST적재노드로 반환한다.
+    DeadlineBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeadlineBlock이다.
+        변수 새자료는 자료이고, AST적재자료DeadlineBlock이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기DeadlineBlock(새자료)를 AST적재노드로 반환한다.
+    DeferredDefaultExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeferredDefaultExpr이다.
+        변수 새자료는 자료이고, AST적재자료DeferredDefaultExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기DeferredDefaultExpr(새자료)를 AST적재노드로 반환한다.
+    Define(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Define이다.
+        변수 새자료는 자료이고, AST적재자료Define이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기Define(새자료)를 AST적재노드로 반환한다.
+    DynamicArrayAppend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayAppend이다.
+        변수 새자료는 자료이고, AST적재자료DynamicArrayAppend이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기DynamicArrayAppend(새자료)를 AST적재노드로 반환한다.
+    DynamicArrayClear(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayClear이다.
+        변수 새자료는 자료이고, AST적재자료DynamicArrayClear이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기DynamicArrayClear(새자료)를 AST적재노드로 반환한다.
+    DynamicArrayInsert(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayInsert이다.
+        변수 새자료는 자료이고, AST적재자료DynamicArrayInsert이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기DynamicArrayInsert(새자료)를 AST적재노드로 반환한다.
+    DynamicArrayPopExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayPopExpr이다.
+        변수 새자료는 자료이고, AST적재자료DynamicArrayPopExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기DynamicArrayPopExpr(새자료)를 AST적재노드로 반환한다.
+    DynamicArrayRemove(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayRemove이다.
+        변수 새자료는 자료이고, AST적재자료DynamicArrayRemove이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기DynamicArrayRemove(새자료)를 AST적재노드로 반환한다.
+    그 밖의 경우
+        노드를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 적재출처슬롯붙이기그룹3은 (묶음: AST적재묶음3, 노드: AST적재노드, 경로: 문자열, 줄기준: 문자열, 지문: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류3이다.
+    내용이 DynamicArrayReserve(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayReserve이다.
+        변수 새자료는 자료이고, AST적재자료DynamicArrayReserve이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기DynamicArrayReserve(새자료)를 AST적재노드로 반환한다.
+    EnumDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumDef이다.
+        변수 새자료는 자료이고, AST적재자료EnumDef이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기EnumDef(새자료)를 AST적재노드로 반환한다.
+    Execute(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Execute이다.
+        변수 새자료는 자료이고, AST적재자료Execute이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기Execute(새자료)를 AST적재노드로 반환한다.
+    ExprStmt(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExprStmt이다.
+        변수 새자료는 자료이고, AST적재자료ExprStmt이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기ExprStmt(새자료)를 AST적재노드로 반환한다.
+    ExtensionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExtensionDef이다.
+        변수 새자료는 자료이고, AST적재자료ExtensionDef이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기ExtensionDef(새자료)를 AST적재노드로 반환한다.
+    ExternalGlobal(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExternalGlobal이다.
+        변수 새자료는 자료이고, AST적재자료ExternalGlobal이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기ExternalGlobal(새자료)를 AST적재노드로 반환한다.
+    FieldAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldAccessExpr이다.
+        변수 새자료는 자료이고, AST적재자료FieldAccessExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기FieldAccessExpr(새자료)를 AST적재노드로 반환한다.
+    FieldTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldTarget이다.
+        변수 새자료는 자료이고, AST적재자료FieldTarget이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기FieldTarget(새자료)를 AST적재노드로 반환한다.
+    FileDataExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FileDataExpr이다.
+        변수 새자료는 자료이고, AST적재자료FileDataExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기FileDataExpr(새자료)를 AST적재노드로 반환한다.
+    FilterDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FilterDefine이다.
+        변수 새자료는 자료이고, AST적재자료FilterDefine이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기FilterDefine(새자료)를 AST적재노드로 반환한다.
+    FixedArrayFillExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FixedArrayFillExpr이다.
+        변수 새자료는 자료이고, AST적재자료FixedArrayFillExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기FixedArrayFillExpr(새자료)를 AST적재노드로 반환한다.
+    FloatLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FloatLiteral이다.
+        변수 새자료는 자료이고, AST적재자료FloatLiteral이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기FloatLiteral(새자료)를 AST적재노드로 반환한다.
+    그 밖의 경우
+        노드를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 적재출처슬롯붙이기그룹4은 (묶음: AST적재묶음4, 노드: AST적재노드, 경로: 문자열, 줄기준: 문자열, 지문: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류4이다.
+    내용이 ForEach(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ForEach이다.
+        변수 새자료는 자료이고, AST적재자료ForEach이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기ForEach(새자료)를 AST적재노드로 반환한다.
+    Forget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Forget이다.
+        변수 새자료는 자료이고, AST적재자료Forget이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기Forget(새자료)를 AST적재노드로 반환한다.
+    FunctionAddressExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionAddressExpr이다.
+        변수 새자료는 자료이고, AST적재자료FunctionAddressExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기FunctionAddressExpr(새자료)를 AST적재노드로 반환한다.
+    FunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionDef이다.
+        변수 새자료는 자료이고, AST적재자료FunctionDef이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기FunctionDef(새자료)를 AST적재노드로 반환한다.
+    FunctionModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionModifierDef이다.
+        변수 새자료는 자료이고, AST적재자료FunctionModifierDef이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기FunctionModifierDef(새자료)를 AST적재노드로 반환한다.
+    FunctionValueDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionValueDefine이다.
+        변수 새자료는 자료이고, AST적재자료FunctionValueDefine이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기FunctionValueDefine(새자료)를 AST적재노드로 반환한다.
+    GlobalDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료GlobalDefine이다.
+        변수 새자료는 자료이고, AST적재자료GlobalDefine이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기GlobalDefine(새자료)를 AST적재노드로 반환한다.
+    IdentityCompareExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IdentityCompareExpr이다.
+        변수 새자료는 자료이고, AST적재자료IdentityCompareExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기IdentityCompareExpr(새자료)를 AST적재노드로 반환한다.
+    If(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료If이다.
+        변수 새자료는 자료이고, AST적재자료If이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기If(새자료)를 AST적재노드로 반환한다.
+    Import(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Import이다.
+        변수 새자료는 자료이고, AST적재자료Import이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기Import(새자료)를 AST적재노드로 반환한다.
+    IndexAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexAccessExpr이다.
+        변수 새자료는 자료이고, AST적재자료IndexAccessExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기IndexAccessExpr(새자료)를 AST적재노드로 반환한다.
+    IndexTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexTarget이다.
+        변수 새자료는 자료이고, AST적재자료IndexTarget이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기IndexTarget(새자료)를 AST적재노드로 반환한다.
+    그 밖의 경우
+        노드를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 적재출처슬롯붙이기그룹5은 (묶음: AST적재묶음5, 노드: AST적재노드, 경로: 문자열, 줄기준: 문자열, 지문: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류5이다.
+    내용이 IntLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IntLiteral이다.
+        변수 새자료는 자료이고, AST적재자료IntLiteral이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기IntLiteral(새자료)를 AST적재노드로 반환한다.
+    LogicalCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LogicalCondition이다.
+        변수 새자료는 자료이고, AST적재자료LogicalCondition이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기LogicalCondition(새자료)를 AST적재노드로 반환한다.
+    LoopModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LoopModifierDef이다.
+        변수 새자료는 자료이고, AST적재자료LoopModifierDef이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기LoopModifierDef(새자료)를 AST적재노드로 반환한다.
+    ManualRelease(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ManualRelease이다.
+        변수 새자료는 자료이고, AST적재자료ManualRelease이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기ManualRelease(새자료)를 AST적재노드로 반환한다.
+    MapDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MapDefine이다.
+        변수 새자료는 자료이고, AST적재자료MapDefine이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기MapDefine(새자료)를 AST적재노드로 반환한다.
+    MemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryReadExpr이다.
+        변수 새자료는 자료이고, AST적재자료MemoryReadExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기MemoryReadExpr(새자료)를 AST적재노드로 반환한다.
+    MemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryTarget이다.
+        변수 새자료는 자료이고, AST적재자료MemoryTarget이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기MemoryTarget(새자료)를 AST적재노드로 반환한다.
+    ModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModifierDef이다.
+        변수 새자료는 자료이고, AST적재자료ModifierDef이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기ModifierDef(새자료)를 AST적재노드로 반환한다.
+    ModuleImport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleImport이다.
+        변수 새자료는 자료이고, AST적재자료ModuleImport이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기ModuleImport(새자료)를 AST적재노드로 반환한다.
+    ModuleReexport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleReexport이다.
+        변수 새자료는 자료이고, AST적재자료ModuleReexport이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기ModuleReexport(새자료)를 AST적재노드로 반환한다.
+    MoveDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MoveDefine이다.
+        변수 새자료는 자료이고, AST적재자료MoveDefine이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기MoveDefine(새자료)를 AST적재노드로 반환한다.
+    NameExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameExpr이다.
+        변수 새자료는 자료이고, AST적재자료NameExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기NameExpr(새자료)를 AST적재노드로 반환한다.
+    그 밖의 경우
+        노드를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 적재출처슬롯붙이기그룹6은 (묶음: AST적재묶음6, 노드: AST적재노드, 경로: 문자열, 줄기준: 문자열, 지문: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류6이다.
+    내용이 NameTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameTarget이다.
+        변수 새자료는 자료이고, AST적재자료NameTarget이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기NameTarget(새자료)를 AST적재노드로 반환한다.
+    NotCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NotCondition이다.
+        변수 새자료는 자료이고, AST적재자료NotCondition이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기NotCondition(새자료)를 AST적재노드로 반환한다.
+    OffsetMemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        변수 새자료는 자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기OffsetMemoryReadExpr(새자료)를 AST적재노드로 반환한다.
+    OffsetMemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryTarget이다.
+        변수 새자료는 자료이고, AST적재자료OffsetMemoryTarget이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기OffsetMemoryTarget(새자료)를 AST적재노드로 반환한다.
+    OptionalBindCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalBindCondition이다.
+        변수 새자료는 자료이고, AST적재자료OptionalBindCondition이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기OptionalBindCondition(새자료)를 AST적재노드로 반환한다.
+    OptionalHasValueCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalHasValueCondition이다.
+        변수 새자료는 자료이고, AST적재자료OptionalHasValueCondition이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기OptionalHasValueCondition(새자료)를 AST적재노드로 반환한다.
+    OptionalNoneExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalNoneExpr이다.
+        변수 새자료는 자료이고, AST적재자료OptionalNoneExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기OptionalNoneExpr(새자료)를 AST적재노드로 반환한다.
+    OptionalUnwrapExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalUnwrapExpr이다.
+        변수 새자료는 자료이고, AST적재자료OptionalUnwrapExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기OptionalUnwrapExpr(새자료)를 AST적재노드로 반환한다.
+    OverlayBindExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OverlayBindExpr이다.
+        변수 새자료는 자료이고, AST적재자료OverlayBindExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기OverlayBindExpr(새자료)를 AST적재노드로 반환한다.
+    Parameter(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Parameter이다.
+        변수 새자료는 자료이고, AST적재자료Parameter이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기Parameter(새자료)를 AST적재노드로 반환한다.
+    PinAddress(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PinAddress이다.
+        변수 새자료는 자료이고, AST적재자료PinAddress이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기PinAddress(새자료)를 AST적재노드로 반환한다.
+    PreemptDisableBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PreemptDisableBlock이다.
+        변수 새자료는 자료이고, AST적재자료PreemptDisableBlock이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기PreemptDisableBlock(새자료)를 AST적재노드로 반환한다.
+    그 밖의 경우
+        노드를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 적재출처슬롯붙이기그룹7은 (묶음: AST적재묶음7, 노드: AST적재노드, 경로: 문자열, 줄기준: 문자열, 지문: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류7이다.
+    내용이 ReferenceDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ReferenceDefine이다.
+        변수 새자료는 자료이고, AST적재자료ReferenceDefine이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기ReferenceDefine(새자료)를 AST적재노드로 반환한다.
+    Return(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Return이다.
+        변수 새자료는 자료이고, AST적재자료Return이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기Return(새자료)를 AST적재노드로 반환한다.
+    SortDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SortDefine이다.
+        변수 새자료는 자료이고, AST적재자료SortDefine이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기SortDefine(새자료)를 AST적재노드로 반환한다.
+    SourceLine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SourceLine이다.
+        변수 새자료는 자료이고, AST적재자료SourceLine이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기SourceLine(새자료)를 AST적재노드로 반환한다.
+    StorageModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StorageModifierDef이다.
+        변수 새자료는 자료이고, AST적재자료StorageModifierDef이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기StorageModifierDef(새자료)를 AST적재노드로 반환한다.
+    StoredBody(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredBody이다.
+        변수 새자료는 자료이고, AST적재자료StoredBody이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기StoredBody(새자료)를 AST적재노드로 반환한다.
+    StoredField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredField이다.
+        변수 새자료는 자료이고, AST적재자료StoredField이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기StoredField(새자료)를 AST적재노드로 반환한다.
+    StringLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StringLiteral이다.
+        변수 새자료는 자료이고, AST적재자료StringLiteral이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기StringLiteral(새자료)를 AST적재노드로 반환한다.
+    StructDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructDef이다.
+        변수 새자료는 자료이고, AST적재자료StructDef이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기StructDef(새자료)를 AST적재노드로 반환한다.
+    StructFieldMetadata(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructFieldMetadata이다.
+        변수 새자료는 자료이고, AST적재자료StructFieldMetadata이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기StructFieldMetadata(새자료)를 AST적재노드로 반환한다.
+    StructInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitExpr이다.
+        변수 새자료는 자료이고, AST적재자료StructInitExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기StructInitExpr(새자료)를 AST적재노드로 반환한다.
+    StructInitializerAssignment(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerAssignment이다.
+        변수 새자료는 자료이고, AST적재자료StructInitializerAssignment이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기StructInitializerAssignment(새자료)를 AST적재노드로 반환한다.
+    그 밖의 경우
+        노드를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 적재출처슬롯붙이기그룹8은 (묶음: AST적재묶음8, 노드: AST적재노드, 경로: 문자열, 줄기준: 문자열, 지문: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류8이다.
+    내용이 StructInitializerDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerDef이다.
+        변수 새자료는 자료이고, AST적재자료StructInitializerDef이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기StructInitializerDef(새자료)를 AST적재노드로 반환한다.
+    SurfaceDatabaseBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        변수 새자료는 자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기SurfaceDatabaseBlock(새자료)를 AST적재노드로 반환한다.
+    SurfaceDatabaseStatement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        변수 새자료는 자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기SurfaceDatabaseStatement(새자료)를 AST적재노드로 반환한다.
+    SurfaceDisplayFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        변수 새자료는 자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기SurfaceDisplayFunctionDef(새자료)를 AST적재노드로 반환한다.
+    SurfaceInheritDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceInheritDef이다.
+        변수 새자료는 자료이고, AST적재자료SurfaceInheritDef이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기SurfaceInheritDef(새자료)를 AST적재노드로 반환한다.
+    SurfacePreviewDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfacePreviewDef이다.
+        변수 새자료는 자료이고, AST적재자료SurfacePreviewDef이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기SurfacePreviewDef(새자료)를 AST적재노드로 반환한다.
+    SurfaceRouteBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteBlock이다.
+        변수 새자료는 자료이고, AST적재자료SurfaceRouteBlock이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기SurfaceRouteBlock(새자료)를 AST적재노드로 반환한다.
+    SurfaceRouteMount(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteMount이다.
+        변수 새자료는 자료이고, AST적재자료SurfaceRouteMount이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기SurfaceRouteMount(새자료)를 AST적재노드로 반환한다.
+    SurfaceScreenDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceScreenDef이다.
+        변수 새자료는 자료이고, AST적재자료SurfaceScreenDef이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기SurfaceScreenDef(새자료)를 AST적재노드로 반환한다.
+    SurfaceWindowFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        변수 새자료는 자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기SurfaceWindowFunctionDef(새자료)를 AST적재노드로 반환한다.
+    Switch(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Switch이다.
+        변수 새자료는 자료이고, AST적재자료Switch이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기Switch(새자료)를 AST적재노드로 반환한다.
+    TakeDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TakeDefine이다.
+        변수 새자료는 자료이고, AST적재자료TakeDefine이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기TakeDefine(새자료)를 AST적재노드로 반환한다.
+    그 밖의 경우
+        노드를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 적재출처슬롯붙이기그룹9은 (묶음: AST적재묶음9, 노드: AST적재노드, 경로: 문자열, 줄기준: 문자열, 지문: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류9이다.
+    내용이 Throw(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Throw이다.
+        변수 새자료는 자료이고, AST적재자료Throw이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기Throw(새자료)를 AST적재노드로 반환한다.
+    TraitDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitDef이다.
+        변수 새자료는 자료이고, AST적재자료TraitDef이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기TraitDef(새자료)를 AST적재노드로 반환한다.
+    TraitRequirement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitRequirement이다.
+        변수 새자료는 자료이고, AST적재자료TraitRequirement이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기TraitRequirement(새자료)를 AST적재노드로 반환한다.
+    TransferOwnership(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TransferOwnership이다.
+        변수 새자료는 자료이고, AST적재자료TransferOwnership이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기TransferOwnership(새자료)를 AST적재노드로 반환한다.
+    TryBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryBlock이다.
+        변수 새자료는 자료이고, AST적재자료TryBlock이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기TryBlock(새자료)를 AST적재노드로 반환한다.
+    TryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryExpr이다.
+        변수 새자료는 자료이고, AST적재자료TryExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기TryExpr(새자료)를 AST적재노드로 반환한다.
+    TypeSizeExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TypeSizeExpr이다.
+        변수 새자료는 자료이고, AST적재자료TypeSizeExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기TypeSizeExpr(새자료)를 AST적재노드로 반환한다.
+    UnaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnaryExpr이다.
+        변수 새자료는 자료이고, AST적재자료UnaryExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기UnaryExpr(새자료)를 AST적재노드로 반환한다.
+    UnsafeBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnsafeBlock이다.
+        변수 새자료는 자료이고, AST적재자료UnsafeBlock이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기UnsafeBlock(새자료)를 AST적재노드로 반환한다.
+    UnstructuredTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnstructuredTaskStart이다.
+        변수 새자료는 자료이고, AST적재자료UnstructuredTaskStart이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기UnstructuredTaskStart(새자료)를 AST적재노드로 반환한다.
+    While(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료While이다.
+        변수 새자료는 자료이고, AST적재자료While이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기While(새자료)를 AST적재노드로 반환한다.
+    그 밖의 경우
+        노드를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 적재출처슬롯붙이기그룹10은 (묶음: AST적재묶음10, 노드: AST적재노드, 경로: 문자열, 줄기준: 문자열, 지문: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류10이다.
+    내용이 DBFailure(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DBFailure이다.
+        변수 새자료는 자료이고, AST적재자료DBFailure이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기DBFailure(새자료)를 AST적재노드로 반환한다.
+    StoredClass(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClass이다.
+        변수 새자료는 자료이고, AST적재자료StoredClass이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기StoredClass(새자료)를 AST적재노드로 반환한다.
+    ClassMissingFieldExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassMissingFieldExpr이다.
+        변수 새자료는 자료이고, AST적재자료ClassMissingFieldExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기ClassMissingFieldExpr(새자료)를 AST적재노드로 반환한다.
+    ClosureValueExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClosureValueExpr이다.
+        변수 새자료는 자료이고, AST적재자료ClosureValueExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기ClosureValueExpr(새자료)를 AST적재노드로 반환한다.
+    UIAsyncTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UIAsyncTaskStart이다.
+        변수 새자료는 자료이고, AST적재자료UIAsyncTaskStart이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기UIAsyncTaskStart(새자료)를 AST적재노드로 반환한다.
+    StoredClassColumn(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClassColumn이다.
+        변수 새자료는 자료이고, AST적재자료StoredClassColumn이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기StoredClassColumn(새자료)를 AST적재노드로 반환한다.
+    EnumUnreachable(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumUnreachable이다.
+        변수 새자료는 자료이고, AST적재자료EnumUnreachable이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기EnumUnreachable(새자료)를 AST적재노드로 반환한다.
+    EnumZeroExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumZeroExpr이다.
+        변수 새자료는 자료이고, AST적재자료EnumZeroExpr이다.
+        새자료.값_공통은 공통바꾼_source_path(새자료.값_공통, 경로)이다.
+        새자료.값_공통은 공통바꾼_source_line_base(새자료.값_공통, 줄기준)이다.
+        새자료.값_공통은 공통바꾼_source_hash(새자료.값_공통, 지문)이다.
+        새자료.키순서는 AST키보장(AST키보장(AST키보장(새자료.키순서, AST초안필드.source_path), AST초안필드.source_line_base), AST초안필드.source_hash)이다.
+        AST적재만들기EnumZeroExpr(새자료)를 AST적재노드로 반환한다.
+    그 밖의 경우
+        노드를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+# compiler_generated 슬롯을 참으로 둔다. 슬롯이 없는 종류는 없음이다(옛 JSON은 닫힌 읽기에서 실패했다).
+프로젝트 내부 함수 적재컴파일러생성켜기는 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        적재컴파일러생성켜기그룹0(묶음)를 AST적재노드?로 반환한다.
+    그룹1(묶음)인 경우
+        적재컴파일러생성켜기그룹1(묶음)를 AST적재노드?로 반환한다.
+    그룹2(묶음)인 경우
+        적재컴파일러생성켜기그룹2(묶음)를 AST적재노드?로 반환한다.
+    그룹3(묶음)인 경우
+        적재컴파일러생성켜기그룹3(묶음)를 AST적재노드?로 반환한다.
+    그룹4(묶음)인 경우
+        적재컴파일러생성켜기그룹4(묶음)를 AST적재노드?로 반환한다.
+    그룹5(묶음)인 경우
+        적재컴파일러생성켜기그룹5(묶음)를 AST적재노드?로 반환한다.
+    그룹6(묶음)인 경우
+        적재컴파일러생성켜기그룹6(묶음)를 AST적재노드?로 반환한다.
+    그룹7(묶음)인 경우
+        적재컴파일러생성켜기그룹7(묶음)를 AST적재노드?로 반환한다.
+    그룹8(묶음)인 경우
+        적재컴파일러생성켜기그룹8(묶음)를 AST적재노드?로 반환한다.
+    그룹9(묶음)인 경우
+        적재컴파일러생성켜기그룹9(묶음)를 AST적재노드?로 반환한다.
+    그룹10(묶음)인 경우
+        적재컴파일러생성켜기그룹10(묶음)를 AST적재노드?로 반환한다.
+    상수 없음값은 없음이고, AST적재노드?이다.
+    없음값을 AST적재노드?로 반환한다.
+
+함수 적재컴파일러생성켜기그룹0은 (묶음: AST적재묶음0)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류0이다.
+    내용이 AddressOfExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AddressOfExpr이다.
+        변수 새자료는 자료이고, AST적재자료AddressOfExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기AddressOfExpr(새자료)를 AST적재노드?로 반환한다.
+    ArrayBufferViewExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayBufferViewExpr이다.
+        변수 새자료는 자료이고, AST적재자료ArrayBufferViewExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기ArrayBufferViewExpr(새자료)를 AST적재노드?로 반환한다.
+    ArrayLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayLiteral이다.
+        변수 새자료는 자료이고, AST적재자료ArrayLiteral이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기ArrayLiteral(새자료)를 AST적재노드?로 반환한다.
+    Assign(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Assign이다.
+        변수 새자료는 자료이고, AST적재자료Assign이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기Assign(새자료)를 AST적재노드?로 반환한다.
+    AsyncRootRun(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AsyncRootRun이다.
+        변수 새자료는 자료이고, AST적재자료AsyncRootRun이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기AsyncRootRun(새자료)를 AST적재노드?로 반환한다.
+    AwaitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AwaitExpr이다.
+        변수 새자료는 자료이고, AST적재자료AwaitExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기AwaitExpr(새자료)를 AST적재노드?로 반환한다.
+    BinaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BinaryExpr이다.
+        변수 새자료는 자료이고, AST적재자료BinaryExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기BinaryExpr(새자료)를 AST적재노드?로 반환한다.
+    BlockInheritedDecl(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockInheritedDecl이다.
+        변수 새자료는 자료이고, AST적재자료BlockInheritedDecl이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기BlockInheritedDecl(새자료)를 AST적재노드?로 반환한다.
+    BlockModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierDef이다.
+        변수 새자료는 자료이고, AST적재자료BlockModifierDef이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기BlockModifierDef(새자료)를 AST적재노드?로 반환한다.
+    BlockModifierParam(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierParam이다.
+        변수 새자료는 자료이고, AST적재자료BlockModifierParam이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기BlockModifierParam(새자료)를 AST적재노드?로 반환한다.
+    BoolExprCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolExprCondition이다.
+        변수 새자료는 자료이고, AST적재자료BoolExprCondition이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기BoolExprCondition(새자료)를 AST적재노드?로 반환한다.
+    BoolLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolLiteral이다.
+        변수 새자료는 자료이고, AST적재자료BoolLiteral이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기BoolLiteral(새자료)를 AST적재노드?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재노드?이다.
+        없음값을 AST적재노드?로 반환한다.
+    상수 없음값은 없음이고, AST적재노드?이다.
+    없음값을 AST적재노드?로 반환한다.
+
+함수 적재컴파일러생성켜기그룹1은 (묶음: AST적재묶음1)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류1이다.
+    내용이 BorrowDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BorrowDefine이다.
+        변수 새자료는 자료이고, AST적재자료BorrowDefine이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기BorrowDefine(새자료)를 AST적재노드?로 반환한다.
+    Break(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Break이다.
+        변수 새자료는 자료이고, AST적재자료Break이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기Break(새자료)를 AST적재노드?로 반환한다.
+    CallExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CallExpr이다.
+        변수 새자료는 자료이고, AST적재자료CallExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기CallExpr(새자료)를 AST적재노드?로 반환한다.
+    CastExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CastExpr이다.
+        변수 새자료는 자료이고, AST적재자료CastExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기CastExpr(새자료)를 AST적재노드?로 반환한다.
+    ChannelAsyncReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        변수 새자료는 자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기ChannelAsyncReceiveExpr(새자료)를 AST적재노드?로 반환한다.
+    ChannelAsyncSendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        변수 새자료는 자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기ChannelAsyncSendExpr(새자료)를 AST적재노드?로 반환한다.
+    ChannelClose(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelClose이다.
+        변수 새자료는 자료이고, AST적재자료ChannelClose이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기ChannelClose(새자료)를 AST적재노드?로 반환한다.
+    ChannelCreate(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelCreate이다.
+        변수 새자료는 자료이고, AST적재자료ChannelCreate이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기ChannelCreate(새자료)를 AST적재노드?로 반환한다.
+    ChannelReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelReceiveExpr이다.
+        변수 새자료는 자료이고, AST적재자료ChannelReceiveExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기ChannelReceiveExpr(새자료)를 AST적재노드?로 반환한다.
+    ChannelSend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelSend이다.
+        변수 새자료는 자료이고, AST적재자료ChannelSend이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기ChannelSend(새자료)를 AST적재노드?로 반환한다.
+    ChannelTrySendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelTrySendExpr이다.
+        변수 새자료는 자료이고, AST적재자료ChannelTrySendExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기ChannelTrySendExpr(새자료)를 AST적재노드?로 반환한다.
+    ClassDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassDef이다.
+        변수 새자료는 자료이고, AST적재자료ClassDef이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기ClassDef(새자료)를 AST적재노드?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재노드?이다.
+        없음값을 AST적재노드?로 반환한다.
+    상수 없음값은 없음이고, AST적재노드?이다.
+    없음값을 AST적재노드?로 반환한다.
+
+함수 적재컴파일러생성켜기그룹2은 (묶음: AST적재묶음2)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류2이다.
+    내용이 ClassField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassField이다.
+        변수 새자료는 자료이고, AST적재자료ClassField이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기ClassField(새자료)를 AST적재노드?로 반환한다.
+    CompareCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CompareCondition이다.
+        변수 새자료는 자료이고, AST적재자료CompareCondition이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기CompareCondition(새자료)를 AST적재노드?로 반환한다.
+    ConcurrentBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ConcurrentBlock이다.
+        변수 새자료는 자료이고, AST적재자료ConcurrentBlock이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기ConcurrentBlock(새자료)를 AST적재노드?로 반환한다.
+    Continue(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Continue이다.
+        변수 새자료는 자료이고, AST적재자료Continue이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기Continue(새자료)를 AST적재노드?로 반환한다.
+    DeadlineBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeadlineBlock이다.
+        변수 새자료는 자료이고, AST적재자료DeadlineBlock이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기DeadlineBlock(새자료)를 AST적재노드?로 반환한다.
+    DeferredDefaultExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeferredDefaultExpr이다.
+        변수 새자료는 자료이고, AST적재자료DeferredDefaultExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기DeferredDefaultExpr(새자료)를 AST적재노드?로 반환한다.
+    Define(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Define이다.
+        변수 새자료는 자료이고, AST적재자료Define이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기Define(새자료)를 AST적재노드?로 반환한다.
+    DynamicArrayAppend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayAppend이다.
+        변수 새자료는 자료이고, AST적재자료DynamicArrayAppend이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기DynamicArrayAppend(새자료)를 AST적재노드?로 반환한다.
+    DynamicArrayClear(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayClear이다.
+        변수 새자료는 자료이고, AST적재자료DynamicArrayClear이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기DynamicArrayClear(새자료)를 AST적재노드?로 반환한다.
+    DynamicArrayInsert(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayInsert이다.
+        변수 새자료는 자료이고, AST적재자료DynamicArrayInsert이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기DynamicArrayInsert(새자료)를 AST적재노드?로 반환한다.
+    DynamicArrayPopExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayPopExpr이다.
+        변수 새자료는 자료이고, AST적재자료DynamicArrayPopExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기DynamicArrayPopExpr(새자료)를 AST적재노드?로 반환한다.
+    DynamicArrayRemove(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayRemove이다.
+        변수 새자료는 자료이고, AST적재자료DynamicArrayRemove이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기DynamicArrayRemove(새자료)를 AST적재노드?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재노드?이다.
+        없음값을 AST적재노드?로 반환한다.
+    상수 없음값은 없음이고, AST적재노드?이다.
+    없음값을 AST적재노드?로 반환한다.
+
+함수 적재컴파일러생성켜기그룹3은 (묶음: AST적재묶음3)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류3이다.
+    내용이 DynamicArrayReserve(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayReserve이다.
+        변수 새자료는 자료이고, AST적재자료DynamicArrayReserve이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기DynamicArrayReserve(새자료)를 AST적재노드?로 반환한다.
+    EnumDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumDef이다.
+        변수 새자료는 자료이고, AST적재자료EnumDef이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기EnumDef(새자료)를 AST적재노드?로 반환한다.
+    Execute(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Execute이다.
+        변수 새자료는 자료이고, AST적재자료Execute이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기Execute(새자료)를 AST적재노드?로 반환한다.
+    ExprStmt(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExprStmt이다.
+        변수 새자료는 자료이고, AST적재자료ExprStmt이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기ExprStmt(새자료)를 AST적재노드?로 반환한다.
+    ExtensionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExtensionDef이다.
+        변수 새자료는 자료이고, AST적재자료ExtensionDef이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기ExtensionDef(새자료)를 AST적재노드?로 반환한다.
+    ExternalGlobal(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExternalGlobal이다.
+        변수 새자료는 자료이고, AST적재자료ExternalGlobal이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기ExternalGlobal(새자료)를 AST적재노드?로 반환한다.
+    FieldAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldAccessExpr이다.
+        변수 새자료는 자료이고, AST적재자료FieldAccessExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기FieldAccessExpr(새자료)를 AST적재노드?로 반환한다.
+    FieldTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldTarget이다.
+        변수 새자료는 자료이고, AST적재자료FieldTarget이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기FieldTarget(새자료)를 AST적재노드?로 반환한다.
+    FileDataExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FileDataExpr이다.
+        변수 새자료는 자료이고, AST적재자료FileDataExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기FileDataExpr(새자료)를 AST적재노드?로 반환한다.
+    FilterDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FilterDefine이다.
+        변수 새자료는 자료이고, AST적재자료FilterDefine이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기FilterDefine(새자료)를 AST적재노드?로 반환한다.
+    FixedArrayFillExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FixedArrayFillExpr이다.
+        변수 새자료는 자료이고, AST적재자료FixedArrayFillExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기FixedArrayFillExpr(새자료)를 AST적재노드?로 반환한다.
+    FloatLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FloatLiteral이다.
+        변수 새자료는 자료이고, AST적재자료FloatLiteral이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기FloatLiteral(새자료)를 AST적재노드?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재노드?이다.
+        없음값을 AST적재노드?로 반환한다.
+    상수 없음값은 없음이고, AST적재노드?이다.
+    없음값을 AST적재노드?로 반환한다.
+
+함수 적재컴파일러생성켜기그룹4은 (묶음: AST적재묶음4)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류4이다.
+    내용이 ForEach(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ForEach이다.
+        변수 새자료는 자료이고, AST적재자료ForEach이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기ForEach(새자료)를 AST적재노드?로 반환한다.
+    Forget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Forget이다.
+        변수 새자료는 자료이고, AST적재자료Forget이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기Forget(새자료)를 AST적재노드?로 반환한다.
+    FunctionAddressExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionAddressExpr이다.
+        변수 새자료는 자료이고, AST적재자료FunctionAddressExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기FunctionAddressExpr(새자료)를 AST적재노드?로 반환한다.
+    FunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionDef이다.
+        변수 새자료는 자료이고, AST적재자료FunctionDef이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기FunctionDef(새자료)를 AST적재노드?로 반환한다.
+    FunctionModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionModifierDef이다.
+        변수 새자료는 자료이고, AST적재자료FunctionModifierDef이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기FunctionModifierDef(새자료)를 AST적재노드?로 반환한다.
+    FunctionValueDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionValueDefine이다.
+        변수 새자료는 자료이고, AST적재자료FunctionValueDefine이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기FunctionValueDefine(새자료)를 AST적재노드?로 반환한다.
+    GlobalDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료GlobalDefine이다.
+        변수 새자료는 자료이고, AST적재자료GlobalDefine이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기GlobalDefine(새자료)를 AST적재노드?로 반환한다.
+    IdentityCompareExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IdentityCompareExpr이다.
+        변수 새자료는 자료이고, AST적재자료IdentityCompareExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기IdentityCompareExpr(새자료)를 AST적재노드?로 반환한다.
+    If(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료If이다.
+        변수 새자료는 자료이고, AST적재자료If이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기If(새자료)를 AST적재노드?로 반환한다.
+    Import(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Import이다.
+        변수 새자료는 자료이고, AST적재자료Import이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기Import(새자료)를 AST적재노드?로 반환한다.
+    IndexAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexAccessExpr이다.
+        변수 새자료는 자료이고, AST적재자료IndexAccessExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기IndexAccessExpr(새자료)를 AST적재노드?로 반환한다.
+    IndexTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexTarget이다.
+        변수 새자료는 자료이고, AST적재자료IndexTarget이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기IndexTarget(새자료)를 AST적재노드?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재노드?이다.
+        없음값을 AST적재노드?로 반환한다.
+    상수 없음값은 없음이고, AST적재노드?이다.
+    없음값을 AST적재노드?로 반환한다.
+
+함수 적재컴파일러생성켜기그룹5은 (묶음: AST적재묶음5)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류5이다.
+    내용이 IntLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IntLiteral이다.
+        변수 새자료는 자료이고, AST적재자료IntLiteral이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기IntLiteral(새자료)를 AST적재노드?로 반환한다.
+    LogicalCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LogicalCondition이다.
+        변수 새자료는 자료이고, AST적재자료LogicalCondition이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기LogicalCondition(새자료)를 AST적재노드?로 반환한다.
+    LoopModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LoopModifierDef이다.
+        변수 새자료는 자료이고, AST적재자료LoopModifierDef이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기LoopModifierDef(새자료)를 AST적재노드?로 반환한다.
+    ManualRelease(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ManualRelease이다.
+        변수 새자료는 자료이고, AST적재자료ManualRelease이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기ManualRelease(새자료)를 AST적재노드?로 반환한다.
+    MapDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MapDefine이다.
+        변수 새자료는 자료이고, AST적재자료MapDefine이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기MapDefine(새자료)를 AST적재노드?로 반환한다.
+    MemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryReadExpr이다.
+        변수 새자료는 자료이고, AST적재자료MemoryReadExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기MemoryReadExpr(새자료)를 AST적재노드?로 반환한다.
+    MemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryTarget이다.
+        변수 새자료는 자료이고, AST적재자료MemoryTarget이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기MemoryTarget(새자료)를 AST적재노드?로 반환한다.
+    ModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModifierDef이다.
+        변수 새자료는 자료이고, AST적재자료ModifierDef이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기ModifierDef(새자료)를 AST적재노드?로 반환한다.
+    ModuleImport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleImport이다.
+        변수 새자료는 자료이고, AST적재자료ModuleImport이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기ModuleImport(새자료)를 AST적재노드?로 반환한다.
+    ModuleReexport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleReexport이다.
+        변수 새자료는 자료이고, AST적재자료ModuleReexport이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기ModuleReexport(새자료)를 AST적재노드?로 반환한다.
+    MoveDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MoveDefine이다.
+        변수 새자료는 자료이고, AST적재자료MoveDefine이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기MoveDefine(새자료)를 AST적재노드?로 반환한다.
+    NameExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameExpr이다.
+        변수 새자료는 자료이고, AST적재자료NameExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기NameExpr(새자료)를 AST적재노드?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재노드?이다.
+        없음값을 AST적재노드?로 반환한다.
+    상수 없음값은 없음이고, AST적재노드?이다.
+    없음값을 AST적재노드?로 반환한다.
+
+함수 적재컴파일러생성켜기그룹6은 (묶음: AST적재묶음6)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류6이다.
+    내용이 NameTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameTarget이다.
+        변수 새자료는 자료이고, AST적재자료NameTarget이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기NameTarget(새자료)를 AST적재노드?로 반환한다.
+    NotCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NotCondition이다.
+        변수 새자료는 자료이고, AST적재자료NotCondition이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기NotCondition(새자료)를 AST적재노드?로 반환한다.
+    OffsetMemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        변수 새자료는 자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기OffsetMemoryReadExpr(새자료)를 AST적재노드?로 반환한다.
+    OffsetMemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryTarget이다.
+        변수 새자료는 자료이고, AST적재자료OffsetMemoryTarget이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기OffsetMemoryTarget(새자료)를 AST적재노드?로 반환한다.
+    OptionalBindCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalBindCondition이다.
+        변수 새자료는 자료이고, AST적재자료OptionalBindCondition이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기OptionalBindCondition(새자료)를 AST적재노드?로 반환한다.
+    OptionalHasValueCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalHasValueCondition이다.
+        변수 새자료는 자료이고, AST적재자료OptionalHasValueCondition이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기OptionalHasValueCondition(새자료)를 AST적재노드?로 반환한다.
+    OptionalNoneExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalNoneExpr이다.
+        변수 새자료는 자료이고, AST적재자료OptionalNoneExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기OptionalNoneExpr(새자료)를 AST적재노드?로 반환한다.
+    OptionalUnwrapExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalUnwrapExpr이다.
+        변수 새자료는 자료이고, AST적재자료OptionalUnwrapExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기OptionalUnwrapExpr(새자료)를 AST적재노드?로 반환한다.
+    OverlayBindExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OverlayBindExpr이다.
+        변수 새자료는 자료이고, AST적재자료OverlayBindExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기OverlayBindExpr(새자료)를 AST적재노드?로 반환한다.
+    Parameter(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Parameter이다.
+        변수 새자료는 자료이고, AST적재자료Parameter이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기Parameter(새자료)를 AST적재노드?로 반환한다.
+    PinAddress(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PinAddress이다.
+        변수 새자료는 자료이고, AST적재자료PinAddress이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기PinAddress(새자료)를 AST적재노드?로 반환한다.
+    PreemptDisableBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PreemptDisableBlock이다.
+        변수 새자료는 자료이고, AST적재자료PreemptDisableBlock이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기PreemptDisableBlock(새자료)를 AST적재노드?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재노드?이다.
+        없음값을 AST적재노드?로 반환한다.
+    상수 없음값은 없음이고, AST적재노드?이다.
+    없음값을 AST적재노드?로 반환한다.
+
+함수 적재컴파일러생성켜기그룹7은 (묶음: AST적재묶음7)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류7이다.
+    내용이 ReferenceDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ReferenceDefine이다.
+        변수 새자료는 자료이고, AST적재자료ReferenceDefine이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기ReferenceDefine(새자료)를 AST적재노드?로 반환한다.
+    Return(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Return이다.
+        변수 새자료는 자료이고, AST적재자료Return이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기Return(새자료)를 AST적재노드?로 반환한다.
+    SortDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SortDefine이다.
+        변수 새자료는 자료이고, AST적재자료SortDefine이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기SortDefine(새자료)를 AST적재노드?로 반환한다.
+    SourceLine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SourceLine이다.
+        변수 새자료는 자료이고, AST적재자료SourceLine이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기SourceLine(새자료)를 AST적재노드?로 반환한다.
+    StorageModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StorageModifierDef이다.
+        변수 새자료는 자료이고, AST적재자료StorageModifierDef이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기StorageModifierDef(새자료)를 AST적재노드?로 반환한다.
+    StoredBody(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredBody이다.
+        변수 새자료는 자료이고, AST적재자료StoredBody이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기StoredBody(새자료)를 AST적재노드?로 반환한다.
+    StoredField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredField이다.
+        변수 새자료는 자료이고, AST적재자료StoredField이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기StoredField(새자료)를 AST적재노드?로 반환한다.
+    StringLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StringLiteral이다.
+        변수 새자료는 자료이고, AST적재자료StringLiteral이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기StringLiteral(새자료)를 AST적재노드?로 반환한다.
+    StructDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructDef이다.
+        변수 새자료는 자료이고, AST적재자료StructDef이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기StructDef(새자료)를 AST적재노드?로 반환한다.
+    StructFieldMetadata(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructFieldMetadata이다.
+        변수 새자료는 자료이고, AST적재자료StructFieldMetadata이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기StructFieldMetadata(새자료)를 AST적재노드?로 반환한다.
+    StructInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitExpr이다.
+        변수 새자료는 자료이고, AST적재자료StructInitExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기StructInitExpr(새자료)를 AST적재노드?로 반환한다.
+    StructInitializerAssignment(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerAssignment이다.
+        변수 새자료는 자료이고, AST적재자료StructInitializerAssignment이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기StructInitializerAssignment(새자료)를 AST적재노드?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재노드?이다.
+        없음값을 AST적재노드?로 반환한다.
+    상수 없음값은 없음이고, AST적재노드?이다.
+    없음값을 AST적재노드?로 반환한다.
+
+함수 적재컴파일러생성켜기그룹8은 (묶음: AST적재묶음8)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류8이다.
+    내용이 StructInitializerDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerDef이다.
+        변수 새자료는 자료이고, AST적재자료StructInitializerDef이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기StructInitializerDef(새자료)를 AST적재노드?로 반환한다.
+    SurfaceDatabaseBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        변수 새자료는 자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기SurfaceDatabaseBlock(새자료)를 AST적재노드?로 반환한다.
+    SurfaceDatabaseStatement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        변수 새자료는 자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기SurfaceDatabaseStatement(새자료)를 AST적재노드?로 반환한다.
+    SurfaceDisplayFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        변수 새자료는 자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기SurfaceDisplayFunctionDef(새자료)를 AST적재노드?로 반환한다.
+    SurfaceInheritDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceInheritDef이다.
+        변수 새자료는 자료이고, AST적재자료SurfaceInheritDef이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기SurfaceInheritDef(새자료)를 AST적재노드?로 반환한다.
+    SurfacePreviewDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfacePreviewDef이다.
+        변수 새자료는 자료이고, AST적재자료SurfacePreviewDef이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기SurfacePreviewDef(새자료)를 AST적재노드?로 반환한다.
+    SurfaceRouteBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteBlock이다.
+        변수 새자료는 자료이고, AST적재자료SurfaceRouteBlock이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기SurfaceRouteBlock(새자료)를 AST적재노드?로 반환한다.
+    SurfaceRouteMount(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteMount이다.
+        변수 새자료는 자료이고, AST적재자료SurfaceRouteMount이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기SurfaceRouteMount(새자료)를 AST적재노드?로 반환한다.
+    SurfaceScreenDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceScreenDef이다.
+        변수 새자료는 자료이고, AST적재자료SurfaceScreenDef이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기SurfaceScreenDef(새자료)를 AST적재노드?로 반환한다.
+    SurfaceWindowFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        변수 새자료는 자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기SurfaceWindowFunctionDef(새자료)를 AST적재노드?로 반환한다.
+    Switch(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Switch이다.
+        변수 새자료는 자료이고, AST적재자료Switch이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기Switch(새자료)를 AST적재노드?로 반환한다.
+    TakeDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TakeDefine이다.
+        변수 새자료는 자료이고, AST적재자료TakeDefine이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기TakeDefine(새자료)를 AST적재노드?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재노드?이다.
+        없음값을 AST적재노드?로 반환한다.
+    상수 없음값은 없음이고, AST적재노드?이다.
+    없음값을 AST적재노드?로 반환한다.
+
+함수 적재컴파일러생성켜기그룹9은 (묶음: AST적재묶음9)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류9이다.
+    내용이 Throw(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Throw이다.
+        변수 새자료는 자료이고, AST적재자료Throw이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기Throw(새자료)를 AST적재노드?로 반환한다.
+    TraitDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitDef이다.
+        변수 새자료는 자료이고, AST적재자료TraitDef이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기TraitDef(새자료)를 AST적재노드?로 반환한다.
+    TraitRequirement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitRequirement이다.
+        변수 새자료는 자료이고, AST적재자료TraitRequirement이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기TraitRequirement(새자료)를 AST적재노드?로 반환한다.
+    TransferOwnership(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TransferOwnership이다.
+        변수 새자료는 자료이고, AST적재자료TransferOwnership이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기TransferOwnership(새자료)를 AST적재노드?로 반환한다.
+    TryBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryBlock이다.
+        변수 새자료는 자료이고, AST적재자료TryBlock이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기TryBlock(새자료)를 AST적재노드?로 반환한다.
+    TryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryExpr이다.
+        변수 새자료는 자료이고, AST적재자료TryExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기TryExpr(새자료)를 AST적재노드?로 반환한다.
+    TypeSizeExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TypeSizeExpr이다.
+        변수 새자료는 자료이고, AST적재자료TypeSizeExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기TypeSizeExpr(새자료)를 AST적재노드?로 반환한다.
+    UnaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnaryExpr이다.
+        변수 새자료는 자료이고, AST적재자료UnaryExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기UnaryExpr(새자료)를 AST적재노드?로 반환한다.
+    UnsafeBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnsafeBlock이다.
+        변수 새자료는 자료이고, AST적재자료UnsafeBlock이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기UnsafeBlock(새자료)를 AST적재노드?로 반환한다.
+    UnstructuredTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnstructuredTaskStart이다.
+        변수 새자료는 자료이고, AST적재자료UnstructuredTaskStart이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기UnstructuredTaskStart(새자료)를 AST적재노드?로 반환한다.
+    While(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료While이다.
+        변수 새자료는 자료이고, AST적재자료While이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기While(새자료)를 AST적재노드?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재노드?이다.
+        없음값을 AST적재노드?로 반환한다.
+    상수 없음값은 없음이고, AST적재노드?이다.
+    없음값을 AST적재노드?로 반환한다.
+
+함수 적재컴파일러생성켜기그룹10은 (묶음: AST적재묶음10)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류10이다.
+    내용이 DBFailure(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DBFailure이다.
+        변수 새자료는 자료이고, AST적재자료DBFailure이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기DBFailure(새자료)를 AST적재노드?로 반환한다.
+    StoredClass(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClass이다.
+        변수 새자료는 자료이고, AST적재자료StoredClass이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기StoredClass(새자료)를 AST적재노드?로 반환한다.
+    ClassMissingFieldExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassMissingFieldExpr이다.
+        변수 새자료는 자료이고, AST적재자료ClassMissingFieldExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기ClassMissingFieldExpr(새자료)를 AST적재노드?로 반환한다.
+    ClosureValueExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClosureValueExpr이다.
+        변수 새자료는 자료이고, AST적재자료ClosureValueExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기ClosureValueExpr(새자료)를 AST적재노드?로 반환한다.
+    UIAsyncTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UIAsyncTaskStart이다.
+        변수 새자료는 자료이고, AST적재자료UIAsyncTaskStart이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기UIAsyncTaskStart(새자료)를 AST적재노드?로 반환한다.
+    StoredClassColumn(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClassColumn이다.
+        변수 새자료는 자료이고, AST적재자료StoredClassColumn이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기StoredClassColumn(새자료)를 AST적재노드?로 반환한다.
+    EnumUnreachable(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumUnreachable이다.
+        변수 새자료는 자료이고, AST적재자료EnumUnreachable이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기EnumUnreachable(새자료)를 AST적재노드?로 반환한다.
+    EnumZeroExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumZeroExpr이다.
+        변수 새자료는 자료이고, AST적재자료EnumZeroExpr이다.
+        새자료.값_compiler_generated는 참이다.
+        새자료.키순서는 AST키보장(새자료.키순서, AST초안필드.compiler_generated)이다.
+        AST적재만들기EnumZeroExpr(새자료)를 AST적재노드?로 반환한다.
+    그 밖의 경우
+        상수 없음값은 없음이고, AST적재노드?이다.
+        없음값을 AST적재노드?로 반환한다.
+    상수 없음값은 없음이고, AST적재노드?이다.
+    없음값을 AST적재노드?로 반환한다.
+
+# AST참거짓필드(노드, "compiler_generated")와 같은 값.
+프로젝트 내부 함수 적재컴파일러생성읽기는 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        적재컴파일러생성읽기그룹0(묶음)를 참거짓으로 반환한다.
+    그룹1(묶음)인 경우
+        적재컴파일러생성읽기그룹1(묶음)를 참거짓으로 반환한다.
+    그룹2(묶음)인 경우
+        적재컴파일러생성읽기그룹2(묶음)를 참거짓으로 반환한다.
+    그룹3(묶음)인 경우
+        적재컴파일러생성읽기그룹3(묶음)를 참거짓으로 반환한다.
+    그룹4(묶음)인 경우
+        적재컴파일러생성읽기그룹4(묶음)를 참거짓으로 반환한다.
+    그룹5(묶음)인 경우
+        적재컴파일러생성읽기그룹5(묶음)를 참거짓으로 반환한다.
+    그룹6(묶음)인 경우
+        적재컴파일러생성읽기그룹6(묶음)를 참거짓으로 반환한다.
+    그룹7(묶음)인 경우
+        적재컴파일러생성읽기그룹7(묶음)를 참거짓으로 반환한다.
+    그룹8(묶음)인 경우
+        적재컴파일러생성읽기그룹8(묶음)를 참거짓으로 반환한다.
+    그룹9(묶음)인 경우
+        적재컴파일러생성읽기그룹9(묶음)를 참거짓으로 반환한다.
+    그룹10(묶음)인 경우
+        적재컴파일러생성읽기그룹10(묶음)를 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재컴파일러생성읽기그룹0은 (묶음: AST적재묶음0)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류0이다.
+    내용이 AddressOfExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AddressOfExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    ArrayBufferViewExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayBufferViewExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    ArrayLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayLiteral이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    Assign(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Assign이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    AsyncRootRun(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AsyncRootRun이다.
+        자료.값_compiler_generated를 참거짓으로 반환한다.
+    AwaitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AwaitExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    BinaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BinaryExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    BlockInheritedDecl(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockInheritedDecl이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    BlockModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierDef이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    BlockModifierParam(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierParam이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    BoolExprCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolExprCondition이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    BoolLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolLiteral이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    그 밖의 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재컴파일러생성읽기그룹1은 (묶음: AST적재묶음1)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류1이다.
+    내용이 BorrowDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BorrowDefine이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    Break(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Break이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    CallExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CallExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    CastExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CastExpr이다.
+        자료.값_compiler_generated를 참거짓으로 반환한다.
+    ChannelAsyncReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    ChannelAsyncSendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    ChannelClose(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelClose이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    ChannelCreate(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelCreate이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    ChannelReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelReceiveExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    ChannelSend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelSend이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    ChannelTrySendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelTrySendExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    ClassDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassDef이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    그 밖의 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재컴파일러생성읽기그룹2은 (묶음: AST적재묶음2)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류2이다.
+    내용이 ClassField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassField이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    CompareCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CompareCondition이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    ConcurrentBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ConcurrentBlock이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    Continue(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Continue이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    DeadlineBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeadlineBlock이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    DeferredDefaultExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeferredDefaultExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    Define(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Define이다.
+        자료.값_compiler_generated를 참거짓으로 반환한다.
+    DynamicArrayAppend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayAppend이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    DynamicArrayClear(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayClear이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    DynamicArrayInsert(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayInsert이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    DynamicArrayPopExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayPopExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    DynamicArrayRemove(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayRemove이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    그 밖의 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재컴파일러생성읽기그룹3은 (묶음: AST적재묶음3)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류3이다.
+    내용이 DynamicArrayReserve(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayReserve이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    EnumDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumDef이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    Execute(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Execute이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    ExprStmt(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExprStmt이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    ExtensionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExtensionDef이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    ExternalGlobal(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExternalGlobal이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    FieldAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldAccessExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    FieldTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldTarget이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    FileDataExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FileDataExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    FilterDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FilterDefine이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    FixedArrayFillExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FixedArrayFillExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    FloatLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FloatLiteral이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    그 밖의 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재컴파일러생성읽기그룹4은 (묶음: AST적재묶음4)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류4이다.
+    내용이 ForEach(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ForEach이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    Forget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Forget이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    FunctionAddressExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionAddressExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    FunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionDef이다.
+        자료.값_compiler_generated를 참거짓으로 반환한다.
+    FunctionModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionModifierDef이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    FunctionValueDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionValueDefine이다.
+        자료.값_compiler_generated를 참거짓으로 반환한다.
+    GlobalDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료GlobalDefine이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    IdentityCompareExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IdentityCompareExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    If(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료If이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    Import(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Import이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    IndexAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexAccessExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    IndexTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexTarget이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    그 밖의 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재컴파일러생성읽기그룹5은 (묶음: AST적재묶음5)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류5이다.
+    내용이 IntLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IntLiteral이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    LogicalCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LogicalCondition이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    LoopModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LoopModifierDef이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    ManualRelease(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ManualRelease이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    MapDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MapDefine이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    MemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryReadExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    MemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryTarget이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    ModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModifierDef이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    ModuleImport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleImport이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    ModuleReexport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleReexport이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    MoveDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MoveDefine이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    NameExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    그 밖의 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재컴파일러생성읽기그룹6은 (묶음: AST적재묶음6)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류6이다.
+    내용이 NameTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameTarget이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    NotCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NotCondition이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    OffsetMemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    OffsetMemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryTarget이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    OptionalBindCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalBindCondition이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    OptionalHasValueCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalHasValueCondition이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    OptionalNoneExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalNoneExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    OptionalUnwrapExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalUnwrapExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    OverlayBindExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OverlayBindExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    Parameter(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Parameter이다.
+        자료.값_compiler_generated를 참거짓으로 반환한다.
+    PinAddress(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PinAddress이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    PreemptDisableBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PreemptDisableBlock이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    그 밖의 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재컴파일러생성읽기그룹7은 (묶음: AST적재묶음7)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류7이다.
+    내용이 ReferenceDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ReferenceDefine이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    Return(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Return이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    SortDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SortDefine이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    SourceLine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SourceLine이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    StorageModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StorageModifierDef이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    StoredBody(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredBody이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    StoredField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredField이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    StringLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StringLiteral이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    StructDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructDef이다.
+        자료.값_compiler_generated를 참거짓으로 반환한다.
+    StructFieldMetadata(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructFieldMetadata이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    StructInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitExpr이다.
+        자료.값_compiler_generated를 참거짓으로 반환한다.
+    StructInitializerAssignment(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerAssignment이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    그 밖의 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재컴파일러생성읽기그룹8은 (묶음: AST적재묶음8)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류8이다.
+    내용이 StructInitializerDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerDef이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    SurfaceDatabaseBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    SurfaceDatabaseStatement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    SurfaceDisplayFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    SurfaceInheritDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceInheritDef이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    SurfacePreviewDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfacePreviewDef이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    SurfaceRouteBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteBlock이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    SurfaceRouteMount(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteMount이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    SurfaceScreenDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceScreenDef이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    SurfaceWindowFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    Switch(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Switch이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    TakeDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TakeDefine이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    그 밖의 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재컴파일러생성읽기그룹9은 (묶음: AST적재묶음9)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류9이다.
+    내용이 Throw(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Throw이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    TraitDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitDef이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    TraitRequirement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitRequirement이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    TransferOwnership(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TransferOwnership이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    TryBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryBlock이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    TryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    TypeSizeExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TypeSizeExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    UnaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnaryExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    UnsafeBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnsafeBlock이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    UnstructuredTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnstructuredTaskStart이다.
+        자료.값_compiler_generated를 참거짓으로 반환한다.
+    While(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료While이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    그 밖의 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재컴파일러생성읽기그룹10은 (묶음: AST적재묶음10)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류10이다.
+    내용이 DBFailure(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DBFailure이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    StoredClass(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClass이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    ClassMissingFieldExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassMissingFieldExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    ClosureValueExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClosureValueExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    UIAsyncTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UIAsyncTaskStart이다.
+        자료.값_compiler_generated를 참거짓으로 반환한다.
+    StoredClassColumn(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClassColumn이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    EnumUnreachable(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumUnreachable이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    EnumZeroExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumZeroExpr이다.
+        만약 자료.값_compiler_generated가 있으면
+            자료.값_compiler_generated!을 참거짓으로 반환한다.
+        거짓을 참거짓으로 반환한다.
+    그 밖의 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+# 노드 종류의 원문 이름. 접미·접두 규칙(Def·Surface·Channel)을 옛 문자열 판정과 같게 쓴다.
+프로젝트 내부 함수 적재종류이름는 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        적재종류이름그룹0(묶음)를 문자열로 반환한다.
+    그룹1(묶음)인 경우
+        적재종류이름그룹1(묶음)를 문자열로 반환한다.
+    그룹2(묶음)인 경우
+        적재종류이름그룹2(묶음)를 문자열로 반환한다.
+    그룹3(묶음)인 경우
+        적재종류이름그룹3(묶음)를 문자열로 반환한다.
+    그룹4(묶음)인 경우
+        적재종류이름그룹4(묶음)를 문자열로 반환한다.
+    그룹5(묶음)인 경우
+        적재종류이름그룹5(묶음)를 문자열로 반환한다.
+    그룹6(묶음)인 경우
+        적재종류이름그룹6(묶음)를 문자열로 반환한다.
+    그룹7(묶음)인 경우
+        적재종류이름그룹7(묶음)를 문자열로 반환한다.
+    그룹8(묶음)인 경우
+        적재종류이름그룹8(묶음)를 문자열로 반환한다.
+    그룹9(묶음)인 경우
+        적재종류이름그룹9(묶음)를 문자열로 반환한다.
+    그룹10(묶음)인 경우
+        적재종류이름그룹10(묶음)를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 적재종류이름그룹0은 (묶음: AST적재묶음0)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류0이다.
+    내용이 AddressOfExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AddressOfExpr이다.
+        "AddressOfExpr"를 문자열로 반환한다.
+    ArrayBufferViewExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayBufferViewExpr이다.
+        "ArrayBufferViewExpr"를 문자열로 반환한다.
+    ArrayLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayLiteral이다.
+        "ArrayLiteral"를 문자열로 반환한다.
+    Assign(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Assign이다.
+        "Assign"를 문자열로 반환한다.
+    AsyncRootRun(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AsyncRootRun이다.
+        "AsyncRootRun"를 문자열로 반환한다.
+    AwaitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AwaitExpr이다.
+        "AwaitExpr"를 문자열로 반환한다.
+    BinaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BinaryExpr이다.
+        "BinaryExpr"를 문자열로 반환한다.
+    BlockInheritedDecl(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockInheritedDecl이다.
+        "BlockInheritedDecl"를 문자열로 반환한다.
+    BlockModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierDef이다.
+        "BlockModifierDef"를 문자열로 반환한다.
+    BlockModifierParam(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierParam이다.
+        "BlockModifierParam"를 문자열로 반환한다.
+    BoolExprCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolExprCondition이다.
+        "BoolExprCondition"를 문자열로 반환한다.
+    BoolLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolLiteral이다.
+        "BoolLiteral"를 문자열로 반환한다.
+    그 밖의 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 적재종류이름그룹1은 (묶음: AST적재묶음1)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류1이다.
+    내용이 BorrowDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BorrowDefine이다.
+        "BorrowDefine"를 문자열로 반환한다.
+    Break(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Break이다.
+        "Break"를 문자열로 반환한다.
+    CallExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CallExpr이다.
+        "CallExpr"를 문자열로 반환한다.
+    CastExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CastExpr이다.
+        "CastExpr"를 문자열로 반환한다.
+    ChannelAsyncReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        "ChannelAsyncReceiveExpr"를 문자열로 반환한다.
+    ChannelAsyncSendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        "ChannelAsyncSendExpr"를 문자열로 반환한다.
+    ChannelClose(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelClose이다.
+        "ChannelClose"를 문자열로 반환한다.
+    ChannelCreate(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelCreate이다.
+        "ChannelCreate"를 문자열로 반환한다.
+    ChannelReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelReceiveExpr이다.
+        "ChannelReceiveExpr"를 문자열로 반환한다.
+    ChannelSend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelSend이다.
+        "ChannelSend"를 문자열로 반환한다.
+    ChannelTrySendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelTrySendExpr이다.
+        "ChannelTrySendExpr"를 문자열로 반환한다.
+    ClassDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassDef이다.
+        "ClassDef"를 문자열로 반환한다.
+    그 밖의 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 적재종류이름그룹2은 (묶음: AST적재묶음2)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류2이다.
+    내용이 ClassField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassField이다.
+        "ClassField"를 문자열로 반환한다.
+    CompareCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CompareCondition이다.
+        "CompareCondition"를 문자열로 반환한다.
+    ConcurrentBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ConcurrentBlock이다.
+        "ConcurrentBlock"를 문자열로 반환한다.
+    Continue(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Continue이다.
+        "Continue"를 문자열로 반환한다.
+    DeadlineBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeadlineBlock이다.
+        "DeadlineBlock"를 문자열로 반환한다.
+    DeferredDefaultExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeferredDefaultExpr이다.
+        "DeferredDefaultExpr"를 문자열로 반환한다.
+    Define(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Define이다.
+        "Define"를 문자열로 반환한다.
+    DynamicArrayAppend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayAppend이다.
+        "DynamicArrayAppend"를 문자열로 반환한다.
+    DynamicArrayClear(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayClear이다.
+        "DynamicArrayClear"를 문자열로 반환한다.
+    DynamicArrayInsert(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayInsert이다.
+        "DynamicArrayInsert"를 문자열로 반환한다.
+    DynamicArrayPopExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayPopExpr이다.
+        "DynamicArrayPopExpr"를 문자열로 반환한다.
+    DynamicArrayRemove(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayRemove이다.
+        "DynamicArrayRemove"를 문자열로 반환한다.
+    그 밖의 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 적재종류이름그룹3은 (묶음: AST적재묶음3)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류3이다.
+    내용이 DynamicArrayReserve(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayReserve이다.
+        "DynamicArrayReserve"를 문자열로 반환한다.
+    EnumDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumDef이다.
+        "EnumDef"를 문자열로 반환한다.
+    Execute(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Execute이다.
+        "Execute"를 문자열로 반환한다.
+    ExprStmt(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExprStmt이다.
+        "ExprStmt"를 문자열로 반환한다.
+    ExtensionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExtensionDef이다.
+        "ExtensionDef"를 문자열로 반환한다.
+    ExternalGlobal(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExternalGlobal이다.
+        "ExternalGlobal"를 문자열로 반환한다.
+    FieldAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldAccessExpr이다.
+        "FieldAccessExpr"를 문자열로 반환한다.
+    FieldTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldTarget이다.
+        "FieldTarget"를 문자열로 반환한다.
+    FileDataExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FileDataExpr이다.
+        "FileDataExpr"를 문자열로 반환한다.
+    FilterDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FilterDefine이다.
+        "FilterDefine"를 문자열로 반환한다.
+    FixedArrayFillExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FixedArrayFillExpr이다.
+        "FixedArrayFillExpr"를 문자열로 반환한다.
+    FloatLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FloatLiteral이다.
+        "FloatLiteral"를 문자열로 반환한다.
+    그 밖의 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 적재종류이름그룹4은 (묶음: AST적재묶음4)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류4이다.
+    내용이 ForEach(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ForEach이다.
+        "ForEach"를 문자열로 반환한다.
+    Forget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Forget이다.
+        "Forget"를 문자열로 반환한다.
+    FunctionAddressExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionAddressExpr이다.
+        "FunctionAddressExpr"를 문자열로 반환한다.
+    FunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionDef이다.
+        "FunctionDef"를 문자열로 반환한다.
+    FunctionModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionModifierDef이다.
+        "FunctionModifierDef"를 문자열로 반환한다.
+    FunctionValueDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionValueDefine이다.
+        "FunctionValueDefine"를 문자열로 반환한다.
+    GlobalDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료GlobalDefine이다.
+        "GlobalDefine"를 문자열로 반환한다.
+    IdentityCompareExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IdentityCompareExpr이다.
+        "IdentityCompareExpr"를 문자열로 반환한다.
+    If(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료If이다.
+        "If"를 문자열로 반환한다.
+    Import(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Import이다.
+        "Import"를 문자열로 반환한다.
+    IndexAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexAccessExpr이다.
+        "IndexAccessExpr"를 문자열로 반환한다.
+    IndexTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexTarget이다.
+        "IndexTarget"를 문자열로 반환한다.
+    그 밖의 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 적재종류이름그룹5은 (묶음: AST적재묶음5)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류5이다.
+    내용이 IntLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IntLiteral이다.
+        "IntLiteral"를 문자열로 반환한다.
+    LogicalCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LogicalCondition이다.
+        "LogicalCondition"를 문자열로 반환한다.
+    LoopModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LoopModifierDef이다.
+        "LoopModifierDef"를 문자열로 반환한다.
+    ManualRelease(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ManualRelease이다.
+        "ManualRelease"를 문자열로 반환한다.
+    MapDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MapDefine이다.
+        "MapDefine"를 문자열로 반환한다.
+    MemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryReadExpr이다.
+        "MemoryReadExpr"를 문자열로 반환한다.
+    MemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryTarget이다.
+        "MemoryTarget"를 문자열로 반환한다.
+    ModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModifierDef이다.
+        "ModifierDef"를 문자열로 반환한다.
+    ModuleImport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleImport이다.
+        "ModuleImport"를 문자열로 반환한다.
+    ModuleReexport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleReexport이다.
+        "ModuleReexport"를 문자열로 반환한다.
+    MoveDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MoveDefine이다.
+        "MoveDefine"를 문자열로 반환한다.
+    NameExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameExpr이다.
+        "NameExpr"를 문자열로 반환한다.
+    그 밖의 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 적재종류이름그룹6은 (묶음: AST적재묶음6)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류6이다.
+    내용이 NameTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameTarget이다.
+        "NameTarget"를 문자열로 반환한다.
+    NotCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NotCondition이다.
+        "NotCondition"를 문자열로 반환한다.
+    OffsetMemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        "OffsetMemoryReadExpr"를 문자열로 반환한다.
+    OffsetMemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryTarget이다.
+        "OffsetMemoryTarget"를 문자열로 반환한다.
+    OptionalBindCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalBindCondition이다.
+        "OptionalBindCondition"를 문자열로 반환한다.
+    OptionalHasValueCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalHasValueCondition이다.
+        "OptionalHasValueCondition"를 문자열로 반환한다.
+    OptionalNoneExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalNoneExpr이다.
+        "OptionalNoneExpr"를 문자열로 반환한다.
+    OptionalUnwrapExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalUnwrapExpr이다.
+        "OptionalUnwrapExpr"를 문자열로 반환한다.
+    OverlayBindExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OverlayBindExpr이다.
+        "OverlayBindExpr"를 문자열로 반환한다.
+    Parameter(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Parameter이다.
+        "Parameter"를 문자열로 반환한다.
+    PinAddress(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PinAddress이다.
+        "PinAddress"를 문자열로 반환한다.
+    PreemptDisableBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PreemptDisableBlock이다.
+        "PreemptDisableBlock"를 문자열로 반환한다.
+    그 밖의 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 적재종류이름그룹7은 (묶음: AST적재묶음7)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류7이다.
+    내용이 ReferenceDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ReferenceDefine이다.
+        "ReferenceDefine"를 문자열로 반환한다.
+    Return(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Return이다.
+        "Return"를 문자열로 반환한다.
+    SortDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SortDefine이다.
+        "SortDefine"를 문자열로 반환한다.
+    SourceLine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SourceLine이다.
+        "SourceLine"를 문자열로 반환한다.
+    StorageModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StorageModifierDef이다.
+        "StorageModifierDef"를 문자열로 반환한다.
+    StoredBody(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredBody이다.
+        "StoredBody"를 문자열로 반환한다.
+    StoredField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredField이다.
+        "StoredField"를 문자열로 반환한다.
+    StringLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StringLiteral이다.
+        "StringLiteral"를 문자열로 반환한다.
+    StructDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructDef이다.
+        "StructDef"를 문자열로 반환한다.
+    StructFieldMetadata(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructFieldMetadata이다.
+        "StructFieldMetadata"를 문자열로 반환한다.
+    StructInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitExpr이다.
+        "StructInitExpr"를 문자열로 반환한다.
+    StructInitializerAssignment(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerAssignment이다.
+        "StructInitializerAssignment"를 문자열로 반환한다.
+    그 밖의 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 적재종류이름그룹8은 (묶음: AST적재묶음8)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류8이다.
+    내용이 StructInitializerDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerDef이다.
+        "StructInitializerDef"를 문자열로 반환한다.
+    SurfaceDatabaseBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        "SurfaceDatabaseBlock"를 문자열로 반환한다.
+    SurfaceDatabaseStatement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        "SurfaceDatabaseStatement"를 문자열로 반환한다.
+    SurfaceDisplayFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        "SurfaceDisplayFunctionDef"를 문자열로 반환한다.
+    SurfaceInheritDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceInheritDef이다.
+        "SurfaceInheritDef"를 문자열로 반환한다.
+    SurfacePreviewDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfacePreviewDef이다.
+        "SurfacePreviewDef"를 문자열로 반환한다.
+    SurfaceRouteBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteBlock이다.
+        "SurfaceRouteBlock"를 문자열로 반환한다.
+    SurfaceRouteMount(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteMount이다.
+        "SurfaceRouteMount"를 문자열로 반환한다.
+    SurfaceScreenDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceScreenDef이다.
+        "SurfaceScreenDef"를 문자열로 반환한다.
+    SurfaceWindowFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        "SurfaceWindowFunctionDef"를 문자열로 반환한다.
+    Switch(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Switch이다.
+        "Switch"를 문자열로 반환한다.
+    TakeDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TakeDefine이다.
+        "TakeDefine"를 문자열로 반환한다.
+    그 밖의 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 적재종류이름그룹9은 (묶음: AST적재묶음9)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류9이다.
+    내용이 Throw(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Throw이다.
+        "Throw"를 문자열로 반환한다.
+    TraitDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitDef이다.
+        "TraitDef"를 문자열로 반환한다.
+    TraitRequirement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitRequirement이다.
+        "TraitRequirement"를 문자열로 반환한다.
+    TransferOwnership(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TransferOwnership이다.
+        "TransferOwnership"를 문자열로 반환한다.
+    TryBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryBlock이다.
+        "TryBlock"를 문자열로 반환한다.
+    TryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryExpr이다.
+        "TryExpr"를 문자열로 반환한다.
+    TypeSizeExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TypeSizeExpr이다.
+        "TypeSizeExpr"를 문자열로 반환한다.
+    UnaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnaryExpr이다.
+        "UnaryExpr"를 문자열로 반환한다.
+    UnsafeBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnsafeBlock이다.
+        "UnsafeBlock"를 문자열로 반환한다.
+    UnstructuredTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnstructuredTaskStart이다.
+        "UnstructuredTaskStart"를 문자열로 반환한다.
+    While(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료While이다.
+        "While"를 문자열로 반환한다.
+    그 밖의 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 적재종류이름그룹10은 (묶음: AST적재묶음10)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류10이다.
+    내용이 DBFailure(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DBFailure이다.
+        "DBFailure"를 문자열로 반환한다.
+    EnumInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumInitExpr이다.
+        "EnumInitExpr"를 문자열로 반환한다.
+    StoredClass(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClass이다.
+        "StoredClass"를 문자열로 반환한다.
+    ClassMissingFieldExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassMissingFieldExpr이다.
+        "ClassMissingFieldExpr"를 문자열로 반환한다.
+    ClosureValueExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClosureValueExpr이다.
+        "ClosureValueExpr"를 문자열로 반환한다.
+    UIAsyncTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UIAsyncTaskStart이다.
+        "UIAsyncTaskStart"를 문자열로 반환한다.
+    StoredClassColumn(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClassColumn이다.
+        "StoredClassColumn"를 문자열로 반환한다.
+    EnumUnreachable(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumUnreachable이다.
+        "EnumUnreachable"를 문자열로 반환한다.
+    EnumZeroExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumZeroExpr이다.
+        "EnumZeroExpr"를 문자열로 반환한다.
+    그 밖의 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+# AST문자열필드(노드, "header")와 같은 값.
+프로젝트 내부 함수 적재머리읽기는 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        적재머리읽기그룹0(묶음)를 문자열로 반환한다.
+    그룹1(묶음)인 경우
+        적재머리읽기그룹1(묶음)를 문자열로 반환한다.
+    그룹2(묶음)인 경우
+        적재머리읽기그룹2(묶음)를 문자열로 반환한다.
+    그룹3(묶음)인 경우
+        적재머리읽기그룹3(묶음)를 문자열로 반환한다.
+    그룹4(묶음)인 경우
+        적재머리읽기그룹4(묶음)를 문자열로 반환한다.
+    그룹5(묶음)인 경우
+        적재머리읽기그룹5(묶음)를 문자열로 반환한다.
+    그룹6(묶음)인 경우
+        적재머리읽기그룹6(묶음)를 문자열로 반환한다.
+    그룹7(묶음)인 경우
+        적재머리읽기그룹7(묶음)를 문자열로 반환한다.
+    그룹8(묶음)인 경우
+        적재머리읽기그룹8(묶음)를 문자열로 반환한다.
+    그룹9(묶음)인 경우
+        적재머리읽기그룹9(묶음)를 문자열로 반환한다.
+    그룹10(묶음)인 경우
+        적재머리읽기그룹10(묶음)를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 적재머리읽기그룹0은 (묶음: AST적재묶음0)를 받아
+    ""를 문자열로 반환한다.
+
+함수 적재머리읽기그룹1은 (묶음: AST적재묶음1)를 받아
+    ""를 문자열로 반환한다.
+
+함수 적재머리읽기그룹2은 (묶음: AST적재묶음2)를 받아
+    ""를 문자열로 반환한다.
+
+함수 적재머리읽기그룹3은 (묶음: AST적재묶음3)를 받아
+    ""를 문자열로 반환한다.
+
+함수 적재머리읽기그룹4은 (묶음: AST적재묶음4)를 받아
+    ""를 문자열로 반환한다.
+
+함수 적재머리읽기그룹5은 (묶음: AST적재묶음5)를 받아
+    ""를 문자열로 반환한다.
+
+함수 적재머리읽기그룹6은 (묶음: AST적재묶음6)를 받아
+    ""를 문자열로 반환한다.
+
+함수 적재머리읽기그룹7은 (묶음: AST적재묶음7)를 받아
+    ""를 문자열로 반환한다.
+
+함수 적재머리읽기그룹8은 (묶음: AST적재묶음8)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류8이다.
+    내용이 SurfaceDatabaseBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        자료.값_header를 문자열로 반환한다.
+    SurfaceDatabaseStatement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        자료.값_header를 문자열로 반환한다.
+    SurfaceDisplayFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        자료.값_header를 문자열로 반환한다.
+    SurfaceRouteBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteBlock이다.
+        자료.값_header를 문자열로 반환한다.
+    SurfaceRouteMount(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteMount이다.
+        자료.값_header를 문자열로 반환한다.
+    SurfaceWindowFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        자료.값_header를 문자열로 반환한다.
+    그 밖의 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 적재머리읽기그룹9은 (묶음: AST적재묶음9)를 받아
+    ""를 문자열로 반환한다.
+
+함수 적재머리읽기그룹10은 (묶음: AST적재묶음10)를 받아
+    ""를 문자열로 반환한다.
+
+함수 적재파서가져오기문장인가는 (노드: AST파서노드)를 받아
+    상수 내용은 노드.내용이고, AST파서내용이다.
+    내용이 그룹0(묶음)인 경우
+        적재파서가져오기문장인가그룹0(묶음)을 참거짓으로 반환한다.
+    그룹1(묶음)인 경우
+        적재파서가져오기문장인가그룹1(묶음)을 참거짓으로 반환한다.
+    그룹2(묶음)인 경우
+        적재파서가져오기문장인가그룹2(묶음)을 참거짓으로 반환한다.
+    그룹3(묶음)인 경우
+        적재파서가져오기문장인가그룹3(묶음)을 참거짓으로 반환한다.
+    그룹4(묶음)인 경우
+        적재파서가져오기문장인가그룹4(묶음)을 참거짓으로 반환한다.
+    그룹5(묶음)인 경우
+        적재파서가져오기문장인가그룹5(묶음)을 참거짓으로 반환한다.
+    그룹6(묶음)인 경우
+        적재파서가져오기문장인가그룹6(묶음)을 참거짓으로 반환한다.
+    그룹7(묶음)인 경우
+        적재파서가져오기문장인가그룹7(묶음)을 참거짓으로 반환한다.
+    그룹8(묶음)인 경우
+        적재파서가져오기문장인가그룹8(묶음)을 참거짓으로 반환한다.
+    그룹9(묶음)인 경우
+        적재파서가져오기문장인가그룹9(묶음)을 참거짓으로 반환한다.
+
+함수 적재파서가져오기문장인가그룹0은 (묶음: AST파서묶음0)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류0이다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재파서가져오기문장인가그룹1은 (묶음: AST파서묶음1)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류1이다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재파서가져오기문장인가그룹2은 (묶음: AST파서묶음2)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류2이다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재파서가져오기문장인가그룹3은 (묶음: AST파서묶음3)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류3이다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재파서가져오기문장인가그룹4은 (묶음: AST파서묶음4)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류4이다.
+    내용이 Import(키순서, 값_path, 값_sentence_warnings)인 경우
+        참을 참거짓으로 반환한다.
+    그 밖의 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재파서가져오기문장인가그룹5은 (묶음: AST파서묶음5)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류5이다.
+    내용이 ModuleImport(키순서, 값_module_name, 값_reexport, 값_sentence_warnings)인 경우
+        참을 참거짓으로 반환한다.
+    ModuleReexport(키순서, 값_module_name, 값_names, 값_sentence_warnings)인 경우
+        참을 참거짓으로 반환한다.
+    그 밖의 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재파서가져오기문장인가그룹6은 (묶음: AST파서묶음6)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류6이다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재파서가져오기문장인가그룹7은 (묶음: AST파서묶음7)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류7이다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재파서가져오기문장인가그룹8은 (묶음: AST파서묶음8)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류8이다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재파서가져오기문장인가그룹9은 (묶음: AST파서묶음9)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류9이다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재파서환경문장인가는 (노드: AST파서노드)를 받아
+    상수 내용은 노드.내용이고, AST파서내용이다.
+    내용이 그룹0(묶음)인 경우
+        적재파서환경문장인가그룹0(묶음)을 참거짓으로 반환한다.
+    그룹1(묶음)인 경우
+        적재파서환경문장인가그룹1(묶음)을 참거짓으로 반환한다.
+    그룹2(묶음)인 경우
+        적재파서환경문장인가그룹2(묶음)을 참거짓으로 반환한다.
+    그룹3(묶음)인 경우
+        적재파서환경문장인가그룹3(묶음)을 참거짓으로 반환한다.
+    그룹4(묶음)인 경우
+        적재파서환경문장인가그룹4(묶음)을 참거짓으로 반환한다.
+    그룹5(묶음)인 경우
+        적재파서환경문장인가그룹5(묶음)을 참거짓으로 반환한다.
+    그룹6(묶음)인 경우
+        적재파서환경문장인가그룹6(묶음)을 참거짓으로 반환한다.
+    그룹7(묶음)인 경우
+        적재파서환경문장인가그룹7(묶음)을 참거짓으로 반환한다.
+    그룹8(묶음)인 경우
+        적재파서환경문장인가그룹8(묶음)을 참거짓으로 반환한다.
+    그룹9(묶음)인 경우
+        적재파서환경문장인가그룹9(묶음)을 참거짓으로 반환한다.
+
+함수 적재파서환경문장인가그룹0은 (묶음: AST파서묶음0)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류0이다.
+    내용이 AddressOfExpr(키순서, 값_name, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    BlockInheritedDecl(키순서, 값_name, 값_type_name, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    BlockModifierDef(키순서, 값_phrase, 값_params, 값_body, 값_sentence_warnings)인 경우
+        참을 참거짓으로 반환한다.
+    BlockModifierParam(키순서, 값_name, 값_type_name, 값_default, 값_renamed_from, 값_event_value_parameter, 값_event_connector, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    그 밖의 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재파서환경문장인가그룹1은 (묶음: AST파서묶음1)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류1이다.
+    내용이 BorrowDefine(키순서, 값_name, 값_address, 값_type_name, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    CallExpr(키순서, 값_name, 값_args, 값_compiler_generated, 값_natural, 값_subject_value, 값_deprecated, 값_module_qualifier, 값_method_call, 값_wait_statement, 값_named_args, 값_sentence_warnings, 값_표현식위치)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    ClassDef(키순서, 값_name, 값_visibility, 값_modifiers, 값_type_params, 값_type_constraints, 값_fields, 값_methods, 값_init_body, 값_deinit_body, 값_db_body, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    그 밖의 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재파서환경문장인가그룹2은 (묶음: AST파서묶음2)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류2이다.
+    내용이 ClassField(키순서, 값_name, 값_type_name, 값_default, 값_mutability, 값_weak, 값_modifier_words, 값_visibility, 값_line, 값_db_field, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    Define(키순서, 값_mutable, 값_name, 값_type_name, 값_expr, 값_retain_borrowed_owner, 값_compiler_generated, 값_storage_phrase, 값_sentence_warnings)인 경우
+        참을 참거짓으로 반환한다.
+    DynamicArrayAppend(키순서, 값_name, 값_expr, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    DynamicArrayClear(키순서, 값_name, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    DynamicArrayPopExpr(키순서, 값_name, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    그 밖의 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재파서환경문장인가그룹3은 (묶음: AST파서묶음3)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류3이다.
+    내용이 DynamicArrayReserve(키순서, 값_name, 값_capacity, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    EnumDef(키순서, 값_name, 값_base_type, 값_cases, 값_visibility, 값_deprecated_block, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    Execute(키순서, 값_name, 값_args, 값_is_try, 값_module_qualifier, 값_method_call, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    ExtensionDef(키순서, 값_name, 값_methods, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    ExternalGlobal(키순서, 값_name, 값_type_name, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    FilterDefine(키순서, 값_mutable, 값_name, 값_array, 값_item_name, 값_position_name, 값_condition, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    그 밖의 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재파서환경문장인가그룹4은 (묶음: AST파서묶음4)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류4이다.
+    내용이 Forget(키순서, 값_name, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    FunctionAddressExpr(키순서, 값_name, 값_entry_param_types, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    FunctionDef(키순서, 값_name, 값_params, 값_body, 값_return_type, 값_external_name, 값_unsafe, 값_can_fail, 값_type_params, 값_type_constraints, 값_visibility, 값_compiler_generated, 값_is_async, 값_opaque_trait_name, 값_error_type, 값_source_path, 값_nominal_owner, 값_nominal_key, 값_exported_name, 값_exported_thread, 값_function_modifiers, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    FunctionModifierDef(키순서, 값_phrase, 값_params, 값_setup, 값_finish, 값_type_params, 값_type_constraints, 값_conjugation, 값_fail, 값_sentence_warnings)인 경우
+        참을 참거짓으로 반환한다.
+    FunctionValueDefine(키순서, 값_mutable, 값_name, 값_function_name, 값_params, 값_return_type, 값_body, 값_compiler_generated, 값_is_async, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    GlobalDefine(키순서, 값_mutable, 값_name, 값_type_name, 값_expr, 값_section, 값_alignment, 값_visibility, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    그 밖의 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재파서환경문장인가그룹5은 (묶음: AST파서묶음5)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류5이다.
+    내용이 LoopModifierDef(키순서, 값_phrase, 값_params, 값_setup, 값_step, 값_finish, 값_sentence_warnings)인 경우
+        참을 참거짓으로 반환한다.
+    ManualRelease(키순서, 값_name, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    MapDefine(키순서, 값_mutable, 값_name, 값_array, 값_item_name, 값_expr, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    MoveDefine(키순서, 값_source, 값_name, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    NameExpr(키순서, 값_name, 값_compiler_generated, 값_module_qualifier, 값_sentence_warnings, 값_표현식위치)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    그 밖의 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재파서환경문장인가그룹6은 (묶음: AST파서묶음6)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류6이다.
+    내용이 NameTarget(키순서, 값_name, 값_module_qualifier, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    OptionalBindCondition(키순서, 값_expr, 값_name, 값_narrowed, 값_deprecated, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    Parameter(키순서, 값_name, 값_type_name, 값_consuming, 값_compiler_generated, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    PinAddress(키순서, 값_name, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    그 밖의 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재파서환경문장인가그룹7은 (묶음: AST파서묶음7)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류7이다.
+    내용이 ReferenceDefine(키순서, 값_name, 값_expr, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    SortDefine(키순서, 값_mutable, 값_name, 값_array, 값_left_name, 값_right_name, 값_condition, 값_item_name, 값_key_expr, 값_descending, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    StorageModifierDef(키순서, 값_phrase, 값_params, 값_setup, 값_read, 값_write, 값_write_params, 값_finish, 값_type_params, 값_type_constraints, 값_animate, 값_animate_params, 값_sentence_warnings)인 경우
+        참을 참거짓으로 반환한다.
+    StructDef(키순서, 값_name, 값_fields, 값_packed, 값_endian, 값_type_params, 값_type_constraints, 값_visibility, 값_field_metadata, 값_initializers, 값_member_functions, 값_compiler_generated, 값_compiler_generated_fields, 값_sentence_warnings, 값_modifier_words)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    StructFieldMetadata(키순서, 값_name, 값_type_name, 값_visibility, 값_mutability, 값_line, 값_modifier_words, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    StructInitExpr(키순서, 값_name, 값_fields, 값_unsafe, 값_base, 값_compiler_generated, 값_module_qualifier, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    그 밖의 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재파서환경문장인가그룹8은 (묶음: AST파서묶음8)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류8이다.
+    내용이 SurfaceDisplayFunctionDef(키순서, 값_name, 값_header, 값_lines, 값_visibility, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    SurfaceInheritDef(키순서, 값_name, 값_init, 값_type_name, 값_visibility, 값_legacy, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    SurfacePreviewDef(키순서, 값_name, 값_lines, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    SurfaceScreenDef(키순서, 값_name, 값_lines, 값_visibility, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    SurfaceWindowFunctionDef(키순서, 값_name, 값_header, 값_params, 값_lines, 값_visibility, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    TakeDefine(키순서, 값_name, 값_address, 값_type_name, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    그 밖의 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 적재파서환경문장인가그룹9은 (묶음: AST파서묶음9)를 받아
+    상수 내용은 묶음.내용이고, AST파서묶음종류9이다.
+    내용이 TraitDef(키순서, 값_name, 값_self_type, 값_supertraits, 값_associated_types, 값_associated_type_bounds, 값_requirements, 값_visibility, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    TraitRequirement(키순서, 값_name, 값_params, 값_return_type, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    TransferOwnership(키순서, 값_name, 값_target, 값_sentence_warnings)인 경우
+        (값_name == "__합쳐받기")를 참거짓으로 반환한다.
+    그 밖의 경우
+        거짓을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.

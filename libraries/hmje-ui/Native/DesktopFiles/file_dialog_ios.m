@@ -2,6 +2,7 @@
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 #include "file_dialog.h"
 #include "file_dialog_mobile.h"
+#include "file_dialog_pending.c"
 #include <fcntl.h>
 #include <unistd.h>
 
@@ -108,7 +109,7 @@ int64_t hmje_ui_file_request_release(int64_t token) {
 int64_t hmje_ui_file_dialog_supported(void) { return 0; }
 int64_t hmje_ui_choose_file(int64_t action, uint8_t *out, uint64_t cap, uint64_t *written) {
     if (written) *written=0;
-    return !written || !out || !cap || (action != 1 && action != 2) ? -1 : -2;
+    return !written || !out || !cap || (action != 1 && action != 2 && action != 3) ? -1 : -2;
 }
 int64_t hmje_ui_choose_folder(const uint8_t *initial, uint64_t il, const uint8_t *prompt, uint64_t pl, uint8_t *out, uint64_t cap, uint64_t *written) {
     if (written) *written=0;

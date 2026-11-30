@@ -1,0 +1,295 @@
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러파서모형을 가져온다.
+
+# 클래스·저장 필드 바꾸기(HMIR생성/클래스.hmje, 저장제자리.hmje, 구조저장.hmje,
+# 자기갱신.hmje)가 쓰는 닫힌 AST 도우미. 예전 동적 AST 합성 노드와 같은 키 순서를
+# 키순서에 남기고, 칸을 바꿀 때 없던 키만 끝에 붙인다(예전 필드교체와 같다).
+
+# ── 키 순서 ──────────────────────────────────────────────────────────────
+
+# ── 합성 노드 ─────────────────────────────────────────────────────────────
+
+함수 HMIR적재저장도움TakeDefine는 (이름: 문자열, 주소: AST적재노드, 타입: 문자열)를 받아
+    AST적재만들기TakeDefine(AST적재자료TakeDefine(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.address), AST초안키(AST초안필드.type_name)], 값_name: 이름, 값_address: 주소, 값_type_name: 타입, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 HMIR적재저장도움Forget는 (이름: 문자열)를 받아
+    AST적재만들기Forget(AST적재자료Forget(키순서: [AST초안키(AST초안필드.name)], 값_name: 이름, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 HMIR적재저장도움이동대입는 (대상: AST적재노드, 식: AST적재노드)를 받아
+    AST적재만들기Assign(AST적재자료Assign(키순서: [AST초안키(AST초안필드.target), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.compiler_storage_move)], 값_target: 대상, 값_expr: 식, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_assignment_error: 없음, 값_compiler_storage_raw: 없음, 값_compiler_storage_move: 참, 값_compiler_self_update: 없음))를 AST적재노드로 반환한다.
+
+함수 HMIR적재저장도움원시대입는 (대상: AST적재노드, 식: AST적재노드, 이동: 참거짓)를 받아
+    AST적재만들기Assign(AST적재자료Assign(키순서: [AST초안키(AST초안필드.target), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.compiler_storage_raw), AST초안키(AST초안필드.compiler_storage_move)], 값_target: 대상, 값_expr: 식, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_assignment_error: 없음, 값_compiler_storage_raw: 참, 값_compiler_storage_move: 이동, 값_compiler_self_update: 없음))를 AST적재노드로 반환한다.
+
+함수 HMIR적재저장도움참조건는 (식: AST적재노드)를 받아
+    AST적재만들기BoolExprCondition(AST적재자료BoolExprCondition(키순서: [AST초안키(AST초안필드.expr)], 값_expr: 식, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 HMIR적재저장도움한갈래If는 (갈래들: AST적재분기의 배열)를 받아
+    AST적재만들기If(AST적재자료If(키순서: [AST초안키(AST초안필드.branches), AST초안키(AST초안필드.else_body)], 값_branches: 갈래들, 값_else_body: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 HMIR적재저장도움주소대상는 (주소: AST적재노드, 값타입: 문자열)를 받아
+    AST적재만들기OffsetMemoryTarget(AST적재자료OffsetMemoryTarget(키순서: [AST초안키(AST초안필드.address), AST초안키(AST초안필드.value_type)], 값_address: 주소, 값_value_type: 값타입, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 HMIR적재저장도움빈배열은
+    AST적재만들기ArrayLiteral(AST적재자료ArrayLiteral(키순서: [AST초안키(AST초안필드.elements)], 값_elements: [], 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 HMIR적재저장도움보호블록는 (몸통: AST적재문장줄의 배열, 마무리: AST적재문장줄의 배열)를 받아
+    AST적재만들기TryBlock(AST적재자료TryBlock(키순서: [AST초안키(AST초안필드.body), AST초안키(AST초안필드.failure_body), AST초안키(AST초안필드.finally_body)], 값_body: 몸통, 값_failure_body: 없음, 값_finally_body: 마무리, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_function_modifier_hook: 없음))를 AST적재노드로 반환한다.
+
+# ── 칸 바꾸기 (바꾸지 못하는 종류는 받은 노드를 그대로 돌려준다) ─────────────
+
+# Define의 mutable·compiler_storage_move·compiler_storage_projection 표식.
+함수 HMIR적재저장도움정의표식은 (노드: AST적재노드, 가변: 참거짓, 이동: 참거짓, 투영: 참거짓)를 받아
+    상수 선택은 AST적재꺼내기Define(노드)이고, AST적재자료Define?이다.
+    만약 선택이 없으면
+        노드를 AST적재노드로 반환한다.
+    변수 자료는 선택!이고, AST적재자료Define이다.
+    만약 가변이면
+        자료.값_mutable은 참이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.mutable)이다.
+    만약 이동이면
+        자료.값_compiler_storage_move는 참이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_storage_move)이다.
+    만약 투영이면
+        자료.값_compiler_storage_projection은 참이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_storage_projection)이다.
+    AST적재만들기Define(자료)를 AST적재노드로 반환한다.
+
+# FieldAccessExpr의 compiler_storage_raw·compiler_move_projection 표식.
+함수 HMIR적재저장도움필드표식은 (노드: AST적재노드, 원시: 참거짓, 이동투영: 참거짓)를 받아
+    상수 선택은 AST적재꺼내기FieldAccessExpr(노드)이고, AST적재자료FieldAccessExpr?이다.
+    만약 선택이 없으면
+        노드를 AST적재노드로 반환한다.
+    변수 자료는 선택!이고, AST적재자료FieldAccessExpr이다.
+    만약 원시이면
+        자료.값_compiler_storage_raw는 참이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_storage_raw)이다.
+    만약 이동투영이면
+        자료.값_compiler_move_projection은 참이다.
+        자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_move_projection)이다.
+    AST적재만들기FieldAccessExpr(자료)를 AST적재노드로 반환한다.
+
+# FieldTarget·IndexTarget의 base.
+함수 HMIR적재저장도움기반교체는 (대상: AST적재노드, 기반: AST적재노드?)를 받아
+    상수 필드선택은 AST적재꺼내기FieldTarget(대상)이고, AST적재자료FieldTarget?이다.
+    만약 필드선택이 있으면
+        변수 필드자료는 필드선택!이고, AST적재자료FieldTarget이다.
+        필드자료.값_base는 기반이다.
+        필드자료.키순서는 AST키보장(필드자료.키순서, AST초안필드.base)이다.
+        AST적재만들기FieldTarget(필드자료)를 AST적재노드로 반환한다.
+    상수 첨자선택은 AST적재꺼내기IndexTarget(대상)이고, AST적재자료IndexTarget?이다.
+    만약 첨자선택이 있으면
+        변수 첨자자료는 첨자선택!이고, AST적재자료IndexTarget이다.
+        첨자자료.값_base는 기반이다.
+        첨자자료.키순서는 AST키보장(첨자자료.키순서, AST초안필드.base)이다.
+        AST적재만들기IndexTarget(첨자자료)를 AST적재노드로 반환한다.
+    대상을 AST적재노드로 반환한다.
+
+# IndexTarget의 base와 index를 함께 바꾼다(예전 base 교체 뒤 index 교체).
+함수 HMIR적재저장도움첨자대상교체는 (대상: AST적재노드, 기반: AST적재노드?, 첨자: AST적재노드)를 받아
+    상수 선택은 AST적재꺼내기IndexTarget(대상)이고, AST적재자료IndexTarget?이다.
+    만약 선택이 없으면
+        대상을 AST적재노드로 반환한다.
+    변수 자료는 선택!이고, AST적재자료IndexTarget이다.
+    자료.값_base는 기반이다.
+    자료.키순서는 AST키보장(자료.키순서, AST초안필드.base)이다.
+    자료.값_index는 첨자이다.
+    자료.키순서는 AST키보장(자료.키순서, AST초안필드.index)이다.
+    AST적재만들기IndexTarget(자료)를 AST적재노드로 반환한다.
+
+# Assign·DynamicArrayInsert·DynamicArrayRemove의 target.
+함수 HMIR적재저장도움대상교체는 (노드: AST적재노드, 대상: AST적재노드)를 받아
+    상수 대입선택은 AST적재꺼내기Assign(노드)이고, AST적재자료Assign?이다.
+    만약 대입선택이 있으면
+        변수 대입자료는 대입선택!이고, AST적재자료Assign이다.
+        대입자료.값_target은 대상이다.
+        대입자료.키순서는 AST키보장(대입자료.키순서, AST초안필드.target)이다.
+        AST적재만들기Assign(대입자료)를 AST적재노드로 반환한다.
+    상수 삽입선택은 AST적재꺼내기DynamicArrayInsert(노드)이고, AST적재자료DynamicArrayInsert?이다.
+    만약 삽입선택이 있으면
+        변수 삽입자료는 삽입선택!이고, AST적재자료DynamicArrayInsert이다.
+        삽입자료.값_target은 대상이다.
+        삽입자료.키순서는 AST키보장(삽입자료.키순서, AST초안필드.target)이다.
+        AST적재만들기DynamicArrayInsert(삽입자료)를 AST적재노드로 반환한다.
+    상수 제거선택은 AST적재꺼내기DynamicArrayRemove(노드)이고, AST적재자료DynamicArrayRemove?이다.
+    만약 제거선택이 있으면
+        변수 제거자료는 제거선택!이고, AST적재자료DynamicArrayRemove이다.
+        제거자료.값_target은 대상이다.
+        제거자료.키순서는 AST키보장(제거자료.키순서, AST초안필드.target)이다.
+        AST적재만들기DynamicArrayRemove(제거자료)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+# Assign·DynamicArrayAppend·DynamicArrayInsert의 expr.
+함수 HMIR적재저장도움식교체는 (노드: AST적재노드, 식: AST적재노드)를 받아
+    상수 대입선택은 AST적재꺼내기Assign(노드)이고, AST적재자료Assign?이다.
+    만약 대입선택이 있으면
+        변수 대입자료는 대입선택!이고, AST적재자료Assign이다.
+        대입자료.값_expr은 식이다.
+        대입자료.키순서는 AST키보장(대입자료.키순서, AST초안필드.expr)이다.
+        AST적재만들기Assign(대입자료)를 AST적재노드로 반환한다.
+    상수 추가선택은 AST적재꺼내기DynamicArrayAppend(노드)이고, AST적재자료DynamicArrayAppend?이다.
+    만약 추가선택이 있으면
+        변수 추가자료는 추가선택!이고, AST적재자료DynamicArrayAppend이다.
+        추가자료.값_expr은 식이다.
+        추가자료.키순서는 AST키보장(추가자료.키순서, AST초안필드.expr)이다.
+        AST적재만들기DynamicArrayAppend(추가자료)를 AST적재노드로 반환한다.
+    상수 삽입선택은 AST적재꺼내기DynamicArrayInsert(노드)이고, AST적재자료DynamicArrayInsert?이다.
+    만약 삽입선택이 있으면
+        변수 삽입자료는 삽입선택!이고, AST적재자료DynamicArrayInsert이다.
+        삽입자료.값_expr은 식이다.
+        삽입자료.키순서는 AST키보장(삽입자료.키순서, AST초안필드.expr)이다.
+        AST적재만들기DynamicArrayInsert(삽입자료)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+# DynamicArrayReserve의 capacity.
+함수 HMIR적재저장도움용량교체는 (노드: AST적재노드, 용량: AST적재노드)를 받아
+    상수 선택은 AST적재꺼내기DynamicArrayReserve(노드)이고, AST적재자료DynamicArrayReserve?이다.
+    만약 선택이 없으면
+        노드를 AST적재노드로 반환한다.
+    변수 자료는 선택!이고, AST적재자료DynamicArrayReserve이다.
+    자료.값_capacity는 용량이다.
+    자료.키순서는 AST키보장(자료.키순서, AST초안필드.capacity)이다.
+    AST적재만들기DynamicArrayReserve(자료)를 AST적재노드로 반환한다.
+
+# DynamicArrayAppend·DynamicArrayClear·DynamicArrayReserve의 name(배열 경로).
+함수 HMIR적재저장도움이름교체는 (노드: AST적재노드, 이름: 문자열)를 받아
+    상수 추가선택은 AST적재꺼내기DynamicArrayAppend(노드)이고, AST적재자료DynamicArrayAppend?이다.
+    만약 추가선택이 있으면
+        변수 추가자료는 추가선택!이고, AST적재자료DynamicArrayAppend이다.
+        추가자료.값_name은 이름이다.
+        추가자료.키순서는 AST키보장(추가자료.키순서, AST초안필드.name)이다.
+        AST적재만들기DynamicArrayAppend(추가자료)를 AST적재노드로 반환한다.
+    상수 비우기선택은 AST적재꺼내기DynamicArrayClear(노드)이고, AST적재자료DynamicArrayClear?이다.
+    만약 비우기선택이 있으면
+        변수 비우기자료는 비우기선택!이고, AST적재자료DynamicArrayClear이다.
+        비우기자료.값_name은 이름이다.
+        비우기자료.키순서는 AST키보장(비우기자료.키순서, AST초안필드.name)이다.
+        AST적재만들기DynamicArrayClear(비우기자료)를 AST적재노드로 반환한다.
+    상수 확보선택은 AST적재꺼내기DynamicArrayReserve(노드)이고, AST적재자료DynamicArrayReserve?이다.
+    만약 확보선택이 있으면
+        변수 확보자료는 확보선택!이고, AST적재자료DynamicArrayReserve이다.
+        확보자료.값_name은 이름이다.
+        확보자료.키순서는 AST키보장(확보자료.키순서, AST초안필드.name)이다.
+        AST적재만들기DynamicArrayReserve(확보자료)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+# Assign의 compiler_self_update 표식.
+함수 HMIR적재저장도움자기갱신표식은 (노드: AST적재노드)를 받아
+    상수 선택은 AST적재꺼내기Assign(노드)이고, AST적재자료Assign?이다.
+    만약 선택이 없으면
+        노드를 AST적재노드로 반환한다.
+    변수 자료는 선택!이고, AST적재자료Assign이다.
+    자료.값_compiler_self_update는 참이다.
+    자료.키순서는 AST키보장(자료.키순서, AST초안필드.compiler_self_update)이다.
+    AST적재만들기Assign(자료)를 AST적재노드로 반환한다.
+
+# CallExpr의 name·args(모듈 한정·접근·진단 문맥 칸은 그대로 둔다).
+함수 HMIR적재저장도움호출교체는 (노드: AST적재노드, 이름: 문자열, 인자들: AST적재식인자의 배열)를 받아
+    상수 선택은 AST적재꺼내기CallExpr(노드)이고, AST적재자료CallExpr?이다.
+    만약 선택이 없으면
+        노드를 AST적재노드로 반환한다.
+    변수 자료는 선택!이고, AST적재자료CallExpr이다.
+    자료.값_name은 이름이다.
+    자료.키순서는 AST키보장(자료.키순서, AST초안필드.name)이다.
+    자료.값_args는 인자들이다.
+    자료.키순서는 AST키보장(자료.키순서, AST초안필드.args)이다.
+    AST적재만들기CallExpr(자료)를 AST적재노드로 반환한다.
+
+# ── 저장 인자 순수성 (예전 HMIR저장순수분석경계의 닫힌 판) ────────────────
+
+# 예전 널이던 인자(없음)는 예전 경계의 읽기 실패와 같이 순수하지 않다.
+함수 HMIR적재저장도움순수분석은 (값: AST적재노드?)를 받아
+    만약 값이 없으면
+        HMIR저장순수불가()를 HMIR저장순수분석결과로 반환한다.
+    HMIR저장순수분석모형(값!)을 HMIR저장순수분석결과로 반환한다.
+
+# ── 클래스 식 바꾸기 순회 ─────────────────────────────────────────────────
+
+# 적재자식바꾸기 콜백은 실패를 돌려줄 수 없으므로 첫 오류를 여기에 남긴다.
+프로젝트 내부 클래스 HMIR적재저장도움바꿈상자의
+    프로젝트 내부 변수 오류는 문자열이다.
+
+# 바꿀 자리(필드 접근·신분 비교·객체 저장소 속성 호출) 노드인가.
+함수 HMIR적재저장도움클래스후보노드인가는 (노드: AST적재노드)를 받아
+    상수 종류는 AST검사노드종류(노드)이고, AST적재종류이다.
+    만약 종류 == AST적재종류.FieldAccessExpr 또는 종류 == AST적재종류.IdentityCompareExpr이면
+        참을 참거짓으로 반환한다.
+    # `프로젝트의 이름`은 객체 저장소 속성 호출(`객체이름(…)`)로 파싱된다(AST/객체속성).
+    만약 종류 == AST적재종류.CallExpr 그리고 문자열바이트길이(AST객체속성필드(AST적재읽기_name(노드))) > 0이면
+        참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+# 노드와 그 모든 후손(몸통·이름 인자·필드 지도 포함) 가운데 바꿀 자리가 있는가.
+함수 HMIR적재저장도움클래스후보있나는 (값: AST적재노드?)를 받아
+    만약 값이 없으면
+        거짓을 참거짓으로 반환한다.
+    상수 방문은 (노드: AST적재노드)를 받아
+        HMIR적재저장도움클래스후보노드인가(노드)를 참거짓으로 반환한다.
+    AST적재전위노드방문(값!, 방문)을 참거짓으로 반환한다.
+
+함수 HMIR적재저장도움문장들붙이기는 (결과: AST적재문장줄의 배열, 문장들: AST적재문장줄의 배열)를 받아
+    변수 모음은 결과이고, AST적재문장줄의 배열이다.
+    문장들에서 각 문장마다
+        모음에 문장을 추가한다.
+    모음을 AST적재문장줄의 배열로 반환한다.
+
+함수 HMIR적재저장도움선택문장들붙이기는 (결과: AST적재문장줄의 배열, 문장들: AST적재문장줄의 배열?)를 받아
+    만약 문장들이 없으면
+        결과를 AST적재문장줄의 배열로 반환한다.
+    HMIR적재저장도움문장들붙이기(결과, 문장들!)를 AST적재문장줄의 배열로 반환한다.
+
+# 문장 바꾸기가 건드리지 않는 안쪽 몸통 문장들(예전 동적 AST 키 body·else_body·
+# failure_body·finally_body와 branches 가지의 몸통). 그 밖의 문장 목록
+# (methods·hooks 등)은 예전처럼 식 바꾸기가 지난다.
+함수 HMIR적재저장도움클래스몸통문장들은 (노드: AST적재노드)를 받아
+    변수 결과는 []이고, AST적재문장줄의 배열이다.
+    상수 조건선택은 AST적재꺼내기If(노드)이고, AST적재자료If?이다.
+    만약 조건선택이 있으면
+        조건선택!.값_branches에서 각 가지마다
+            결과는 HMIR적재저장도움문장들붙이기(결과, 가지.값_body)이다.
+        HMIR적재저장도움선택문장들붙이기(결과, 조건선택!.값_else_body)를 AST적재문장줄의 배열로 반환한다.
+    상수 갈래선택은 AST적재꺼내기Switch(노드)이고, AST적재자료Switch?이다.
+    만약 갈래선택이 있으면
+        갈래선택!.값_branches에서 각 가지마다
+            결과는 HMIR적재저장도움문장들붙이기(결과, 가지.값_body)이다.
+        HMIR적재저장도움선택문장들붙이기(결과, 갈래선택!.값_else_body)를 AST적재문장줄의 배열로 반환한다.
+    상수 시도선택은 AST적재꺼내기TryBlock(노드)이고, AST적재자료TryBlock?이다.
+    만약 시도선택이 있으면
+        결과는 HMIR적재저장도움문장들붙이기(결과, 시도선택!.값_body)이다.
+        결과는 HMIR적재저장도움선택문장들붙이기(결과, 시도선택!.값_failure_body)이다.
+        HMIR적재저장도움선택문장들붙이기(결과, 시도선택!.값_finally_body)를 AST적재문장줄의 배열로 반환한다.
+    상수 반복선택은 AST적재꺼내기While(노드)이고, AST적재자료While?이다.
+    만약 반복선택이 있으면
+        반복선택!.값_body를 AST적재문장줄의 배열로 반환한다.
+    상수 각각선택은 AST적재꺼내기ForEach(노드)이고, AST적재자료ForEach?이다.
+    만약 각각선택이 있으면
+        각각선택!.값_body를 AST적재문장줄의 배열로 반환한다.
+    상수 위험선택은 AST적재꺼내기UnsafeBlock(노드)이고, AST적재자료UnsafeBlock?이다.
+    만약 위험선택이 있으면
+        위험선택!.값_body를 AST적재문장줄의 배열로 반환한다.
+    상수 동시선택은 AST적재꺼내기ConcurrentBlock(노드)이고, AST적재자료ConcurrentBlock?이다.
+    만약 동시선택이 있으면
+        동시선택!.값_body를 AST적재문장줄의 배열로 반환한다.
+    상수 기한선택은 AST적재꺼내기DeadlineBlock(노드)이고, AST적재자료DeadlineBlock?이다.
+    만약 기한선택이 있으면
+        기한선택!.값_body를 AST적재문장줄의 배열로 반환한다.
+    상수 선점선택은 AST적재꺼내기PreemptDisableBlock(노드)이고, AST적재자료PreemptDisableBlock?이다.
+    만약 선점선택이 있으면
+        선점선택!.값_body를 AST적재문장줄의 배열로 반환한다.
+    상수 수식블록선택은 AST적재꺼내기BlockModifierDef(노드)이고, AST적재자료BlockModifierDef?이다.
+    만약 수식블록선택이 있으면
+        수식블록선택!.값_body를 AST적재문장줄의 배열로 반환한다.
+    상수 함수선택은 AST적재꺼내기FunctionDef(노드)이고, AST적재자료FunctionDef?이다.
+    만약 함수선택이 있으면
+        함수선택!.값_body를 AST적재문장줄의 배열로 반환한다.
+    상수 함수값선택은 AST적재꺼내기FunctionValueDefine(노드)이고, AST적재자료FunctionValueDefine?이다.
+    만약 함수값선택이 있으면
+        함수값선택!.값_body를 AST적재문장줄의 배열로 반환한다.
+    결과를 AST적재문장줄의 배열로 반환한다.
+
+함수 HMIR적재저장도움문장포함인가는 (문장들: AST적재문장줄의 배열, 노드: AST적재노드)를 받아
+    문장들에서 각 문장마다
+        만약 HMIR적재같은노드인가(문장.값_node, 노드)이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.

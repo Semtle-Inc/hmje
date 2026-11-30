@@ -69,6 +69,12 @@ static id<MTLRenderCommandEncoder> g_ios_gpu_render_encoder = nil;
 static MTLScissorRect g_ios_gpu_clip = {0, 0, 1, 1};
 static int g_ios_gpu_current_target = 0;
 static int g_ios_gpu_layer_depth = 0;
+static int g_ios_gpu_layer_transformed[HMJE_IOS_GPU_LAYER_MAX];
+static int g_ios_gpu_layer_alpha_mask[8];
+static BOOL hmje_ios_gpu_alpha_target(void) {
+    for(int i=0;i<g_ios_gpu_layer_depth;++i)if(g_ios_gpu_layer_transformed[i])return YES;
+    return NO;
+}
 /* Fully clipped layers stay inside the Metal transaction but do not allocate
  * textures. Commands are consumed until the matching layer end. */
 static int g_ios_gpu_skipped_layer_depth = 0;
@@ -113,6 +119,7 @@ static void hmje_ios_gpu_mark_active_initialized(void) {
 
 #define HMJE_METAL_IMAGE_SAMPLER
 #include "metal_pipeline.inc"
+#include "metal_curve.inc"
 #undef HMJE_METAL_IMAGE_SAMPLER
 
 /* GPU_COMMAND_GRADIENT_FILL: HmjeGraphics의 CPU 기준과 같은 균등 정지점
@@ -164,7 +171,7 @@ static BOOL hmje_ios_gpu_prepare_gradient_pipeline(void) {
     description.colorAttachments[0].pixelFormat = MTLPixelFormatBGRA8Unorm;
     hmje_ios_gpu_set_blending(description.colorAttachments[0], YES);
     g_ios_gpu_gradient_pipeline =
-        [g_device newRenderPipelineStateWithDescriptor:description error:&error];
+        hmje_metal_new_pipeline(g_device, description, &error);
     if (g_ios_gpu_gradient_pipeline == nil) {
         fprintf(stderr, "posix-ios-gpu: 그라디언트 파이프라인 생성 실패: %s\n",
                 error.localizedDescription.UTF8String ?: "알 수 없는 오류");
@@ -201,7 +208,7 @@ static i64 hmje_ios_gpu_gradient_fill(const u64 *request, u64 length) {
     if (encoder == nil) return HMJE_POSIX_ENOSYS_LOCAL;
     if (g_ios_gpu_clip.width > 0 && g_ios_gpu_clip.height > 0)
         [encoder setScissorRect:g_ios_gpu_clip];
-    [encoder setRenderPipelineState:g_ios_gpu_gradient_pipeline];
+    [encoder setRenderPipelineState:hmje_metal_pipeline(g_ios_gpu_gradient_pipeline,hmje_ios_gpu_alpha_target())];
     [encoder setVertexBytes:&uniforms length:sizeof(uniforms) atIndex:0];
     [encoder setFragmentBytes:&uniforms length:sizeof(uniforms) atIndex:0];
     [encoder drawPrimitives:MTLPrimitiveTypeTriangleStrip vertexStart:0 vertexCount:4];
@@ -414,7 +421,7 @@ static i64 hmje_ios_gpu_upload_glyph(const u64 *request, u64 length) {
 static i64 hmje_ios_gpu_draw(const u64 *request, u64 length) {
     return hmje_metal_gpu_draw(request, length, g_ios_gpu_commands, g_ios_gpu_clip,
         g_ios_gpu_glyph, hmje_ios_gpu_active_target, hmje_ios_gpu_encoder,
-        g_ios_gpu_shape_pipeline, g_ios_gpu_glyph_pipeline);
+        hmje_metal_pipeline(g_ios_gpu_shape_pipeline,hmje_ios_gpu_alpha_target()), hmje_metal_pipeline(g_ios_gpu_glyph_pipeline,hmje_ios_gpu_alpha_target()));
 }
 
 
@@ -473,7 +480,9 @@ static i64 hmje_ios_gpu_image_blit(const u64 *request, u64 length) {
 }
 
 static i64 hmje_ios_gpu_image_scale_blit(const u64 *request, u64 length) {
-    if ((length != 104 && length != 112) || request == NULL || (length == 112 && request[13] != 1) || g_ios_gpu_commands == nil || request[0] == 0) {
+    /* 120바이트는 [13] 원본 알파(0/1)·[14] 보간 선명하게(1)를 더한 요청이다. */
+    if ((length != 104 && length != 112 && length != 120) || request == NULL || (length == 112 && request[13] != 1) ||
+        (length == 120 && (request[13] > 1 || request[14] > 1)) || g_ios_gpu_commands == nil || request[0] == 0) {
         return HMJE_POSIX_ENOSYS_LOCAL;
     }
     if (g_ios_gpu_clip.width == 0 || g_ios_gpu_clip.height == 0) return 1;
@@ -521,7 +530,7 @@ static i64 hmje_ios_gpu_image_scale_blit(const u64 *request, u64 length) {
         target.width, target.height, (uint64_t)(uintptr_t)&uniforms);
     id<MTLRenderCommandEncoder> encoder = hmje_ios_gpu_encoder();
     if (encoder == nil) return HMJE_POSIX_ENOSYS_LOCAL;
-    [encoder setRenderPipelineState:g_ios_gpu_image_pipeline];
+    [encoder setRenderPipelineState:hmje_metal_pipeline(g_ios_gpu_image_pipeline,hmje_ios_gpu_alpha_target())];
     [encoder setVertexBytes:&uniforms length:sizeof(uniforms) atIndex:0];
     [encoder setFragmentBytes:&uniforms length:sizeof(uniforms) atIndex:0];
     [encoder setFragmentTexture:source_texture atIndex:0];
@@ -663,8 +672,12 @@ static i64 hmje_ios_gpu_planar_shift(const u64 *request, u64 length) {
     return 1;
 }
 
+static u64 g_ios_gpu_layer_mask[HMJE_IOS_GPU_LAYER_MAX][8];
+static int g_ios_gpu_layer_masked[HMJE_IOS_GPU_LAYER_MAX];
+static double g_ios_gpu_layer_matrix[HMJE_IOS_GPU_LAYER_MAX][6];
 static i64 hmje_ios_gpu_layer_begin(const u64 *request, u64 length) {
-    if (length != 40 || request == NULL || g_ios_gpu_commands == nil ||
+    int transformed = length == 64;
+    if ((length != 40 && length != 64) || request == NULL || g_ios_gpu_commands == nil ||
         g_ios_gpu_layer_depth >= HMJE_IOS_GPU_LAYER_MAX ||
         g_ios_gpu_transaction_slot < 0 ||
         g_ios_gpu_transaction_slot >= HMJE_IOS_GPU_MAX_FRAMES_IN_FLIGHT) {
@@ -674,17 +687,18 @@ static i64 hmje_ios_gpu_layer_begin(const u64 *request, u64 length) {
     if (source == nil || !hmje_ios_gpu_ensure_root_initialized()) {
         return HMJE_POSIX_ENOSYS_LOCAL;
     }
-    u64 x = request[0], y = request[1], width = request[2], height = request[3];
-    u64 alpha = request[4] > 255 ? 255 : request[4];
+    u64 x = transformed ? 0 : request[0], y = transformed ? 0 : request[1];
+    u64 width = transformed ? request[0] : request[2], height = transformed ? request[1] : request[3];
+    u64 alpha = transformed ? 255 : (request[4] > 255 ? 255 : request[4]);
     /* The software display-list interpreter treats a layer whose intersection
      * with the target is empty as an omitted layer. Keep the transaction on
      * Metal and consume its balancing end marker as a no-op. */
-    if (x >= (u64)source.width || y >= (u64)source.height) {
+    if (!transformed && (x >= (u64)source.width || y >= (u64)source.height)) {
         g_ios_gpu_skipped_layer_depth = 1;
         return 1;
     }
-    if (width > (u64)source.width - x) width = (u64)source.width - x;
-    if (height > (u64)source.height - y) height = (u64)source.height - y;
+    if (!transformed && width > (u64)source.width - x) width = (u64)source.width - x;
+    if (!transformed && height > (u64)source.height - y) height = (u64)source.height - y;
     if (width == 0 || height == 0) {
         g_ios_gpu_skipped_layer_depth = 1;
         return 1;
@@ -695,21 +709,22 @@ static i64 hmje_ios_gpu_layer_begin(const u64 *request, u64 length) {
         g_ios_gpu_layer_texture[g_ios_gpu_transaction_slot][slot];
     /* UVs cover the whole texture.  Exact-size reuse prevents a prior larger
      * layer from being rescaled (and leaking stale pixels) into a smaller one. */
-    if (layer == nil || (u64)layer.width != width || (u64)layer.height != height) {
-        MTLTextureDescriptor *description = [MTLTextureDescriptor
-            texture2DDescriptorWithPixelFormat:MTLPixelFormatBGRA8Unorm
-                                     width:(NSUInteger)width
-                                    height:(NSUInteger)height
-                                 mipmapped:NO];
-        description.usage = MTLTextureUsageRenderTarget | MTLTextureUsageShaderRead;
-        description.storageMode = MTLStorageModePrivate;
-        layer = [g_device newTextureWithDescriptor:description];
-        if (layer == nil) return HMJE_POSIX_ENOSYS_LOCAL;
-        g_ios_gpu_layer_texture[g_ios_gpu_transaction_slot][slot] = layer;
-    }
+    layer=hmje_metal_surface_reuse(g_device,layer,width,height,MTLPixelFormatBGRA8Unorm);
+    if(!layer)return HMJE_POSIX_ENOSYS_LOCAL;
+    g_ios_gpu_layer_texture[g_ios_gpu_transaction_slot][slot]=layer;
     hmje_ios_gpu_hold_resource(layer);
 
     hmje_ios_gpu_end_render_encoder();
+    if (transformed || hmje_ios_gpu_alpha_target()) {
+        MTLRenderPassDescriptor *clear = [MTLRenderPassDescriptor renderPassDescriptor];
+        clear.colorAttachments[0].texture = layer;
+        clear.colorAttachments[0].loadAction = MTLLoadActionClear;
+        clear.colorAttachments[0].storeAction = MTLStoreActionStore;
+        clear.colorAttachments[0].clearColor = MTLClearColorMake(0, 0, 0, 0);
+        id<MTLRenderCommandEncoder> encoder = [g_ios_gpu_commands renderCommandEncoderWithDescriptor:clear];
+        if (encoder == nil) return HMJE_POSIX_ENOSYS_LOCAL;
+        [encoder endEncoding];
+    } else {
     id<MTLBlitCommandEncoder> encoder = [g_ios_gpu_commands blitCommandEncoder];
     if (encoder == nil) return HMJE_POSIX_ENOSYS_LOCAL;
     [encoder copyFromTexture:source sourceSlice:0 sourceLevel:0
@@ -718,7 +733,12 @@ static i64 hmje_ios_gpu_layer_begin(const u64 *request, u64 length) {
                    toTexture:layer destinationSlice:0 destinationLevel:0
            destinationOrigin:MTLOriginMake(0, 0, 0)];
     [encoder endEncoding];
+    }
+    g_ios_gpu_layer_transformed[slot] = transformed;
+    g_ios_gpu_layer_alpha_mask[slot] = 0;
+    if (transformed) memcpy(g_ios_gpu_layer_matrix[slot], request + 2, 48);
 
+    g_ios_gpu_layer_masked[slot] = 0;
     g_ios_gpu_layer_saved_target[slot] = source;
     g_ios_gpu_layer_saved_clip[slot] = g_ios_gpu_clip;
     g_ios_gpu_layer_x[slot] = x;
@@ -764,7 +784,21 @@ static i64 hmje_ios_gpu_layer_end(u64 length) {
     uniforms.viewport[0] = (float)target.width;
     uniforms.viewport[1] = (float)target.height;
     uniforms.color[3] = (float)g_ios_gpu_layer_alpha[slot] / 255.0f;
-    [encoder setRenderPipelineState:g_ios_gpu_layer_pipeline];
+    if (hmje_ios_gpu_alpha_target()) uniforms.padding[1] = -1;
+    if (g_ios_gpu_layer_transformed[slot]) {
+        const double *m = g_ios_gpu_layer_matrix[slot];
+        uniforms.padding[1] = 1;
+        for (int i=0;i<4;++i) uniforms.params[i] = (float)m[i];
+        uniforms.shadow[0] = (float)m[4]; uniforms.shadow[1] = (float)m[5];
+    }
+    if (g_ios_gpu_layer_masked[slot]) {
+        const u64 *m = g_ios_gpu_layer_mask[slot];
+        uniforms.padding[0] = 1;
+        uniforms.shadow[0] = (float)(i64)m[0]; uniforms.shadow[1] = (float)(i64)m[1];
+        uniforms.shadow[2] = (float)m[2]; uniforms.shadow[3] = (float)m[3];
+        for (int i=0;i<4;++i) uniforms.params[i]=(float)m[4+i];
+    }
+    [encoder setRenderPipelineState:(g_ios_gpu_layer_alpha_mask[slot] ? hmje_metal_mask_pipeline : hmje_metal_pipeline(g_ios_gpu_layer_pipeline,hmje_ios_gpu_alpha_target()))];
     [encoder setVertexBytes:&uniforms length:sizeof(uniforms) atIndex:0];
     [encoder setFragmentBytes:&uniforms length:sizeof(uniforms) atIndex:0];
     [encoder setFragmentTexture:layer atIndex:0];
@@ -910,11 +944,11 @@ i64 hmje_posix_gpu_command(i64 kind, i64 request_address, i64 request_length) {
         if (kind == 0) {
             if (length != 32 || request == NULL) return HMJE_POSIX_ENOSYS_LOCAL;
             u64 *output = (u64 *)(uintptr_t)(u64)request_address;
-            output[0]=2; output[1]=1; output[2]=UINT64_C(0x000000000000fffe); output[3]=0;
+            output[0]=2; output[1]=1; output[2]=UINT64_C(0x00000000001ffffe); output[3]=0;
             return 32;
         }
         if (g_ios_gpu_skipped_layer_depth > 0) {
-            if (kind == HMJE_IOS_GPU_LAYER_BEGIN) {
+            if (kind == HMJE_IOS_GPU_LAYER_BEGIN || kind == 16 || kind == 17) {
                 ++g_ios_gpu_skipped_layer_depth;
                 return 1;
             }
@@ -933,6 +967,8 @@ i64 hmje_posix_gpu_command(i64 kind, i64 request_address, i64 request_length) {
                 return hmje_ios_gpu_set_clip(request, length);
             case HMJE_IOS_GPU_UPLOAD_GLYPH:
                 return hmje_ios_gpu_upload_glyph(request, length);
+            case 20:
+                return hmje_metal_gpu_curve(request,length,g_ios_gpu_commands,g_ios_gpu_clip,hmje_ios_gpu_active_target,hmje_ios_gpu_encoder,hmje_ios_gpu_alpha_target());
             case HMJE_IOS_GPU_DRAW:
                 return hmje_ios_gpu_draw(request, length);
             case HMJE_IOS_GPU_IMAGE_BLIT:
@@ -950,6 +986,28 @@ i64 hmje_posix_gpu_command(i64 kind, i64 request_address, i64 request_length) {
                 return hmje_ios_gpu_scroll_shift(request, length);
             case HMJE_IOS_GPU_PLANAR_SHIFT:
                 return hmje_ios_gpu_planar_shift(request, length);
+            case 16: {
+                if (length != 104 || request == NULL) return HMJE_POSIX_ENOSYS_LOCAL;
+                int slot = g_ios_gpu_layer_depth;
+                i64 result = hmje_ios_gpu_layer_begin(request, 40);
+                if (result <= 0) return result;
+                memcpy(g_ios_gpu_layer_mask[slot], request + 5, 64);
+                g_ios_gpu_layer_masked[slot] = 1;
+                return result;
+            }
+            case 19: {
+            if(g_ios_gpu_layer_depth<=0 || !g_ios_gpu_layer_transformed[g_ios_gpu_layer_depth-1])return HMJE_POSIX_ENOSYS_LOCAL;
+            hmje_ios_gpu_end_render_encoder();
+            return hmje_metal_source_gaussian(g_device,g_ios_gpu_commands,hmje_ios_gpu_active_target(),g_ios_gpu_layer_depth-1,request,length)?1:HMJE_POSIX_ENOSYS_LOCAL;
+        }
+        case 18: {
+            if (length != 64 || request == NULL || g_ios_gpu_layer_depth <= 0 || !g_ios_gpu_layer_transformed[g_ios_gpu_layer_depth-1]) return HMJE_POSIX_ENOSYS_LOCAL;
+            int slot = g_ios_gpu_layer_depth;
+            i64 result = hmje_ios_gpu_layer_begin(request, length);
+            if (result > 0) g_ios_gpu_layer_alpha_mask[slot] = 1;
+            return result;
+        }
+        case 17: return length==64?hmje_ios_gpu_layer_begin(request, length):HMJE_POSIX_ENOSYS_LOCAL;
             case HMJE_IOS_GPU_LAYER_BEGIN:
                 return hmje_ios_gpu_layer_begin(request, length);
             case HMJE_IOS_GPU_LAYER_END:

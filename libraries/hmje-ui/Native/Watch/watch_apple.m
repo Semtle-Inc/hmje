@@ -486,6 +486,7 @@ static void watch_service_stop(AppleWatch *watch) {
 void hmje_ui_watch_test_service_drain(void) { dispatch_sync(watch_service_queue(), ^{}); }
 uint64_t hmje_ui_watch_test_active(void) { return atomic_load_explicit(&watch_test_active, memory_order_relaxed); }
 #endif
+static void watch_shutdown(AppleWatch *watch);
 int64_t hmje_ui_watch_start(const uint8_t *root, uint64_t root_length,
                            const uint8_t *excludes, uint64_t exclude_length, uint64_t delay_ms) {
     if (!root || !root_length || root[0] != '/' || (exclude_length && !excludes) || delay_ms > 60000) return -EINVAL;
@@ -532,13 +533,14 @@ int64_t hmje_ui_watch_start(const uint8_t *root, uint64_t root_length,
     dispatch_resume(watch->recovery);
     watch_retain(watch);
     dispatch_async(watch_service_queue(), ^{ watch_service_start(watch); watch_release(watch); });
-    return (int64_t)(uintptr_t)watch;
+    int64_t handle = watch_publish(watch);
+    if (handle < 0) { watch_shutdown(watch); return handle; }
+    return handle;
 }
-int64_t hmje_ui_watch_stop(int64_t handle) {
-    if (handle <= 0) return -EINVAL;
-    AppleWatch *watch = (AppleWatch *)(uintptr_t)handle;
+/* The handle is already unlinked, so nothing can reach the watch but internal
+ * callbacks, which hold their own references. */
+static void watch_shutdown(AppleWatch *watch) {
     pthread_mutex_lock(&watch->base.lock);
-    if (watch->base.stopped) { pthread_mutex_unlock(&watch->base.lock); return -EINVAL; }
     watch->base.stopped = 1;
     pthread_cond_broadcast(&watch->base.changed);
     while (watch->base.waiter_count) pthread_cond_wait(&watch->base.changed, &watch->base.lock);
@@ -548,12 +550,17 @@ int64_t hmje_ui_watch_stop(int64_t handle) {
     watch_retain(watch);
     dispatch_async(watch_service_queue(), ^{ watch_service_stop(watch); watch_release(watch); });
     watch_release(watch); /* No more events or pending awaits; RPC cleanup is independent. */
+}
+int64_t hmje_ui_watch_stop(int64_t handle) {
+    int error;
+    AppleWatch *watch = watch_retire(handle, &error);
+    if (!watch) return -error;
+    watch_shutdown(watch);
     return 0;
 }
 int64_t hmje_ui_watch_next(int64_t handle, uint8_t *output, uint64_t capacity, uint64_t *written) {
-    return handle > 0 ? watch_next(&((AppleWatch *)(uintptr_t)handle)->base, output, capacity, written) : -EINVAL;
+    return watch_handle_next(handle, output, capacity, written);
 }
 void hmje_ui_watch_wait_async(int64_t handle, uint64_t token) {
-    if (handle <= 0) { hmje_async_complete_u64(token, EINVAL, 0); return; }
-    watch_wait_async(&((AppleWatch *)(uintptr_t)handle)->base, token);
+    watch_handle_wait_async(handle, token);
 }

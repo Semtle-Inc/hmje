@@ -117,7 +117,7 @@ hmje_android_resolve() {
     HMJE_ANDROID_D8=
     HMJE_ANDROID_ZIPALIGN=
     HMJE_ANDROID_APKSIGNER=
-    HMJE_ANDROID_PLATFORM_JAR=
+    HMJE_ANDROID_PLATFORM_JAR=${HMJE_ANDROID_PLATFORM_JAR:-}
     if [ "$_want_apk" = apk ]; then
         _build_tools_root=$_sdk/build-tools
         _platforms_root=$_sdk/platforms
@@ -125,10 +125,12 @@ hmje_android_resolve() {
         [ -d "$_platforms_root" ] || hmje_android_fail "Android SDK platform이 없습니다: $_platforms_root"
         _build_tools_name=$(hmje_android_latest_dir "$_build_tools_root") \
             || hmje_android_fail "설치된 Android SDK build-tools 버전이 없습니다: $_build_tools_root"
-        _platform_name=$(hmje_android_latest_dir "$_platforms_root") \
-            || hmje_android_fail "설치된 Android SDK platform 버전이 없습니다: $_platforms_root"
+        if [ -z "$HMJE_ANDROID_PLATFORM_JAR" ]; then
+            _platform_name=$(hmje_android_latest_dir "$_platforms_root") \
+                || hmje_android_fail "설치된 Android SDK platform 버전이 없습니다: $_platforms_root"
+            HMJE_ANDROID_PLATFORM_JAR=$_platforms_root/$_platform_name/android.jar
+        fi
         _build_tools=$_build_tools_root/$_build_tools_name
-        HMJE_ANDROID_PLATFORM_JAR=$_platforms_root/$_platform_name/android.jar
         [ -f "$HMJE_ANDROID_PLATFORM_JAR" ] \
             || hmje_android_fail "Android platform android.jar가 없습니다: $HMJE_ANDROID_PLATFORM_JAR"
         HMJE_ANDROID_AAPT2=$_build_tools/aapt2

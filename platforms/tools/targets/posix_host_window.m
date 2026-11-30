@@ -152,6 +152,9 @@ typedef struct { u64 identifier, action; } HmjeAXAction;
     BOOL w_key_active;
     BOOL w_primary;
     BOOL w_had_saved_frame;
+    BOOL w_center_unsaved; /* 비껴 쌓을 연 창이 없다 — 저장 프레임이 없으면 첫 맞춤에서 가운데. */
+    BOOL w_did_fit;
+    NSScreen *w_opening_screen;
     CAMetalLayer *w_layer;
     id<MTLBuffer> w_staging;
     id<MTLTexture> w_gpu_target;       /* target 0: 화면(캔버스값) */
@@ -312,6 +315,23 @@ static BOOL selftest_background(void) {
     return value != NULL && strcmp(value, "1") == 0;
 }
 
+/* Scratch HOME is owned by the self-test. AppKit autosave uses the login
+ * session's defaults domain even when HOME points somewhere else. */
+static BOOL restore_test_frame(NSWindow *window, const hmje_persist_record *record) {
+    if (!record || !record->has_frame || record->width <= 0 || record->height <= 0) return NO;
+    [window setFrame:NSMakeRect(record->x, record->y, record->width, record->height) display:NO];
+    return YES;
+}
+
+static void save_test_frame(HmjeHostWindow *host) {
+    if (!hmje_persist_selftest() || host == nil || !host->w_shown || host->w_closing ||
+        host->w_window == nil || [host->w_window isZoomed] ||
+        ([host->w_window styleMask] & NSWindowStyleMaskFullScreen)) return;
+    NSRect frame = [host->w_window frame];
+    hmje_persist_frame(host->w_id, (int)lround(NSMinX(frame)), (int)lround(NSMinY(frame)),
+                       (int)lround(NSWidth(frame)), (int)lround(NSHeight(frame)));
+}
+
 static BOOL windows_debug_enabled(void) {
     return hmje_test_getenv("HMJE_POSIX_DEBUG_WINDOWS") != NULL || hmje_test_getenv("HMJE_POSIX_SELFTEST_POINTER") != NULL;
 }
@@ -335,6 +355,7 @@ i64 hmje_posix_ui_window_config(i64 title_address, i64 title_length, i64 flags) 
     /* 화면 환경도 매 프레임 전달된다. 같은 native 속성은 다시 설정하지 않고,
      * AppKit이 반환하는 임시 객체는 이 OS 경계 안에서 회수한다. */
     @autoreleasepool {
+        NSRect previousFrame = [g_window frame];
         if (title_length > 0) {
             NSString *title = [[NSString alloc] initWithBytes:(const void *)(uintptr_t)(u64)title_address
                                                    length:(NSUInteger)title_length
@@ -350,7 +371,12 @@ i64 hmje_posix_ui_window_config(i64 title_address, i64 title_length, i64 flags) 
         NSUInteger style = previousStyle;
         if (hidden) style |= NSWindowStyleMaskFullSizeContentView;
         else style &= ~NSWindowStyleMaskFullSizeContentView;
-        if (style != previousStyle) [g_window setStyleMask:style];
+        if (style != previousStyle) {
+            [g_window setStyleMask:style];
+            /* AppKit preserves content on a style change and otherwise loses the title
+             * bar height on each restore. The saved outer frame is authoritative. */
+            [g_window setFrame:previousFrame display:NO];
+        }
         return 0;
     }
 }
@@ -399,6 +425,12 @@ static u64 g_gpu_layer_w[HMJE_GPU_LAYER_MAX];
 static u64 g_gpu_layer_h[HMJE_GPU_LAYER_MAX];
 static u64 g_gpu_layer_alpha[HMJE_GPU_LAYER_MAX];
 static int g_gpu_layer_depth = 0;
+static int g_gpu_layer_transformed[HMJE_GPU_LAYER_MAX];
+static int g_gpu_layer_alpha_mask[8];
+static BOOL hmje_gpu_alpha_target(void) {
+    for(int i=0;i<g_gpu_layer_depth;++i)if(g_gpu_layer_transformed[i])return YES;
+    return NO;
+}
 static id<MTLCommandBuffer> g_gpu_command_buffer = nil;
 static id<MTLRenderCommandEncoder> g_gpu_render_encoder = nil;
 static MTLScissorRect g_gpu_clip = {0, 0, 1, 1};
@@ -957,6 +989,7 @@ static i64 surface_resize_event_if_needed(void) {
 
 @interface HmjeContentView : NSView
 @property(nonatomic, weak) HmjeHostWindow *hostWindow;
+@property(nonatomic, strong) NSCursor *pointerShape;
 @end
 
 /* A record is six native little-endian u64 words followed by UTF-8 bytes. AppKit
@@ -1032,16 +1065,29 @@ static u64 hmje_ax_now_us(void) {
     return (u64)(clock_gettime_nsec_np(CLOCK_UPTIME_RAW) / 1000u);
 }
 
+static id hmje_ax_topmost_element_at(NSView *view, NSArray *children, NSPoint screen_point);
+
 @implementation HmjeContentView
+
+- (void)resetCursorRects {
+    [super resetCursorRects];
+    if (self.pointerShape != nil) [self addCursorRect:self.bounds cursor:self.pointerShape];
+}
 
 - (NSArray *)accessibilityChildren {
     g_ax_last_query_us = hmje_ax_now_us();
     return [super accessibilityChildren];
 }
 
+/* 접근성 위치 히트 테스트(AXUIElementCopyElementAtPosition). 게시된 트리는 그리는 순서
+ * (뒤 층 먼저, 부모 먼저)라서 AppKit 기본 판정은 앞 자식부터 점을 품은 첫 요소 = 가장
+ * 뒤에 깔린 큰 층을 돌려준다. 마우스는 위에 그려진 것이 이기므로 순서를 거꾸로 훑어 위
+ * 요소를 고른다(같은 점을 품은 자손은 부모보다 뒤라 더 안쪽 요소가 이긴다). 게시된 영역은
+ * 앱이 클립까지 반영해 보낸 보이는 자리다. Windows(ElementProviderFromPoint)도 같은 순서다. */
 - (id)accessibilityHitTest:(NSPoint)point {
     g_ax_last_query_us = hmje_ax_now_us();
-    return [super accessibilityHitTest:point];
+    id element = hmje_ax_topmost_element_at(self, [super accessibilityChildren], point);
+    return element != nil ? element : [super accessibilityHitTest:point];
 }
 
 - (BOOL)isFlipped {
@@ -1209,6 +1255,7 @@ static BOOL hmje_ax_enqueue(HmjeHostWindow *window, u64 identifier, u64 action) 
 @property(nonatomic, assign) u64 semanticIdentifier;
 @property(nonatomic, assign) u64 semanticActions;
 @property(nonatomic, weak) HmjeHostWindow *hostWindow;
+@property(nonatomic, strong) NSCursor *pointerShape;
 @end
 
 @implementation HmjeAccessibilityElement
@@ -1250,6 +1297,21 @@ static BOOL hmje_ax_enqueue(HmjeHostWindow *window, u64 identifier, u64 action) 
 }
 @end
 
+/* 화면 좌표의 점 아래에서 가장 위에 그려진 게시 요소. 뷰가 flipped라 게시 영역(왼쪽 위
+ * 원점 논리 포인트)과 같은 좌표계다. 해당하는 요소가 없으면 nil. */
+static id hmje_ax_topmost_element_at(NSView *view, NSArray *children, NSPoint screen_point) {
+    NSWindow *window = view.window;
+    if (window == nil || children.count == 0) return nil;
+    NSPoint in_view = [view convertPoint:[window convertPointFromScreen:screen_point] fromView:nil];
+    for (NSUInteger i = children.count; i > 0; --i) {
+        id child = children[i - 1];
+        if ([child isKindOfClass:[HmjeAccessibilityElement class]] &&
+            NSPointInRect(in_view, ((HmjeAccessibilityElement *)child).semanticFrame))
+            return child;
+    }
+    return nil;
+}
+
 static NSString *hmje_ax_text(u64 address, u64 length) {
     if (length == 0) return @"";
     if (address == 0 || length > HMJE_AX_MAX_TEXT_BYTES) return nil;
@@ -1267,6 +1329,11 @@ static NSAccessibilityRole hmje_ax_role(u64 role) {
 }
 
 i64 hmje_posix_ui_accessibility(i64 operation, i64 address, i64 length) {
+    if (operation == 5) {
+        @autoreleasepool {
+            return [[NSWorkspace sharedWorkspace] accessibilityDisplayShouldReduceMotion] ? 1 : 0;
+        }
+    }
     if (operation == 0) return 1;
     if (operation == 3) {
         /* 1 = 보조 기술이 켜져 있거나 최근 10초 안에 트리를 물었다, 0 = 없다. */
@@ -1432,9 +1499,18 @@ void hmje_posix_window_close_shortcut(NSWindow *sender, BOOL wholeWindow) {
     return NO;
 }
 
+- (void)windowDidMove:(NSNotification *)notification {
+    save_test_frame(hmje_window_for_nswindow(notification.object));
+}
+
+- (void)windowDidResize:(NSNotification *)notification {
+    save_test_frame(hmje_window_for_nswindow(notification.object));
+}
+
 - (void)windowWillClose:(NSNotification *)notification {
     if (g_window_events_aware) return;
     HmjeHostWindow *window = hmje_window_for_nswindow(notification.object);
+    save_test_frame(window);
     if (window != nil) {
         /* NSApplication의 run을 쓰지 않는 HMJE 이벤트 펌프에서는
          * applicationShouldTerminateAfterLastWindowClosed:만으로 종료 요청이
@@ -1924,6 +2000,13 @@ static void ensure_application(void) {
             if (window == nil) window = hmje_window_for_nswindow([NSApp keyWindow]);
             if (window == nil || window->w_closing) return event;
             HmjeHostWindow *previous = hmje_route_begin(window);
+            if (event.type == NSEventTypeFlagsChanged) {
+                NSPoint point = [window->w_window mouseLocationOutsideOfEventStream];
+                NSEvent *hover = [NSEvent mouseEventWithType:NSEventTypeMouseMoved location:point
+                    modifierFlags:event.modifierFlags timestamp:event.timestamp
+                    windowNumber:window->w_window.windowNumber context:nil eventNumber:0 clickCount:0 pressure:0];
+                pointer_push_move(hover);
+            }
             NSEvent *result = hmje_posix_text_input_handle_event(event);
             hmje_route_end(previous);
             return result;
@@ -1954,6 +2037,8 @@ static HmjeHostWindow *create_window(u64 kind, u64 width, u64 height, BOOL posit
     host->w_scale = 1;
     host->w_gpu_target_needs_clear = YES;
     host->w_gpu_target_bg_needs_clear = YES;
+    NSScreen *openingScreen = g_win != nil ? [g_win->w_window screen] : [NSScreen screens].firstObject;
+    host->w_opening_screen = openingScreen;
     HmjeHostWindow *previous = hmje_route_begin(host);
     @autoreleasepool {
         if (width == 0) width = DEFAULT_WIDTH;
@@ -1970,6 +2055,10 @@ static HmjeHostWindow *create_window(u64 kind, u64 width, u64 height, BOOL posit
             if ([title length] == 0) title = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleName"];
             if ([title length] == 0) title = [[NSProcessInfo processInfo] processName];
         }
+        if (openingScreen != nil) {
+            NSRect visible = [openingScreen visibleFrame];
+            [window setFrameOrigin:NSMakePoint(NSMinX(visible), NSMaxY(visible) - [window frame].size.height)];
+        }
         [window setTitle:title];
         [window setReleasedWhenClosed:NO];
         if (selftest_background()) [window setIgnoresMouseEvents:YES];
@@ -1977,14 +2066,13 @@ static HmjeHostWindow *create_window(u64 kind, u64 width, u64 height, BOOL posit
         if (primary) {
             /* AppKit이 번들 기본설정 도메인에 프레임을 저장한다. 첫 실행에만
              * 위 DEFAULT_*가 쓰이고, 다음 실행부터는 최근 크기·위치가 복원된다. */
-            NSString *frameName = @"HMJE.MainWindow";
-            if (selftest_background()) {
-                /* cfprefsd는 HOME과 별개로 로그인 세션을 공유한다. 임시 HOME마다 프레임 키도 격리한다. */
-                const char *home = getenv("HOME");
-                if (home != NULL) frameName = [frameName stringByAppendingFormat:@".%s", home];
+            if (hmje_persist_selftest()) {
+                hmje_persist_record *record = hmje_persist_bind(host->w_id, "__main__", 8, "", 0, 0);
+                host->w_had_saved_frame = restore_test_frame(window, record);
+            } else {
+                host->w_had_saved_frame = [window setFrameUsingName:@"HMJE.MainWindow"];
+                [window setFrameAutosaveName:@"HMJE.MainWindow"];
             }
-            host->w_had_saved_frame = [window setFrameUsingName:frameName];
-            [window setFrameAutosaveName:frameName];
         } else if (host->w_kind == 2) {
             [window center];
         } else if (positioned) {
@@ -1992,13 +2080,20 @@ static HmjeHostWindow *create_window(u64 kind, u64 width, u64 height, BOOL posit
             CGFloat top = screen != nil ? NSMaxY([screen visibleFrame]) : 900;
             [window setFrameTopLeftPoint:NSMakePoint((CGFloat)x, top - (CGFloat)y)];
         } else {
-            /* 문서 창은 앞 창에서 비껴 쌓는다(AppKit cascade). */
-            static NSPoint cascade = {0, 0};
-            if (cascade.x == 0 && cascade.y == 0) {
-                [window center];
-                cascade = NSMakePoint(NSMinX([window frame]), NSMaxY([window frame]));
+            /* 연 창의 모니터 안에서 비껴 쌓는다. 다른 모니터의 전역 cascade를 쓰지 않는다.
+             * 연 창이 이미 닫히는 중이면(`창이 닫히면`에서 다른 창을 다시 여는 경우) 사라질
+             * 창에서 비껴 쌓지 않는다 — 저장 프레임이 없으면 첫 맞춤 뒤 가운데에 놓는다. */
+            NSRect visible = openingScreen != nil ? [openingScreen visibleFrame] : [window frame];
+            NSPoint anchor = NSMakePoint(NSMinX(visible) + 24, NSMaxY(visible) - 24);
+            if (previous != nil && previous->w_window != nil && !previous->w_closing) {
+                NSRect opener = [previous->w_window frame];
+                anchor = NSMakePoint(NSMinX(opener) + 24, NSMaxY(opener) - 24);
+            } else {
+                host->w_center_unsaved = YES;
             }
-            cascade = [window cascadeTopLeftFromPoint:cascade];
+            anchor.x = MAX(NSMinX(visible), MIN(anchor.x, NSMaxX(visible) - MIN([window frame].size.width, visible.size.width)));
+            anchor.y = MIN(NSMaxY(visible), MAX(anchor.y, NSMinY(visible) + MIN([window frame].size.height, visible.size.height)));
+            [window setFrameTopLeftPoint:anchor];
         }
         if (host->w_kind != 2) [window setContentMinSize:NSMakeSize(MIN_CONTENT_WIDTH, MIN_CONTENT_HEIGHT)];
         if (host->w_kind == 2) [window setCollectionBehavior:NSWindowCollectionBehaviorFullScreenNone];
@@ -2037,6 +2132,7 @@ static HmjeHostWindow *create_window(u64 kind, u64 width, u64 height, BOOL posit
 static void show_window(HmjeHostWindow *host) {
     if (host == nil || host->w_shown || host->w_closing || host->w_window == nil) return;
     host->w_shown = YES;
+    save_test_frame(host);
     g_front_window = host;
     if (selftest_background()) {
         [host->w_window orderBack:nil];
@@ -2255,15 +2351,35 @@ static i64 window_primitive_open(i64 argument1, i64 argument2) {
     return hmje_window_core_open((uintptr_t)g_window_core, host->w_id, (uintptr_t)descriptor);
 }
 
+/* HMJE owns the window loop rather than NSApplication.run. orderOut: may
+ * leave an active app without a key window after its document is closed.
+ * Hand the key to the last visible surviving host window, while preserving
+ * an existing key/modal window and never activating a background app. */
+static void window_handoff_key_after_close(HmjeHostWindow *closing, BOOL wasKey) {
+    if (!wasKey || selftest_background() || ![NSApp isActive] || [NSApp modalWindow] != nil) return;
+    NSWindow *key = [NSApp keyWindow];
+    if (key != nil && key != closing->w_window) return;
+    for (HmjeHostWindow *candidate in [g_windows reverseObjectEnumerator]) {
+        if (candidate != closing && !candidate->w_closing && candidate->w_shown &&
+            candidate->w_window != nil && [candidate->w_window isVisible]) {
+            [candidate->w_window makeKeyAndOrderFront:nil];
+            return;
+        }
+    }
+}
+
 static i64 window_primitive_close(i64 argument1, i64 argument2) {
     (void)argument2;
     /* CLOSE */
     HmjeHostWindow *host = argument1 == 0 ? g_win : hmje_window_for_id((u64)argument1);
     if (host == nil || host->w_window == nil) return -2;
     if (!host->w_closing) {
+        save_test_frame(host);
         hmje_persist_close(host->w_id, g_quit_requested);
+        BOOL wasKey = [host->w_window isKeyWindow];
         host->w_closing = YES;
         [host->w_window orderOut:nil];
+        window_handoff_key_after_close(host, wasKey);
         window_push_event(host, HMJE_WINDOW_EVENT_CLOSE);
     }
     return 0;
@@ -2297,6 +2413,7 @@ static i64 window_primitive_activate(i64 argument1, i64 argument2) {
     HmjeHostWindow *host = hmje_window_for_id((u64)argument1);
     if (host == nil || host->w_closing) return -2;
     host->w_shown = YES;
+    save_test_frame(host);
     g_front_window = host;
     if (selftest_background()) {
         [host->w_window orderBack:nil];
@@ -2358,6 +2475,18 @@ static i64 window_primitive_window_state(i64 argument1, i64 argument2) {
         host->w_key_active ? 1 : 2;
 }
 
+static i64 window_primitive_visible_frame(i64 address, i64 length) {
+    if (!address || length < 32) return -22;
+    NSScreen *screen = g_window != nil ? [g_window screen] : [NSScreen screens].firstObject;
+    if (g_win != nil && !g_win->w_did_fit && !g_win->w_had_saved_frame && g_win->w_opening_screen != nil) screen = g_win->w_opening_screen;
+    if (screen == nil) return -38;
+    NSRect frame = [screen visibleFrame];
+    i64 *out = (i64 *)(uintptr_t)address;
+    out[0] = (i64)frame.origin.x; out[1] = (i64)frame.origin.y;
+    out[2] = (i64)frame.size.width; out[3] = (i64)frame.size.height;
+    return 0;
+}
+
 static i64 window_primitive_fit_content(i64 argument1, i64 argument2) {
     (void)argument2;
     /* FIT_CONTENT: root size modes + point dimensions, once before first present */
@@ -2375,14 +2504,26 @@ static i64 window_primitive_fit_content(i64 argument1, i64 argument2) {
                 (unsigned long long)g_win->w_id, (unsigned long long)size[0], (unsigned long long)size[1],
                 (unsigned long long)size[2], (unsigned long long)size[3],
                 ([window styleMask] & NSWindowStyleMaskResizable) != 0);
-    if (g_win->w_had_saved_frame && flexible) return 0;
-    NSScreen *screen = [window screen] ?: [NSScreen mainScreen];
+    NSSize minimum = NSMakeSize(MIN_CONTENT_WIDTH, MIN_CONTENT_HEIGHT);
+    if (argument2 >= 64) minimum = NSMakeSize(size[6] ?: MIN_CONTENT_WIDTH, size[7] ?: MIN_CONTENT_HEIGHT);
+    if (flexible) [window setContentMinSize:minimum];
+    NSScreen *screen = [window screen] ?: [NSScreen screens].firstObject;
+    if (!g_win->w_did_fit && !g_win->w_had_saved_frame && g_win->w_opening_screen != nil) screen = g_win->w_opening_screen;
     NSRect visible = screen != nil ? [screen visibleFrame] : NSMakeRect(0, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT);
     NSSize content = [window contentRectForFrameRect:[window frame]].size;
-    if (g_win->w_primary && size[0] == 2) content.width = visible.size.width - ([window frame].size.width - content.width);
+    NSSize chrome = NSMakeSize([window frame].size.width - content.width, [window frame].size.height - content.height);
+    if (!g_win->w_had_saved_frame && size[0] == 2) content.width = visible.size.width - chrome.width;
     else if (size[0] != 2 && size[2] > 0) content.width = (CGFloat)size[2];
-    if (g_win->w_primary && size[1] == 2) content.height = visible.size.height - ([window frame].size.height - content.height);
+    if (!g_win->w_had_saved_frame && size[1] == 2) content.height = visible.size.height - chrome.height;
     else if (size[1] != 2 && size[3] > 0) content.height = (CGFloat)size[3];
+    if (flexible) {
+        if (!g_win->w_had_saved_frame && argument2 >= 64) {
+            if (size[0] == 2 && size[4]) content.width = MIN((CGFloat)size[4], visible.size.width - chrome.width);
+            if (size[1] == 2 && size[5]) content.height = MIN((CGFloat)size[5], visible.size.height - chrome.height);
+        }
+        content.width = MAX(content.width, minimum.width);
+        content.height = MAX(content.height, minimum.height);
+    }
     if (content.width < 1) content.width = 1;
     if (content.height < 1) content.height = 1;
     [window setContentSize:content];
@@ -2390,7 +2531,8 @@ static i64 window_primitive_fit_content(i64 argument1, i64 argument2) {
         [window setContentMinSize:content];
         [window setContentMaxSize:content];
     }
-    if (g_win->w_primary && !g_win->w_had_saved_frame) [window center];
+    if ((g_win->w_primary || g_win->w_center_unsaved) && !g_win->w_had_saved_frame) [window center];
+    g_win->w_did_fit = YES;
     update_surface_geometry(YES);
     return 0;
 }
@@ -2405,11 +2547,16 @@ static i64 window_primitive_bind(i64 argument1, i64 argument2) {
     hmje_persist_record *record = hmje_persist_bind(host->w_id, key, (size_t)data[1],
         (const char *)(uintptr_t)data[2], (size_t)data[3], data[4] != 0);
     if (!record) return -12;
-    /* AppKit autosaves every additional window under its stable identity. */
-    NSString *name = [NSString stringWithFormat:@"HMJE.Window.%016llx",
-        (unsigned long long)hmje_persist_hash(key, (size_t)data[1])];
-    host->w_had_saved_frame = [host->w_window setFrameUsingName:name];
-    [host->w_window setFrameAutosaveName:name];
+    if (hmje_persist_selftest()) {
+        host->w_had_saved_frame = restore_test_frame(host->w_window, record);
+        save_test_frame(host);
+    } else {
+        /* AppKit autosaves every additional window under its stable identity. */
+        NSString *name = [NSString stringWithFormat:@"HMJE.Window.%016llx",
+            (unsigned long long)hmje_persist_hash(key, (size_t)data[1])];
+        host->w_had_saved_frame = [host->w_window setFrameUsingName:name];
+        [host->w_window setFrameAutosaveName:name];
+    }
     if (windows_debug_enabled()) {
         NSRect frame = [host->w_window frame];
         fprintf(stderr, "posix-host-window: frame id=%llu restored=%d %.0f,%.0f %.0fx%.0f\n",
@@ -2507,6 +2654,27 @@ static i64 window_native_reopen(i64 a, i64 b) {
     (void)a; (void)b; g_reopen_requested = NO; return 0;
 }
 
+/* Cursor rectangles let AppKit restore the system cursor outside this view. */
+static i64 window_primitive_pointer_shape(i64 window_id, i64 shape) {
+    HmjeHostWindow *host = window_id ? hmje_window_for_id((u64)window_id) : g_win;
+    if (!host || !host->w_view || shape < 1 || shape > 7) return -22;
+    HmjeContentView *view = (HmjeContentView *)host->w_view;
+    /* An untouched arrow belongs to AppKit; do not install cursor tracking for unused apps. */
+    if (shape == 1 && view.pointerShape == nil) return 0;
+    NSCursor *choices[] = {nil, NSCursor.arrowCursor, NSCursor.pointingHandCursor,
+        NSCursor.IBeamCursor, NSCursor.resizeLeftRightCursor, NSCursor.resizeUpDownCursor,
+        NSCursor.openHandCursor, NSCursor.closedHandCursor};
+    if (view.pointerShape != choices[shape]) {
+        view.pointerShape = choices[shape];
+        [host->w_window invalidateCursorRectsForView:view];
+        if ([NSApp isActive] && host->w_key_active) {
+            NSPoint point = [view convertPoint:[host->w_window mouseLocationOutsideOfEventStream] fromView:nil];
+            if (NSPointInRect(point, view.bounds)) [view.pointerShape set];
+        }
+    }
+    return 0;
+}
+
 static const hmje_window_primitive *window_primitives(void) {
     static const hmje_window_primitive primitives[HMJE_WINDOW_NATIVE_SLOTS] = {
         [0] = window_primitive_query,
@@ -2544,6 +2712,8 @@ static const hmje_window_primitive *window_primitives(void) {
         [32] = window_native_block,
         [33] = window_native_release,
         [34] = window_native_reopen,
+        [35] = window_primitive_pointer_shape,
+        [36] = window_primitive_visible_frame,
     };
     return primitives;
 }
@@ -2613,6 +2783,7 @@ static void maybe_selftest_resize(void) {
  *   논리 좌표의 두 배라는 뜻이고, 앱이 보는 값은 앱 루프가 논리로 낮춘 값이다.
  *   `wait:N`은 그 동작 전에 N 프레임을 흘려 보낸다(앱이 재구축·표시할 틈).
  *   HMJE_POSIX_SELFTEST_POINTER_AT=프레임 으로 시작 시점을 늦출 수 있다(기본 60).
+ *   HMJE_POSIX_SELFTEST_POINTER_REQUIRE_KEY=1이면 실제 활성 앱·키 창까지 입력 소비를 기다린다.
  *   `resize:WxH`는 창 내용 크기(포인트)를 바꾸고, `close`는 창 닫기(APP_CLOSE)를 보낸다.
  *   글자 입력: `ime:한`(조합 표시) · `commit:한`(확정) · `key:1,c`(⌘S, macOS keyCode와
  *   수식자 c/s/o/t) — posix_host_text_input.m의 hmje_posix_text_input_selftest_action.
@@ -2626,6 +2797,8 @@ static void maybe_selftest_resize(void) {
  * (그건 사람이 마우스를 움직여야 나오고, CGEvent 합성은 TCC 권한을 요구한다).
  * 사람이 하는 확인을 대신하지는 못하고, 회귀를 잡는 게 목적이다. */
 
+static NSEventModifierFlags g_selftest_pointer_modifiers;
+
 static NSEvent *synth_mouse_event(NSEventType type, u64 px, u64 py, NSInteger button) {
     if (g_view == nil || g_window == nil || g_scale == 0) {
         return nil;
@@ -2636,7 +2809,7 @@ static NSEvent *synth_mouse_event(NSEventType type, u64 px, u64 py, NSInteger bu
     NSPoint in_window = [g_view convertPoint:in_view toView:nil];
     return [NSEvent mouseEventWithType:type
                               location:in_window
-                         modifierFlags:0
+                         modifierFlags:g_selftest_pointer_modifiers
                              timestamp:[[NSProcessInfo processInfo] systemUptime]
                           windowNumber:[g_window windowNumber]
                                context:nil
@@ -2651,6 +2824,10 @@ static NSEvent *synth_mouse_event(NSEventType type, u64 px, u64 py, NSInteger bu
 static u64 g_dump_present_index = 0;
 static u64 g_selftest_step_index = 0;
 static BOOL g_selftest_pointer_active = NO;
+/* 포인터 대본을 다 돈 뒤에만 YES. 대본이 켜지기 전(대상 창의 첫 빈 poll 전)도
+ * 동작 번호 구간으로 본다 — 그때 present 번호로 쓰면 동작 번호 파일과 이름 공간이
+ * 겹쳐, 동작이 적은 대본에서 시작 전 프레임이 더 큰 번호로 남는다. */
+static BOOL g_selftest_pointer_finished = NO;
 
 /* 셀프테스트 지연 계측(HMJE_POSIX_SELFTEST_LATENCY=1, 성능 벤치 전용).
  * 합성 동작을 넣은 시각부터 그 뒤 첫 화면 present가 GPU에서 끝난 시각까지를
@@ -2920,11 +3097,23 @@ static void maybe_selftest_pointer(void) {
         if (latency_now_us() < wait_until_us) return;
         wait_until_us = 0;
     }
+    /* The opt-in GUI test contract requires an actual key window before any
+     * scripted input is consumed. Frame counts and fixed delays cannot prove
+     * that LaunchServices/WindowServer have activated a newly spawned app.
+     * Do not advance step/index while inactive; the parent's timeout still
+     * fails a window that never becomes ready. Normal apps and background
+     * pointer probes keep their previous behavior. */
+    if (hmje_test_getenv("HMJE_POSIX_SELFTEST_POINTER_REQUIRE_KEY") != NULL &&
+        !selftest_background() &&
+        (![NSApp isActive] || g_window == nil || ![g_window isKeyWindow])) {
+        return;
+    }
     /* 프레임당 한 동작. 한 프레임에 몰아 넣으면 앱이 중간 상태를 못 보고,
      * 끌기는 이동 이벤트 사이의 재구축이 있어야 실제 경로를 밟는다. */
     if (step == NULL || *step == '\0') {
         done = YES;
         g_selftest_pointer_active = NO;
+        g_selftest_pointer_finished = YES;
         if (g_dump_present_index <= g_selftest_step_index) {
             g_dump_present_index = g_selftest_step_index + 1;
         }
@@ -2945,7 +3134,16 @@ static void maybe_selftest_pointer(void) {
     long long signed_a = 0, signed_b = 0;
     double cg_value = 0, cg_y = 0;
     char wheel_modifiers[8] = {0};
-    if (sscanf(action, "cgmag:%lf", &cg_value) == 1 ||
+    if (strncmp(action, "modifiers:", 10) == 0) {
+        const char *flags = action + 10;
+        g_selftest_pointer_modifiers = 0;
+        if (strchr(flags, 'c')) g_selftest_pointer_modifiers |= NSEventModifierFlagCommand;
+        if (strchr(flags, 's')) g_selftest_pointer_modifiers |= NSEventModifierFlagShift;
+        if (strchr(flags, 'o')) g_selftest_pointer_modifiers |= NSEventModifierFlagOption;
+        if (strchr(flags, 't')) g_selftest_pointer_modifiers |= NSEventModifierFlagControl;
+        NSEvent *hover = synth_mouse_event(NSEventTypeMouseMoved, g_selftest_cursor_x, g_selftest_cursor_y, 0);
+        if (hover) pointer_handle_event(hover);
+    } else if (sscanf(action, "cgmag:%lf", &cg_value) == 1 ||
         sscanf(action, "cgrotate:%lf", &cg_value) == 1 ||
         sscanf(action, "cgscroll:%lf,%lf", &cg_value, &cg_y) == 2) {
         BOOL scroll = strncmp(action, "cgscroll:", 9) == 0;
@@ -2971,6 +3169,28 @@ static void maybe_selftest_pointer(void) {
         fprintf(stderr, "trackpad-selftest-cg: type=%ld value=%g,%g phase=%lu\n", (long)event.type, cg_value, cg_y, (unsigned long)event.phase);
         if (event != nil) pointer_handle_event(event);
         CFRelease(cg);
+    } else if (sscanf(action, "warp:%llu,%llu", &a, &b) == 2) {
+        g_selftest_cursor_x = a; g_selftest_cursor_y = b;
+        NSEvent *event = synth_mouse_event(NSEventTypeMouseMoved, a, b, 0);
+        NSPoint screen = [g_window convertPointToScreen:event.locationInWindow];
+        CGFloat screen_height = NSScreen.screens.firstObject.frame.size.height;
+        CGWarpMouseCursorPosition(CGPointMake(screen.x, screen_height - screen.y));
+        if (event) pointer_handle_event(event);
+    } else if (sscanf(action, "cursor:%llu", &a) == 1) {
+        NSCursor *choices[] = {nil, NSCursor.arrowCursor, NSCursor.pointingHandCursor,
+            NSCursor.IBeamCursor, NSCursor.resizeLeftRightCursor, NSCursor.resizeUpDownCursor,
+            NSCursor.openHandCursor, NSCursor.closedHandCursor};
+        unsigned actual = 0, requested = 0;
+        HmjeContentView *view = (HmjeContentView *)g_view;
+        for (unsigned kind = 1; kind <= 7; kind++) {
+            if (NSCursor.currentCursor == choices[kind]) actual = kind;
+            if (view.pointerShape == choices[kind]) requested = kind;
+        }
+        BOOL passed = a >= 1 && a <= 7 && actual == a;
+        NSPoint point = [view convertPoint:[g_window mouseLocationOutsideOfEventStream] fromView:nil];
+        fprintf(stderr, "pointer-cursor-native:%s expected=%llu actual=%u requested=%u active=%d key=%d inside=%d\n",
+            passed ? "PASS" : "FAIL", a, actual, requested, [NSApp isActive], g_win->w_key_active,
+            NSPointInRect(point, view.bounds));
     } else if (sscanf(action, "move:%llu,%llu", &a, &b) == 2) {
         g_selftest_cursor_x = a;
         g_selftest_cursor_y = b;
@@ -3010,6 +3230,51 @@ static void maybe_selftest_pointer(void) {
         pointer_push_notches(g_selftest_cursor_x, g_selftest_cursor_y,
                              (u64)([[NSProcessInfo processInfo] systemUptime] * 1000000.0),
                              signed_a, signed_b, hmje_posix_text_input_modifiers((u64)modifiers));
+    } else if (strcmp(action, "axdump") == 0) {
+        /* 게시된 접근성 요소 전부(게시 순서·역할·이름·값·프레임)를 적는다. axhit처럼 처음 부르면
+         * 보조 기술이 물었다고 표시돼 다음 프레임부터 트리가 게시되므로, 시험은 앞뒤에 waitms를 둔다. */
+        g_ax_last_query_us = hmje_ax_now_us();
+        NSArray *children = [g_view accessibilityChildren];
+        fprintf(stderr, "test:ax-dump:count=%lu\n", (unsigned long)children.count);
+        NSUInteger order = 0;
+        for (id child in children) {
+            if (![child isKindOfClass:[HmjeAccessibilityElement class]]) continue;
+            HmjeAccessibilityElement *element = child;
+            fprintf(stderr, "test:ax-node:%lu:id=%s:role=%s:label=%s:value=%s:frame=%s\n", (unsigned long)order++,
+                    element.accessibilityIdentifier.UTF8String,
+                    [element.accessibilityRole UTF8String] ?: "",
+                    [element.accessibilityLabel UTF8String] ?: "",
+                    [[element.accessibilityValue description] UTF8String] ?: "",
+                    NSStringFromRect(element.semanticFrame).UTF8String);
+        }
+    } else if (sscanf(action, "axhit:%llu,%llu", &a, &b) == 2) {
+        /* 표면 픽셀 (a,b)의 접근성 위치 히트 테스트 결과를 적는다 — 접근성 클라이언트
+         * (AXUIElementCopyElementAtPosition)가 받을 답이다. 처음 부르면 보조 기술이
+         * 물었다고 표시돼 다음 프레임부터 트리가 게시되므로, 시험은 앞에 waitms를 둔다. */
+        NSEvent *event = synth_mouse_event(NSEventTypeMouseMoved, a, b, 0);
+        NSPoint screen = [g_window convertPointToScreen:event.locationInWindow];
+        id hit = [g_view accessibilityHitTest:screen];
+        if ([hit isKindOfClass:[HmjeAccessibilityElement class]]) {
+            HmjeAccessibilityElement *element = hit;
+            /* legacy = 고치기 전 AppKit 기본 판정(게시 순서로 점을 품은 첫 요소)이 돌려줬을 요소. */
+            NSPoint in_view = [g_view convertPoint:[g_window convertPointFromScreen:screen] fromView:nil];
+            NSString *legacy = @"";
+            for (id child in [g_view accessibilityChildren]) {
+                if ([child isKindOfClass:[HmjeAccessibilityElement class]] &&
+                    NSPointInRect(in_view, ((HmjeAccessibilityElement *)child).semanticFrame)) {
+                    legacy = [((HmjeAccessibilityElement *)child).accessibilityLabel copy] ?: @"";
+                    legacy = [legacy stringByAppendingFormat:@" %@", NSStringFromRect(((HmjeAccessibilityElement *)child).semanticFrame)];
+                    break;
+                }
+            }
+            fprintf(stderr, "test:ax-hit:%llu,%llu:id=%s:role=%s:label=%s:frame=%s:legacy=%s\n", a, b,
+                    element.accessibilityIdentifier.UTF8String,
+                    [element.accessibilityRole UTF8String] ?: "",
+                    [element.accessibilityLabel UTF8String] ?: "",
+                    NSStringFromRect(element.semanticFrame).UTF8String, legacy.UTF8String);
+        } else {
+            fprintf(stderr, "test:ax-hit:%llu,%llu:none\n", a, b);
+        }
     } else if (strcmp(action, "close") == 0) {
         /* 닫기 단추를 누른 것과 같다(창 메뉴 "창 닫기"와도 같다). */
         if (g_window != nil) [[g_window standardWindowButton:NSWindowCloseButton] performClick:nil];
@@ -3074,6 +3339,7 @@ static void latency_mark_present(void) {}
 typedef HmjeMetalGpuUniforms HmjeGpuUniforms;
 
 #include "metal_pipeline.inc"
+#include "metal_curve.inc"
 
 static BOOL hmje_gpu_prepare_pipelines(void) {
     return hmje_metal_gpu_prepare_pipelines(g_device, &g_gpu_shape_pipeline,
@@ -3188,11 +3454,13 @@ static i64 hmje_gpu_upload_glyph(const u64 *r, u64 length) {
 static i64 hmje_gpu_draw(const u64 *request, u64 length) {
     return hmje_metal_gpu_draw(request, length, g_gpu_command_buffer, g_gpu_clip,
         g_gpu_glyph, hmje_gpu_active_target, hmje_gpu_encoder,
-        g_gpu_shape_pipeline, g_gpu_glyph_pipeline);
+        hmje_metal_pipeline(g_gpu_shape_pipeline,hmje_gpu_alpha_target()), hmje_metal_pipeline(g_gpu_glyph_pipeline,hmje_gpu_alpha_target()));
 }
 
 
+static i64 hmje_gpu_video_draw(const u64 *r,u64 length);
 static i64 hmje_gpu_image_blit(const u64 *r, u64 length) {
+    if (length == 80 && r && r[3] == 0) { u64 draw[13]; memcpy(draw,r,80); draw[10]=r[6];draw[11]=r[7];draw[12]=0;return hmje_gpu_video_draw(draw,104); }
     if (length != 80 || r == NULL || g_gpu_command_buffer == nil || r[0] == 0) return HMJE_POSIX_ENOSYS_LOCAL;
     id<MTLTexture> target = hmje_gpu_active_target();
     u64 sourceWidth=r[1], sourceHeight=r[2], sourcePitch=r[3];
@@ -3227,13 +3495,19 @@ static i64 hmje_gpu_image_blit(const u64 *r, u64 length) {
 /* GPU_COMMAND_IMAGE_SCALE_BLIT: 이미지 위젯(늘리기/여백맞춤/채우기). 위
  * hmje_gpu_image_blit과 달리 대상 사각형이 원본 영역과 다른 크기일 수 있어
  * 단순 텍스처-투-텍스처/버퍼-투-텍스처 blit(크기 불변 전제)으로는 안 된다 —
- * 대신 원본 크롭을 소스 텍스처로 올리고, 텍스처 샘플러(nearest, hmje-ui
- * core.hmje 캔버스이미지스케일그리기의 CPU 최근접 이웃 기준과 같은 사양)로
- * 대상 사각형 쿼드를 그린다. 소스 텍스처는 replaceRegion의 bytesPerRow가
+ * 대신 원본 크롭을 소스 텍스처로 올리고 대상 사각형 쿼드를 그린다. 셰이더
+ * `pi`는 hmje-ui core.hmje 그래픽이미지형식스케일그리기와 같은 규칙이다: 늘릴 때
+ * 최근접, 줄일 때 상자 평균(이미지 보간 `부드럽게`), 120바이트 요청의 [14]가
+ * 1(`선명하게`)이면 줄일 때도 최근접. 소스 텍스처는 replaceRegion의 bytesPerRow가
  * 이미지 피치를 그대로 받아들이므로, 기존 hmje_gpu_image_blit처럼 별도
  * 스테이징 버퍼로 행을 다시 다져 넣을 필요가 없다. */
+#include "metal_video.inc"
+
 static i64 hmje_gpu_image_scale_blit(const u64 *r, u64 length) {
-    if ((length != 104 && length != 112) || r == NULL || (length == 112 && r[13] != 1) || g_gpu_command_buffer == nil || r[0] == 0) return HMJE_POSIX_ENOSYS_LOCAL;
+    /* 120바이트는 [13] 원본 알파(0/1)·[14] 이미지 보간 선명하게(1)를 더한 요청이다. */
+    if (r && (length == 104 || (length == 112 && r[13] == 1) || (length == 120 && r[13] <= 1 && r[14] <= 1)) && r[3] == 0) return hmje_gpu_video_draw(r,104);
+    if ((length != 104 && length != 112 && length != 120) || r == NULL || (length == 112 && r[13] != 1) ||
+        (length == 120 && (r[13] > 1 || r[14] > 1)) || g_gpu_command_buffer == nil || r[0] == 0) return HMJE_POSIX_ENOSYS_LOCAL;
     if (g_gpu_clip.width == 0 || g_gpu_clip.height == 0) return 1;
     u64 sourceWidth=r[1], sourceHeight=r[2], sourcePitch=r[3];
     u64 sourceX=r[4], sourceY=r[5], copyWidth=r[6], copyHeight=r[7];
@@ -3264,7 +3538,7 @@ static i64 hmje_gpu_image_scale_blit(const u64 *r, u64 length) {
     hmje_policy_gpu_imageuniform((uint64_t)(uintptr_t)r, length,
         target.width, target.height, (uint64_t)(uintptr_t)&u);
     id<MTLRenderCommandEncoder> encoder = hmje_gpu_encoder();
-    [encoder setRenderPipelineState:g_gpu_image_pipeline];
+    [encoder setRenderPipelineState:hmje_metal_pipeline(g_gpu_image_pipeline,hmje_gpu_alpha_target())];
     [encoder setVertexBytes:&u length:sizeof(u) atIndex:0];
     [encoder setFragmentBytes:&u length:sizeof(u) atIndex:0];
     [encoder setFragmentTexture:imageSource atIndex:0];
@@ -3486,7 +3760,7 @@ static BOOL hmje_gpu_prepare_gradient_pipeline(void) {
     description.colorAttachments[0].alphaBlendOperation = MTLBlendOperationAdd;
     description.colorAttachments[0].sourceAlphaBlendFactor = MTLBlendFactorZero;
     description.colorAttachments[0].destinationAlphaBlendFactor = MTLBlendFactorZero;
-    g_gpu_gradient_pipeline = [g_device newRenderPipelineStateWithDescriptor:description error:&error];
+    g_gpu_gradient_pipeline = hmje_metal_new_pipeline(g_device, description, &error);
     return g_gpu_gradient_pipeline != nil;
 }
 
@@ -3509,7 +3783,7 @@ static i64 hmje_gpu_gradient_fill(const u64 *r, u64 length) {
         [g_gpu_command_buffer renderCommandEncoderWithDescriptor:pass];
     if (g_gpu_clip.width > 0 && g_gpu_clip.height > 0)
         [encoder setScissorRect:g_gpu_clip];
-    [encoder setRenderPipelineState:g_gpu_gradient_pipeline];
+    [encoder setRenderPipelineState:hmje_metal_pipeline(g_gpu_gradient_pipeline,hmje_gpu_alpha_target())];
     [encoder setVertexBytes:&u length:sizeof(u) atIndex:0];
     [encoder setFragmentBytes:&u length:sizeof(u) atIndex:0];
     [encoder drawPrimitives:MTLPrimitiveTypeTriangleStrip vertexStart:0 vertexCount:4];
@@ -3617,31 +3891,39 @@ static i64 hmje_gpu_end_present(void) {
  * 크면 현재 층으로 축소 샘플링되어 과거 픽셀이 섞인다. 따라서 크기가 정확히
  * 같을 때만 재사용한다. 한 프레임에 반투명 뷰가 수십 개 있어도 텍스처는
  * 중첩 깊이만큼만 존재한다. */
+static u64 g_gpu_layer_mask[HMJE_GPU_LAYER_MAX][8];
+static int g_gpu_layer_masked[HMJE_GPU_LAYER_MAX];
+static double g_gpu_layer_matrix[HMJE_GPU_LAYER_MAX][6];
 static i64 hmje_gpu_layer_begin(const u64 *r, u64 length) {
-    if (length != 40 || r == NULL || g_gpu_command_buffer == nil) return HMJE_POSIX_ENOSYS_LOCAL;
+    int transformed = length == 64;
+    if ((length != 40 && length != 64) || r == NULL || g_gpu_command_buffer == nil) return HMJE_POSIX_ENOSYS_LOCAL;
     if (g_gpu_layer_depth >= HMJE_GPU_LAYER_MAX) return HMJE_POSIX_ENOSYS_LOCAL;
     id<MTLTexture> source = hmje_gpu_active_target();
     if (source == nil) return HMJE_POSIX_ENOSYS_LOCAL;
-    u64 x = r[0], y = r[1], width = r[2], height = r[3], alpha = r[4];
-    if (x >= (u64)source.width || y >= (u64)source.height) return HMJE_POSIX_ENOSYS_LOCAL;
-    if (width > (u64)source.width - x) width = (u64)source.width - x;
-    if (height > (u64)source.height - y) height = (u64)source.height - y;
+    u64 x = transformed ? 0 : r[0], y = transformed ? 0 : r[1];
+    u64 width = transformed ? r[0] : r[2], height = transformed ? r[1] : r[3], alpha = transformed ? 255 : r[4];
+    if (!transformed && (x >= (u64)source.width || y >= (u64)source.height)) return HMJE_POSIX_ENOSYS_LOCAL;
+    if (!transformed && width > (u64)source.width - x) width = (u64)source.width - x;
+    if (!transformed && height > (u64)source.height - y) height = (u64)source.height - y;
     if (width == 0 || height == 0) return HMJE_POSIX_ENOSYS_LOCAL;
 
     int slot = g_gpu_layer_depth;
     id<MTLTexture> layer = g_gpu_layer_texture[slot];
-    if (layer == nil || (u64)layer.width != width || (u64)layer.height != height) {
-        MTLTextureDescriptor *description = [MTLTextureDescriptor
-            texture2DDescriptorWithPixelFormat:MTLPixelFormatBGRA8Unorm
-                                         width:(NSUInteger)width height:(NSUInteger)height mipmapped:NO];
-        description.usage = MTLTextureUsageRenderTarget | MTLTextureUsageShaderRead;
-        description.storageMode = MTLStorageModePrivate;
-        layer = [g_device newTextureWithDescriptor:description];
-        if (layer == nil) return HMJE_POSIX_ENOSYS_LOCAL;
-        g_gpu_layer_texture[slot] = layer;
-    }
+    layer=hmje_metal_surface_reuse(g_device,layer,width,height,MTLPixelFormatBGRA8Unorm);
+    if(!layer)return HMJE_POSIX_ENOSYS_LOCAL;
+    g_gpu_layer_texture[slot]=layer;
 
     hmje_gpu_end_render_encoder();
+    if (transformed || hmje_gpu_alpha_target()) {
+        MTLRenderPassDescriptor *clear = [MTLRenderPassDescriptor renderPassDescriptor];
+        clear.colorAttachments[0].texture = layer;
+        clear.colorAttachments[0].loadAction = MTLLoadActionClear;
+        clear.colorAttachments[0].storeAction = MTLStoreActionStore;
+        clear.colorAttachments[0].clearColor = MTLClearColorMake(0, 0, 0, 0);
+        id<MTLRenderCommandEncoder> encoder = [g_gpu_command_buffer renderCommandEncoderWithDescriptor:clear];
+        if (encoder == nil) return HMJE_POSIX_ENOSYS_LOCAL;
+        [encoder endEncoding];
+    } else {
     id<MTLBlitCommandEncoder> encoder = [g_gpu_command_buffer blitCommandEncoder];
     [encoder copyFromTexture:source sourceSlice:0 sourceLevel:0
                 sourceOrigin:MTLOriginMake((NSUInteger)x, (NSUInteger)y, 0)
@@ -3649,7 +3931,12 @@ static i64 hmje_gpu_layer_begin(const u64 *r, u64 length) {
                    toTexture:layer destinationSlice:0 destinationLevel:0
            destinationOrigin:MTLOriginMake(0, 0, 0)];
     [encoder endEncoding];
+    }
+    g_gpu_layer_transformed[slot] = transformed;
+    g_gpu_layer_alpha_mask[slot] = 0;
+    if (transformed) memcpy(g_gpu_layer_matrix[slot], r + 2, 48);
 
+    g_gpu_layer_masked[slot] = 0;
     g_gpu_layer_saved_target[slot] = source;
     g_gpu_layer_saved_clip[slot] = g_gpu_clip;
     g_gpu_layer_x[slot] = x;
@@ -3691,7 +3978,21 @@ static i64 hmje_gpu_layer_end(u64 length) {
     uniforms.viewport[0] = (float)target.width;
     uniforms.viewport[1] = (float)target.height;
     uniforms.color[3] = (float)g_gpu_layer_alpha[slot] / 255.0f;
-    [encoder setRenderPipelineState:g_gpu_layer_pipeline];
+    if (hmje_gpu_alpha_target()) uniforms.padding[1] = -1;
+    if (g_gpu_layer_transformed[slot]) {
+        const double *m = g_gpu_layer_matrix[slot];
+        uniforms.padding[1] = 1;
+        for (int i=0;i<4;++i) uniforms.params[i] = (float)m[i];
+        uniforms.shadow[0] = (float)m[4]; uniforms.shadow[1] = (float)m[5];
+    }
+    if (g_gpu_layer_masked[slot]) {
+        const u64 *m = g_gpu_layer_mask[slot];
+        uniforms.padding[0] = 1;
+        uniforms.shadow[0] = (float)(i64)m[0]; uniforms.shadow[1] = (float)(i64)m[1];
+        uniforms.shadow[2] = (float)m[2]; uniforms.shadow[3] = (float)m[3];
+        for (int i=0;i<4;++i) uniforms.params[i]=(float)m[4+i];
+    }
+    [encoder setRenderPipelineState:(g_gpu_layer_alpha_mask[slot] ? hmje_metal_mask_pipeline : hmje_metal_pipeline(g_gpu_layer_pipeline,hmje_gpu_alpha_target()))];
     [encoder setVertexBytes:&uniforms length:sizeof(uniforms) atIndex:0];
     [encoder setFragmentBytes:&uniforms length:sizeof(uniforms) atIndex:0];
     [encoder setFragmentTexture:layer atIndex:0];
@@ -3716,7 +4017,7 @@ i64 hmje_posix_gpu_command(i64 kind, i64 request_address, i64 request_length) {
         if (kind == 0) {
             if (length != 32 || request == NULL) return HMJE_POSIX_ENOSYS_LOCAL;
             u64 *output=(u64 *)(uintptr_t)(u64)request_address;
-            output[0]=2; output[1]=1; output[2]=UINT64_C(0x000000000000fffe); output[3]=0;
+            output[0]=2; output[1]=1; output[2]=UINT64_C(0x00000000003ffffe); output[3]=0;
             return 32;
         }
         i64 result = HMJE_POSIX_ENOSYS_LOCAL;
@@ -3724,9 +4025,36 @@ i64 hmje_posix_gpu_command(i64 kind, i64 request_address, i64 request_length) {
         case HMJE_GPU_BEGIN: result=hmje_gpu_begin(request,length); break;
         case HMJE_GPU_CLIP: result=hmje_gpu_set_clip(request,length); break;
         case HMJE_GPU_UPLOAD_GLYPH: result=hmje_gpu_upload_glyph(request,length); break;
+        case 20: result=hmje_metal_gpu_curve(request,length,g_gpu_command_buffer,g_gpu_clip,hmje_gpu_active_target,hmje_gpu_encoder,hmje_gpu_alpha_target()); break;
         case HMJE_GPU_DRAW: result=hmje_gpu_draw(request,length); break;
         case HMJE_GPU_IMAGE_BLIT: result=hmje_gpu_image_blit(request,length); break;
         case HMJE_GPU_IMAGE_SCALE_BLIT: result=hmje_gpu_image_scale_blit(request,length); break;
+        case 21: result=hmje_gpu_video_draw(request,length); break;
+        case 22: result=hmje_gpu_video_stats(request,length); break;
+        case 23: result=hmje_gpu_video_pixel(request,length); break;
+        case 24: result=length==0?hmje_gpu_video_drain():-22; break;
+        case 16: {
+            if (length != 104 || request == NULL) return HMJE_POSIX_ENOSYS_LOCAL;
+            int slot = g_gpu_layer_depth;
+            i64 result = hmje_gpu_layer_begin(request, 40);
+            if (result <= 0) return result;
+            memcpy(g_gpu_layer_mask[slot], request + 5, 64);
+            g_gpu_layer_masked[slot] = 1;
+            return result;
+        }
+        case 19: {
+            if(g_gpu_layer_depth<=0 || !g_gpu_layer_transformed[g_gpu_layer_depth-1])return HMJE_POSIX_ENOSYS_LOCAL;
+            hmje_gpu_end_render_encoder();
+            return hmje_metal_source_gaussian(g_device,g_gpu_command_buffer,hmje_gpu_active_target(),g_gpu_layer_depth-1,request,length)?1:HMJE_POSIX_ENOSYS_LOCAL;
+        }
+        case 18: {
+            if (length != 64 || request == NULL || g_gpu_layer_depth <= 0 || !g_gpu_layer_transformed[g_gpu_layer_depth-1]) return HMJE_POSIX_ENOSYS_LOCAL;
+            int slot = g_gpu_layer_depth;
+            i64 result = hmje_gpu_layer_begin(request, length);
+            if (result > 0) g_gpu_layer_alpha_mask[slot] = 1;
+            return result;
+        }
+        case 17: result=length==64?hmje_gpu_layer_begin(request,length):HMJE_POSIX_ENOSYS_LOCAL; break;
         case HMJE_GPU_LAYER_BEGIN: result=hmje_gpu_layer_begin(request,length); break;
         case HMJE_GPU_LAYER_END: result=hmje_gpu_layer_end(length); break;
         case HMJE_GPU_END_PRESENT: result=hmje_gpu_end_present(); break;
@@ -3822,12 +4150,19 @@ i64 hmje_posix_framebuffer_blit(i64 buffer_address, i64 width, i64 height, i64 p
 
 #if defined(HMJE_PLATFORM_TEST_BUILD) && HMJE_PLATFORM_TEST_BUILD
 static const char *dump_frame_path(char *buffer, size_t size) {
+    /* 포인터 대본이 있으면 시작 전부터 끝날 때까지가 셀프테스트 구간이다.
+     * 시작 전 present도 동작 번호(0)로 써야 한다: present 번호로 쓰면 frame-000002처럼
+     * 동작 번호보다 큰 파일이 남아, "마지막 파일 = 정착된 화면"이라는 계약이 깨진다
+     * (문서 창이 화면 높이로 열리면 시작 전 present가 하나 늘어 실제로 그렇게 됐다). */
+    BOOL pointer_numbered = hmje_test_getenv("HMJE_POSIX_SELFTEST_POINTER") != NULL &&
+        !g_selftest_pointer_finished;
     /* 셀프테스트 중에는 앞 창의 프레임만 남긴다(사람이 보는 창). */
-    if (g_selftest_pointer_active && g_win != selftest_target()) return NULL;
+    if ((g_selftest_pointer_active || pointer_numbered) && g_win != selftest_target()) return NULL;
     const char *directory = hmje_test_getenv("HMJE_POSIX_DUMP_FRAME_DIR");
     if (directory != NULL) {
         const char *every_present = hmje_test_getenv("HMJE_POSIX_DUMP_EVERY_PRESENT");
-        u64 index = g_selftest_pointer_active && !(every_present && strcmp(every_present, "1") == 0)
+        u64 index = (g_selftest_pointer_active || pointer_numbered) &&
+                !(every_present && strcmp(every_present, "1") == 0)
             ? g_selftest_step_index : g_dump_present_index++;
         snprintf(buffer, size, "%s/frame-%06llu.png", directory, (unsigned long long)index);
         if (every_present && strcmp(every_present, "1") == 0)

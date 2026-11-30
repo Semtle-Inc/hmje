@@ -123,6 +123,18 @@ try {
     if (($indexLines -contains "# profile`tinternal") -and (Test-Path -LiteralPath $internalLock -PathType Leaf)) {
         Copy-Item -LiteralPath $internalLock -Destination (Join-Path $payload 'platform-libraries.internal.lock')
     }
+    # Compiler documentation of this exact version, internal profile only (same as the internal tools/install-native.sh).
+    if ($indexLines -contains "# profile`tinternal") {
+        New-Item -ItemType Directory -Force -Path (Join-Path $payload 'docs') | Out-Null
+        CopyTree (Join-Path $source 'compiler/docs') (Join-Path $payload 'docs/compiler')
+        Get-ChildItem -LiteralPath (Join-Path $payload 'docs/compiler') -Recurse -Force -Directory |
+            Where-Object { $_.Name -eq 'evidence' -or $_.Name -like '*-evidence' } |
+            Sort-Object { $_.FullName.Length } -Descending |
+            ForEach-Object { if (Test-Path -LiteralPath $_.FullName) { Remove-Item -LiteralPath $_.FullName -Recurse -Force } }
+        Get-ChildItem -LiteralPath (Join-Path $payload 'docs/compiler') -Recurse -Force -File -Filter '*-evidence*.json' |
+            Remove-Item -Force
+        Copy-Item -LiteralPath (Join-Path $source 'tools/installed-docs-README.md') -Destination (Join-Path $payload 'docs/README.md')
+    }
     & attrib.exe +r "\\?\$($payload.Replace('/', '\'))\platform-libraries\*" /s | Out-Null
     CopyTree (Join-Path $source 'compiler/runtime') (Join-Path $payload 'compiler/runtime')
     $prepare = [regex]::Unescape('\uC900\uBE44')
@@ -131,6 +143,22 @@ try {
     Copy-Item -LiteralPath (Join-Path $source "compiler/Sources/$prepare/$baseArray") `
               -Destination (Join-Path $payload "compiler/Sources/$prepare/$baseArray")
     $revisionText | Set-Content -LiteralPath (Join-Path $payload 'SOURCE-REVISION') -Encoding Ascii
+    # 판 변경 기록 틀(tools/write-changes.sh와 같은 꼴): HMJE_CHANGES_FILE이 있으면 본문으로 싣는다.
+    $revisionLine = ([string]$revisionText -split "`n")[0].Trim()
+    $changesProfile = if ($indexLines -contains "# profile`tpublic") { 'public' } elseif ($indexLines -contains "# profile`tinternal") { 'internal' } else { 'unknown' }
+    $changes = @("# 변경 기록 — hmjec native $revisionLine ($changesProfile)", '', '이 판이 싣는 플랫폼 라이브러리(이름, 커밋):', '')
+    foreach ($row in $indexLines) {
+        if ($row -and !$row.StartsWith('#')) { $cols = $row -split "`t"; $changes += ('- {0} {1}' -f $cols[0], $cols[1].Substring(0, 8)) }
+    }
+    $compatibilityFile = Join-Path $source 'tools/compatibility-changes.md'
+    $compatibility = @()
+    if (Test-Path -LiteralPath $compatibilityFile -PathType Leaf) { $compatibility = @(Get-Content -LiteralPath $compatibilityFile -Encoding UTF8 | Where-Object { $_.StartsWith('- ') }) }
+    if ($compatibility.Count -gt 0) { $changes += @('', '## 호환성 변경', ''); $changes += $compatibility }
+    $changes += @('', '## 이번 판 커밋', '')
+    if ($env:HMJE_CHANGES_FILE) { $changes += Get-Content -LiteralPath $env:HMJE_CHANGES_FILE -Encoding UTF8 }
+    elseif ($env:HMJE_CHANGES_SINCE -and $changesProfile -eq 'internal') { $changes += @(& git -C $source log --no-merges --format='- %h %s' "$($env:HMJE_CHANGES_SINCE)..HEAD") }
+    else { $changes += '(릴리스 때 채운다. HMJE_CHANGES_SINCE=<이전 판 리비전> 또는 HMJE_CHANGES_FILE=<본문 파일>을 주고 설치한다.)' }
+    [IO.File]::WriteAllText((Join-Path $payload 'CHANGES.md'), (($changes -join "`n") + "`n"), (New-Object Text.UTF8Encoding $false))
     $checksums = foreach ($file in $required) {
         $item = if ($file -eq 'hmjec.exe') { Join-Path $payload 'bin/hmjec.exe' }
                 else { Join-Path $payload "libexec/bin/$file" }

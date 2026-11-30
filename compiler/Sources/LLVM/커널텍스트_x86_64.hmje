@@ -3,7 +3,7 @@
 
 
 # x86_64_syscall_entry_llvm
-함수 커널텍스트시스템호출진입은 (소비하는 줄들: 문자열의 배열, 현재커널스택꼭대기: 문자열, CPU지역데이터: 문자열, SMP지원CPU수: 문자열, LAPIC준비: 문자열, HHDM오프셋: 문자열, 시스템호출복귀선점: 문자열, XSAVE켜짐: 문자열, XSAVE마스크하위: 문자열, XSAVE마스크상위: 문자열)를 받아
+함수 커널텍스트시스템호출진입은 (소비하는 줄들: 문자열의 배열, 현재커널스택꼭대기: 문자열, CPU지역데이터: 문자열, SMP지원CPU수: 문자열, LAPIC준비: 문자열, HHDM오프셋: 문자열, 시스템호출복귀선점: 문자열, XSAVE켜짐: 문자열, XSAVE마스크하위: 문자열, XSAVE마스크상위: 문자열, 앱예외복구: 문자열)를 받아
     줄들에 ""를 추가한다.
     줄들에 "define void @hmje_x86_64_syscall_entry() naked noinline nounwind {"를 추가한다.
     줄들에 "entry:"를 추가한다.
@@ -16,17 +16,17 @@
     조각3은 문자열붙인값(조각3, "\(XSAVE마스크하위)")이다.
     조각3은 문자열붙인값(조각3, "(%rip), %rax\\0A\\09movq ")이다.
     조각3은 문자열붙인값(조각3, "\(XSAVE마스크상위)")이다.
-    조각3은 문자열붙인값(조각3, "(%rip), %rdx\\0A\\09xsave64 (%rsp)\\0A\\09jmp 701f\\0A700:\\0A\\09fxsave64 (%rsp)\\0A701:\\0A\\09subq $$16, %rsp\\0A\\09movq $$1, %gs:184\\0A\\09movq 1040(%rsp), %r11\\0A\\09movq 48(%r11), %rax\\0A\\09movq %rax, (%rsp)\\0A\\09movq 96(%r11), %rdi\\0A\\09movq 88(%r11), %rsi\\0A\\09movq 80(%r11), %rdx\\0A\\09movq 72(%r11), %rcx\\0A\\09movq 64(%r11), %r8\\0A\\09movq 56(%r11), %r9\\0A\\09callq hmje_arch_syscall6\\0A\\09movq $$0, %gs:18")이다.
-    조각3은 문자열붙인값(조각3, "4\\0A\\09movq %rax, (%rsp)\\0A\\09cli\\0A\\09callq ")이다.
+    조각3은 문자열붙인값(조각3, "(%rip), %rdx\\0A\\09xsave64 (%rsp)\\0A\\09movq $$1, 1032(%rsp)\\0A\\09jmp 701f\\0A700:\\0A\\09fxsave64 (%rsp)\\0A\\09movq $$0, 1032(%rsp)\\0A701:\\0A\\09subq $$16, %rsp\\0A\\09movq $$1, %gs:184\\0A\\09movq 1040(%rsp), %r11\\0A\\09movq 48(%r11), %rax\\0A\\09movq %rax, (%rsp)\\0A\\09movq 96(%r11), %rdi\\0A\\09movq 88(%r11), %rsi\\0A\\09movq 80(%r11), %rdx\\0A\\09movq 72(%r11), %rcx\\0A\\09movq 64(%r11), %r8\\0A\\09movq 56(%r11), %r9")이다.
+    조각3은 문자열붙인값(조각3, "\\0A\\09callq hmje_arch_syscall6\\0A\\09movq $$0, %gs:184\\0A\\09movq %rax, (%rsp)\\0A\\09cli\\0A\\09callq ")이다.
     조각3은 문자열붙인값(조각3, "\(시스템호출복귀선점)")이다.
-    조각3은 문자열붙인값(조각3, "\\0A\\09movq (%rsp), %r10\\0A\\09addq $$16, %rsp\\0A\\09cmpq $$0, ")이다.
-    조각3은 문자열붙인값(조각3, "\(XSAVE켜짐)")이다.
-    조각3은 문자열붙인값(조각3, "(%rip)\\0A\\09je 720f\\0A\\09movq ")이다.
+    조각3은 문자열붙인값(조각3, "\\0A\\09movq (%rsp), %r10\\0A\\09addq $$16, %rsp\\0A\\09cmpq $$0, 1032(%rsp)\\0A\\09je 720f\\0A\\09movq ")이다.
     조각3은 문자열붙인값(조각3, "\(XSAVE마스크하위)")이다.
     조각3은 문자열붙인값(조각3, "(%rip), %rax\\0A\\09movq ")이다.
     조각3은 문자열붙인값(조각3, "\(XSAVE마스크상위)")이다.
-    조각3은 문자열붙인값(조각3, "(%rip), %rdx\\0A\\09xrstor64 (%rsp)\\0A\\09jmp 721f\\0A720:\\0A\\09fxrstor64 (%rsp)\\0A721:\\0A\\09movq 1024(%rsp), %rsp\\0A\\09movq %r10, %rax\\0A\\09movq $$0, %gs:184\\0A\\09popq %r15\\0A\\09popq %r14\\0A\\09popq %r13\\0A\\09popq %rbp\\0A\\09popq %rbx\\0A\\09popq %r12\\0A\\09popq %r9\\0A\\09popq %r8\\0A\\09popq %r10\\0A\\09popq %rdx\\0A\\09popq %rsi\\0A\\09popq %rdi\\0A\\09addq $$8, %rsp\\0A\\09popq %r11\\0A\\09popq %rcx\\0A\\09popq %r10\\0A")이다.
-    조각3은 문자열붙인값(조각3, "\\09movq %r10, %rsp\\0A\\09swapgs\\0A\\09sysretq\", \"~{rax},~{rbx},~{rbp},~{rdi},~{rsi},~{rdx},~{rcx},~{r8},~{r9},~{r10},~{r11},~{r12},~{r13},~{r14},~{r15},~{memory}\"()")이다.
+    조각3은 문자열붙인값(조각3, "(%rip), %rdx\\0A\\09xrstor64 (%rsp)\\0A\\09jmp 721f\\0A720:\\0A\\09fxrstor64 (%rsp)\\0A721:\\0A\\09movq 1024(%rsp), %rsp\\0A\\09movq %r10, %rax\\0A\\09movq 112(%rsp), %rcx\\0A\\09shrq $$47, %rcx\\0A\\09jnz 76f\\0A\\09movq $$0, %gs:184\\0A\\09popq %r15\\0A\\09popq %r14\\0A\\09popq %r13\\0A\\09popq %rbp\\0A\\09popq %rbx\\0A\\09popq %r12\\0A\\09popq %r9\\0A\\09popq %r8\\0A\\09popq %r10\\0A\\09popq %rdx\\0A\\09popq %rsi\\0A\\09popq %rdi\\0A\\09ad")이다.
+    조각3은 문자열붙인값(조각3, "dq $$8, %rsp\\0A\\09popq %r11\\0A\\09popq %rcx\\0A\\09popq %r10\\0A\\09movq %r10, %rsp\\0A\\09swapgs\\0A\\09sysretq\\0A76:\\0A\\09movq $$13, %rdi\\0A\\09xorl %esi, %esi\\0A\\09movq 112(%rsp), %rdx\\0A\\09xorl %ecx, %ecx\\0A\\09andq $$-16, %rsp\\0A\\09callq ")이다.
+    조각3은 문자열붙인값(조각3, "\(앱예외복구)")이다.
+    조각3은 문자열붙인값(조각3, "\\0A\\09cli\\0A\\09hlt\\0A\\09jmp .-1\", \"~{rax},~{rbx},~{rbp},~{rdi},~{rsi},~{rdx},~{rcx},~{r8},~{r9},~{r10},~{r11},~{r12},~{r13},~{r14},~{r15},~{memory}\"()")이다.
     줄들에 조각3을 추가한다.
     줄들에 "  unreachable"를 추가한다.
     줄들에 "}"를 추가한다.
@@ -37,15 +37,39 @@
     줄들에 ""를 추가한다.
     변수 조각1은 "@"이고, 문자열이다.
     조각1은 문자열붙인값(조각1, "\(IDT표)")이다.
-    조각1은 문자열붙인값(조각1, " = constant [64 x i64] [i64 ptrtoint (void ()* @hmje_idt_stub_0 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_1 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_2 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_3 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_4 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_5 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_6 to i64), i64 ptrtoint (void ()* @hmje_idt_")이다.
-    조각1은 문자열붙인값(조각1, "stub_7 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_8 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_9 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_10 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_11 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_12 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_13 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_14 to i64), i64 ptrtoint (void ()* @hmje_idt_stu")이다.
-    조각1은 문자열붙인값(조각1, "b_15 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_16 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_17 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_18 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_19 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_20 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_21 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_22 to i64), i64 ptrtoint (void ()* @hmje_idt_stu")이다.
-    조각1은 문자열붙인값(조각1, "b_23 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_24 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_25 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_26 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_27 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_28 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_29 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_30 to i64), i64 ptrtoint (void ()* @hmje_idt_stu")이다.
-    조각1은 문자열붙인값(조각1, "b_31 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_32 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_33 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_34 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_35 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_36 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_37 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_38 to i64), i64 ptrtoint (void ()* @hmje_idt_stu")이다.
-    조각1은 문자열붙인값(조각1, "b_39 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_40 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_41 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_42 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_43 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_44 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_45 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_46 to i64), i64 ptrtoint (void ()* @hmje_idt_stu")이다.
-    조각1은 문자열붙인값(조각1, "b_47 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_48 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_49 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_50 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_51 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_52 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_53 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_54 to i64), i64 ptrtoint (void ()* @hmje_idt_stu")이다.
-    조각1은 문자열붙인값(조각1, "b_55 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_56 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_57 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_58 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_59 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_60 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_61 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_62 to i64), i64 ptrtoint (void ()* @hmje_idt_stu")이다.
-    조각1은 문자열붙인값(조각1, "b_63 to i64)]")이다.
+    조각1은 문자열붙인값(조각1, " = constant [256 x i64] [i64 ptrtoint (void ()* @hmje_idt_stub_0 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_1 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_2 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_3 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_4 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_5 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_6 to i64), i64 ptrtoint (void ()* @hmje_idt")이다.
+    조각1은 문자열붙인값(조각1, "_stub_7 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_8 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_9 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_10 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_11 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_12 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_13 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_14 to i64), i64 ptrtoint (void ()* @hmje_idt_st")이다.
+    조각1은 문자열붙인값(조각1, "ub_15 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_16 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_17 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_18 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_19 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_20 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_21 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_22 to i64), i64 ptrtoint (void ()* @hmje_idt_st")이다.
+    조각1은 문자열붙인값(조각1, "ub_23 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_24 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_25 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_26 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_27 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_28 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_29 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_30 to i64), i64 ptrtoint (void ()* @hmje_idt_st")이다.
+    조각1은 문자열붙인값(조각1, "ub_31 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_32 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_33 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_34 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_35 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_36 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_37 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_38 to i64), i64 ptrtoint (void ()* @hmje_idt_st")이다.
+    조각1은 문자열붙인값(조각1, "ub_39 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_40 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_41 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_42 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_43 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_44 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_45 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_46 to i64), i64 ptrtoint (void ()* @hmje_idt_st")이다.
+    조각1은 문자열붙인값(조각1, "ub_47 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_48 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_49 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_50 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_51 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_52 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_53 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_54 to i64), i64 ptrtoint (void ()* @hmje_idt_st")이다.
+    조각1은 문자열붙인값(조각1, "ub_55 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_56 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_57 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_58 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_59 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_60 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_61 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_62 to i64), i64 ptrtoint (void ()* @hmje_idt_st")이다.
+    조각1은 문자열붙인값(조각1, "ub_63 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_64 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_65 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_66 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_67 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_68 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_69 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_70 to i64), i64 ptrtoint (void ()* @hmje_idt_st")이다.
+    조각1은 문자열붙인값(조각1, "ub_71 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_72 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_73 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_74 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_75 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_76 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_77 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_78 to i64), i64 ptrtoint (void ()* @hmje_idt_st")이다.
+    조각1은 문자열붙인값(조각1, "ub_79 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_80 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_81 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_82 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_83 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_84 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_85 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_86 to i64), i64 ptrtoint (void ()* @hmje_idt_st")이다.
+    조각1은 문자열붙인값(조각1, "ub_87 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_88 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_89 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_90 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_91 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_92 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_93 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_94 to i64), i64 ptrtoint (void ()* @hmje_idt_st")이다.
+    조각1은 문자열붙인값(조각1, "ub_95 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_96 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_97 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_98 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_99 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_100 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_101 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_102 to i64), i64 ptrtoint (void ()* @hmje_idt")이다.
+    조각1은 문자열붙인값(조각1, "_stub_103 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_104 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_105 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_106 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_107 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_108 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_109 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_110 to i64), i64 ptrtoint (void ()* @")이다.
+    조각1은 문자열붙인값(조각1, "hmje_idt_stub_111 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_112 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_113 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_114 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_115 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_116 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_117 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_118 to i64), i64 ptrtoint (vo")이다.
+    조각1은 문자열붙인값(조각1, "id ()* @hmje_idt_stub_119 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_120 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_121 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_122 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_123 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_124 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_125 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_126 to i64), i64 ptrt")이다.
+    조각1은 문자열붙인값(조각1, "oint (void ()* @hmje_idt_stub_127 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_128 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_129 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_130 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_131 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_132 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_133 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_134 to i64), ")이다.
+    조각1은 문자열붙인값(조각1, "i64 ptrtoint (void ()* @hmje_idt_stub_135 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_136 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_137 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_138 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_139 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_140 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_141 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_142 t")이다.
+    조각1은 문자열붙인값(조각1, "o i64), i64 ptrtoint (void ()* @hmje_idt_stub_143 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_144 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_145 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_146 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_147 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_148 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_149 to i64), i64 ptrtoint (void ()* @hmje_idt_st")이다.
+    조각1은 문자열붙인값(조각1, "ub_150 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_151 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_152 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_153 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_154 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_155 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_156 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_157 to i64), i64 ptrtoint (void ()* @hmj")이다.
+    조각1은 문자열붙인값(조각1, "e_idt_stub_158 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_159 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_160 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_161 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_162 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_163 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_164 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_165 to i64), i64 ptrtoint (void ")이다.
+    조각1은 문자열붙인값(조각1, "()* @hmje_idt_stub_166 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_167 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_168 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_169 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_170 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_171 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_172 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_173 to i64), i64 ptrtoin")이다.
+    조각1은 문자열붙인값(조각1, "t (void ()* @hmje_idt_stub_174 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_175 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_176 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_177 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_178 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_179 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_180 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_181 to i64), i64")이다.
+    조각1은 문자열붙인값(조각1, " ptrtoint (void ()* @hmje_idt_stub_182 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_183 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_184 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_185 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_186 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_187 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_188 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_189 to i")이다.
+    조각1은 문자열붙인값(조각1, "64), i64 ptrtoint (void ()* @hmje_idt_stub_190 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_191 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_192 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_193 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_194 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_195 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_196 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_")이다.
+    조각1은 문자열붙인값(조각1, "197 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_198 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_199 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_200 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_201 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_202 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_203 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_204 to i64), i64 ptrtoint (void ()* @hmje_i")이다.
+    조각1은 문자열붙인값(조각1, "dt_stub_205 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_206 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_207 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_208 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_209 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_210 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_211 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_212 to i64), i64 ptrtoint (void ()*")이다.
+    조각1은 문자열붙인값(조각1, " @hmje_idt_stub_213 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_214 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_215 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_216 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_217 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_218 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_219 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_220 to i64), i64 ptrtoint (")이다.
+    조각1은 문자열붙인값(조각1, "void ()* @hmje_idt_stub_221 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_222 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_223 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_224 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_225 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_226 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_227 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_228 to i64), i64 pt")이다.
+    조각1은 문자열붙인값(조각1, "rtoint (void ()* @hmje_idt_stub_229 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_230 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_231 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_232 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_233 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_234 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_235 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_236 to i64)")이다.
+    조각1은 문자열붙인값(조각1, ", i64 ptrtoint (void ()* @hmje_idt_stub_237 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_238 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_239 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_240 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_241 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_242 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_243 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_244")이다.
+    조각1은 문자열붙인값(조각1, " to i64), i64 ptrtoint (void ()* @hmje_idt_stub_245 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_246 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_247 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_248 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_249 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_250 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_251 to i64), i64 ptrtoint (void ()* @hmje_idt_")이다.
+    조각1은 문자열붙인값(조각1, "stub_252 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_253 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_254 to i64), i64 ptrtoint (void ()* @hmje_idt_stub_255 to i64)]")이다.
     줄들에 조각1을 추가한다.
     줄들에 ""를 추가한다.
     줄들에 "define void @hmje_idt_stub_0() naked noinline nounwind {"를 추가한다.
@@ -368,73 +392,1034 @@
     줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$63\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
     줄들에 "  unreachable"를 추가한다.
     줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_64() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$64\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_65() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$65\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_66() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$66\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_67() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$67\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_68() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$68\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_69() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$69\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_70() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$70\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_71() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$71\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_72() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$72\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_73() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$73\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_74() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$74\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_75() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$75\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_76() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$76\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_77() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$77\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_78() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$78\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_79() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$79\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_80() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$80\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_81() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$81\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_82() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$82\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_83() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$83\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_84() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$84\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_85() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$85\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_86() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$86\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_87() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$87\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_88() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$88\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_89() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$89\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_90() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$90\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_91() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$91\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_92() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$92\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_93() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$93\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_94() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$94\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_95() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$95\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_96() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$96\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_97() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$97\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_98() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$98\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_99() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$99\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_100() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$100\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_101() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$101\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_102() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$102\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_103() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$103\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_104() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$104\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_105() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$105\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_106() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$106\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_107() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$107\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_108() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$108\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_109() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$109\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_110() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$110\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_111() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$111\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_112() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$112\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_113() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$113\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_114() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$114\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_115() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$115\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_116() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$116\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_117() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$117\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_118() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$118\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_119() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$119\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_120() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$120\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_121() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$121\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_122() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$122\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_123() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$123\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_124() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$124\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_125() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$125\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_126() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$126\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_127() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$127\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_128() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$128\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_129() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$129\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_130() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$130\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_131() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$131\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_132() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$132\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_133() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$133\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_134() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$134\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_135() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$135\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_136() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$136\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_137() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$137\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_138() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$138\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_139() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$139\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_140() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$140\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_141() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$141\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_142() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$142\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_143() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$143\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_144() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$144\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_145() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$145\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_146() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$146\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_147() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$147\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_148() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$148\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_149() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$149\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_150() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$150\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_151() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$151\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_152() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$152\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_153() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$153\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_154() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$154\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_155() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$155\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_156() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$156\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_157() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$157\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_158() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$158\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_159() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$159\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_160() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$160\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_161() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$161\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_162() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$162\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_163() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$163\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_164() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$164\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_165() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$165\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_166() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$166\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_167() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$167\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_168() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$168\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_169() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$169\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_170() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$170\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_171() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$171\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_172() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$172\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_173() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$173\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_174() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$174\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_175() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$175\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_176() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$176\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_177() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$177\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_178() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$178\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_179() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$179\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_180() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$180\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_181() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$181\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_182() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$182\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_183() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$183\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_184() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$184\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_185() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$185\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_186() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$186\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_187() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$187\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_188() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$188\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_189() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$189\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_190() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$190\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_191() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$191\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_192() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$192\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_193() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$193\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_194() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$194\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_195() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$195\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_196() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$196\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_197() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$197\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_198() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$198\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_199() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$199\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_200() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$200\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_201() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$201\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_202() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$202\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_203() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$203\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_204() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$204\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_205() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$205\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_206() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$206\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_207() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$207\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_208() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$208\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_209() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$209\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_210() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$210\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_211() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$211\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_212() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$212\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_213() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$213\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_214() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$214\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_215() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$215\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_216() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$216\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_217() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$217\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_218() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$218\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_219() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$219\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_220() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$220\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_221() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$221\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_222() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$222\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_223() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$223\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_224() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$224\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_225() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$225\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_226() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$226\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_227() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$227\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_228() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$228\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_229() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$229\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_230() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$230\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_231() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$231\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_232() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$232\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_233() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$233\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_234() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$234\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_235() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$235\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_236() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$236\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_237() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$237\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_238() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$238\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_239() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$239\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_240() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$240\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_241() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$241\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_242() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$242\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_243() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$243\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_244() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$244\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_245() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$245\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_246() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$246\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_247() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$247\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_248() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$248\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_249() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$249\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_250() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$250\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_251() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$251\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_252() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$252\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_253() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$253\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_254() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"pushq $$0\\0A\\09pushq $$254\\0A\\09jmp hmje_idt_common\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
+    줄들에 "define void @hmje_idt_stub_255() naked noinline nounwind {"를 추가한다.
+    줄들에 "entry:"를 추가한다.
+    줄들에 "  call void asm sideeffect \"iretq\", \"~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
+    줄들에 "}"를 추가한다.
     줄들에 ""를 추가한다.
     줄들에 "define void @hmje_idt_common() naked noinline nounwind {"를 추가한다.
     줄들에 "entry:"를 추가한다.
-    변수 조각326은 "  call void asm sideeffect \"cmpq $$32, (%rsp)\\0A\\09jb 1f\\0A\\09testq $$3, 24(%rsp)\\0A\\09jz 4f\\0A\\09swapgs\\0A4:\\0A\\09pushq %rax\\0A\\09pushq %rbx\\0A\\09pushq %rcx\\0A\\09pushq %rdx\\0A\\09pushq %rsi\\0A\\09pushq %rdi\\0A\\09pushq %rbp\\0A\\09pushq %r8\\0A\\09pushq %r9\\0A\\09pushq %r10\\0A\\09pushq %r11\\0A\\09pushq %r12\\0A\\09pushq %r13\\0A\\09pushq %r14\\0A\\09pushq %r15\\0A\\09movq 120(%rsp), %rdi\\0A\\09movq 144(%rsp), %rsi\\"이고, 문자열이다.
-    조각326은 문자열붙인값(조각326, "0A\\09andq $$3, %rsi\\0A\\09movq %rsp, %r10\\0A\\09subq $$1088, %rsp\\0A\\09andq $$-64, %rsp\\0A\\09movq %r10, 1024(%rsp)\\0A\\09cmpq $$0, ")이다.
-    조각326은 문자열붙인값(조각326, "\(XSAVE켜짐)")이다.
-    조각326은 문자열붙인값(조각326, "(%rip)\\0A\\09je 800f\\0A\\09movq $$0, 512(%rsp)\\0A\\09movq $$0, 520(%rsp)\\0A\\09movq $$0, 528(%rsp)\\0A\\09movq $$0, 536(%rsp)\\0A\\09movq $$0, 544(%rsp)\\0A\\09movq $$0, 552(%rsp)\\0A\\09movq $$0, 560(%rsp)\\0A\\09movq $$0, 568(%rsp)\\0A\\09movq ")이다.
-    조각326은 문자열붙인값(조각326, "\(XSAVE마스크하위)")이다.
-    조각326은 문자열붙인값(조각326, "(%rip), %rax\\0A\\09movq ")이다.
-    조각326은 문자열붙인값(조각326, "\(XSAVE마스크상위)")이다.
-    조각326은 문자열붙인값(조각326, "(%rip), %rdx\\0A\\09xsave64 (%rsp)\\0A\\09jmp 801f\\0A800:\\0A\\09fxsave64 (%rsp)\\0A801:\\0A\\09callq ")이다.
-    조각326은 문자열붙인값(조각326, "\(IRQ처리기)")이다.
-    조각326은 문자열붙인값(조각326, "\\0A\\09callq ")이다.
-    조각326은 문자열붙인값(조각326, "\(인터럽트복귀선점)")이다.
-    조각326은 문자열붙인값(조각326, "\\0A\\09cmpq $$0, ")이다.
-    조각326은 문자열붙인값(조각326, "\(XSAVE켜짐)")이다.
-    조각326은 문자열붙인값(조각326, "(%rip)\\0A\\09je 820f\\0A\\09movq ")이다.
-    조각326은 문자열붙인값(조각326, "\(XSAVE마스크하위)")이다.
-    조각326은 문자열붙인값(조각326, "(%rip), %rax\\0A\\09movq ")이다.
-    조각326은 문자열붙인값(조각326, "\(XSAVE마스크상위)")이다.
-    조각326은 문자열붙인값(조각326, "(%rip), %rdx\\0A\\09xrstor64 (%rsp)\\0A\\09jmp 821f\\0A820:\\0A\\09fxrstor64 (%rsp)\\0A821:\\0A\\09movq 1024(%rsp), %rsp\\0A\\09popq %r15\\0A\\09popq %r14\\0A\\09popq %r13\\0A\\09popq %r12\\0A\\09popq %r11\\0A\\09popq %r10\\0A\\09popq %r9\\0A\\09popq %r8\\0A\\09popq %rbp\\0A\\09popq %rdi\\0A\\09popq %rsi\\0A\\09popq %rdx\\0A\\09popq %rcx\\0A\\09popq %rbx\\0A\\09popq %rax\\0A\\09testq $$3, 24(%rsp)\\0A\\09jz 5f\\0A\\09swapgs\\0A5:\\0A\\09addq $$1")이다.
-    조각326은 문자열붙인값(조각326, "6, %rsp\\0A\\09iretq\\0A1:\\0A\\09cmpq $$2, (%rsp)\\0A\\09jne 10f\\0A\\09pushq %rax\\0A\\09pushq %rbx\\0A\\09pushq %rcx\\0A\\09pushq %rdx\\0A\\09pushq %rsi\\0A\\09pushq %rdi\\0A\\09pushq %rbp\\0A\\09pushq %r8\\0A\\09pushq %r9\\0A\\09pushq %r10\\0A\\09pushq %r11\\0A\\09pushq %r12\\0A\\09pushq %r13\\0A\\09pushq %r14\\0A\\09pushq %r15\\0A\\09pushq $$0\\0A\\09testq $$3, 152(%rsp)\\0A\\09jz 91f\\0A\\09swapgs\\0A\\09movq $$1, (%rsp)\\0A\\09jmp 95f\\0A9")이다.
-    조각326은 문자열붙인값(조각326, "1:\\0A\\09movq ")이다.
-    조각326은 문자열붙인값(조각326, "\(CPU지역데이터)")이다.
-    조각326은 문자열붙인값(조각326, "(%rip), %r11\\0A\\09testq %r11, %r11\\0A\\09je 95f\\0A\\09movq ")이다.
-    조각326은 문자열붙인값(조각326, "\(SMP지원CPU수)")이다.
-    조각326은 문자열붙인값(조각326, "(%rip), %r10\\0A\\09cmpq $$4096, %r10\\0A\\09jbe 92f\\0A\\09movq $$4096, %r10\\0A92:\\0A\\09movl $$3221225730, %ecx\\0A\\09rdmsr\\0A\\09shlq $$32, %rdx\\0A\\09orq %rdx, %rax\\0A\\09testq %rax, %rax\\0A\\09je 95f\\0A\\09xorq %r9, %r9\\0A93:\\0A\\09cmpq %r10, %r9\\0A\\09jae 95f\\0A\\09movq %r9, %r8\\0A\\09imulq $$280, %r8\\0A\\09leaq (%r11,%r8,1), %r8\\0A\\09cmpq %r8, %rax\\0A\\09je 94f\\0A\\09incq %r9\\0A\\09jmp 93b\\0A94:\\0A\\09swapgs\\0A\\")이다.
-    조각326은 문자열붙인값(조각326, "09movq $$1, (%rsp)\\0A95:\\0A\\09movq %rsp, %r10\\0A\\09subq $$1088, %rsp\\0A\\09andq $$-64, %rsp\\0A\\09movq %r10, 1024(%rsp)\\0A\\09cmpq $$0, ")이다.
-    조각326은 문자열붙인값(조각326, "\(XSAVE켜짐)")이다.
-    조각326은 문자열붙인값(조각326, "(%rip)\\0A\\09je 880f\\0A\\09movq $$0, 512(%rsp)\\0A\\09movq $$0, 520(%rsp)\\0A\\09movq $$0, 528(%rsp)\\0A\\09movq $$0, 536(%rsp)\\0A\\09movq $$0, 544(%rsp)\\0A\\09movq $$0, 552(%rsp)\\0A\\09movq $$0, 560(%rsp)\\0A\\09movq $$0, 568(%rsp)\\0A\\09movq ")이다.
-    조각326은 문자열붙인값(조각326, "\(XSAVE마스크하위)")이다.
-    조각326은 문자열붙인값(조각326, "(%rip), %rax\\0A\\09movq ")이다.
-    조각326은 문자열붙인값(조각326, "\(XSAVE마스크상위)")이다.
-    조각326은 문자열붙인값(조각326, "(%rip), %rdx\\0A\\09xsave64 (%rsp)\\0A\\09jmp 881f\\0A880:\\0A\\09fxsave64 (%rsp)\\0A881:\\0A\\09movq 1024(%rsp), %r11\\0A\\09movq 128(%r11), %rdi\\0A\\09movq 136(%r11), %rsi\\0A\\09movq 144(%r11), %rdx\\0A\\09movq 152(%r11), %rcx\\0A\\09andq $$3, %rcx\\0A\\09callq ")이다.
-    조각326은 문자열붙인값(조각326, "\(NMI처리기)")이다.
-    조각326은 문자열붙인값(조각326, "\\0A\\09testq %rax, %rax\\0A\\09jz 3f\\0A\\09cmpq $$0, ")이다.
-    조각326은 문자열붙인값(조각326, "\(XSAVE켜짐)")이다.
-    조각326은 문자열붙인값(조각326, "(%rip)\\0A\\09je 900f\\0A\\09movq ")이다.
-    조각326은 문자열붙인값(조각326, "\(XSAVE마스크하위)")이다.
-    조각326은 문자열붙인값(조각326, "(%rip), %rax\\0A\\09movq ")이다.
-    조각326은 문자열붙인값(조각326, "\(XSAVE마스크상위)")이다.
-    조각326은 문자열붙인값(조각326, "(%rip), %rdx\\0A\\09xrstor64 (%rsp)\\0A\\09jmp 901f\\0A900:\\0A\\09fxrstor64 (%rsp)\\0A901:\\0A\\09movq 1024(%rsp), %rsp\\0A\\09cmpq $$0, (%rsp)\\0A\\09je 96f\\0A\\09swapgs\\0A96:\\0A\\09addq $$8, %rsp\\0A\\09popq %r15\\0A\\09popq %r14\\0A\\09popq %r13\\0A\\09popq %r12\\0A\\09popq %r11\\0A\\09popq %r10\\0A\\09popq %r9\\0A\\09popq %r8\\0A\\09popq %rbp\\0A\\09popq %rdi\\0A\\09popq %rsi\\0A\\09popq %rdx\\0A\\09popq %rcx\\0A\\09popq %rbx\\0A\\09popq")이다.
-    조각326은 문자열붙인값(조각326, " %rax\\0A\\09addq $$16, %rsp\\0A\\09iretq\\0A10:\\0A\\09cmpq $$2, (%rsp)\\0A\\09je 60f\\0A\\09cmpq $$8, (%rsp)\\0A\\09je 60f\\0A\\09cmpq $$18, (%rsp)\\0A\\09jne 69f\\0A60:\\0A\\09testq $$3, 24(%rsp)\\0A\\09jnz 69f\\0A\\09movq ")이다.
-    조각326은 문자열붙인값(조각326, "\(CPU지역데이터)")이다.
-    조각326은 문자열붙인값(조각326, "(%rip), %r11\\0A\\09testq %r11, %r11\\0A\\09je 69f\\0A\\09movq ")이다.
-    조각326은 문자열붙인값(조각326, "\(SMP지원CPU수)")이다.
-    조각326은 문자열붙인값(조각326, "(%rip), %r10\\0A\\09cmpq $$4096, %r10\\0A\\09jbe 61f\\0A\\09movq $$4096, %r10\\0A61:\\0A\\09movl $$3221225730, %ecx\\0A\\09rdmsr\\0A\\09shlq $$32, %rdx\\0A\\09orq %rdx, %rax\\0A\\09testq %rax, %rax\\0A\\09je 69f\\0A\\09xorq %r9, %r9\\0A62:\\0A\\09cmpq %r10, %r9\\0A\\09jae 69f\\0A\\09movq %r9, %r8\\0A\\09imulq $$280, %r8\\0A\\09leaq (%r11,%r8,1), %r8\\0A\\09cmpq %r8, %rax\\0A\\09je 63f\\0A\\09incq %r9\\0A\\09jmp 62b\\0A63:\\0A\\09swapgs\\0A6")이다.
-    조각326은 문자열붙인값(조각326, "9:\\0A\\09testq $$3, 24(%rsp)\\0A\\09jz 2f\\0A\\09swapgs\\0A\\09pushq %rax\\0A\\09pushq %rbx\\0A\\09pushq %rcx\\0A\\09pushq %rdx\\0A\\09pushq %rsi\\0A\\09pushq %rdi\\0A\\09pushq %rbp\\0A\\09pushq %r8\\0A\\09pushq %r9\\0A\\09pushq %r10\\0A\\09pushq %r11\\0A\\09pushq %r12\\0A\\09pushq %r13\\0A\\09pushq %r14\\0A\\09pushq %r15\\0A\\09movq 120(%rsp), %rdi\\0A\\09movq 128(%rsp), %rsi\\0A\\09movq 136(%rsp), %rdx\\0A\\09movq %cr2, %rcx\\0A\\09movq %r")이다.
-    조각326은 문자열붙인값(조각326, "sp, %r10\\0A\\09subq $$1088, %rsp\\0A\\09andq $$-64, %rsp\\0A\\09movq %r10, 1024(%rsp)\\0A\\09cmpq $$0, ")이다.
-    조각326은 문자열붙인값(조각326, "\(XSAVE켜짐)")이다.
-    조각326은 문자열붙인값(조각326, "(%rip)\\0A\\09je 840f\\0A\\09movq $$0, 512(%rsp)\\0A\\09movq $$0, 520(%rsp)\\0A\\09movq $$0, 528(%rsp)\\0A\\09movq $$0, 536(%rsp)\\0A\\09movq $$0, 544(%rsp)\\0A\\09movq $$0, 552(%rsp)\\0A\\09movq $$0, 560(%rsp)\\0A\\09movq $$0, 568(%rsp)\\0A\\09movq ")이다.
-    조각326은 문자열붙인값(조각326, "\(XSAVE마스크하위)")이다.
-    조각326은 문자열붙인값(조각326, "(%rip), %rax\\0A\\09movq ")이다.
-    조각326은 문자열붙인값(조각326, "\(XSAVE마스크상위)")이다.
-    조각326은 문자열붙인값(조각326, "(%rip), %rdx\\0A\\09xsave64 (%rsp)\\0A\\09jmp 841f\\0A840:\\0A\\09fxsave64 (%rsp)\\0A841:\\0A\\09callq ")이다.
-    조각326은 문자열붙인값(조각326, "\(앱예외복구)")이다.
-    조각326은 문자열붙인값(조각326, "\\0A\\09testq %rax, %rax\\0A\\09jz 3f\\0A\\09cmpq $$0, ")이다.
-    조각326은 문자열붙인값(조각326, "\(XSAVE켜짐)")이다.
-    조각326은 문자열붙인값(조각326, "(%rip)\\0A\\09je 860f\\0A\\09movq ")이다.
-    조각326은 문자열붙인값(조각326, "\(XSAVE마스크하위)")이다.
-    조각326은 문자열붙인값(조각326, "(%rip), %rax\\0A\\09movq ")이다.
-    조각326은 문자열붙인값(조각326, "\(XSAVE마스크상위)")이다.
-    조각326은 문자열붙인값(조각326, "(%rip), %rdx\\0A\\09xrstor64 (%rsp)\\0A\\09jmp 861f\\0A860:\\0A\\09fxrstor64 (%rsp)\\0A861:\\0A\\09movq 1024(%rsp), %rsp\\0A\\09popq %r15\\0A\\09popq %r14\\0A\\09popq %r13\\0A\\09popq %r12\\0A\\09popq %r11\\0A\\09popq %r10\\0A\\09popq %r9\\0A\\09popq %r8\\0A\\09popq %rbp\\0A\\09popq %rdi\\0A\\09popq %rsi\\0A\\09popq %rdx\\0A\\09popq %rcx\\0A\\09popq %rbx\\0A\\09popq %rax\\0A\\09swapgs\\0A\\09addq $$16, %rsp\\0A\\09iretq\\0A2:\\0A\\09movq (%rsp),")이다.
-    조각326은 문자열붙인값(조각326, " %rdi\\0A\\09movq 8(%rsp), %rsi\\0A\\09movq 16(%rsp), %rdx\\0A\\09movq %cr2, %rcx\\0A\\09subq $$8, %rsp\\0A\\09callq ")이다.
-    조각326은 문자열붙인값(조각326, "\(예외처리기)")이다.
-    조각326은 문자열붙인값(조각326, "\\0A\\09addq $$8, %rsp\\0A\\09testq %rax, %rax\\0A\\09jz 3f\\0A\\09movq %rax, 16(%rsp)\\0A\\09movq $$-14, %rax\\0A\\09addq $$16, %rsp\\0A\\09iretq\\0A3:\\0A\\09cli\\0A\\09hlt\\0A\\09jmp .-1\", \"~{rax},~{rbx},~{rdi},~{rsi},~{rdx},~{rcx},~{r8},~{r9},~{r10},~{r11},~{r12},~{r13},~{r14},~{r15},~{memory}\"()")이다.
-    줄들에 조각326을 추가한다.
+    변수 조각1286은 "  call void asm sideeffect \"cld\\0A\\09cmpq $$32, (%rsp)\\0A\\09jb 1f\\0A\\09testq $$3, 24(%rsp)\\0A\\09jz 4f\\0A\\09swapgs\\0A4:\\0A\\09pushq %rax\\0A\\09pushq %rbx\\0A\\09pushq %rcx\\0A\\09pushq %rdx\\0A\\09pushq %rsi\\0A\\09pushq %rdi\\0A\\09pushq %rbp\\0A\\09pushq %r8\\0A\\09pushq %r9\\0A\\09pushq %r10\\0A\\09pushq %r11\\0A\\09pushq %r12\\0A\\09pushq %r13\\0A\\09pushq %r14\\0A\\09pushq %r15\\0A\\09movq 120(%rsp), %rdi\\0A\\09movq 144(%rs"이고, 문자열이다.
+    조각1286은 문자열붙인값(조각1286, "p), %rsi\\0A\\09andq $$3, %rsi\\0A\\09movq %rsp, %r10\\0A\\09subq $$1088, %rsp\\0A\\09andq $$-64, %rsp\\0A\\09movq %r10, 1024(%rsp)\\0A\\09cmpq $$0, ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(XSAVE켜짐)")이다.
+    조각1286은 문자열붙인값(조각1286, "(%rip)\\0A\\09je 800f\\0A\\09movq $$0, 512(%rsp)\\0A\\09movq $$0, 520(%rsp)\\0A\\09movq $$0, 528(%rsp)\\0A\\09movq $$0, 536(%rsp)\\0A\\09movq $$0, 544(%rsp)\\0A\\09movq $$0, 552(%rsp)\\0A\\09movq $$0, 560(%rsp)\\0A\\09movq $$0, 568(%rsp)\\0A\\09movq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(XSAVE마스크하위)")이다.
+    조각1286은 문자열붙인값(조각1286, "(%rip), %rax\\0A\\09movq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(XSAVE마스크상위)")이다.
+    조각1286은 문자열붙인값(조각1286, "(%rip), %rdx\\0A\\09xsave64 (%rsp)\\0A\\09movq $$1, 1032(%rsp)\\0A\\09jmp 801f\\0A800:\\0A\\09fxsave64 (%rsp)\\0A\\09movq $$0, 1032(%rsp)\\0A801:\\0A\\09callq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(IRQ처리기)")이다.
+    조각1286은 문자열붙인값(조각1286, "\\0A\\09callq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(인터럽트복귀선점)")이다.
+    조각1286은 문자열붙인값(조각1286, "\\0A\\09cmpq $$0, 1032(%rsp)\\0A\\09je 820f\\0A\\09movq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(XSAVE마스크하위)")이다.
+    조각1286은 문자열붙인값(조각1286, "(%rip), %rax\\0A\\09movq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(XSAVE마스크상위)")이다.
+    조각1286은 문자열붙인값(조각1286, "(%rip), %rdx\\0A\\09xrstor64 (%rsp)\\0A\\09jmp 821f\\0A820:\\0A\\09fxrstor64 (%rsp)\\0A821:\\0A\\09movq 1024(%rsp), %rsp\\0A\\09popq %r15\\0A\\09popq %r14\\0A\\09popq %r13\\0A\\09popq %r12\\0A\\09popq %r11\\0A\\09popq %r10\\0A\\09popq %r9\\0A\\09popq %r8\\0A\\09popq %rbp\\0A\\09popq %rdi\\0A\\09popq %rsi\\0A\\09popq %rdx\\0A\\09popq %rcx\\0A\\09popq %rbx\\0A\\09popq %rax\\0A\\09testq $$3, 24(%rsp)\\0A\\09jz 5f\\0A\\09swapgs\\0A5:\\0A\\09addq $$1")이다.
+    조각1286은 문자열붙인값(조각1286, "6, %rsp\\0A\\09iretq\\0A1:\\0A\\09cmpq $$2, (%rsp)\\0A\\09jne 10f\\0A\\09pushq %rax\\0A\\09pushq %rbx\\0A\\09pushq %rcx\\0A\\09pushq %rdx\\0A\\09pushq %rsi\\0A\\09pushq %rdi\\0A\\09pushq %rbp\\0A\\09pushq %r8\\0A\\09pushq %r9\\0A\\09pushq %r10\\0A\\09pushq %r11\\0A\\09pushq %r12\\0A\\09pushq %r13\\0A\\09pushq %r14\\0A\\09pushq %r15\\0A\\09pushq $$0\\0A\\09testq $$3, 152(%rsp)\\0A\\09jz 91f\\0A\\09swapgs\\0A\\09movq $$1, (%rsp)\\0A\\09jmp 95f\\0A9")이다.
+    조각1286은 문자열붙인값(조각1286, "1:\\0A\\09movq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(CPU지역데이터)")이다.
+    조각1286은 문자열붙인값(조각1286, "(%rip), %r11\\0A\\09testq %r11, %r11\\0A\\09je 95f\\0A\\09movq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(SMP지원CPU수)")이다.
+    조각1286은 문자열붙인값(조각1286, "(%rip), %r10\\0A\\09cmpq $$4096, %r10\\0A\\09jbe 92f\\0A\\09movq $$4096, %r10\\0A92:\\0A\\09movl $$3221225730, %ecx\\0A\\09rdmsr\\0A\\09shlq $$32, %rdx\\0A\\09orq %rdx, %rax\\0A\\09testq %rax, %rax\\0A\\09je 95f\\0A\\09xorq %r9, %r9\\0A93:\\0A\\09cmpq %r10, %r9\\0A\\09jae 95f\\0A\\09movq %r9, %r8\\0A\\09imulq $$280, %r8\\0A\\09leaq (%r11,%r8,1), %r8\\0A\\09cmpq %r8, %rax\\0A\\09je 94f\\0A\\09incq %r9\\0A\\09jmp 93b\\0A94:\\0A\\09swapgs\\0A\\")이다.
+    조각1286은 문자열붙인값(조각1286, "09movq $$1, (%rsp)\\0A95:\\0A\\09movq %rsp, %r10\\0A\\09subq $$1088, %rsp\\0A\\09andq $$-64, %rsp\\0A\\09movq %r10, 1024(%rsp)\\0A\\09cmpq $$0, ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(XSAVE켜짐)")이다.
+    조각1286은 문자열붙인값(조각1286, "(%rip)\\0A\\09je 880f\\0A\\09movq $$0, 512(%rsp)\\0A\\09movq $$0, 520(%rsp)\\0A\\09movq $$0, 528(%rsp)\\0A\\09movq $$0, 536(%rsp)\\0A\\09movq $$0, 544(%rsp)\\0A\\09movq $$0, 552(%rsp)\\0A\\09movq $$0, 560(%rsp)\\0A\\09movq $$0, 568(%rsp)\\0A\\09movq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(XSAVE마스크하위)")이다.
+    조각1286은 문자열붙인값(조각1286, "(%rip), %rax\\0A\\09movq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(XSAVE마스크상위)")이다.
+    조각1286은 문자열붙인값(조각1286, "(%rip), %rdx\\0A\\09xsave64 (%rsp)\\0A\\09movq $$1, 1032(%rsp)\\0A\\09jmp 881f\\0A880:\\0A\\09fxsave64 (%rsp)\\0A\\09movq $$0, 1032(%rsp)\\0A881:\\0A\\09movq 1024(%rsp), %r11\\0A\\09movq 128(%r11), %rdi\\0A\\09movq 136(%r11), %rsi\\0A\\09movq 144(%r11), %rdx\\0A\\09movq 152(%r11), %rcx\\0A\\09andq $$3, %rcx\\0A\\09callq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(NMI처리기)")이다.
+    조각1286은 문자열붙인값(조각1286, "\\0A\\09testq %rax, %rax\\0A\\09jz 3f\\0A\\09cmpq $$0, 1032(%rsp)\\0A\\09je 900f\\0A\\09movq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(XSAVE마스크하위)")이다.
+    조각1286은 문자열붙인값(조각1286, "(%rip), %rax\\0A\\09movq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(XSAVE마스크상위)")이다.
+    조각1286은 문자열붙인값(조각1286, "(%rip), %rdx\\0A\\09xrstor64 (%rsp)\\0A\\09jmp 901f\\0A900:\\0A\\09fxrstor64 (%rsp)\\0A901:\\0A\\09movq 1024(%rsp), %rsp\\0A\\09cmpq $$0, (%rsp)\\0A\\09je 96f\\0A\\09swapgs\\0A96:\\0A\\09addq $$8, %rsp\\0A\\09popq %r15\\0A\\09popq %r14\\0A\\09popq %r13\\0A\\09popq %r12\\0A\\09popq %r11\\0A\\09popq %r10\\0A\\09popq %r9\\0A\\09popq %r8\\0A\\09popq %rbp\\0A\\09popq %rdi\\0A\\09popq %rsi\\0A\\09popq %rdx\\0A\\09popq %rcx\\0A\\09popq %rbx\\0A\\09popq")이다.
+    조각1286은 문자열붙인값(조각1286, " %rax\\0A\\09addq $$16, %rsp\\0A\\09iretq\\0A10:\\0A\\09cmpq $$2, (%rsp)\\0A\\09je 60f\\0A\\09cmpq $$8, (%rsp)\\0A\\09je 60f\\0A\\09cmpq $$18, (%rsp)\\0A\\09jne 69f\\0A60:\\0A\\09testq $$3, 24(%rsp)\\0A\\09jnz 69f\\0A\\09movq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(CPU지역데이터)")이다.
+    조각1286은 문자열붙인값(조각1286, "(%rip), %r11\\0A\\09testq %r11, %r11\\0A\\09je 69f\\0A\\09movq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(SMP지원CPU수)")이다.
+    조각1286은 문자열붙인값(조각1286, "(%rip), %r10\\0A\\09cmpq $$4096, %r10\\0A\\09jbe 61f\\0A\\09movq $$4096, %r10\\0A61:\\0A\\09movl $$3221225730, %ecx\\0A\\09rdmsr\\0A\\09shlq $$32, %rdx\\0A\\09orq %rdx, %rax\\0A\\09testq %rax, %rax\\0A\\09je 69f\\0A\\09xorq %r9, %r9\\0A62:\\0A\\09cmpq %r10, %r9\\0A\\09jae 69f\\0A\\09movq %r9, %r8\\0A\\09imulq $$280, %r8\\0A\\09leaq (%r11,%r8,1), %r8\\0A\\09cmpq %r8, %rax\\0A\\09je 63f\\0A\\09incq %r9\\0A\\09jmp 62b\\0A63:\\0A\\09swapgs\\0A6")이다.
+    조각1286은 문자열붙인값(조각1286, "9:\\0A\\09cmpq $$8, (%rsp)\\0A\\09je 17f\\0A\\09cmpq $$18, (%rsp)\\0A\\09je 17f\\0A\\09testq $$3, 24(%rsp)\\0A\\09jz 2f\\0A\\09swapgs\\0A\\09pushq %rax\\0A\\09pushq %rbx\\0A\\09pushq %rcx\\0A\\09pushq %rdx\\0A\\09pushq %rsi\\0A\\09pushq %rdi\\0A\\09pushq %rbp\\0A\\09pushq %r8\\0A\\09pushq %r9\\0A\\09pushq %r10\\0A\\09pushq %r11\\0A\\09pushq %r12\\0A\\09pushq %r13\\0A\\09pushq %r14\\0A\\09pushq %r15\\0A\\09movq 120(%rsp), %rdi\\0A\\09movq 128(%r")이다.
+    조각1286은 문자열붙인값(조각1286, "sp), %rsi\\0A\\09movq 136(%rsp), %rdx\\0A\\09movq %cr2, %rcx\\0A\\09movq %rsp, %r10\\0A\\09subq $$1088, %rsp\\0A\\09andq $$-64, %rsp\\0A\\09movq %r10, 1024(%rsp)\\0A\\09cmpq $$0, ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(XSAVE켜짐)")이다.
+    조각1286은 문자열붙인값(조각1286, "(%rip)\\0A\\09je 840f\\0A\\09movq $$0, 512(%rsp)\\0A\\09movq $$0, 520(%rsp)\\0A\\09movq $$0, 528(%rsp)\\0A\\09movq $$0, 536(%rsp)\\0A\\09movq $$0, 544(%rsp)\\0A\\09movq $$0, 552(%rsp)\\0A\\09movq $$0, 560(%rsp)\\0A\\09movq $$0, 568(%rsp)\\0A\\09movq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(XSAVE마스크하위)")이다.
+    조각1286은 문자열붙인값(조각1286, "(%rip), %rax\\0A\\09movq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(XSAVE마스크상위)")이다.
+    조각1286은 문자열붙인값(조각1286, "(%rip), %rdx\\0A\\09xsave64 (%rsp)\\0A\\09movq $$1, 1032(%rsp)\\0A\\09jmp 841f\\0A840:\\0A\\09fxsave64 (%rsp)\\0A\\09movq $$0, 1032(%rsp)\\0A841:\\0A\\09callq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(앱예외복구)")이다.
+    조각1286은 문자열붙인값(조각1286, "\\0A\\09testq %rax, %rax\\0A\\09jz 3f\\0A\\09cmpq $$0, 1032(%rsp)\\0A\\09je 860f\\0A\\09movq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(XSAVE마스크하위)")이다.
+    조각1286은 문자열붙인값(조각1286, "(%rip), %rax\\0A\\09movq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(XSAVE마스크상위)")이다.
+    조각1286은 문자열붙인값(조각1286, "(%rip), %rdx\\0A\\09xrstor64 (%rsp)\\0A\\09jmp 861f\\0A860:\\0A\\09fxrstor64 (%rsp)\\0A861:\\0A\\09movq 1024(%rsp), %rsp\\0A\\09popq %r15\\0A\\09popq %r14\\0A\\09popq %r13\\0A\\09popq %r12\\0A\\09popq %r11\\0A\\09popq %r10\\0A\\09popq %r9\\0A\\09popq %r8\\0A\\09popq %rbp\\0A\\09popq %rdi\\0A\\09popq %rsi\\0A\\09popq %rdx\\0A\\09popq %rcx\\0A\\09popq %rbx\\0A\\09popq %rax\\0A\\09swapgs\\0A\\09addq $$16, %rsp\\0A\\09iretq\\0A2:\\0A\\09movq (%rsp),")이다.
+    조각1286은 문자열붙인값(조각1286, " %rdi\\0A\\09movq 8(%rsp), %rsi\\0A\\09movq 16(%rsp), %rdx\\0A\\09movq %cr2, %rcx\\0A\\09subq $$8, %rsp\\0A\\09callq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(예외처리기)")이다.
+    조각1286은 문자열붙인값(조각1286, "\\0A\\09addq $$8, %rsp\\0A\\09testq %rax, %rax\\0A\\09jz 3f\\0A\\09movq %rax, 16(%rsp)\\0A\\09movq $$-14, %rax\\0A\\09addq $$16, %rsp\\0A\\09iretq\\0A17:\\0A\\09movq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(CPU지역데이터)")이다.
+    조각1286은 문자열붙인값(조각1286, "(%rip), %r11\\0A\\09testq %r11, %r11\\0A\\09je 19f\\0A\\09movq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(SMP지원CPU수)")이다.
+    조각1286은 문자열붙인값(조각1286, "(%rip), %r10\\0A\\09cmpq $$4096, %r10\\0A\\09jbe 64f\\0A\\09movq $$4096, %r10\\0A\\0964:\\0A\\09movl $$3221225730, %ecx\\0A\\09rdmsr\\0A\\09shlq $$32, %rdx\\0A\\09orq %rdx, %rax\\0A\\09testq %rax, %rax\\0A\\09je 19f\\0A\\09xorq %r9, %r9\\0A\\0965:\\0A\\09cmpq %r10, %r9\\0A\\09jae 19f\\0A\\09movq %r9, %r8\\0A\\09imulq $$280, %r8\\0A\\09leaq (%r11,%r8,1), %r8\\0A\\09cmpq %r8, %rax\\0A\\09je 66f\\0A\\09incq %r9\\0A\\09jmp 65b\\0A\\0966:\\0A\\09s")이다.
+    조각1286은 문자열붙인값(조각1286, "wapgs\\0A19:\\0A\\09movq (%rsp), %rdi\\0A\\09movq 8(%rsp), %rsi\\0A\\09movq 16(%rsp), %rdx\\0A\\09movq %cr2, %rcx\\0A\\09andq $$-16, %rsp\\0A\\09callq ")이다.
+    조각1286은 문자열붙인값(조각1286, "\(예외처리기)")이다.
+    조각1286은 문자열붙인값(조각1286, "\\0A\\093:\\0A\\09cli\\0A\\09hlt\\0A\\09jmp .-1\", \"~{rax},~{rbx},~{rdi},~{rsi},~{rdx},~{rcx},~{r8},~{r9},~{r10},~{r11},~{r12},~{r13},~{r14},~{r15},~{memory}\"()")이다.
+    줄들에 조각1286을 추가한다.
     줄들에 "  unreachable"를 추가한다.
     줄들에 "}"를 추가한다.
     줄들을 문자열의 배열로 반환한다.
@@ -456,13 +1441,13 @@
     줄들에 ""를 추가한다.
     줄들에 "define i64 @hmje_arch_copy_to_user(i64 %dest, i64 %src, i64 %len) naked noinline nounwind {"를 추가한다.
     줄들에 "entry:"를 추가한다.
-    줄들에 "  call void asm sideeffect \"testq %rdx, %rdx\\0A\\09je 3f\\0A\\09leaq 2f(%rip), %rax\\0A\\09movq %rax, %gs:240\\0A\\09xorq %rax, %rax\\0A1:\\0A\\09cmpq %rdx, %rax\\0A\\09jae 3f\\0A\\09movb (%rsi,%rax,1), %cl\\0A\\09movb %cl, (%rdi,%rax,1)\\0A\\09incq %rax\\0A\\09jmp 1b\\0A2:\\0A\\09movq $$0, %gs:240\\0A\\09movq $$-14, %rax\\0A\\09retq\\0A3:\\0A\\09movq $$0, %gs:240\\0A\\09xorq %rax, %rax\\0A\\09retq\", \"~{rax},~{rcx},~{memory}\"()"를 추가한다.
+    줄들에 "  call void asm sideeffect \"testq %rdx, %rdx\\0A\\09je 3f\\0A\\09leaq 2f(%rip), %rax\\0A\\09movq %rax, %gs:240\\0A\\09cld\\0A\\09movq %rdx, %rcx\\0A\\09shrq $$3, %rcx\\0A\\09rep movsq\\0A\\09movq %rdx, %rcx\\0A\\09andq $$7, %rcx\\0A\\09rep movsb\\0A\\09jmp 3f\\0A2:\\0A\\09movq $$0, %gs:240\\0A\\09movq $$-14, %rax\\0A\\09retq\\0A3:\\0A\\09movq $$0, %gs:240\\0A\\09xorq %rax, %rax\\0A\\09retq\", \"~{rax},~{rcx},~{memory}\"()"를 추가한다.
     줄들에 "  unreachable"를 추가한다.
     줄들에 "}"를 추가한다.
     줄들에 ""를 추가한다.
     줄들에 "define i64 @hmje_arch_copy_from_user(i64 %dest, i64 %src, i64 %len) naked noinline nounwind {"를 추가한다.
     줄들에 "entry:"를 추가한다.
-    줄들에 "  call void asm sideeffect \"testq %rdx, %rdx\\0A\\09je 3f\\0A\\09leaq 2f(%rip), %rax\\0A\\09movq %rax, %gs:240\\0A\\09xorq %rax, %rax\\0A1:\\0A\\09cmpq %rdx, %rax\\0A\\09jae 3f\\0A\\09movb (%rsi,%rax,1), %cl\\0A\\09movb %cl, (%rdi,%rax,1)\\0A\\09incq %rax\\0A\\09jmp 1b\\0A2:\\0A\\09movq $$0, %gs:240\\0A\\09movq $$-14, %rax\\0A\\09retq\\0A3:\\0A\\09movq $$0, %gs:240\\0A\\09xorq %rax, %rax\\0A\\09retq\", \"~{rax},~{rcx},~{memory}\"()"를 추가한다.
+    줄들에 "  call void asm sideeffect \"testq %rdx, %rdx\\0A\\09je 3f\\0A\\09leaq 2f(%rip), %rax\\0A\\09movq %rax, %gs:240\\0A\\09cld\\0A\\09movq %rdx, %rcx\\0A\\09shrq $$3, %rcx\\0A\\09rep movsq\\0A\\09movq %rdx, %rcx\\0A\\09andq $$7, %rcx\\0A\\09rep movsb\\0A\\09jmp 3f\\0A2:\\0A\\09movq $$0, %gs:240\\0A\\09movq $$-14, %rax\\0A\\09retq\\0A3:\\0A\\09movq $$0, %gs:240\\0A\\09xorq %rax, %rax\\0A\\09retq\", \"~{rax},~{rcx},~{memory}\"()"를 추가한다.
     줄들에 "  unreachable"를 추가한다.
     줄들에 "}"를 추가한다.
     줄들을 문자열의 배열로 반환한다.
@@ -534,81 +1519,32 @@
 # x86_64_freestanding_memlib_llvm
 함수 커널텍스트메모리라이브러리은 (소비하는 줄들: 문자열의 배열)를 받아
     줄들에 ""를 추가한다.
-    줄들에 "define ptr @memset(ptr %dest, i32 %val, i64 %len) noinline optnone {"를 추가한다.
+    줄들에 "define ptr @memset(ptr %dest, i32 %val, i64 %len) naked noinline nounwind {"를 추가한다.
     줄들에 "entry:"를 추가한다.
-    줄들에 "  %v8 = trunc i32 %val to i8"를 추가한다.
-    줄들에 "  br label %cond"를 추가한다.
-    줄들에 "cond:"를 추가한다.
-    줄들에 "  %i = phi i64 [ 0, %entry ], [ %inext, %body ]"를 추가한다.
-    줄들에 "  %c = icmp ult i64 %i, %len"를 추가한다.
-    줄들에 "  br i1 %c, label %body, label %done"를 추가한다.
-    줄들에 "body:"를 추가한다.
-    줄들에 "  %p = getelementptr i8, ptr %dest, i64 %i"를 추가한다.
-    줄들에 "  store i8 %v8, ptr %p"를 추가한다.
-    줄들에 "  %inext = add i64 %i, 1"를 추가한다.
-    줄들에 "  br label %cond"를 추가한다.
-    줄들에 "done:"를 추가한다.
-    줄들에 "  ret ptr %dest"를 추가한다.
+    줄들에 "  call void asm sideeffect \"movq %rdi, %r9\\0A\\09movzbl %sil, %eax\\0A\\09movabsq $$72340172838076673, %r8\\0A\\09imulq %r8, %rax\\0A\\09cld\\0A\\09movq %rdx, %rcx\\0A\\09shrq $$3, %rcx\\0A\\09rep stosq\\0A\\09movq %rdx, %rcx\\0A\\09andq $$7, %rcx\\0A\\09rep stosb\\0A\\09movq %r9, %rax\\0A\\09retq\", \"~{rax},~{rcx},~{rdx},~{rdi},~{rsi},~{r8},~{r9},~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
     줄들에 "}"를 추가한다.
     줄들에 ""를 추가한다.
-    줄들에 "define ptr @memcpy(ptr %dest, ptr %src, i64 %len) noinline optnone {"를 추가한다.
+    줄들에 "define ptr @memcpy(ptr %dest, ptr %src, i64 %len) naked noinline nounwind {"를 추가한다.
     줄들에 "entry:"를 추가한다.
-    줄들에 "  br label %cond"를 추가한다.
-    줄들에 "cond:"를 추가한다.
-    줄들에 "  %i = phi i64 [ 0, %entry ], [ %inext, %body ]"를 추가한다.
-    줄들에 "  %c = icmp ult i64 %i, %len"를 추가한다.
-    줄들에 "  br i1 %c, label %body, label %done"를 추가한다.
-    줄들에 "body:"를 추가한다.
-    줄들에 "  %sp = getelementptr i8, ptr %src, i64 %i"를 추가한다.
-    줄들에 "  %b = load i8, ptr %sp"를 추가한다.
-    줄들에 "  %dp = getelementptr i8, ptr %dest, i64 %i"를 추가한다.
-    줄들에 "  store i8 %b, ptr %dp"를 추가한다.
-    줄들에 "  %inext = add i64 %i, 1"를 추가한다.
-    줄들에 "  br label %cond"를 추가한다.
-    줄들에 "done:"를 추가한다.
-    줄들에 "  ret ptr %dest"를 추가한다.
+    줄들에 "  call void asm sideeffect \"movq %rdi, %rax\\0A\\09cld\\0A\\09movq %rdx, %rcx\\0A\\09shrq $$3, %rcx\\0A\\09rep movsq\\0A\\09movq %rdx, %rcx\\0A\\09andq $$7, %rcx\\0A\\09rep movsb\\0A\\09retq\", \"~{rax},~{rcx},~{rdx},~{rdi},~{rsi},~{r8},~{r9},~{memory}\"()"를 추가한다.
+    줄들에 "  unreachable"를 추가한다.
     줄들에 "}"를 추가한다.
     줄들에 ""를 추가한다.
-    줄들에 "define ptr @memmove(ptr %dest, ptr %src, i64 %len) noinline optnone {"를 추가한다.
+    줄들에 "define ptr @memmove(ptr %dest, ptr %src, i64 %len) naked noinline nounwind {"를 추가한다.
     줄들에 "entry:"를 추가한다.
-    줄들에 "  %d = ptrtoint ptr %dest to i64"를 추가한다.
-    줄들에 "  %s = ptrtoint ptr %src to i64"를 추가한다.
-    줄들에 "  %fwd = icmp ule i64 %d, %s"를 추가한다.
-    줄들에 "  br i1 %fwd, label %fcond, label %bentry"를 추가한다.
-    줄들에 "fcond:"를 추가한다.
-    줄들에 "  %fi = phi i64 [ 0, %entry ], [ %finext, %fbody ]"를 추가한다.
-    줄들에 "  %fc = icmp ult i64 %fi, %len"를 추가한다.
-    줄들에 "  br i1 %fc, label %fbody, label %done"를 추가한다.
-    줄들에 "fbody:"를 추가한다.
-    줄들에 "  %fsp = getelementptr i8, ptr %src, i64 %fi"를 추가한다.
-    줄들에 "  %fb = load i8, ptr %fsp"를 추가한다.
-    줄들에 "  %fdp = getelementptr i8, ptr %dest, i64 %fi"를 추가한다.
-    줄들에 "  store i8 %fb, ptr %fdp"를 추가한다.
-    줄들에 "  %finext = add i64 %fi, 1"를 추가한다.
-    줄들에 "  br label %fcond"를 추가한다.
-    줄들에 "bentry:"를 추가한다.
-    줄들에 "  br label %bcond"를 추가한다.
-    줄들에 "bcond:"를 추가한다.
-    줄들에 "  %bi = phi i64 [ %len, %bentry ], [ %binext, %bbody ]"를 추가한다.
-    줄들에 "  %bc = icmp ugt i64 %bi, 0"를 추가한다.
-    줄들에 "  br i1 %bc, label %bbody, label %done"를 추가한다.
-    줄들에 "bbody:"를 추가한다.
-    줄들에 "  %binext = sub i64 %bi, 1"를 추가한다.
-    줄들에 "  %bsp = getelementptr i8, ptr %src, i64 %binext"를 추가한다.
-    줄들에 "  %bb = load i8, ptr %bsp"를 추가한다.
-    줄들에 "  %bdp = getelementptr i8, ptr %dest, i64 %binext"를 추가한다.
-    줄들에 "  store i8 %bb, ptr %bdp"를 추가한다.
-    줄들에 "  br label %bcond"를 추가한다.
-    줄들에 "done:"를 추가한다.
-    줄들에 "  ret ptr %dest"를 추가한다.
+    변수 조각15은 "  call void asm sideeffect \"movq %rdi, %rax\\0A\\09cld\\0A\\09cmpq %rsi, %rdi\\0A\\09jbe 1f\\0A\\09leaq (%rsi,%rdx,1), %r8\\0A\\09cmpq %r8, %rdi\\0A\\09jae 1f\\0A\\09leaq -1(%rsi,%rdx,1), %rsi\\0A\\09leaq -1(%rdi,%rdx,1), %rdi\\0A\\09movq %rdx, %rcx\\0A\\09std\\0A\\09rep movsb\\0A\\09cld\\0A\\09retq\\0A\\091:\\0A\\09movq %rdx, %rcx\\0A\\09shrq $$3, %rcx\\0A\\09rep movsq\\0A\\09movq %rdx, %rcx\\0A\\09andq $$7, %rcx\\0A\\09rep movsb\\0A\\09"이고, 문자열이다.
+    조각15은 문자열붙인값(조각15, "retq\", \"~{rax},~{rcx},~{rdx},~{rdi},~{rsi},~{r8},~{r9},~{memory}\"()")이다.
+    줄들에 조각15을 추가한다.
+    줄들에 "  unreachable"를 추가한다.
     줄들에 "}"를 추가한다.
     줄들에 ""를 추가한다.
     줄들에 "define internal i64 @hmje_x86_64_copy_bytes_legacy_simd(i64 %dest, i64 %src, i64 %len) naked noinline nounwind {"를 추가한다.
     줄들에 "entry:"를 추가한다.
-    변수 조각72은 "  call void asm sideeffect \"movq %rdx, %rax\\0A\\09cmpq $$64, %rdx\\0A\\09jb 2f\\0A\\09movq %rdx, %rcx\\0A\\09shrq $$6, %rcx\\0A1:\\0A\\09movdqu 0(%rsi), %xmm0\\0A\\09movdqu 16(%rsi), %xmm1\\0A\\09movdqu 32(%rsi), %xmm2\\0A\\09movdqu 48(%rsi), %xmm3\\0A\\09movdqu %xmm0, 0(%rdi)\\0A\\09movdqu %xmm1, 16(%rdi)\\0A\\09movdqu %xmm2, 32(%rdi)\\0A\\09movdqu %xmm3, 48(%rdi)\\0A\\09addq $$64, %rsi\\0A\\09addq $$64, %rdi\\0A\\09decq %rcx"이고, 문자열이다.
-    조각72은 문자열붙인값(조각72, "\\0A\\09jne 1b\\0A\\09andq $$63, %rdx\\0A2:\\0A\\09cmpq $$16, %rdx\\0A\\09jb 4f\\0A3:\\0A\\09movdqu (%rsi), %xmm0\\0A\\09movdqu %xmm0, (%rdi)\\0A\\09addq $$16, %rsi\\0A\\09addq $$16, %rdi\\0A\\09subq $$16, %rdx\\0A\\09cmpq $$16, %rdx\\0A\\09jae 3b\\0A4:\\0A\\09cmpq $$8, %rdx\\0A\\09jb 6f\\0A5:\\0A\\09movq (%rsi), %r8\\0A\\09movq %r8, (%rdi)\\0A\\09addq $$8, %rsi\\0A\\09addq $$8, %rdi\\0A\\09subq $$8, %rdx\\0A6:\\0A\\09testq %rdx, %rdx\\0A\\0")이다.
-    조각72은 문자열붙인값(조각72, "9je 8f\\0A7:\\0A\\09movb (%rsi), %cl\\0A\\09movb %cl, (%rdi)\\0A\\09incq %rsi\\0A\\09incq %rdi\\0A\\09decq %rdx\\0A\\09jne 7b\\0A8:\\0A\\09retq\", \"~{rax},~{rcx},~{rdi},~{rsi},~{rdx},~{r8},~{xmm0},~{xmm1},~{xmm2},~{xmm3},~{memory}\"()")이다.
-    줄들에 조각72을 추가한다.
+    변수 조각21은 "  call void asm sideeffect \"movq %rdx, %rax\\0A\\09cmpq $$64, %rdx\\0A\\09jb 2f\\0A\\09movq %rdx, %rcx\\0A\\09shrq $$6, %rcx\\0A1:\\0A\\09movdqu 0(%rsi), %xmm0\\0A\\09movdqu 16(%rsi), %xmm1\\0A\\09movdqu 32(%rsi), %xmm2\\0A\\09movdqu 48(%rsi), %xmm3\\0A\\09movdqu %xmm0, 0(%rdi)\\0A\\09movdqu %xmm1, 16(%rdi)\\0A\\09movdqu %xmm2, 32(%rdi)\\0A\\09movdqu %xmm3, 48(%rdi)\\0A\\09addq $$64, %rsi\\0A\\09addq $$64, %rdi\\0A\\09decq %rcx"이고, 문자열이다.
+    조각21은 문자열붙인값(조각21, "\\0A\\09jne 1b\\0A\\09andq $$63, %rdx\\0A2:\\0A\\09cmpq $$16, %rdx\\0A\\09jb 4f\\0A3:\\0A\\09movdqu (%rsi), %xmm0\\0A\\09movdqu %xmm0, (%rdi)\\0A\\09addq $$16, %rsi\\0A\\09addq $$16, %rdi\\0A\\09subq $$16, %rdx\\0A\\09cmpq $$16, %rdx\\0A\\09jae 3b\\0A4:\\0A\\09cmpq $$8, %rdx\\0A\\09jb 6f\\0A5:\\0A\\09movq (%rsi), %r8\\0A\\09movq %r8, (%rdi)\\0A\\09addq $$8, %rsi\\0A\\09addq $$8, %rdi\\0A\\09subq $$8, %rdx\\0A6:\\0A\\09testq %rdx, %rdx\\0A\\0")이다.
+    조각21은 문자열붙인값(조각21, "9je 8f\\0A7:\\0A\\09movb (%rsi), %cl\\0A\\09movb %cl, (%rdi)\\0A\\09incq %rsi\\0A\\09incq %rdi\\0A\\09decq %rdx\\0A\\09jne 7b\\0A8:\\0A\\09retq\", \"~{rax},~{rcx},~{rdi},~{rsi},~{rdx},~{r8},~{xmm0},~{xmm1},~{xmm2},~{xmm3},~{memory}\"()")이다.
+    줄들에 조각21을 추가한다.
     줄들에 "  unreachable"를 추가한다.
     줄들에 "}"를 추가한다.
     줄들에 ""를 추가한다.
@@ -634,8 +1570,9 @@
     조각0은 문자열붙인값(조각0, "\(AVX2전부지원)")이다.
     조각0은 문자열붙인값(조각0, "(%rip)\\0A\\09jmp 10f\\0A12:\\0A\\09movq $$0, ")이다.
     조각0은 문자열붙인값(조각0, "\(AVX2전부지원)")이다.
-    조각0은 문자열붙인값(조각0, "(%rip)\\0A10:\\0A\\09fninit\\0A\\09movl $$3221225600, %ecx\\0A\\09rdmsr\\0A\\09orl $$2049, %eax\\0A\\09wrmsr\\0A\\09movl $$3221225601, %ecx\\0A\\09movl $$0, %eax\\0A\\09movl $$1245192, %edx\\0A\\09wrmsr\\0A\\09movl $$3221225602, %ecx\\0A\\09movq $0, %rax\\0A\\09movq %rax, %rdx\\0A\\09shrq $$32, %rdx\\0A\\09wrmsr\\0A\\09movl $$3221225729, %ecx\\0A\\09movq $1, %rax\\0A\\09movq %rax, %rdx\\0A\\09shrq $$32, %rdx\\0A\\09wrmsr\\0A\\09movl $$32")이다.
-    조각0은 문자열붙인값(조각0, "21225730, %ecx\\0A\\09movl $$0, %eax\\0A\\09movl $$0, %edx\\0A\\09wrmsr\\0A\\09movl $$3221225604, %ecx\\0A\\09movl $$292608, %eax\\0A\\09movl $$0, %edx\\0A\\09wrmsr\\0A\\09btsq $$63, 48($1)")이다.
+    조각0은 문자열붙인값(조각0, "(%rip)\\0A10:\\0A\\09xorl %eax, %eax\\0A\\09cpuid\\0A\\09cmpl $$7, %eax\\0A\\09jb 13f\\0A\\09movl $$7, %eax\\0A\\09xorl %ecx, %ecx\\0A\\09cpuid\\0A\\09movq %cr4, %rax\\0A\\09testl $$128, %ebx\\0A\\09jz 14f\\0A\\09orq $$1048576, %rax\\0A\\0914:\\0A\\09testl $$4, %ecx\\0A\\09jz 15f\\0A\\09orq $$2048, %rax\\0A\\0915:\\0A\\09movq %rax, %cr4\\0A\\0913:\\0A\\09fninit\\0A\\09movl $$3221225600, %ecx\\0A\\09rdmsr\\0A\\09orl $$2049, %eax\\0A\\09wrmsr\\0A")이다.
+    조각0은 문자열붙인값(조각0, "\\09movl $$3221225601, %ecx\\0A\\09movl $$0, %eax\\0A\\09movl $$1245192, %edx\\0A\\09wrmsr\\0A\\09movl $$3221225602, %ecx\\0A\\09movq $0, %rax\\0A\\09movq %rax, %rdx\\0A\\09shrq $$32, %rdx\\0A\\09wrmsr\\0A\\09movl $$3221225729, %ecx\\0A\\09movq $1, %rax\\0A\\09movq %rax, %rdx\\0A\\09shrq $$32, %rdx\\0A\\09wrmsr\\0A\\09movl $$3221225730, %ecx\\0A\\09movl $$0, %eax\\0A\\09movl $$0, %edx\\0A\\09wrmsr\\0A\\09movl $$3221225604, %ecx\\0A\\09")이다.
+    조각0은 문자열붙인값(조각0, "movl $$292608, %eax\\0A\\09movl $$0, %edx\\0A\\09wrmsr\\0A\\09btsq $$63, 48($1)")이다.
     결과는 조각0이다.
     결과를 문자열로 반환한다.
 
@@ -660,6 +1597,8 @@
     만약 다듬은줄이 문자열붙인값(문자열붙인값("@", "\(IDT표)"), " = external global [48 x i64]")이면
         참을 참거짓으로 반환한다.
     만약 다듬은줄이 문자열붙인값(문자열붙인값("@", "\(IDT표)"), " = external global [64 x i64]")이면
+        참을 참거짓으로 반환한다.
+    만약 다듬은줄이 문자열붙인값(문자열붙인값("@", "\(IDT표)"), " = external global [256 x i64]")이면
         참을 참거짓으로 반환한다.
     만약 다듬은줄이 "declare i64 @hmje_arch_copy_to_user(i64, i64, i64)"이면
         참을 참거짓으로 반환한다.

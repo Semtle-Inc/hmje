@@ -102,21 +102,25 @@ trap 'exit 143' TERM
 
 usage() {
     echo '네이티브 작업 수 제한: --jobs N / -j N (1..64). clang 동시 작업 수의 상한이며 환경변수 HMJE_JOBS=N도 같습니다. 기본값은 min(CPU 수, 32, 가용 RAM 1 GiB당 1)입니다.'
+    echo '메모리 검사: --sanitize=address (macOS 실행 파일·앱, Xcode ASan 런타임이 있는 iOS 시뮬레이터 앱)'
     echo '디버그 정보: -g 또는 --profile development (HMJE 원문 DWARF, O0, macOS dSYM). 기본은 --profile release입니다.'
     echo 'macOS 최종 링크(ThinLTO) 스레드 수: 환경변수 HMJE_LINK_THREADS=N (1..64)이 자동 예산을 덮어씁니다. 기본값은 CPU 수와 남은 RAM(바탕 3 GiB + 스레드당 0.625 GiB)으로 정하며, 코어가 4개 이상이면 최소 4개입니다. --계측에서 "계측 링크스레드 N (가용 X GiB)"와 "계측 clang작업 N"으로 실제 값을 봅니다.'
     echo '플랫폼 라이브러리: hmjec --platform-libraries가 함께 설치된 라이브러리를 보여 줍니다. 프로젝트 빌드에 --verbose를 주면 각 의존 라이브러리를 어디서 가져왔는지 보여 줍니다.'
     echo "공유 캐시: $HMJE_CACHE_HOME/v1 (--cache-dir DIR로 바꿀 수 있습니다)."
     echo '환경 점검: hmjec --환경점검 (또는 --doctor)이 clang·개발 패키지·PATH 상태를 한국어로 알려 줍니다.'
-    echo "사용법: hmjec --project ROOT --artifact NAME --target TARGET -o OUTPUT [--define NAME=VALUE] [--cache-dir DIR] [--no-cache]"
+    echo "사용법: hmjec --project ROOT --artifact NAME --target TARGET -o OUTPUT [--define NAME=VALUE] [--build-number NUMBER] [--cache-dir DIR [--cache-gc]] [--no-cache]"
     echo '프로젝트 전용: --define NAME=VALUE는 프로젝트의 외부 구현(C 등)에 전달하는 정의입니다. 단일 소스 빌드에서는 지원하지 않습니다.'
     echo "그 밖의 네이티브 타깃: user hmir posix-host-hmir limine-hmir app-hmir aarch64-limine-kernel-hmir limine-llvm-ir app-llvm-ir aarch64-llvm-ir aarch64-limine-llvm-ir aarch64-limine-kernel-llvm-ir aarch64-stdapp-llvm-ir aarch64-app-llvm-ir"
     echo "사용법: hmjec --target {posix-host-llvm-ir|posix-host-exe|macos-app|macos-launch-agent-pkg|ios-sim-llvm-ir|ios-llvm-ir|ios-sim-app|ios-app|android-llvm-ir|android-exe|android-apk|windows-llvm-ir|windows-exe|llvm-ir|limine-elf64|app-elf64|aarch64-elf64|aarch64-limine-elf64|aarch64-limine-kernel-elf64|aarch64-stdapp-elf64|aarch64-app-elf64} source.hmje|source.hmir -o output [--cache-dir DIR] [--platform {darwin|linux}] [--target-arch {aarch64|x86_64}] [--os-root DIR] [--ui-root DIR] [--llvm-ir FILE] [--ios-deployment-target VERSION] [--계측] [--캐시끄기]"
 }
 
 BUILD_PROFILE=
+BUILD_SANITIZE=
 while [ "$#" -gt 0 ]; do
     case "$1" in
         -g) BUILD_PROFILE=development; shift ;;
+        --sanitize=address) BUILD_SANITIZE=--sanitize=address; shift ;;
+        --sanitize|--sanitize=*) hmje_error '--sanitize의 지원 값은 address입니다(--sanitize=address)'; exit 2 ;;
         --profile)
             [ "$#" -ge 2 ] || { hmje_error '--profile에는 development 또는 release가 필요합니다'; exit 2; }
             case "$2" in development|release) ;; *) hmje_error '--profile에는 development 또는 release가 필요합니다'; exit 2 ;; esac
@@ -247,6 +251,10 @@ while [ "$#" -gt 0 ]; do
             ;;
     esac
 done
+# 개발 프로필은 모든 HMJE 함수에 프레임 포인터를 둔다(compiler/docs/debug-info.md).
+# HMJE_FRAME_POINTERS를 직접 준 값(0 포함)이 이긴다. 출시 프로필은 바꾸지 않는다.
+# 검사는 코드를 만들지 않으므로 켜지 않는다(사전 게시 요약의 의미 옵션이 프로필로 갈리지 않게).
+if [ "$BUILD_PROFILE" = development ] && [ "${HMJE_CHECK_ONLY:-0}" != 1 ] && [ -z "${HMJE_FRAME_POINTERS+x}" ]; then HMJE_FRAME_POINTERS=1; export HMJE_FRAME_POINTERS; fi
 
 # Automatic shared-cache maintenance for every compiler writing the default
 # cache (installed, build-native output, stage0). The tool throttles itself
@@ -264,6 +272,10 @@ case "$TARGET_ARCH" in
     arm64) TARGET_ARCH=aarch64 ;;
     *) hmje_error "지원하지 않는 --target-arch입니다: $TARGET_ARCH (aarch64 또는 x86_64)"; exit 2 ;;
 esac
+if [ -n "$BUILD_SANITIZE" ]; then
+    hmje_sanitize_target "$TARGET" "$TARGET_OS" "$DUMP_DEPS"
+    [ -z "$MODULE_INTERFACE" ] || { hmje_error '--sanitize=address는 게시 모듈 요약과 함께 쓸 수 없습니다'; exit 2; }
+fi
 # IR aliases select the same lowering policy as their executable counterpart.
 case "$TARGET" in
     limine-llvm-ir) TARGET=limine-elf64; EMIT_IR_ONLY=1 ;;
@@ -549,6 +561,25 @@ if [ "$PLATFORM" = windows ] && [ -n "${HMJE_WINDOWS_IR_CC:-}" ] && [ "$HMJE_WIN
 fi
 FRONTEND=${HMJE_FRONTEND:-"$BOOTSTRAP_BIN/컴파일러"}
 BACKEND=${HMJE_BACKEND:-"$BOOTSTRAP_BIN/hmir을llvm으로"}
+if [ -n "$BUILD_SANITIZE" ]; then
+    if ! "$COORDINATOR" --supports-address-sanitizer >/dev/null 2>&1 ||
+       ! "$BACKEND" --supports-address-sanitizer >/dev/null 2>&1; then
+        hmje_error '--sanitize=address를 지원하는 네이티브 툴체인이 필요합니다. 제품조정기와 hmir을llvm으로를 함께 갱신하세요'
+        exit 2
+    fi
+    ASAN_DYLIB=libclang_rt.asan_osx_dynamic.dylib
+    [ "$IOS_SIM" -eq 0 ] || ASAN_DYLIB=libclang_rt.asan_iossim_dynamic.dylib
+    ASAN_RUNTIME=$("${HMJE_CLANG:-clang}" "-print-file-name=$ASAN_DYLIB" 2>/dev/null) || ASAN_RUNTIME=
+    case "$ASAN_RUNTIME" in
+        /*) ;;
+        *) ASAN_RUNTIME= ;;
+    esac
+    [ -f "$ASAN_RUNTIME" ] || { hmje_error "--sanitize=address에 필요한 clang 런타임을 찾을 수 없습니다: $ASAN_DYLIB (선택한 Xcode 도구를 확인하세요)"; exit 2; }
+    if [ "$IOS_SIM" -eq 1 ]; then
+        HMJE_IOSSIM_ASAN_RUNTIME=$ASAN_RUNTIME
+        export HMJE_IOSSIM_ASAN_RUNTIME
+    fi
+fi
 if [ -n "$MODULE_INTERFACE" ]; then
     HMJE_BACKEND=$BACKEND
     export HMJE_BACKEND
@@ -636,6 +667,7 @@ set -- "$COORDINATOR" "$FRONTEND" "$BACKEND" "$SOURCE" \
     "$CACHE_ROOT" "$OUTPUT" "$TRIPLE" "$OUTPUT_KIND" \
     "$TOOLCHAIN_ROOT" "$HOST_SUPPORT" "$HOST_ARCH" "${HMJE_CLANG:-clang}"
 [ -z "$BUILD_PROFILE" ] || set -- "$@" --profile "$BUILD_PROFILE"
+[ -z "$BUILD_SANITIZE" ] || set -- "$@" "$BUILD_SANITIZE"
 if [ "$EMIT_IR_ONLY" -eq 1 ]; then set -- "$@" --emit-llvm-only; fi
 if [ "$MEASURE" -eq 1 ]; then set -- "$@" --계측; fi
 if [ "$NO_CACHE" -eq 1 ]; then set -- "$@" --캐시끄기; fi

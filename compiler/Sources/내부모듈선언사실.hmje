@@ -1,0 +1,1153 @@
+# 생성물: tools/loaded-ast/generate_module_security.py.
+기반을 가져온다.
+컴파일러파서모형을 가져온다.
+
+구조체 내부모듈선언사실의
+    정체성은 문자열?이고,
+    가시성은 AST적재열거원문?이고,
+    코드이름은 문자열?이고,
+    외부심볼은 문자열?이고,
+    단계은 문자열?이고,
+    재생은 AST적재선언재생?이고,
+    원본지문은 문자열?이고,
+    접근주인은 문자열?이고,
+    접근가져옴은 문자열?이고,
+    표면줄들은 AST적재노드의 배열?이고,
+    선언모듈은 문자열?이다.
+
+함수 내부모듈선언사실읽기는 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        내부모듈사실그룹0(묶음)를 내부모듈선언사실로 반환한다.
+    그룹1(묶음)인 경우
+        내부모듈사실그룹1(묶음)를 내부모듈선언사실로 반환한다.
+    그룹2(묶음)인 경우
+        내부모듈사실그룹2(묶음)를 내부모듈선언사실로 반환한다.
+    그룹3(묶음)인 경우
+        내부모듈사실그룹3(묶음)를 내부모듈선언사실로 반환한다.
+    그룹4(묶음)인 경우
+        내부모듈사실그룹4(묶음)를 내부모듈선언사실로 반환한다.
+    그룹5(묶음)인 경우
+        내부모듈사실그룹5(묶음)를 내부모듈선언사실로 반환한다.
+    그룹6(묶음)인 경우
+        내부모듈사실그룹6(묶음)를 내부모듈선언사실로 반환한다.
+    그룹7(묶음)인 경우
+        내부모듈사실그룹7(묶음)를 내부모듈선언사실로 반환한다.
+    그룹8(묶음)인 경우
+        내부모듈사실그룹8(묶음)를 내부모듈선언사실로 반환한다.
+    그룹9(묶음)인 경우
+        내부모듈사실그룹9(묶음)를 내부모듈선언사실로 반환한다.
+    그룹10(묶음)인 경우
+        내부모듈사실그룹10(묶음)를 내부모듈선언사실로 반환한다.
+
+함수 내부모듈사실그룹0은 (묶음: AST적재묶음0)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류0이다.
+    내용이 AddressOfExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료AddressOfExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    ArrayBufferViewExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ArrayBufferViewExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    ArrayLiteral(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ArrayLiteral이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    Assign(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Assign이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    AsyncRootRun(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료AsyncRootRun이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    AwaitExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료AwaitExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    BinaryExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료BinaryExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    BlockInheritedDecl(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료BlockInheritedDecl이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    BlockModifierDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료BlockModifierDef이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    BlockModifierParam(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료BlockModifierParam이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    BoolExprCondition(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료BoolExprCondition이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    BoolLiteral(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료BoolLiteral이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+
+함수 내부모듈사실그룹1은 (묶음: AST적재묶음1)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류1이다.
+    내용이 BorrowDefine(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료BorrowDefine이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    Break(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Break이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    CallExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료CallExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    CastExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료CastExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    ChannelAsyncReceiveExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    ChannelAsyncSendExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    ChannelClose(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ChannelClose이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    ChannelCreate(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ChannelCreate이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    ChannelReceiveExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ChannelReceiveExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    ChannelSend(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ChannelSend이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    ChannelTrySendExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ChannelTrySendExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    ClassDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ClassDef이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 자료.값_visibility, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+
+함수 내부모듈사실그룹2은 (묶음: AST적재묶음2)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류2이다.
+    내용이 ClassField(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ClassField이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 자료.값_visibility, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    CompareCondition(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료CompareCondition이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    ConcurrentBlock(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ConcurrentBlock이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    Continue(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Continue이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    DeadlineBlock(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료DeadlineBlock이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    DeferredDefaultExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료DeferredDefaultExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    Define(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Define이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    DynamicArrayAppend(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료DynamicArrayAppend이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    DynamicArrayClear(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료DynamicArrayClear이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    DynamicArrayInsert(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료DynamicArrayInsert이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    DynamicArrayPopExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료DynamicArrayPopExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    DynamicArrayRemove(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료DynamicArrayRemove이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+
+함수 내부모듈사실그룹3은 (묶음: AST적재묶음3)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류3이다.
+    내용이 DynamicArrayReserve(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료DynamicArrayReserve이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    EnumDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료EnumDef이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 자료.값_visibility, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    Execute(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Execute이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    ExprStmt(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ExprStmt이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    ExtensionDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ExtensionDef이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    ExternalGlobal(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ExternalGlobal이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    FieldAccessExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료FieldAccessExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    FieldTarget(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료FieldTarget이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    FileDataExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료FileDataExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    FilterDefine(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료FilterDefine이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    FixedArrayFillExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료FixedArrayFillExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    FloatLiteral(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료FloatLiteral이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+
+함수 내부모듈사실그룹4은 (묶음: AST적재묶음4)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류4이다.
+    내용이 ForEach(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ForEach이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    Forget(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Forget이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    FunctionAddressExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료FunctionAddressExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    FunctionDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료FunctionDef이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 자료.값_visibility, 코드이름: 자료.값_emit_name, 외부심볼: 자료.값_external_name, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    FunctionModifierDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료FunctionModifierDef이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    FunctionValueDefine(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료FunctionValueDefine이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    GlobalDefine(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료GlobalDefine이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 자료.값_visibility, 코드이름: 자료.값_global_emit_name, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    IdentityCompareExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료IdentityCompareExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    If(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료If이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    Import(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Import이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    IndexAccessExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료IndexAccessExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    IndexTarget(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료IndexTarget이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+
+함수 내부모듈사실그룹5은 (묶음: AST적재묶음5)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류5이다.
+    내용이 IntLiteral(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료IntLiteral이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    LogicalCondition(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료LogicalCondition이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    LoopModifierDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료LoopModifierDef이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    ManualRelease(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ManualRelease이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    MapDefine(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료MapDefine이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    MemoryReadExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료MemoryReadExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    MemoryTarget(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료MemoryTarget이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    ModifierDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ModifierDef이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 자료.값_visibility, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    ModuleImport(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ModuleImport이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    ModuleReexport(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ModuleReexport이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    MoveDefine(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료MoveDefine이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    NameExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료NameExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+
+함수 내부모듈사실그룹6은 (묶음: AST적재묶음6)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류6이다.
+    내용이 NameTarget(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료NameTarget이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    NotCondition(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료NotCondition이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    OffsetMemoryReadExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    OffsetMemoryTarget(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료OffsetMemoryTarget이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    OptionalBindCondition(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료OptionalBindCondition이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    OptionalHasValueCondition(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료OptionalHasValueCondition이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    OptionalNoneExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료OptionalNoneExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    OptionalUnwrapExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료OptionalUnwrapExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    OverlayBindExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료OverlayBindExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    Parameter(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Parameter이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    PinAddress(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료PinAddress이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    PreemptDisableBlock(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료PreemptDisableBlock이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+
+함수 내부모듈사실그룹7은 (묶음: AST적재묶음7)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류7이다.
+    내용이 ReferenceDefine(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ReferenceDefine이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    Return(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Return이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    SortDefine(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료SortDefine이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    SourceLine(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료SourceLine이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    StorageModifierDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료StorageModifierDef이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    StoredBody(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료StoredBody이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    StoredField(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료StoredField이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    StringLiteral(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료StringLiteral이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    StructDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료StructDef이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 자료.값_visibility, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    StructFieldMetadata(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료StructFieldMetadata이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 자료.값_visibility, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    StructInitExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료StructInitExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    StructInitializerAssignment(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료StructInitializerAssignment이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+
+함수 내부모듈사실그룹8은 (묶음: AST적재묶음8)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류8이다.
+    내용이 StructInitializerDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료StructInitializerDef이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 자료.값_visibility, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    SurfaceDatabaseBlock(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 자료.값_lines, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    SurfaceDatabaseStatement(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    SurfaceDisplayFunctionDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 자료.값_visibility, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 자료.값_lines, 선언모듈: 자료.값_declaring_module)를 내부모듈선언사실로 반환한다.
+    SurfaceInheritDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료SurfaceInheritDef이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 자료.값_visibility, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 자료.값_declaring_module)를 내부모듈선언사실로 반환한다.
+    SurfacePreviewDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료SurfacePreviewDef이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 자료.값_lines, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    SurfaceRouteBlock(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료SurfaceRouteBlock이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 자료.값_lines, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    SurfaceRouteMount(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료SurfaceRouteMount이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    SurfaceScreenDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료SurfaceScreenDef이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 자료.값_visibility, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 자료.값_lines, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    SurfaceWindowFunctionDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 자료.값_visibility, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 자료.값_lines, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    Switch(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Switch이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    TakeDefine(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료TakeDefine이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+
+함수 내부모듈사실그룹9은 (묶음: AST적재묶음9)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류9이다.
+    내용이 Throw(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료Throw이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    TraitDef(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료TraitDef이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 자료.값_visibility, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    TraitRequirement(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료TraitRequirement이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    TransferOwnership(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료TransferOwnership이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    TryBlock(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료TryBlock이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    TryExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료TryExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    TypeSizeExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료TypeSizeExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    UnaryExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료UnaryExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    UnsafeBlock(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료UnsafeBlock이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    UnstructuredTaskStart(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료UnstructuredTaskStart이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    While(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료While이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+
+함수 내부모듈사실그룹10은 (묶음: AST적재묶음10)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류10이다.
+    내용이 DBFailure(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료DBFailure이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    EnumInitExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료EnumInitExpr이다.
+        내부모듈선언사실(정체성: 없음, 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 없음, 재생: 없음, 원본지문: 없음, 접근주인: 없음, 접근가져옴: 없음, 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    StoredClass(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료StoredClass이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    ClassMissingFieldExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ClassMissingFieldExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    ClosureValueExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료ClosureValueExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    UIAsyncTaskStart(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료UIAsyncTaskStart이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    StoredClassColumn(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료StoredClassColumn이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    EnumUnreachable(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료EnumUnreachable이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+    EnumZeroExpr(보관)인 경우
+        상수 자료는 보관.자료이고, AST적재자료EnumZeroExpr이다.
+        내부모듈선언사실(정체성: 공통값_declaration_id(자료.값_공통), 가시성: 없음, 코드이름: 없음, 외부심볼: 없음, 단계: 공통값_compiler_generation_phase(자료.값_공통), 재생: 공통값_compiler_replay(자료.값_공통), 원본지문: 공통값_source_hash(자료.값_공통), 접근주인: 공통값_access_owner(자료.값_공통), 접근가져옴: 공통값_access_imports(자료.값_공통), 표면줄들: 없음, 선언모듈: 없음)를 내부모듈선언사실로 반환한다.
+
+함수 내부모듈재생노드설정은 (노드: AST적재노드, 기여: AST적재선언재생)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        내부모듈재생설정그룹0(묶음, 기여)를 AST적재노드로 반환한다.
+    그룹1(묶음)인 경우
+        내부모듈재생설정그룹1(묶음, 기여)를 AST적재노드로 반환한다.
+    그룹2(묶음)인 경우
+        내부모듈재생설정그룹2(묶음, 기여)를 AST적재노드로 반환한다.
+    그룹3(묶음)인 경우
+        내부모듈재생설정그룹3(묶음, 기여)를 AST적재노드로 반환한다.
+    그룹4(묶음)인 경우
+        내부모듈재생설정그룹4(묶음, 기여)를 AST적재노드로 반환한다.
+    그룹5(묶음)인 경우
+        내부모듈재생설정그룹5(묶음, 기여)를 AST적재노드로 반환한다.
+    그룹6(묶음)인 경우
+        내부모듈재생설정그룹6(묶음, 기여)를 AST적재노드로 반환한다.
+    그룹7(묶음)인 경우
+        내부모듈재생설정그룹7(묶음, 기여)를 AST적재노드로 반환한다.
+    그룹8(묶음)인 경우
+        내부모듈재생설정그룹8(묶음, 기여)를 AST적재노드로 반환한다.
+    그룹9(묶음)인 경우
+        내부모듈재생설정그룹9(묶음, 기여)를 AST적재노드로 반환한다.
+    그룹10(묶음)인 경우
+        내부모듈재생설정그룹10(묶음, 기여)를 AST적재노드로 반환한다.
+
+함수 내부모듈재생설정그룹0은 (묶음: AST적재묶음0, 기여: AST적재선언재생)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류0이다.
+    내용이 AddressOfExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료AddressOfExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기AddressOfExpr(자료)를 AST적재노드로 반환한다.
+    ArrayBufferViewExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료ArrayBufferViewExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기ArrayBufferViewExpr(자료)를 AST적재노드로 반환한다.
+    ArrayLiteral(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료ArrayLiteral이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기ArrayLiteral(자료)를 AST적재노드로 반환한다.
+    Assign(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료Assign이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기Assign(자료)를 AST적재노드로 반환한다.
+    AsyncRootRun(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료AsyncRootRun이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기AsyncRootRun(자료)를 AST적재노드로 반환한다.
+    AwaitExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료AwaitExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기AwaitExpr(자료)를 AST적재노드로 반환한다.
+    BinaryExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료BinaryExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기BinaryExpr(자료)를 AST적재노드로 반환한다.
+    BlockInheritedDecl(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료BlockInheritedDecl이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기BlockInheritedDecl(자료)를 AST적재노드로 반환한다.
+    BlockModifierDef(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료BlockModifierDef이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기BlockModifierDef(자료)를 AST적재노드로 반환한다.
+    BlockModifierParam(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료BlockModifierParam이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기BlockModifierParam(자료)를 AST적재노드로 반환한다.
+    BoolExprCondition(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료BoolExprCondition이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기BoolExprCondition(자료)를 AST적재노드로 반환한다.
+    BoolLiteral(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료BoolLiteral이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기BoolLiteral(자료)를 AST적재노드로 반환한다.
+
+함수 내부모듈재생설정그룹1은 (묶음: AST적재묶음1, 기여: AST적재선언재생)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류1이다.
+    내용이 BorrowDefine(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료BorrowDefine이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기BorrowDefine(자료)를 AST적재노드로 반환한다.
+    Break(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료Break이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기Break(자료)를 AST적재노드로 반환한다.
+    CallExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료CallExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기CallExpr(자료)를 AST적재노드로 반환한다.
+    CastExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료CastExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기CastExpr(자료)를 AST적재노드로 반환한다.
+    ChannelAsyncReceiveExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기ChannelAsyncReceiveExpr(자료)를 AST적재노드로 반환한다.
+    ChannelAsyncSendExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기ChannelAsyncSendExpr(자료)를 AST적재노드로 반환한다.
+    ChannelClose(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료ChannelClose이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기ChannelClose(자료)를 AST적재노드로 반환한다.
+    ChannelCreate(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료ChannelCreate이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기ChannelCreate(자료)를 AST적재노드로 반환한다.
+    ChannelReceiveExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료ChannelReceiveExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기ChannelReceiveExpr(자료)를 AST적재노드로 반환한다.
+    ChannelSend(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료ChannelSend이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기ChannelSend(자료)를 AST적재노드로 반환한다.
+    ChannelTrySendExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료ChannelTrySendExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기ChannelTrySendExpr(자료)를 AST적재노드로 반환한다.
+    ClassDef(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료ClassDef이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기ClassDef(자료)를 AST적재노드로 반환한다.
+
+함수 내부모듈재생설정그룹2은 (묶음: AST적재묶음2, 기여: AST적재선언재생)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류2이다.
+    내용이 ClassField(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료ClassField이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기ClassField(자료)를 AST적재노드로 반환한다.
+    CompareCondition(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료CompareCondition이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기CompareCondition(자료)를 AST적재노드로 반환한다.
+    ConcurrentBlock(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료ConcurrentBlock이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기ConcurrentBlock(자료)를 AST적재노드로 반환한다.
+    Continue(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료Continue이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기Continue(자료)를 AST적재노드로 반환한다.
+    DeadlineBlock(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료DeadlineBlock이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기DeadlineBlock(자료)를 AST적재노드로 반환한다.
+    DeferredDefaultExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료DeferredDefaultExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기DeferredDefaultExpr(자료)를 AST적재노드로 반환한다.
+    Define(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료Define이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기Define(자료)를 AST적재노드로 반환한다.
+    DynamicArrayAppend(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료DynamicArrayAppend이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기DynamicArrayAppend(자료)를 AST적재노드로 반환한다.
+    DynamicArrayClear(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료DynamicArrayClear이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기DynamicArrayClear(자료)를 AST적재노드로 반환한다.
+    DynamicArrayInsert(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료DynamicArrayInsert이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기DynamicArrayInsert(자료)를 AST적재노드로 반환한다.
+    DynamicArrayPopExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료DynamicArrayPopExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기DynamicArrayPopExpr(자료)를 AST적재노드로 반환한다.
+    DynamicArrayRemove(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료DynamicArrayRemove이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기DynamicArrayRemove(자료)를 AST적재노드로 반환한다.
+
+함수 내부모듈재생설정그룹3은 (묶음: AST적재묶음3, 기여: AST적재선언재생)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류3이다.
+    내용이 DynamicArrayReserve(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료DynamicArrayReserve이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기DynamicArrayReserve(자료)를 AST적재노드로 반환한다.
+    EnumDef(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료EnumDef이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기EnumDef(자료)를 AST적재노드로 반환한다.
+    Execute(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료Execute이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기Execute(자료)를 AST적재노드로 반환한다.
+    ExprStmt(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료ExprStmt이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기ExprStmt(자료)를 AST적재노드로 반환한다.
+    ExtensionDef(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료ExtensionDef이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기ExtensionDef(자료)를 AST적재노드로 반환한다.
+    ExternalGlobal(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료ExternalGlobal이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기ExternalGlobal(자료)를 AST적재노드로 반환한다.
+    FieldAccessExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료FieldAccessExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기FieldAccessExpr(자료)를 AST적재노드로 반환한다.
+    FieldTarget(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료FieldTarget이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기FieldTarget(자료)를 AST적재노드로 반환한다.
+    FileDataExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료FileDataExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기FileDataExpr(자료)를 AST적재노드로 반환한다.
+    FilterDefine(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료FilterDefine이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기FilterDefine(자료)를 AST적재노드로 반환한다.
+    FixedArrayFillExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료FixedArrayFillExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기FixedArrayFillExpr(자료)를 AST적재노드로 반환한다.
+    FloatLiteral(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료FloatLiteral이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기FloatLiteral(자료)를 AST적재노드로 반환한다.
+
+함수 내부모듈재생설정그룹4은 (묶음: AST적재묶음4, 기여: AST적재선언재생)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류4이다.
+    내용이 ForEach(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료ForEach이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기ForEach(자료)를 AST적재노드로 반환한다.
+    Forget(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료Forget이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기Forget(자료)를 AST적재노드로 반환한다.
+    FunctionAddressExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료FunctionAddressExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기FunctionAddressExpr(자료)를 AST적재노드로 반환한다.
+    FunctionDef(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료FunctionDef이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기FunctionDef(자료)를 AST적재노드로 반환한다.
+    FunctionModifierDef(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료FunctionModifierDef이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기FunctionModifierDef(자료)를 AST적재노드로 반환한다.
+    FunctionValueDefine(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료FunctionValueDefine이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기FunctionValueDefine(자료)를 AST적재노드로 반환한다.
+    GlobalDefine(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료GlobalDefine이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기GlobalDefine(자료)를 AST적재노드로 반환한다.
+    IdentityCompareExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료IdentityCompareExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기IdentityCompareExpr(자료)를 AST적재노드로 반환한다.
+    If(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료If이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기If(자료)를 AST적재노드로 반환한다.
+    Import(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료Import이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기Import(자료)를 AST적재노드로 반환한다.
+    IndexAccessExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료IndexAccessExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기IndexAccessExpr(자료)를 AST적재노드로 반환한다.
+    IndexTarget(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료IndexTarget이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기IndexTarget(자료)를 AST적재노드로 반환한다.
+
+함수 내부모듈재생설정그룹5은 (묶음: AST적재묶음5, 기여: AST적재선언재생)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류5이다.
+    내용이 IntLiteral(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료IntLiteral이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기IntLiteral(자료)를 AST적재노드로 반환한다.
+    LogicalCondition(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료LogicalCondition이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기LogicalCondition(자료)를 AST적재노드로 반환한다.
+    LoopModifierDef(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료LoopModifierDef이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기LoopModifierDef(자료)를 AST적재노드로 반환한다.
+    ManualRelease(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료ManualRelease이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기ManualRelease(자료)를 AST적재노드로 반환한다.
+    MapDefine(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료MapDefine이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기MapDefine(자료)를 AST적재노드로 반환한다.
+    MemoryReadExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료MemoryReadExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기MemoryReadExpr(자료)를 AST적재노드로 반환한다.
+    MemoryTarget(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료MemoryTarget이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기MemoryTarget(자료)를 AST적재노드로 반환한다.
+    ModifierDef(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료ModifierDef이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기ModifierDef(자료)를 AST적재노드로 반환한다.
+    ModuleImport(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료ModuleImport이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기ModuleImport(자료)를 AST적재노드로 반환한다.
+    ModuleReexport(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료ModuleReexport이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기ModuleReexport(자료)를 AST적재노드로 반환한다.
+    MoveDefine(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료MoveDefine이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기MoveDefine(자료)를 AST적재노드로 반환한다.
+    NameExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료NameExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기NameExpr(자료)를 AST적재노드로 반환한다.
+
+함수 내부모듈재생설정그룹6은 (묶음: AST적재묶음6, 기여: AST적재선언재생)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류6이다.
+    내용이 NameTarget(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료NameTarget이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기NameTarget(자료)를 AST적재노드로 반환한다.
+    NotCondition(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료NotCondition이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기NotCondition(자료)를 AST적재노드로 반환한다.
+    OffsetMemoryReadExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기OffsetMemoryReadExpr(자료)를 AST적재노드로 반환한다.
+    OffsetMemoryTarget(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료OffsetMemoryTarget이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기OffsetMemoryTarget(자료)를 AST적재노드로 반환한다.
+    OptionalBindCondition(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료OptionalBindCondition이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기OptionalBindCondition(자료)를 AST적재노드로 반환한다.
+    OptionalHasValueCondition(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료OptionalHasValueCondition이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기OptionalHasValueCondition(자료)를 AST적재노드로 반환한다.
+    OptionalNoneExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료OptionalNoneExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기OptionalNoneExpr(자료)를 AST적재노드로 반환한다.
+    OptionalUnwrapExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료OptionalUnwrapExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기OptionalUnwrapExpr(자료)를 AST적재노드로 반환한다.
+    OverlayBindExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료OverlayBindExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기OverlayBindExpr(자료)를 AST적재노드로 반환한다.
+    Parameter(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료Parameter이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기Parameter(자료)를 AST적재노드로 반환한다.
+    PinAddress(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료PinAddress이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기PinAddress(자료)를 AST적재노드로 반환한다.
+    PreemptDisableBlock(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료PreemptDisableBlock이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기PreemptDisableBlock(자료)를 AST적재노드로 반환한다.
+
+함수 내부모듈재생설정그룹7은 (묶음: AST적재묶음7, 기여: AST적재선언재생)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류7이다.
+    내용이 ReferenceDefine(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료ReferenceDefine이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기ReferenceDefine(자료)를 AST적재노드로 반환한다.
+    Return(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료Return이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기Return(자료)를 AST적재노드로 반환한다.
+    SortDefine(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료SortDefine이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기SortDefine(자료)를 AST적재노드로 반환한다.
+    SourceLine(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료SourceLine이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기SourceLine(자료)를 AST적재노드로 반환한다.
+    StorageModifierDef(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료StorageModifierDef이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기StorageModifierDef(자료)를 AST적재노드로 반환한다.
+    StoredBody(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료StoredBody이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기StoredBody(자료)를 AST적재노드로 반환한다.
+    StoredField(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료StoredField이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기StoredField(자료)를 AST적재노드로 반환한다.
+    StringLiteral(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료StringLiteral이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기StringLiteral(자료)를 AST적재노드로 반환한다.
+    StructDef(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료StructDef이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기StructDef(자료)를 AST적재노드로 반환한다.
+    StructFieldMetadata(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료StructFieldMetadata이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기StructFieldMetadata(자료)를 AST적재노드로 반환한다.
+    StructInitExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료StructInitExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기StructInitExpr(자료)를 AST적재노드로 반환한다.
+    StructInitializerAssignment(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료StructInitializerAssignment이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기StructInitializerAssignment(자료)를 AST적재노드로 반환한다.
+
+함수 내부모듈재생설정그룹8은 (묶음: AST적재묶음8, 기여: AST적재선언재생)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류8이다.
+    내용이 StructInitializerDef(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료StructInitializerDef이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기StructInitializerDef(자료)를 AST적재노드로 반환한다.
+    SurfaceDatabaseBlock(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기SurfaceDatabaseBlock(자료)를 AST적재노드로 반환한다.
+    SurfaceDatabaseStatement(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기SurfaceDatabaseStatement(자료)를 AST적재노드로 반환한다.
+    SurfaceDisplayFunctionDef(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기SurfaceDisplayFunctionDef(자료)를 AST적재노드로 반환한다.
+    SurfaceInheritDef(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료SurfaceInheritDef이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기SurfaceInheritDef(자료)를 AST적재노드로 반환한다.
+    SurfacePreviewDef(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료SurfacePreviewDef이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기SurfacePreviewDef(자료)를 AST적재노드로 반환한다.
+    SurfaceRouteBlock(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료SurfaceRouteBlock이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기SurfaceRouteBlock(자료)를 AST적재노드로 반환한다.
+    SurfaceRouteMount(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료SurfaceRouteMount이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기SurfaceRouteMount(자료)를 AST적재노드로 반환한다.
+    SurfaceScreenDef(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료SurfaceScreenDef이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기SurfaceScreenDef(자료)를 AST적재노드로 반환한다.
+    SurfaceWindowFunctionDef(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기SurfaceWindowFunctionDef(자료)를 AST적재노드로 반환한다.
+    Switch(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료Switch이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기Switch(자료)를 AST적재노드로 반환한다.
+    TakeDefine(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료TakeDefine이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기TakeDefine(자료)를 AST적재노드로 반환한다.
+
+함수 내부모듈재생설정그룹9은 (묶음: AST적재묶음9, 기여: AST적재선언재생)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류9이다.
+    내용이 Throw(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료Throw이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기Throw(자료)를 AST적재노드로 반환한다.
+    TraitDef(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료TraitDef이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기TraitDef(자료)를 AST적재노드로 반환한다.
+    TraitRequirement(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료TraitRequirement이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기TraitRequirement(자료)를 AST적재노드로 반환한다.
+    TransferOwnership(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료TransferOwnership이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기TransferOwnership(자료)를 AST적재노드로 반환한다.
+    TryBlock(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료TryBlock이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기TryBlock(자료)를 AST적재노드로 반환한다.
+    TryExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료TryExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기TryExpr(자료)를 AST적재노드로 반환한다.
+    TypeSizeExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료TypeSizeExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기TypeSizeExpr(자료)를 AST적재노드로 반환한다.
+    UnaryExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료UnaryExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기UnaryExpr(자료)를 AST적재노드로 반환한다.
+    UnsafeBlock(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료UnsafeBlock이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기UnsafeBlock(자료)를 AST적재노드로 반환한다.
+    UnstructuredTaskStart(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료UnstructuredTaskStart이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기UnstructuredTaskStart(자료)를 AST적재노드로 반환한다.
+    While(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료While이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기While(자료)를 AST적재노드로 반환한다.
+
+함수 내부모듈재생설정그룹10은 (묶음: AST적재묶음10, 기여: AST적재선언재생)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류10이다.
+    내용이 DBFailure(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료DBFailure이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기DBFailure(자료)를 AST적재노드로 반환한다.
+    EnumInitExpr(보관)인 경우
+        AST적재노드(내용: AST적재내용.그룹10(값: 묶음))를 AST적재노드로 반환한다.
+    StoredClass(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료StoredClass이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기StoredClass(자료)를 AST적재노드로 반환한다.
+    ClassMissingFieldExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료ClassMissingFieldExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기ClassMissingFieldExpr(자료)를 AST적재노드로 반환한다.
+    ClosureValueExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료ClosureValueExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기ClosureValueExpr(자료)를 AST적재노드로 반환한다.
+    UIAsyncTaskStart(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료UIAsyncTaskStart이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기UIAsyncTaskStart(자료)를 AST적재노드로 반환한다.
+    StoredClassColumn(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료StoredClassColumn이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기StoredClassColumn(자료)를 AST적재노드로 반환한다.
+    EnumUnreachable(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료EnumUnreachable이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기EnumUnreachable(자료)를 AST적재노드로 반환한다.
+    EnumZeroExpr(보관)인 경우
+        변수 자료는 보관.자료이고, AST적재자료EnumZeroExpr이다.
+        자료.값_공통은 공통바꾼_compiler_replay(자료.값_공통, 기여)이다.
+        자료.키순서는 내부모듈재생키순서(자료.키순서, 자료.값_compiler_internal_dependency)이다.
+        AST적재만들기EnumZeroExpr(자료)를 AST적재노드로 반환한다.

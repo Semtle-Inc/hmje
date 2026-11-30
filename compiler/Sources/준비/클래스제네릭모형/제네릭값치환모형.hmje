@@ -1,0 +1,1587 @@
+# scratch: generic object substitution preserves original per-key scalar semantics.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러파서모형을 가져온다.
+컴파일러타입검사를 가져온다.
+
+프로젝트 내부 함수 준비제네릭값치환모형은 (노드: AST적재노드, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        닫힌제네릭치환그룹0(묶음, 매개들, 인자들, 기반, 특수이름)을 AST적재노드로 반환한다.
+    그룹1(묶음)인 경우
+        닫힌제네릭치환그룹1(묶음, 매개들, 인자들, 기반, 특수이름)을 AST적재노드로 반환한다.
+    그룹2(묶음)인 경우
+        닫힌제네릭치환그룹2(묶음, 매개들, 인자들, 기반, 특수이름)을 AST적재노드로 반환한다.
+    그룹3(묶음)인 경우
+        닫힌제네릭치환그룹3(묶음, 매개들, 인자들, 기반, 특수이름)을 AST적재노드로 반환한다.
+    그룹4(묶음)인 경우
+        닫힌제네릭치환그룹4(묶음, 매개들, 인자들, 기반, 특수이름)을 AST적재노드로 반환한다.
+    그룹5(묶음)인 경우
+        닫힌제네릭치환그룹5(묶음, 매개들, 인자들, 기반, 특수이름)을 AST적재노드로 반환한다.
+    그룹6(묶음)인 경우
+        닫힌제네릭치환그룹6(묶음, 매개들, 인자들, 기반, 특수이름)을 AST적재노드로 반환한다.
+    그룹7(묶음)인 경우
+        닫힌제네릭치환그룹7(묶음, 매개들, 인자들, 기반, 특수이름)을 AST적재노드로 반환한다.
+    그룹8(묶음)인 경우
+        닫힌제네릭치환그룹8(묶음, 매개들, 인자들, 기반, 특수이름)을 AST적재노드로 반환한다.
+    그룹9(묶음)인 경우
+        닫힌제네릭치환그룹9(묶음, 매개들, 인자들, 기반, 특수이름)을 AST적재노드로 반환한다.
+    그룹10(묶음)인 경우
+        닫힌제네릭치환그룹10(묶음, 매개들, 인자들, 기반, 특수이름)을 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 닫힌제네릭치환그룹0은 (묶음: AST적재묶음0, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류0이다.
+    내용이 AddressOfExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AddressOfExpr이다.
+        AST적재만들기AddressOfExpr(닫힌제네릭치환자료AddressOfExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    ArrayBufferViewExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayBufferViewExpr이다.
+        AST적재만들기ArrayBufferViewExpr(닫힌제네릭치환자료ArrayBufferViewExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    ArrayLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayLiteral이다.
+        AST적재만들기ArrayLiteral(닫힌제네릭치환자료ArrayLiteral(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    Assign(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Assign이다.
+        AST적재만들기Assign(닫힌제네릭치환자료Assign(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    AsyncRootRun(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AsyncRootRun이다.
+        AST적재만들기AsyncRootRun(닫힌제네릭치환자료AsyncRootRun(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    AwaitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AwaitExpr이다.
+        AST적재만들기AwaitExpr(닫힌제네릭치환자료AwaitExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    BinaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BinaryExpr이다.
+        AST적재만들기BinaryExpr(닫힌제네릭치환자료BinaryExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    BlockInheritedDecl(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockInheritedDecl이다.
+        AST적재만들기BlockInheritedDecl(닫힌제네릭치환자료BlockInheritedDecl(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    BlockModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierDef이다.
+        AST적재만들기BlockModifierDef(닫힌제네릭치환자료BlockModifierDef(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    BlockModifierParam(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierParam이다.
+        AST적재만들기BlockModifierParam(닫힌제네릭치환자료BlockModifierParam(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    BoolExprCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolExprCondition이다.
+        AST적재만들기BoolExprCondition(닫힌제네릭치환자료BoolExprCondition(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    BoolLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolLiteral이다.
+        AST적재만들기BoolLiteral(닫힌제네릭치환자료BoolLiteral(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+
+함수 닫힌제네릭치환그룹1은 (묶음: AST적재묶음1, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류1이다.
+    내용이 BorrowDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BorrowDefine이다.
+        AST적재만들기BorrowDefine(닫힌제네릭치환자료BorrowDefine(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    Break(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Break이다.
+        AST적재만들기Break(닫힌제네릭치환자료Break(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    CallExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CallExpr이다.
+        AST적재만들기CallExpr(닫힌제네릭치환자료CallExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    CastExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CastExpr이다.
+        AST적재만들기CastExpr(닫힌제네릭치환자료CastExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    ChannelAsyncReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        AST적재만들기ChannelAsyncReceiveExpr(닫힌제네릭치환자료ChannelAsyncReceiveExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    ChannelAsyncSendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        AST적재만들기ChannelAsyncSendExpr(닫힌제네릭치환자료ChannelAsyncSendExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    ChannelClose(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelClose이다.
+        AST적재만들기ChannelClose(닫힌제네릭치환자료ChannelClose(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    ChannelCreate(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelCreate이다.
+        AST적재만들기ChannelCreate(닫힌제네릭치환자료ChannelCreate(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    ChannelReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelReceiveExpr이다.
+        AST적재만들기ChannelReceiveExpr(닫힌제네릭치환자료ChannelReceiveExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    ChannelSend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelSend이다.
+        AST적재만들기ChannelSend(닫힌제네릭치환자료ChannelSend(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    ChannelTrySendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelTrySendExpr이다.
+        AST적재만들기ChannelTrySendExpr(닫힌제네릭치환자료ChannelTrySendExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    ClassDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassDef이다.
+        AST적재만들기ClassDef(닫힌제네릭치환자료ClassDef(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+
+함수 닫힌제네릭치환그룹2은 (묶음: AST적재묶음2, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류2이다.
+    내용이 ClassField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassField이다.
+        AST적재만들기ClassField(닫힌제네릭치환자료ClassField(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    CompareCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CompareCondition이다.
+        AST적재만들기CompareCondition(닫힌제네릭치환자료CompareCondition(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    ConcurrentBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ConcurrentBlock이다.
+        AST적재만들기ConcurrentBlock(닫힌제네릭치환자료ConcurrentBlock(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    Continue(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Continue이다.
+        AST적재만들기Continue(닫힌제네릭치환자료Continue(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    DeadlineBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeadlineBlock이다.
+        AST적재만들기DeadlineBlock(닫힌제네릭치환자료DeadlineBlock(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    DeferredDefaultExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeferredDefaultExpr이다.
+        AST적재만들기DeferredDefaultExpr(닫힌제네릭치환자료DeferredDefaultExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    Define(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Define이다.
+        AST적재만들기Define(닫힌제네릭치환자료Define(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    DynamicArrayAppend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayAppend이다.
+        AST적재만들기DynamicArrayAppend(닫힌제네릭치환자료DynamicArrayAppend(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    DynamicArrayClear(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayClear이다.
+        AST적재만들기DynamicArrayClear(닫힌제네릭치환자료DynamicArrayClear(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    DynamicArrayInsert(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayInsert이다.
+        AST적재만들기DynamicArrayInsert(닫힌제네릭치환자료DynamicArrayInsert(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    DynamicArrayPopExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayPopExpr이다.
+        AST적재만들기DynamicArrayPopExpr(닫힌제네릭치환자료DynamicArrayPopExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    DynamicArrayRemove(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayRemove이다.
+        AST적재만들기DynamicArrayRemove(닫힌제네릭치환자료DynamicArrayRemove(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+
+함수 닫힌제네릭치환그룹3은 (묶음: AST적재묶음3, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류3이다.
+    내용이 DynamicArrayReserve(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayReserve이다.
+        AST적재만들기DynamicArrayReserve(닫힌제네릭치환자료DynamicArrayReserve(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    EnumDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumDef이다.
+        AST적재만들기EnumDef(닫힌제네릭치환자료EnumDef(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    Execute(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Execute이다.
+        AST적재만들기Execute(닫힌제네릭치환자료Execute(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    ExprStmt(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExprStmt이다.
+        AST적재만들기ExprStmt(닫힌제네릭치환자료ExprStmt(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    ExtensionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExtensionDef이다.
+        AST적재만들기ExtensionDef(닫힌제네릭치환자료ExtensionDef(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    ExternalGlobal(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExternalGlobal이다.
+        AST적재만들기ExternalGlobal(닫힌제네릭치환자료ExternalGlobal(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    FieldAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldAccessExpr이다.
+        AST적재만들기FieldAccessExpr(닫힌제네릭치환자료FieldAccessExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    FieldTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldTarget이다.
+        AST적재만들기FieldTarget(닫힌제네릭치환자료FieldTarget(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    FileDataExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FileDataExpr이다.
+        AST적재만들기FileDataExpr(닫힌제네릭치환자료FileDataExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    FilterDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FilterDefine이다.
+        AST적재만들기FilterDefine(닫힌제네릭치환자료FilterDefine(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    FixedArrayFillExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FixedArrayFillExpr이다.
+        AST적재만들기FixedArrayFillExpr(닫힌제네릭치환자료FixedArrayFillExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    FloatLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FloatLiteral이다.
+        AST적재만들기FloatLiteral(닫힌제네릭치환자료FloatLiteral(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+
+함수 닫힌제네릭치환그룹4은 (묶음: AST적재묶음4, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류4이다.
+    내용이 ForEach(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ForEach이다.
+        AST적재만들기ForEach(닫힌제네릭치환자료ForEach(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    Forget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Forget이다.
+        AST적재만들기Forget(닫힌제네릭치환자료Forget(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    FunctionAddressExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionAddressExpr이다.
+        AST적재만들기FunctionAddressExpr(닫힌제네릭치환자료FunctionAddressExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    FunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionDef이다.
+        AST적재만들기FunctionDef(닫힌제네릭치환자료FunctionDef(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    FunctionModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionModifierDef이다.
+        AST적재만들기FunctionModifierDef(닫힌제네릭치환자료FunctionModifierDef(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    FunctionValueDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionValueDefine이다.
+        AST적재만들기FunctionValueDefine(닫힌제네릭치환자료FunctionValueDefine(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    GlobalDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료GlobalDefine이다.
+        AST적재만들기GlobalDefine(닫힌제네릭치환자료GlobalDefine(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    IdentityCompareExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IdentityCompareExpr이다.
+        AST적재만들기IdentityCompareExpr(닫힌제네릭치환자료IdentityCompareExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    If(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료If이다.
+        AST적재만들기If(닫힌제네릭치환자료If(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    Import(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Import이다.
+        AST적재만들기Import(닫힌제네릭치환자료Import(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    IndexAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexAccessExpr이다.
+        AST적재만들기IndexAccessExpr(닫힌제네릭치환자료IndexAccessExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    IndexTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexTarget이다.
+        AST적재만들기IndexTarget(닫힌제네릭치환자료IndexTarget(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+
+함수 닫힌제네릭치환그룹5은 (묶음: AST적재묶음5, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류5이다.
+    내용이 IntLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IntLiteral이다.
+        AST적재만들기IntLiteral(닫힌제네릭치환자료IntLiteral(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    LogicalCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LogicalCondition이다.
+        AST적재만들기LogicalCondition(닫힌제네릭치환자료LogicalCondition(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    LoopModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LoopModifierDef이다.
+        AST적재만들기LoopModifierDef(닫힌제네릭치환자료LoopModifierDef(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    ManualRelease(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ManualRelease이다.
+        AST적재만들기ManualRelease(닫힌제네릭치환자료ManualRelease(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    MapDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MapDefine이다.
+        AST적재만들기MapDefine(닫힌제네릭치환자료MapDefine(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    MemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryReadExpr이다.
+        AST적재만들기MemoryReadExpr(닫힌제네릭치환자료MemoryReadExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    MemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryTarget이다.
+        AST적재만들기MemoryTarget(닫힌제네릭치환자료MemoryTarget(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    ModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModifierDef이다.
+        AST적재만들기ModifierDef(닫힌제네릭치환자료ModifierDef(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    ModuleImport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleImport이다.
+        AST적재만들기ModuleImport(닫힌제네릭치환자료ModuleImport(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    ModuleReexport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleReexport이다.
+        AST적재만들기ModuleReexport(닫힌제네릭치환자료ModuleReexport(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    MoveDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MoveDefine이다.
+        AST적재만들기MoveDefine(닫힌제네릭치환자료MoveDefine(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    NameExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameExpr이다.
+        AST적재만들기NameExpr(닫힌제네릭치환자료NameExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+
+함수 닫힌제네릭치환그룹6은 (묶음: AST적재묶음6, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류6이다.
+    내용이 NameTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameTarget이다.
+        AST적재만들기NameTarget(닫힌제네릭치환자료NameTarget(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    NotCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NotCondition이다.
+        AST적재만들기NotCondition(닫힌제네릭치환자료NotCondition(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    OffsetMemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        AST적재만들기OffsetMemoryReadExpr(닫힌제네릭치환자료OffsetMemoryReadExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    OffsetMemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryTarget이다.
+        AST적재만들기OffsetMemoryTarget(닫힌제네릭치환자료OffsetMemoryTarget(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    OptionalBindCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalBindCondition이다.
+        AST적재만들기OptionalBindCondition(닫힌제네릭치환자료OptionalBindCondition(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    OptionalHasValueCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalHasValueCondition이다.
+        AST적재만들기OptionalHasValueCondition(닫힌제네릭치환자료OptionalHasValueCondition(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    OptionalNoneExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalNoneExpr이다.
+        AST적재만들기OptionalNoneExpr(닫힌제네릭치환자료OptionalNoneExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    OptionalUnwrapExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalUnwrapExpr이다.
+        AST적재만들기OptionalUnwrapExpr(닫힌제네릭치환자료OptionalUnwrapExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    OverlayBindExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OverlayBindExpr이다.
+        AST적재만들기OverlayBindExpr(닫힌제네릭치환자료OverlayBindExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    Parameter(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Parameter이다.
+        AST적재만들기Parameter(닫힌제네릭치환자료Parameter(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    PinAddress(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PinAddress이다.
+        AST적재만들기PinAddress(닫힌제네릭치환자료PinAddress(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    PreemptDisableBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PreemptDisableBlock이다.
+        AST적재만들기PreemptDisableBlock(닫힌제네릭치환자료PreemptDisableBlock(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+
+함수 닫힌제네릭치환그룹7은 (묶음: AST적재묶음7, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류7이다.
+    내용이 ReferenceDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ReferenceDefine이다.
+        AST적재만들기ReferenceDefine(닫힌제네릭치환자료ReferenceDefine(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    Return(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Return이다.
+        AST적재만들기Return(닫힌제네릭치환자료Return(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    SortDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SortDefine이다.
+        AST적재만들기SortDefine(닫힌제네릭치환자료SortDefine(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    SourceLine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SourceLine이다.
+        AST적재만들기SourceLine(닫힌제네릭치환자료SourceLine(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    StorageModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StorageModifierDef이다.
+        AST적재만들기StorageModifierDef(닫힌제네릭치환자료StorageModifierDef(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    StoredBody(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredBody이다.
+        AST적재만들기StoredBody(닫힌제네릭치환자료StoredBody(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    StoredField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredField이다.
+        AST적재만들기StoredField(닫힌제네릭치환자료StoredField(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    StringLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StringLiteral이다.
+        AST적재만들기StringLiteral(닫힌제네릭치환자료StringLiteral(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    StructDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructDef이다.
+        AST적재만들기StructDef(닫힌제네릭치환자료StructDef(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    StructFieldMetadata(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructFieldMetadata이다.
+        AST적재만들기StructFieldMetadata(닫힌제네릭치환자료StructFieldMetadata(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    StructInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitExpr이다.
+        AST적재만들기StructInitExpr(닫힌제네릭치환자료StructInitExpr(자료, 매개들, 인자들, 기반, 특수이름, 참))을 AST적재노드로 반환한다.
+    StructInitializerAssignment(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerAssignment이다.
+        AST적재만들기StructInitializerAssignment(닫힌제네릭치환자료StructInitializerAssignment(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+
+함수 닫힌제네릭치환그룹8은 (묶음: AST적재묶음8, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류8이다.
+    내용이 StructInitializerDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerDef이다.
+        AST적재만들기StructInitializerDef(닫힌제네릭치환자료StructInitializerDef(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    SurfaceDatabaseBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        AST적재만들기SurfaceDatabaseBlock(닫힌제네릭치환자료SurfaceDatabaseBlock(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    SurfaceDatabaseStatement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        AST적재만들기SurfaceDatabaseStatement(닫힌제네릭치환자료SurfaceDatabaseStatement(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    SurfaceDisplayFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        AST적재만들기SurfaceDisplayFunctionDef(닫힌제네릭치환자료SurfaceDisplayFunctionDef(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    SurfaceInheritDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceInheritDef이다.
+        AST적재만들기SurfaceInheritDef(닫힌제네릭치환자료SurfaceInheritDef(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    SurfacePreviewDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfacePreviewDef이다.
+        AST적재만들기SurfacePreviewDef(닫힌제네릭치환자료SurfacePreviewDef(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    SurfaceRouteBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteBlock이다.
+        AST적재만들기SurfaceRouteBlock(닫힌제네릭치환자료SurfaceRouteBlock(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    SurfaceRouteMount(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteMount이다.
+        AST적재만들기SurfaceRouteMount(닫힌제네릭치환자료SurfaceRouteMount(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    SurfaceScreenDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceScreenDef이다.
+        AST적재만들기SurfaceScreenDef(닫힌제네릭치환자료SurfaceScreenDef(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    SurfaceWindowFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        AST적재만들기SurfaceWindowFunctionDef(닫힌제네릭치환자료SurfaceWindowFunctionDef(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    Switch(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Switch이다.
+        AST적재만들기Switch(닫힌제네릭치환자료Switch(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    TakeDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TakeDefine이다.
+        AST적재만들기TakeDefine(닫힌제네릭치환자료TakeDefine(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+
+함수 닫힌제네릭치환그룹9은 (묶음: AST적재묶음9, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류9이다.
+    내용이 Throw(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Throw이다.
+        AST적재만들기Throw(닫힌제네릭치환자료Throw(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    TraitDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitDef이다.
+        AST적재만들기TraitDef(닫힌제네릭치환자료TraitDef(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    TraitRequirement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitRequirement이다.
+        AST적재만들기TraitRequirement(닫힌제네릭치환자료TraitRequirement(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    TransferOwnership(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TransferOwnership이다.
+        AST적재만들기TransferOwnership(닫힌제네릭치환자료TransferOwnership(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    TryBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryBlock이다.
+        AST적재만들기TryBlock(닫힌제네릭치환자료TryBlock(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    TryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryExpr이다.
+        AST적재만들기TryExpr(닫힌제네릭치환자료TryExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    TypeSizeExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TypeSizeExpr이다.
+        AST적재만들기TypeSizeExpr(닫힌제네릭치환자료TypeSizeExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    UnaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnaryExpr이다.
+        AST적재만들기UnaryExpr(닫힌제네릭치환자료UnaryExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    UnsafeBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnsafeBlock이다.
+        AST적재만들기UnsafeBlock(닫힌제네릭치환자료UnsafeBlock(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    UnstructuredTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnstructuredTaskStart이다.
+        AST적재만들기UnstructuredTaskStart(닫힌제네릭치환자료UnstructuredTaskStart(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    While(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료While이다.
+        AST적재만들기While(닫힌제네릭치환자료While(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+
+함수 닫힌제네릭치환그룹10은 (묶음: AST적재묶음10, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류10이다.
+    내용이 DBFailure(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DBFailure이다.
+        AST적재만들기DBFailure(닫힌제네릭치환자료DBFailure(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    EnumInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumInitExpr이다.
+        AST적재만들기EnumInitExpr(닫힌제네릭치환자료EnumInitExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    StoredClass(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClass이다.
+        AST적재만들기StoredClass(닫힌제네릭치환자료StoredClass(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    ClassMissingFieldExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassMissingFieldExpr이다.
+        AST적재만들기ClassMissingFieldExpr(닫힌제네릭치환자료ClassMissingFieldExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    ClosureValueExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClosureValueExpr이다.
+        AST적재만들기ClosureValueExpr(닫힌제네릭치환자료ClosureValueExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    UIAsyncTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UIAsyncTaskStart이다.
+        AST적재만들기UIAsyncTaskStart(닫힌제네릭치환자료UIAsyncTaskStart(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    StoredClassColumn(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClassColumn이다.
+        AST적재만들기StoredClassColumn(닫힌제네릭치환자료StoredClassColumn(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    EnumUnreachable(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumUnreachable이다.
+        AST적재만들기EnumUnreachable(닫힌제네릭치환자료EnumUnreachable(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+    EnumZeroExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumZeroExpr이다.
+        AST적재만들기EnumZeroExpr(닫힌제네릭치환자료EnumZeroExpr(자료, 매개들, 인자들, 기반, 특수이름))을 AST적재노드로 반환한다.
+
+함수 닫힌제네릭치환자료AddressOfExpr은 (자료: AST적재자료AddressOfExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료AddressOfExpr이다.
+    결과를 AST적재자료AddressOfExpr로 반환한다.
+
+함수 닫힌제네릭치환자료ArrayBufferViewExpr은 (자료: AST적재자료ArrayBufferViewExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료ArrayBufferViewExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            결과.값_array은 준비제네릭값치환모형(자료.값_array, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료ArrayBufferViewExpr로 반환한다.
+
+함수 닫힌제네릭치환자료ArrayLiteral은 (자료: AST적재자료ArrayLiteral, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료ArrayLiteral이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.elements이면
+            결과.값_elements은 닫힌제네릭치환도우미0(자료.값_elements, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료ArrayLiteral로 반환한다.
+
+함수 닫힌제네릭치환자료Assign은 (자료: AST적재자료Assign, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료Assign이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.target이면
+            결과.값_target은 준비제네릭값치환모형(자료.값_target, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.expr이면
+            결과.값_expr은 준비제네릭값치환모형(자료.값_expr, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료Assign로 반환한다.
+
+함수 닫힌제네릭치환자료AsyncRootRun은 (자료: AST적재자료AsyncRootRun, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료AsyncRootRun이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.call이면
+            결과.값_call은 준비제네릭값치환모형(자료.값_call, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료AsyncRootRun로 반환한다.
+
+함수 닫힌제네릭치환자료AwaitExpr은 (자료: AST적재자료AwaitExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료AwaitExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.call이면
+            결과.값_call은 준비제네릭값치환모형(자료.값_call, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료AwaitExpr로 반환한다.
+
+함수 닫힌제네릭치환자료BinaryExpr은 (자료: AST적재자료BinaryExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료BinaryExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            결과.값_left은 준비제네릭값치환모형(자료.값_left, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.right이면
+            결과.값_right은 준비제네릭값치환모형(자료.값_right, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료BinaryExpr로 반환한다.
+
+함수 닫힌제네릭치환자료BlockInheritedDecl은 (자료: AST적재자료BlockInheritedDecl, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료BlockInheritedDecl이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            결과.값_type_name은 준비제네릭타입치환(자료.값_type_name, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료BlockInheritedDecl로 반환한다.
+
+함수 닫힌제네릭치환자료BlockModifierDef은 (자료: AST적재자료BlockModifierDef, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료BlockModifierDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            결과.값_params은 닫힌제네릭치환도우미0(자료.값_params, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.body이면
+            결과.값_body은 닫힌제네릭치환도우미1(자료.값_body, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료BlockModifierDef로 반환한다.
+
+함수 닫힌제네릭치환자료BlockModifierParam은 (자료: AST적재자료BlockModifierParam, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료BlockModifierParam이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            결과.값_type_name은 준비제네릭타입치환(자료.값_type_name, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.default이면
+            결과.값_default은 닫힌제네릭치환도우미2(자료.값_default, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료BlockModifierParam로 반환한다.
+
+함수 닫힌제네릭치환자료BoolExprCondition은 (자료: AST적재자료BoolExprCondition, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료BoolExprCondition이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            결과.값_expr은 준비제네릭값치환모형(자료.값_expr, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료BoolExprCondition로 반환한다.
+
+함수 닫힌제네릭치환자료BoolLiteral은 (자료: AST적재자료BoolLiteral, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료BoolLiteral이다.
+    결과를 AST적재자료BoolLiteral로 반환한다.
+
+함수 닫힌제네릭치환자료BorrowDefine은 (자료: AST적재자료BorrowDefine, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료BorrowDefine이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.address이면
+            결과.값_address은 준비제네릭값치환모형(자료.값_address, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.type_name이면
+            결과.값_type_name은 준비제네릭타입치환(자료.값_type_name, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료BorrowDefine로 반환한다.
+
+함수 닫힌제네릭치환자료Break은 (자료: AST적재자료Break, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료Break이다.
+    결과를 AST적재자료Break로 반환한다.
+
+함수 닫힌제네릭치환자료CallExpr은 (자료: AST적재자료CallExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료CallExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.args이면
+            결과.값_args은 닫힌제네릭치환도우미3(자료.값_args, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.callee이면
+            결과.값_callee은 닫힌제네릭치환도우미2(자료.값_callee, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료CallExpr로 반환한다.
+
+함수 닫힌제네릭치환자료CastExpr은 (자료: AST적재자료CastExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료CastExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            결과.값_type_name은 준비제네릭타입치환(자료.값_type_name, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.expr이면
+            결과.값_expr은 준비제네릭값치환모형(자료.값_expr, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료CastExpr로 반환한다.
+
+함수 닫힌제네릭치환자료ChannelAsyncReceiveExpr은 (자료: AST적재자료ChannelAsyncReceiveExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.receiver이면
+            결과.값_receiver은 준비제네릭값치환모형(자료.값_receiver, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료ChannelAsyncReceiveExpr로 반환한다.
+
+함수 닫힌제네릭치환자료ChannelAsyncSendExpr은 (자료: AST적재자료ChannelAsyncSendExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료ChannelAsyncSendExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            결과.값_value은 준비제네릭값치환모형(자료.값_value, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.sender이면
+            결과.값_sender은 준비제네릭값치환모형(자료.값_sender, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료ChannelAsyncSendExpr로 반환한다.
+
+함수 닫힌제네릭치환자료ChannelClose은 (자료: AST적재자료ChannelClose, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료ChannelClose이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.sender이면
+            결과.값_sender은 준비제네릭값치환모형(자료.값_sender, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료ChannelClose로 반환한다.
+
+함수 닫힌제네릭치환자료ChannelCreate은 (자료: AST적재자료ChannelCreate, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료ChannelCreate이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.capacity이면
+            결과.값_capacity은 준비제네릭값치환모형(자료.값_capacity, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.type_name이면
+            결과.값_type_name은 준비제네릭타입치환(자료.값_type_name, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료ChannelCreate로 반환한다.
+
+함수 닫힌제네릭치환자료ChannelReceiveExpr은 (자료: AST적재자료ChannelReceiveExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료ChannelReceiveExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.receiver이면
+            결과.값_receiver은 준비제네릭값치환모형(자료.값_receiver, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료ChannelReceiveExpr로 반환한다.
+
+함수 닫힌제네릭치환자료ChannelSend은 (자료: AST적재자료ChannelSend, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료ChannelSend이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            결과.값_value은 준비제네릭값치환모형(자료.값_value, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.sender이면
+            결과.값_sender은 준비제네릭값치환모형(자료.값_sender, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료ChannelSend로 반환한다.
+
+함수 닫힌제네릭치환자료ChannelTrySendExpr은 (자료: AST적재자료ChannelTrySendExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료ChannelTrySendExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            결과.값_value은 준비제네릭값치환모형(자료.값_value, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.sender이면
+            결과.값_sender은 준비제네릭값치환모형(자료.값_sender, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료ChannelTrySendExpr로 반환한다.
+
+함수 닫힌제네릭치환자료ClassDef은 (자료: AST적재자료ClassDef, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료ClassDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.fields이면
+            결과.값_fields은 닫힌제네릭치환도우미0(자료.값_fields, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.methods이면
+            결과.값_methods은 닫힌제네릭치환도우미1(자료.값_methods, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.init_body이면
+            결과.값_init_body은 닫힌제네릭치환도우미4(자료.값_init_body, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.deinit_body이면
+            결과.값_deinit_body은 닫힌제네릭치환도우미4(자료.값_deinit_body, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.db_body이면
+            결과.값_db_body은 닫힌제네릭치환도우미2(자료.값_db_body, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료ClassDef로 반환한다.
+
+함수 닫힌제네릭치환자료ClassField은 (자료: AST적재자료ClassField, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료ClassField이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            결과.값_type_name은 준비제네릭타입치환(자료.값_type_name, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.default이면
+            결과.값_default은 닫힌제네릭치환도우미2(자료.값_default, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.db_field이면
+            결과.값_db_field은 닫힌제네릭치환도우미2(자료.값_db_field, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료ClassField로 반환한다.
+
+함수 닫힌제네릭치환자료CompareCondition은 (자료: AST적재자료CompareCondition, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료CompareCondition이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            결과.값_left은 준비제네릭값치환모형(자료.값_left, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.right이면
+            결과.값_right은 준비제네릭값치환모형(자료.값_right, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료CompareCondition로 반환한다.
+
+함수 닫힌제네릭치환자료ConcurrentBlock은 (자료: AST적재자료ConcurrentBlock, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료ConcurrentBlock이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            결과.값_body은 닫힌제네릭치환도우미1(자료.값_body, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료ConcurrentBlock로 반환한다.
+
+함수 닫힌제네릭치환자료Continue은 (자료: AST적재자료Continue, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료Continue이다.
+    결과를 AST적재자료Continue로 반환한다.
+
+함수 닫힌제네릭치환자료DeadlineBlock은 (자료: AST적재자료DeadlineBlock, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료DeadlineBlock이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.milliseconds이면
+            결과.값_milliseconds은 준비제네릭값치환모형(자료.값_milliseconds, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.body이면
+            결과.값_body은 닫힌제네릭치환도우미1(자료.값_body, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료DeadlineBlock로 반환한다.
+
+함수 닫힌제네릭치환자료DeferredDefaultExpr은 (자료: AST적재자료DeferredDefaultExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료DeferredDefaultExpr이다.
+    결과를 AST적재자료DeferredDefaultExpr로 반환한다.
+
+함수 닫힌제네릭치환자료Define은 (자료: AST적재자료Define, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료Define이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            결과.값_type_name은 닫힌제네릭선택문자치환(자료.값_type_name, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.expr이면
+            결과.값_expr은 준비제네릭값치환모형(자료.값_expr, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료Define로 반환한다.
+
+함수 닫힌제네릭치환자료DynamicArrayAppend은 (자료: AST적재자료DynamicArrayAppend, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료DynamicArrayAppend이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            결과.값_expr은 준비제네릭값치환모형(자료.값_expr, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료DynamicArrayAppend로 반환한다.
+
+함수 닫힌제네릭치환자료DynamicArrayClear은 (자료: AST적재자료DynamicArrayClear, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료DynamicArrayClear이다.
+    결과를 AST적재자료DynamicArrayClear로 반환한다.
+
+함수 닫힌제네릭치환자료DynamicArrayInsert은 (자료: AST적재자료DynamicArrayInsert, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료DynamicArrayInsert이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.target이면
+            결과.값_target은 준비제네릭값치환모형(자료.값_target, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.expr이면
+            결과.값_expr은 준비제네릭값치환모형(자료.값_expr, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료DynamicArrayInsert로 반환한다.
+
+함수 닫힌제네릭치환자료DynamicArrayPopExpr은 (자료: AST적재자료DynamicArrayPopExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료DynamicArrayPopExpr이다.
+    결과를 AST적재자료DynamicArrayPopExpr로 반환한다.
+
+함수 닫힌제네릭치환자료DynamicArrayRemove은 (자료: AST적재자료DynamicArrayRemove, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료DynamicArrayRemove이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.target이면
+            결과.값_target은 준비제네릭값치환모형(자료.값_target, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료DynamicArrayRemove로 반환한다.
+
+함수 닫힌제네릭치환자료DynamicArrayReserve은 (자료: AST적재자료DynamicArrayReserve, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료DynamicArrayReserve이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.capacity이면
+            결과.값_capacity은 준비제네릭값치환모형(자료.값_capacity, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료DynamicArrayReserve로 반환한다.
+
+함수 닫힌제네릭치환자료EnumDef은 (자료: AST적재자료EnumDef, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료EnumDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.cases이면
+            결과.값_cases은 닫힌제네릭치환도우미5(자료.값_cases, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료EnumDef로 반환한다.
+
+함수 닫힌제네릭치환자료Execute은 (자료: AST적재자료Execute, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료Execute이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.args이면
+            결과.값_args은 닫힌제네릭치환도우미6(자료.값_args, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.callee이면
+            결과.값_callee은 닫힌제네릭치환도우미2(자료.값_callee, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료Execute로 반환한다.
+
+함수 닫힌제네릭치환자료ExprStmt은 (자료: AST적재자료ExprStmt, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료ExprStmt이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            결과.값_expr은 준비제네릭값치환모형(자료.값_expr, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료ExprStmt로 반환한다.
+
+함수 닫힌제네릭치환자료ExtensionDef은 (자료: AST적재자료ExtensionDef, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료ExtensionDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.methods이면
+            결과.값_methods은 닫힌제네릭치환도우미1(자료.값_methods, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료ExtensionDef로 반환한다.
+
+함수 닫힌제네릭치환자료ExternalGlobal은 (자료: AST적재자료ExternalGlobal, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료ExternalGlobal이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            결과.값_type_name은 준비제네릭타입치환(자료.값_type_name, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료ExternalGlobal로 반환한다.
+
+함수 닫힌제네릭치환자료FieldAccessExpr은 (자료: AST적재자료FieldAccessExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료FieldAccessExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            결과.값_base은 준비제네릭값치환모형(자료.값_base, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료FieldAccessExpr로 반환한다.
+
+함수 닫힌제네릭치환자료FieldTarget은 (자료: AST적재자료FieldTarget, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료FieldTarget이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            결과.값_base은 닫힌제네릭치환도우미2(자료.값_base, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료FieldTarget로 반환한다.
+
+함수 닫힌제네릭치환자료FileDataExpr은 (자료: AST적재자료FileDataExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료FileDataExpr이다.
+    결과를 AST적재자료FileDataExpr로 반환한다.
+
+함수 닫힌제네릭치환자료FilterDefine은 (자료: AST적재자료FilterDefine, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료FilterDefine이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            결과.값_array은 준비제네릭값치환모형(자료.값_array, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.condition이면
+            결과.값_condition은 준비제네릭값치환모형(자료.값_condition, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료FilterDefine로 반환한다.
+
+함수 닫힌제네릭치환자료FixedArrayFillExpr은 (자료: AST적재자료FixedArrayFillExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료FixedArrayFillExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            결과.값_value은 준비제네릭값치환모형(자료.값_value, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.type_name이면
+            결과.값_type_name은 준비제네릭타입치환(자료.값_type_name, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료FixedArrayFillExpr로 반환한다.
+
+함수 닫힌제네릭치환자료FloatLiteral은 (자료: AST적재자료FloatLiteral, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료FloatLiteral이다.
+    결과를 AST적재자료FloatLiteral로 반환한다.
+
+함수 닫힌제네릭치환자료ForEach은 (자료: AST적재자료ForEach, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료ForEach이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            결과.값_array은 준비제네릭값치환모형(자료.값_array, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.body이면
+            결과.값_body은 닫힌제네릭치환도우미1(자료.값_body, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료ForEach로 반환한다.
+
+함수 닫힌제네릭치환자료Forget은 (자료: AST적재자료Forget, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료Forget이다.
+    결과를 AST적재자료Forget로 반환한다.
+
+함수 닫힌제네릭치환자료FunctionAddressExpr은 (자료: AST적재자료FunctionAddressExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료FunctionAddressExpr이다.
+    결과를 AST적재자료FunctionAddressExpr로 반환한다.
+
+함수 닫힌제네릭치환자료FunctionDef은 (자료: AST적재자료FunctionDef, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료FunctionDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            결과.값_params은 닫힌제네릭치환도우미0(자료.값_params, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.body이면
+            결과.값_body은 닫힌제네릭치환도우미1(자료.값_body, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.return_type이면
+            결과.값_return_type은 닫힌제네릭선택문자치환(자료.값_return_type, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.optimization_body이면
+            결과.값_optimization_body은 닫힌제네릭치환도우미4(자료.값_optimization_body, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료FunctionDef로 반환한다.
+
+함수 닫힌제네릭치환자료FunctionModifierDef은 (자료: AST적재자료FunctionModifierDef, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료FunctionModifierDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            결과.값_params은 닫힌제네릭치환도우미0(자료.값_params, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.setup이면
+            결과.값_setup은 닫힌제네릭치환도우미1(자료.값_setup, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.finish이면
+            결과.값_finish은 닫힌제네릭치환도우미1(자료.값_finish, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.fail이면
+            결과.값_fail은 닫힌제네릭치환도우미4(자료.값_fail, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료FunctionModifierDef로 반환한다.
+
+함수 닫힌제네릭치환자료FunctionValueDefine은 (자료: AST적재자료FunctionValueDefine, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료FunctionValueDefine이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            결과.값_params은 닫힌제네릭치환도우미0(자료.값_params, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.return_type이면
+            결과.값_return_type은 닫힌제네릭선택문자치환(자료.값_return_type, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.body이면
+            결과.값_body은 닫힌제네릭치환도우미1(자료.값_body, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료FunctionValueDefine로 반환한다.
+
+함수 닫힌제네릭치환자료GlobalDefine은 (자료: AST적재자료GlobalDefine, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료GlobalDefine이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            결과.값_type_name은 준비제네릭타입치환(자료.값_type_name, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.expr이면
+            결과.값_expr은 닫힌제네릭치환도우미2(자료.값_expr, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료GlobalDefine로 반환한다.
+
+함수 닫힌제네릭치환자료IdentityCompareExpr은 (자료: AST적재자료IdentityCompareExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료IdentityCompareExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            결과.값_left은 준비제네릭값치환모형(자료.값_left, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.right이면
+            결과.값_right은 준비제네릭값치환모형(자료.값_right, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료IdentityCompareExpr로 반환한다.
+
+함수 닫힌제네릭치환자료If은 (자료: AST적재자료If, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료If이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.branches이면
+            결과.값_branches은 닫힌제네릭치환도우미7(자료.값_branches, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.else_body이면
+            결과.값_else_body은 닫힌제네릭치환도우미4(자료.값_else_body, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료If로 반환한다.
+
+함수 닫힌제네릭치환자료Import은 (자료: AST적재자료Import, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료Import이다.
+    결과를 AST적재자료Import로 반환한다.
+
+함수 닫힌제네릭치환자료IndexAccessExpr은 (자료: AST적재자료IndexAccessExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료IndexAccessExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            결과.값_base은 준비제네릭값치환모형(자료.값_base, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.index이면
+            결과.값_index은 준비제네릭값치환모형(자료.값_index, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료IndexAccessExpr로 반환한다.
+
+함수 닫힌제네릭치환자료IndexTarget은 (자료: AST적재자료IndexTarget, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료IndexTarget이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            결과.값_base은 닫힌제네릭치환도우미2(자료.값_base, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.index이면
+            결과.값_index은 준비제네릭값치환모형(자료.값_index, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료IndexTarget로 반환한다.
+
+함수 닫힌제네릭치환자료IntLiteral은 (자료: AST적재자료IntLiteral, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료IntLiteral이다.
+    결과를 AST적재자료IntLiteral로 반환한다.
+
+함수 닫힌제네릭치환자료LogicalCondition은 (자료: AST적재자료LogicalCondition, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료LogicalCondition이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            결과.값_left은 준비제네릭값치환모형(자료.값_left, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.right이면
+            결과.값_right은 준비제네릭값치환모형(자료.값_right, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료LogicalCondition로 반환한다.
+
+함수 닫힌제네릭치환자료LoopModifierDef은 (자료: AST적재자료LoopModifierDef, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료LoopModifierDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            결과.값_params은 닫힌제네릭치환도우미0(자료.값_params, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.setup이면
+            결과.값_setup은 닫힌제네릭치환도우미1(자료.값_setup, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.step이면
+            결과.값_step은 닫힌제네릭치환도우미1(자료.값_step, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.finish이면
+            결과.값_finish은 닫힌제네릭치환도우미1(자료.값_finish, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료LoopModifierDef로 반환한다.
+
+함수 닫힌제네릭치환자료ManualRelease은 (자료: AST적재자료ManualRelease, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료ManualRelease이다.
+    결과를 AST적재자료ManualRelease로 반환한다.
+
+함수 닫힌제네릭치환자료MapDefine은 (자료: AST적재자료MapDefine, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료MapDefine이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            결과.값_array은 준비제네릭값치환모형(자료.값_array, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.expr이면
+            결과.값_expr은 준비제네릭값치환모형(자료.값_expr, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료MapDefine로 반환한다.
+
+함수 닫힌제네릭치환자료MemoryReadExpr은 (자료: AST적재자료MemoryReadExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료MemoryReadExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            결과.값_base은 준비제네릭값치환모형(자료.값_base, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.index이면
+            결과.값_index은 준비제네릭값치환모형(자료.값_index, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.value_type이면
+            결과.값_value_type은 준비제네릭타입치환(자료.값_value_type, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료MemoryReadExpr로 반환한다.
+
+함수 닫힌제네릭치환자료MemoryTarget은 (자료: AST적재자료MemoryTarget, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료MemoryTarget이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            결과.값_base은 준비제네릭값치환모형(자료.값_base, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.index이면
+            결과.값_index은 준비제네릭값치환모형(자료.값_index, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.value_type이면
+            결과.값_value_type은 준비제네릭타입치환(자료.값_value_type, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료MemoryTarget로 반환한다.
+
+함수 닫힌제네릭치환자료ModifierDef은 (자료: AST적재자료ModifierDef, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료ModifierDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.hooks이면
+            결과.값_hooks은 닫힌제네릭치환도우미8(자료.값_hooks, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료ModifierDef로 반환한다.
+
+함수 닫힌제네릭치환자료ModuleImport은 (자료: AST적재자료ModuleImport, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료ModuleImport이다.
+    결과를 AST적재자료ModuleImport로 반환한다.
+
+함수 닫힌제네릭치환자료ModuleReexport은 (자료: AST적재자료ModuleReexport, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료ModuleReexport이다.
+    결과를 AST적재자료ModuleReexport로 반환한다.
+
+함수 닫힌제네릭치환자료MoveDefine은 (자료: AST적재자료MoveDefine, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료MoveDefine이다.
+    결과를 AST적재자료MoveDefine로 반환한다.
+
+함수 닫힌제네릭치환자료NameExpr은 (자료: AST적재자료NameExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료NameExpr이다.
+    결과를 AST적재자료NameExpr로 반환한다.
+
+함수 닫힌제네릭치환자료NameTarget은 (자료: AST적재자료NameTarget, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료NameTarget이다.
+    결과를 AST적재자료NameTarget로 반환한다.
+
+함수 닫힌제네릭치환자료NotCondition은 (자료: AST적재자료NotCondition, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료NotCondition이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.condition이면
+            결과.값_condition은 준비제네릭값치환모형(자료.값_condition, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료NotCondition로 반환한다.
+
+함수 닫힌제네릭치환자료OffsetMemoryReadExpr은 (자료: AST적재자료OffsetMemoryReadExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료OffsetMemoryReadExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.address이면
+            결과.값_address은 준비제네릭값치환모형(자료.값_address, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.value_type이면
+            결과.값_value_type은 준비제네릭타입치환(자료.값_value_type, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료OffsetMemoryReadExpr로 반환한다.
+
+함수 닫힌제네릭치환자료OffsetMemoryTarget은 (자료: AST적재자료OffsetMemoryTarget, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료OffsetMemoryTarget이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.address이면
+            결과.값_address은 준비제네릭값치환모형(자료.값_address, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.value_type이면
+            결과.값_value_type은 준비제네릭타입치환(자료.값_value_type, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료OffsetMemoryTarget로 반환한다.
+
+함수 닫힌제네릭치환자료OptionalBindCondition은 (자료: AST적재자료OptionalBindCondition, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료OptionalBindCondition이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            결과.값_expr은 준비제네릭값치환모형(자료.값_expr, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료OptionalBindCondition로 반환한다.
+
+함수 닫힌제네릭치환자료OptionalHasValueCondition은 (자료: AST적재자료OptionalHasValueCondition, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료OptionalHasValueCondition이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            결과.값_expr은 준비제네릭값치환모형(자료.값_expr, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료OptionalHasValueCondition로 반환한다.
+
+함수 닫힌제네릭치환자료OptionalNoneExpr은 (자료: AST적재자료OptionalNoneExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료OptionalNoneExpr이다.
+    결과를 AST적재자료OptionalNoneExpr로 반환한다.
+
+함수 닫힌제네릭치환자료OptionalUnwrapExpr은 (자료: AST적재자료OptionalUnwrapExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료OptionalUnwrapExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            결과.값_expr은 준비제네릭값치환모형(자료.값_expr, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료OptionalUnwrapExpr로 반환한다.
+
+함수 닫힌제네릭치환자료OverlayBindExpr은 (자료: AST적재자료OverlayBindExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료OverlayBindExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.buffer이면
+            결과.값_buffer은 준비제네릭값치환모형(자료.값_buffer, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.struct_name이면
+            결과.값_struct_name은 준비제네릭타입치환(자료.값_struct_name, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료OverlayBindExpr로 반환한다.
+
+함수 닫힌제네릭치환자료Parameter은 (자료: AST적재자료Parameter, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료Parameter이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            결과.값_type_name은 준비제네릭타입치환(자료.값_type_name, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료Parameter로 반환한다.
+
+함수 닫힌제네릭치환자료PinAddress은 (자료: AST적재자료PinAddress, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료PinAddress이다.
+    결과를 AST적재자료PinAddress로 반환한다.
+
+함수 닫힌제네릭치환자료PreemptDisableBlock은 (자료: AST적재자료PreemptDisableBlock, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료PreemptDisableBlock이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            결과.값_body은 닫힌제네릭치환도우미1(자료.값_body, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료PreemptDisableBlock로 반환한다.
+
+함수 닫힌제네릭치환자료ReferenceDefine은 (자료: AST적재자료ReferenceDefine, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료ReferenceDefine이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            결과.값_expr은 준비제네릭값치환모형(자료.값_expr, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료ReferenceDefine로 반환한다.
+
+함수 닫힌제네릭치환자료Return은 (자료: AST적재자료Return, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료Return이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            결과.값_expr은 닫힌제네릭치환도우미2(자료.값_expr, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.type_name이면
+            결과.값_type_name은 닫힌제네릭선택문자치환(자료.값_type_name, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료Return로 반환한다.
+
+함수 닫힌제네릭치환자료SortDefine은 (자료: AST적재자료SortDefine, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료SortDefine이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            결과.값_array은 준비제네릭값치환모형(자료.값_array, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.condition이면
+            결과.값_condition은 닫힌제네릭치환도우미2(자료.값_condition, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.key_expr이면
+            결과.값_key_expr은 닫힌제네릭치환도우미2(자료.값_key_expr, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료SortDefine로 반환한다.
+
+함수 닫힌제네릭치환자료SourceLine은 (자료: AST적재자료SourceLine, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료SourceLine이다.
+    결과를 AST적재자료SourceLine로 반환한다.
+
+함수 닫힌제네릭치환자료StorageModifierDef은 (자료: AST적재자료StorageModifierDef, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료StorageModifierDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            결과.값_params은 닫힌제네릭치환도우미0(자료.값_params, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.setup이면
+            결과.값_setup은 닫힌제네릭치환도우미1(자료.값_setup, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.read이면
+            결과.값_read은 닫힌제네릭치환도우미1(자료.값_read, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.write이면
+            결과.값_write은 닫힌제네릭치환도우미1(자료.값_write, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.write_params이면
+            결과.값_write_params은 닫힌제네릭치환도우미0(자료.값_write_params, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.finish이면
+            결과.값_finish은 닫힌제네릭치환도우미1(자료.값_finish, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.animate이면
+            결과.값_animate은 닫힌제네릭치환도우미4(자료.값_animate, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.animate_params이면
+            결과.값_animate_params은 닫힌제네릭치환도우미9(자료.값_animate_params, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료StorageModifierDef로 반환한다.
+
+함수 닫힌제네릭치환자료StoredBody은 (자료: AST적재자료StoredBody, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료StoredBody이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.table이면
+            결과.값_table은 닫힌제네릭치환도우미2(자료.값_table, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료StoredBody로 반환한다.
+
+함수 닫힌제네릭치환자료StoredField은 (자료: AST적재자료StoredField, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료StoredField이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.db_default이면
+            결과.값_db_default은 닫힌제네릭치환도우미2(자료.값_db_default, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료StoredField로 반환한다.
+
+함수 닫힌제네릭치환자료StringLiteral은 (자료: AST적재자료StringLiteral, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료StringLiteral이다.
+    결과를 AST적재자료StringLiteral로 반환한다.
+
+함수 닫힌제네릭치환자료StructDef은 (자료: AST적재자료StructDef, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료StructDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.fields이면
+            결과.값_fields은 닫힌제네릭치환도우미10(자료.값_fields, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.field_metadata이면
+            결과.값_field_metadata은 닫힌제네릭치환도우미0(자료.값_field_metadata, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.initializers이면
+            결과.값_initializers은 닫힌제네릭치환도우미0(자료.값_initializers, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.member_functions이면
+            결과.값_member_functions은 닫힌제네릭치환도우미1(자료.값_member_functions, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.class_field_defaults이면
+            결과.값_class_field_defaults은 닫힌제네릭치환도우미11(자료.값_class_field_defaults, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.payload_enum이면
+            결과.값_payload_enum은 닫힌제네릭치환도우미2(자료.값_payload_enum, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.db_stored_class이면
+            결과.값_db_stored_class은 닫힌제네릭치환도우미2(자료.값_db_stored_class, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.class_storage_fields이면
+            결과.값_class_storage_fields은 닫힌제네릭치환도우미12(자료.값_class_storage_fields, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료StructDef로 반환한다.
+
+함수 닫힌제네릭치환자료StructFieldMetadata은 (자료: AST적재자료StructFieldMetadata, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료StructFieldMetadata이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            결과.값_type_name은 준비제네릭타입치환(자료.값_type_name, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.storage_modify이면
+            결과.값_storage_modify은 닫힌제네릭치환도우미13(자료.값_storage_modify, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료StructFieldMetadata로 반환한다.
+
+함수 닫힌제네릭치환자료StructInitExpr은 (자료: AST적재자료StructInitExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열, 이름치환: 참거짓)를 받아
+    변수 결과는 자료이고, AST적재자료StructInitExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.name이면
+            만약 이름치환 그리고 자료.값_name == 기반이면
+                결과.값_name은 특수이름이다.
+        만약 키.필드 == AST초안필드.fields이면
+            결과.값_fields은 닫힌제네릭치환도우미14(자료.값_fields, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.base이면
+            결과.값_base은 닫힌제네릭치환도우미2(자료.값_base, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료StructInitExpr로 반환한다.
+
+함수 닫힌제네릭치환자료StructInitializerAssignment은 (자료: AST적재자료StructInitializerAssignment, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료StructInitializerAssignment이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            결과.값_expr은 준비제네릭값치환모형(자료.값_expr, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료StructInitializerAssignment로 반환한다.
+
+함수 닫힌제네릭치환자료StructInitializerDef은 (자료: AST적재자료StructInitializerDef, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료StructInitializerDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            결과.값_params은 닫힌제네릭치환도우미0(자료.값_params, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.assignments이면
+            결과.값_assignments은 닫힌제네릭치환도우미0(자료.값_assignments, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료StructInitializerDef로 반환한다.
+
+함수 닫힌제네릭치환자료SurfaceDatabaseBlock은 (자료: AST적재자료SurfaceDatabaseBlock, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료SurfaceDatabaseBlock이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            결과.값_lines은 닫힌제네릭치환도우미0(자료.값_lines, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료SurfaceDatabaseBlock로 반환한다.
+
+함수 닫힌제네릭치환자료SurfaceDatabaseStatement은 (자료: AST적재자료SurfaceDatabaseStatement, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료SurfaceDatabaseStatement이다.
+    결과를 AST적재자료SurfaceDatabaseStatement로 반환한다.
+
+함수 닫힌제네릭치환자료SurfaceDisplayFunctionDef은 (자료: AST적재자료SurfaceDisplayFunctionDef, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            결과.값_lines은 닫힌제네릭치환도우미0(자료.값_lines, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료SurfaceDisplayFunctionDef로 반환한다.
+
+함수 닫힌제네릭치환자료SurfaceInheritDef은 (자료: AST적재자료SurfaceInheritDef, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료SurfaceInheritDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            결과.값_type_name은 준비제네릭타입치환(자료.값_type_name, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료SurfaceInheritDef로 반환한다.
+
+함수 닫힌제네릭치환자료SurfacePreviewDef은 (자료: AST적재자료SurfacePreviewDef, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료SurfacePreviewDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            결과.값_lines은 닫힌제네릭치환도우미0(자료.값_lines, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료SurfacePreviewDef로 반환한다.
+
+함수 닫힌제네릭치환자료SurfaceRouteBlock은 (자료: AST적재자료SurfaceRouteBlock, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료SurfaceRouteBlock이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            결과.값_lines은 닫힌제네릭치환도우미0(자료.값_lines, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료SurfaceRouteBlock로 반환한다.
+
+함수 닫힌제네릭치환자료SurfaceRouteMount은 (자료: AST적재자료SurfaceRouteMount, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료SurfaceRouteMount이다.
+    결과를 AST적재자료SurfaceRouteMount로 반환한다.
+
+함수 닫힌제네릭치환자료SurfaceScreenDef은 (자료: AST적재자료SurfaceScreenDef, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료SurfaceScreenDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            결과.값_lines은 닫힌제네릭치환도우미0(자료.값_lines, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료SurfaceScreenDef로 반환한다.
+
+함수 닫힌제네릭치환자료SurfaceWindowFunctionDef은 (자료: AST적재자료SurfaceWindowFunctionDef, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            결과.값_params은 닫힌제네릭치환도우미0(자료.값_params, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.lines이면
+            결과.값_lines은 닫힌제네릭치환도우미0(자료.값_lines, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료SurfaceWindowFunctionDef로 반환한다.
+
+함수 닫힌제네릭치환자료Switch은 (자료: AST적재자료Switch, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료Switch이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.branches이면
+            결과.값_branches은 닫힌제네릭치환도우미7(자료.값_branches, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.else_body이면
+            결과.값_else_body은 닫힌제네릭치환도우미4(자료.값_else_body, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료Switch로 반환한다.
+
+함수 닫힌제네릭치환자료TakeDefine은 (자료: AST적재자료TakeDefine, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료TakeDefine이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.address이면
+            결과.값_address은 준비제네릭값치환모형(자료.값_address, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.type_name이면
+            결과.값_type_name은 준비제네릭타입치환(자료.값_type_name, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료TakeDefine로 반환한다.
+
+함수 닫힌제네릭치환자료Throw은 (자료: AST적재자료Throw, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료Throw이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            결과.값_expr은 준비제네릭값치환모형(자료.값_expr, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료Throw로 반환한다.
+
+함수 닫힌제네릭치환자료TraitDef은 (자료: AST적재자료TraitDef, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료TraitDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.requirements이면
+            결과.값_requirements은 닫힌제네릭치환도우미0(자료.값_requirements, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료TraitDef로 반환한다.
+
+함수 닫힌제네릭치환자료TraitRequirement은 (자료: AST적재자료TraitRequirement, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료TraitRequirement이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            결과.값_params은 닫힌제네릭치환도우미0(자료.값_params, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.return_type이면
+            결과.값_return_type은 준비제네릭타입치환(자료.값_return_type, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료TraitRequirement로 반환한다.
+
+함수 닫힌제네릭치환자료TransferOwnership은 (자료: AST적재자료TransferOwnership, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료TransferOwnership이다.
+    결과를 AST적재자료TransferOwnership로 반환한다.
+
+함수 닫힌제네릭치환자료TryBlock은 (자료: AST적재자료TryBlock, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료TryBlock이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            결과.값_body은 닫힌제네릭치환도우미1(자료.값_body, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.failure_body이면
+            결과.값_failure_body은 닫힌제네릭치환도우미4(자료.값_failure_body, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.finally_body이면
+            결과.값_finally_body은 닫힌제네릭치환도우미4(자료.값_finally_body, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료TryBlock로 반환한다.
+
+함수 닫힌제네릭치환자료TryExpr은 (자료: AST적재자료TryExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료TryExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            결과.값_expr은 준비제네릭값치환모형(자료.값_expr, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료TryExpr로 반환한다.
+
+함수 닫힌제네릭치환자료TypeSizeExpr은 (자료: AST적재자료TypeSizeExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료TypeSizeExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            결과.값_type_name은 준비제네릭타입치환(자료.값_type_name, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료TypeSizeExpr로 반환한다.
+
+함수 닫힌제네릭치환자료UnaryExpr은 (자료: AST적재자료UnaryExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료UnaryExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.operand이면
+            결과.값_operand은 준비제네릭값치환모형(자료.값_operand, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료UnaryExpr로 반환한다.
+
+함수 닫힌제네릭치환자료UnsafeBlock은 (자료: AST적재자료UnsafeBlock, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료UnsafeBlock이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            결과.값_body은 닫힌제네릭치환도우미1(자료.값_body, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료UnsafeBlock로 반환한다.
+
+함수 닫힌제네릭치환자료UnstructuredTaskStart은 (자료: AST적재자료UnstructuredTaskStart, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료UnstructuredTaskStart이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.call이면
+            결과.값_call은 준비제네릭값치환모형(자료.값_call, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료UnstructuredTaskStart로 반환한다.
+
+함수 닫힌제네릭치환자료While은 (자료: AST적재자료While, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료While이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.condition이면
+            결과.값_condition은 준비제네릭값치환모형(자료.값_condition, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.body이면
+            결과.값_body은 닫힌제네릭치환도우미1(자료.값_body, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료While로 반환한다.
+
+함수 닫힌제네릭치환자료DBFailure은 (자료: AST적재자료DBFailure, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료DBFailure이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.code이면
+            결과.값_code은 준비제네릭값치환모형(자료.값_code, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료DBFailure로 반환한다.
+
+함수 닫힌제네릭치환자료EnumInitExpr은 (자료: AST적재자료EnumInitExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료EnumInitExpr이다.
+    상수 초기화는 자료.값_초기화이고, AST적재열거초기화내용이다.
+    초기화가 구조체(원자료)인 경우
+        결과.값_초기화는 AST적재열거초기화내용.구조체(자료: 닫힌제네릭치환자료StructInitExpr(원자료, 매개들, 인자들, 기반, 특수이름, 거짓))이다.
+    호출(원자료)인 경우
+        결과.값_초기화는 AST적재열거초기화내용.호출(자료: 닫힌제네릭치환자료CallExpr(원자료, 매개들, 인자들, 기반, 특수이름))이다.
+    결과를 AST적재자료EnumInitExpr로 반환한다.
+
+함수 닫힌제네릭치환자료StoredClass은 (자료: AST적재자료StoredClass, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료StoredClass이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.columns이면
+            결과.값_columns은 닫힌제네릭치환도우미0(자료.값_columns, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료StoredClass로 반환한다.
+
+함수 닫힌제네릭치환자료ClassMissingFieldExpr은 (자료: AST적재자료ClassMissingFieldExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료ClassMissingFieldExpr이다.
+    결과를 AST적재자료ClassMissingFieldExpr로 반환한다.
+
+함수 닫힌제네릭치환자료ClosureValueExpr은 (자료: AST적재자료ClosureValueExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료ClosureValueExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.captures이면
+            결과.값_captures은 닫힌제네릭치환도우미15(자료.값_captures, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료ClosureValueExpr로 반환한다.
+
+함수 닫힌제네릭치환자료UIAsyncTaskStart은 (자료: AST적재자료UIAsyncTaskStart, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료UIAsyncTaskStart이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.token이면
+            결과.값_token은 준비제네릭값치환모형(자료.값_token, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.call이면
+            결과.값_call은 준비제네릭값치환모형(자료.값_call, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료UIAsyncTaskStart로 반환한다.
+
+함수 닫힌제네릭치환자료StoredClassColumn은 (자료: AST적재자료StoredClassColumn, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료StoredClassColumn이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            결과.값_type_name은 준비제네릭타입치환(자료.값_type_name, 매개들, 인자들, 기반, 특수이름)이다.
+        만약 키.필드 == AST초안필드.default이면
+            결과.값_default은 닫힌제네릭치환도우미2(자료.값_default, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료StoredClassColumn로 반환한다.
+
+함수 닫힌제네릭치환자료EnumUnreachable은 (자료: AST적재자료EnumUnreachable, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료EnumUnreachable이다.
+    결과를 AST적재자료EnumUnreachable로 반환한다.
+
+함수 닫힌제네릭치환자료EnumZeroExpr은 (자료: AST적재자료EnumZeroExpr, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 자료이고, AST적재자료EnumZeroExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.type_name이면
+            결과.값_type_name은 준비제네릭타입치환(자료.값_type_name, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재자료EnumZeroExpr로 반환한다.
+
+함수 닫힌제네릭치환도우미0은 (값: AST적재노드의 배열, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과들은 []이고, AST적재노드의 배열이다.
+    값에서 각 원소마다
+        결과들에 준비제네릭값치환모형(원소, 매개들, 인자들, 기반, 특수이름)을 추가한다.
+    결과들을 AST적재노드의 배열로 반환한다.
+
+함수 닫힌제네릭치환도우미1은 (값: AST적재문장줄의 배열, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과들은 []이고, AST적재문장줄의 배열이다.
+    값에서 각 원소마다
+        결과들에 닫힌제네릭치환도우미16(원소, 매개들, 인자들, 기반, 특수이름)을 추가한다.
+    결과들을 AST적재문장줄의 배열로 반환한다.
+
+함수 닫힌제네릭치환도우미2은 (값: AST적재노드?, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    만약 값이 있으면
+        준비제네릭값치환모형(값!, 매개들, 인자들, 기반, 특수이름)을 AST적재노드?로 반환한다.
+    상수 없음값은 없음이고, AST적재노드?이다.
+    없음값을 AST적재노드?로 반환한다.
+
+함수 닫힌제네릭치환도우미3은 (값: AST적재식인자의 배열, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과들은 []이고, AST적재식인자의 배열이다.
+    값에서 각 원소마다
+        결과들에 닫힌제네릭치환도우미17(원소, 매개들, 인자들, 기반, 특수이름)을 추가한다.
+    결과들을 AST적재식인자의 배열로 반환한다.
+
+함수 닫힌제네릭치환도우미4은 (값: AST적재문장줄의 배열?, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    만약 값이 있으면
+        닫힌제네릭치환도우미1(값!, 매개들, 인자들, 기반, 특수이름)을 AST적재문장줄의 배열?로 반환한다.
+    상수 없음값은 없음이고, AST적재문장줄의 배열?이다.
+    없음값을 AST적재문장줄의 배열?로 반환한다.
+
+함수 닫힌제네릭치환도우미5은 (값: AST적재열거사례의 배열, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과들은 []이고, AST적재열거사례의 배열이다.
+    값에서 각 원소마다
+        결과들에 닫힌제네릭치환도우미18(원소, 매개들, 인자들, 기반, 특수이름)을 추가한다.
+    결과들을 AST적재열거사례의 배열로 반환한다.
+
+함수 닫힌제네릭치환도우미6은 (값: AST적재호출인자의 배열, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과들은 []이고, AST적재호출인자의 배열이다.
+    값에서 각 원소마다
+        결과들에 닫힌제네릭치환도우미19(원소, 매개들, 인자들, 기반, 특수이름)을 추가한다.
+    결과들을 AST적재호출인자의 배열로 반환한다.
+
+함수 닫힌제네릭치환도우미7은 (값: AST적재분기의 배열, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과들은 []이고, AST적재분기의 배열이다.
+    값에서 각 원소마다
+        결과들에 닫힌제네릭치환도우미20(원소, 매개들, 인자들, 기반, 특수이름)을 추가한다.
+    결과들을 AST적재분기의 배열로 반환한다.
+
+함수 닫힌제네릭치환도우미8은 (값: AST적재훅의 배열, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과들은 []이고, AST적재훅의 배열이다.
+    값에서 각 원소마다
+        결과들에 닫힌제네릭치환도우미21(원소, 매개들, 인자들, 기반, 특수이름)을 추가한다.
+    결과들을 AST적재훅의 배열로 반환한다.
+
+함수 닫힌제네릭치환도우미9은 (값: AST적재노드의 배열?, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    만약 값이 있으면
+        닫힌제네릭치환도우미0(값!, 매개들, 인자들, 기반, 특수이름)을 AST적재노드의 배열?로 반환한다.
+    상수 없음값은 없음이고, AST적재노드의 배열?이다.
+    없음값을 AST적재노드의 배열?로 반환한다.
+
+함수 닫힌제네릭치환도우미10은 (값: AST적재문자지도, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 값이고, AST적재문자지도이다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    번 < 값.순서.길이 그리고 번 < 값.값들.길이일 동안
+        상수 키는 값.순서[번]이고, 문자열이다.
+        만약 키 == "type_name" 또는 키 == "return_type" 또는 키 == "value_type" 또는 키 == "struct_name"이면
+            결과.값들[번]은 준비제네릭타입치환(값.값들[번], 매개들, 인자들, 기반, 특수이름)이다.
+        번은 번 + 1이다.
+    결과를 AST적재문자지도로 반환한다.
+
+함수 닫힌제네릭치환도우미11은 (값: AST적재노드?의 배열?, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    만약 값이 있으면
+        닫힌제네릭치환도우미22(값!, 매개들, 인자들, 기반, 특수이름)을 AST적재노드?의 배열?로 반환한다.
+    상수 없음값은 없음이고, AST적재노드?의 배열?이다.
+    없음값을 AST적재노드?의 배열?로 반환한다.
+
+함수 닫힌제네릭치환도우미12은 (값: AST적재클래스저장필드의 배열?, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    만약 값이 있으면
+        닫힌제네릭치환도우미23(값!, 매개들, 인자들, 기반, 특수이름)을 AST적재클래스저장필드의 배열?로 반환한다.
+    상수 없음값은 없음이고, AST적재클래스저장필드의 배열?이다.
+    없음값을 AST적재클래스저장필드의 배열?로 반환한다.
+
+함수 닫힌제네릭치환도우미13은 (값: AST적재저장제자리증명?, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    만약 값이 있으면
+        닫힌제네릭치환도우미24(값!, 매개들, 인자들, 기반, 특수이름)을 AST적재저장제자리증명?로 반환한다.
+    상수 없음값은 없음이고, AST적재저장제자리증명?이다.
+    없음값을 AST적재저장제자리증명?로 반환한다.
+
+함수 닫힌제네릭치환도우미14은 (값: AST적재노드지도, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 값이고, AST적재노드지도이다.
+    결과.값들은 닫힌제네릭치환도우미22(값.값들, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재노드지도로 반환한다.
+
+함수 닫힌제네릭치환도우미15은 (값: AST적재클로저캡처의 배열, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과들은 []이고, AST적재클로저캡처의 배열이다.
+    값에서 각 원소마다
+        결과들에 닫힌제네릭치환도우미25(원소, 매개들, 인자들, 기반, 특수이름)을 추가한다.
+    결과들을 AST적재클로저캡처의 배열로 반환한다.
+
+함수 닫힌제네릭치환도우미16은 (값: AST적재문장줄, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 값이고, AST적재문장줄이다.
+    결과.값_node은 준비제네릭값치환모형(값.값_node, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재문장줄로 반환한다.
+
+함수 닫힌제네릭치환도우미17은 (값: AST적재식인자, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    값이 위치(노드)인 경우
+        AST적재식인자.위치(값: 준비제네릭값치환모형(노드, 매개들, 인자들, 기반, 특수이름))를 AST적재식인자로 반환한다.
+    이름(인자)인 경우
+        AST적재식인자.이름(값: 닫힌제네릭치환도우미19(인자, 매개들, 인자들, 기반, 특수이름))를 AST적재식인자로 반환한다.
+    값을 AST적재식인자로 반환한다.
+
+함수 닫힌제네릭치환도우미18은 (값: AST적재열거사례, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 값이고, AST적재열거사례이다.
+    결과.값_value은 닫힌제네릭치환도우미2(값.값_value, 매개들, 인자들, 기반, 특수이름)이다.
+    결과.값_params은 닫힌제네릭치환도우미0(값.값_params, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재열거사례로 반환한다.
+
+함수 닫힌제네릭치환도우미19은 (값: AST적재호출인자, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 값이고, AST적재호출인자이다.
+    결과.값_value은 준비제네릭값치환모형(값.값_value, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재호출인자로 반환한다.
+
+함수 닫힌제네릭치환도우미20은 (값: AST적재분기, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 값이고, AST적재분기이다.
+    결과.값_condition은 준비제네릭값치환모형(값.값_condition, 매개들, 인자들, 기반, 특수이름)이다.
+    결과.값_body은 닫힌제네릭치환도우미1(값.값_body, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재분기로 반환한다.
+
+함수 닫힌제네릭치환도우미21은 (값: AST적재훅, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 값이고, AST적재훅이다.
+    결과.값_body은 닫힌제네릭치환도우미1(값.값_body, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재훅로 반환한다.
+
+함수 닫힌제네릭치환도우미22은 (값: AST적재노드?의 배열, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과들은 []이고, AST적재노드?의 배열이다.
+    값에서 각 원소마다
+        결과들에 닫힌제네릭치환도우미2(원소, 매개들, 인자들, 기반, 특수이름)을 추가한다.
+    결과들을 AST적재노드?의 배열로 반환한다.
+
+함수 닫힌제네릭치환도우미23은 (값: AST적재클래스저장필드의 배열, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과들은 []이고, AST적재클래스저장필드의 배열이다.
+    값에서 각 원소마다
+        결과들에 닫힌제네릭치환도우미26(원소, 매개들, 인자들, 기반, 특수이름)을 추가한다.
+    결과들을 AST적재클래스저장필드의 배열로 반환한다.
+
+함수 닫힌제네릭치환도우미24은 (값: AST적재저장제자리증명, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 값이고, AST적재저장제자리증명이다.
+    결과.값_write_prefix은 닫힌제네릭치환도우미1(값.값_write_prefix, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재저장제자리증명로 반환한다.
+
+함수 닫힌제네릭치환도우미25은 (값: AST적재클로저캡처, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    값을 AST적재클로저캡처로 반환한다.
+
+함수 닫힌제네릭치환도우미26은 (값: AST적재클래스저장필드, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    변수 결과는 값이고, AST적재클래스저장필드이다.
+    결과.값_proof은 닫힌제네릭치환도우미13(값.값_proof, 매개들, 인자들, 기반, 특수이름)이다.
+    결과를 AST적재클래스저장필드로 반환한다.
+
+함수 닫힌제네릭선택문자치환은 (값: 문자열?, 매개들: 문자열의 배열, 인자들: 문자열의 배열, 기반: 문자열, 특수이름: 문자열)를 받아
+    만약 값이 있으면
+        준비제네릭타입치환(값!, 매개들, 인자들, 기반, 특수이름)을 문자열?로 반환한다.
+    상수 없음값은 없음이고, 문자열?이다.
+    없음값을 문자열?로 반환한다.

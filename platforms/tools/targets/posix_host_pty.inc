@@ -1,4 +1,6 @@
-/* PTY child: a fresh session and controlling terminal, with a nonblocking master. */
+/* PTY child: a fresh session and controlling terminal, with a nonblocking master.
+ * Buffered stdout is flushed before spawning so the child never inherits it. */
+#include "host_stdout.h"
 #include <termios.h>
 
 #if defined(__APPLE__) && TARGET_OS_IPHONE
@@ -70,18 +72,27 @@ int64_t hmje_host_process_pty_start_config(uint64_t argument_pairs, uint64_t arg
         }
     }
     pid_t child = -1;
-#if defined(__APPLE__)
-    /* On macOS the HMJE runtime already has threads. Forking and then calling
-     * libc's environment/path helpers in the child can deadlock. Spawn with
-     * SETSID and an addopen of the slave instead. */
+    /* The HMJE runtime already has threads (scheduler, socket/process waiters,
+     * compile pool) on every host. A fork()ed child of a threaded process may
+     * only make async-signal-safe calls, so environment/PATH helpers there can
+     * deadlock on a lock another thread held at fork time. Build argv and the
+     * whole environment block here and let posix_spawn do the rest: SETSID
+     * gives a fresh session, and opening the slave (without O_NOCTTY) as the
+     * new session leader makes it the controlling terminal on macOS and Linux.
+     * The window size was already set through size_fd above. */
     posix_spawn_file_actions_t actions;
     posix_spawnattr_t attributes;
     int actions_ready = 0, attributes_ready = 0;
     char **child_env = NULL;
     if (!error) {
+#if defined(__APPLE__)
         char **inherited = *_NSGetEnviron();
+#else
+        extern char **environ;
+        char **inherited = environ;
+#endif
         size_t inherited_count = 0;
-        while (inherited[inherited_count]) inherited_count++;
+        while (inherited && inherited[inherited_count]) inherited_count++;
         child_env = calloc(inherited_count + (size_t)environment_count + 2, sizeof(char *));
         if (!child_env) error = ENOMEM;
         size_t used = 0;
@@ -105,51 +116,20 @@ int64_t hmje_host_process_pty_start_config(uint64_t argument_pairs, uint64_t arg
     if (!error) error = posix_spawn_file_actions_adddup2(&actions, STDIN_FILENO, STDERR_FILENO);
     if (!error) error = posix_spawn_file_actions_addclose(&actions, master);
     if (!error && cwd) {
+#if defined(__APPLE__)
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wdeprecated-declarations"
         error = posix_spawn_file_actions_addchdir_np(&actions, cwd);
 #pragma clang diagnostic pop
+#else
+        error = posix_spawn_file_actions_addchdir_np(&actions, cwd);
+#endif
     }
+    hmje_host_stdout_flush();
     if (!error) error = posix_spawnp(&child, argv[0], &actions, &attributes, argv, child_env);
     if (actions_ready) posix_spawn_file_actions_destroy(&actions);
     if (attributes_ready) posix_spawnattr_destroy(&attributes);
     free(child_env);
-#else
-    int ready_pipe[2] = {-1, -1};
-    if (!error && pipe(ready_pipe) != 0) error = errno;
-    if (!error && (child = fork()) < 0) error = errno;
-    if (child == 0) {
-        close(ready_pipe[0]);
-        (void)setsid();
-        int slave = open(slave_name, O_RDWR);
-        if (slave < 0 || ioctl(slave, TIOCSCTTY, 0) < 0) _exit(127);
-        struct winsize size = {.ws_col = (unsigned short)cols, .ws_row = (unsigned short)rows};
-        (void)ioctl(slave, TIOCSWINSZ, &size);
-        char ready = 1;
-        (void)write(ready_pipe[1], &ready, 1);
-        close(ready_pipe[1]);
-        (void)dup2(slave, STDIN_FILENO);
-        (void)dup2(slave, STDOUT_FILENO);
-        (void)dup2(slave, STDERR_FILENO);
-        if (slave > STDERR_FILENO) close(slave);
-        close(master);
-        if (cwd && chdir(cwd) != 0) _exit(127);
-        for (uint64_t i = 0; i < environment_count; ++i) {
-            char *equal = strchr(env[i], '=');
-            *equal = 0;
-            if (setenv(env[i], equal + 1, 1) != 0) _exit(127);
-        }
-        if (setenv("TERM", "xterm-256color", 1) != 0) _exit(127);
-        execvp(argv[0], argv);
-        _exit(127);
-    }
-    if (ready_pipe[1] >= 0) close(ready_pipe[1]);
-    if (child > 0) {
-        char ready = 0;
-        if (read(ready_pipe[0], &ready, 1) != 1) error = EIO;
-    }
-    if (ready_pipe[0] >= 0) close(ready_pipe[0]);
-#endif
     if (size_fd >= 0) close(size_fd);
     free(slave_name);
     for (uint64_t i = 0; i < argc; ++i) free(argv ? argv[i] : NULL);

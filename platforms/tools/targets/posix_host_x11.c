@@ -1,3 +1,4 @@
+#include <X11/cursorfont.h>
 /* Linux desktop host. X11 is also available through Xwayland on Wayland desktops.
  * The HMJE CPU command interpreter writes canonical XRGB8888 pixels here. */
 #define _GNU_SOURCE
@@ -60,6 +61,8 @@ typedef struct XWindowState {
     u64 close_reason;
     u64 id;
     Window w_window;
+    Cursor pointer_shape;
+    i64 pointer_shape_kind;
     GC w_gc;
     Pixmap w_backing;
     unsigned w_backing_width, w_backing_height;
@@ -67,7 +70,8 @@ typedef struct XWindowState {
     unsigned w_width, w_height;
     uint32_t *w_pixels;
     char *w_title;
-    int w_close_sent, w_resize_pending, closing, linked, had_saved_frame, key_active;
+    int w_close_sent, w_resize_pending, closing, linked, had_saved_frame, key_active, shown;
+    int center_unsaved, opener_center_x, opener_center_y;
     u64 w_events[1024];
     unsigned w_event_head, w_event_tail;
     hmje_pointer_ring w_pointers;
@@ -107,6 +111,11 @@ static size_t clipboard_length;
 static unsigned char *selection_result;
 static size_t selection_result_length;
 static int selection_finished;
+/* Only the SelectionNotify answering the clipboard read we are waiting for
+ * may fill selection_result. Any other notify (a late reply after a timeout,
+ * or one forged by another X client) is dropped. */
+static int selection_waiting;
+static Atom selection_wanted_selection, selection_wanted_target;
 #define cur_window (active->w_window)
 #define gc (active->w_gc)
 #define xic (active->w_xic)
@@ -302,7 +311,13 @@ static void selection_event(const XEvent *event) {
         XFlush(display);
     } else if (event->type == SelectionNotify &&
                event->xselection.requestor == selection_window) {
+        if (!selection_waiting ||
+            event->xselection.selection != selection_wanted_selection ||
+            event->xselection.target != selection_wanted_target)
+            return; /* leave the property alone: the awaited reply may reuse it */
+        selection_waiting = 0;
         selection_finished = 1;
+        free(selection_result); selection_result = NULL; selection_result_length = 0;
         if (event->xselection.property == None) return;
         Atom type = None; int format = 0;
         unsigned long items = 0, after = 0; unsigned char *data = NULL;
@@ -407,7 +422,7 @@ static int ensure_window(void) {
     }
     resize_surface(cur_width, cur_height);
     resize_pending = 0;
-    XMapWindow(display, cur_window);
+    /* The first root chooses geometry before the window manager sees this window. */
     XFlush(display);
     if (!active->linked) {
         if (!active->id) active->id = next_window_id++;
@@ -449,6 +464,7 @@ static int prepare_backing_frame(void) {
 }
 static void present(void) {
     if (!prepare_backing_frame()) return;
+    if (!active->shown) { XMapWindow(display, cur_window); active->shown = 1; }
     XCopyArea(display, active->w_backing, cur_window, gc, 0, 0,
               cur_width, cur_height, 0, 0);
     XFlush(display);
@@ -981,8 +997,8 @@ static void pump(void) {
             else if ((Atom)e.xclient.data.l[0] == wm_delete)
                 push(window_events_aware ? hmje_window_close_event(KIND(9) | 1, WINDOW_CLOSE_REASON_BUTTON) : KIND(6));
             break;
-        case FocusIn: target->key_active = 1; if (xic) XSetICFocus(xic); if (window_events_aware) push(KIND(9) | 2); break;
-        case FocusOut: target->key_active = 0; if (xic) XUnsetICFocus(xic); if (window_events_aware) push(KIND(9) | 3); break;
+        case FocusIn: if (target->pointer_shape) XDefineCursor(display, target->w_window, target->pointer_shape); target->key_active = 1; if (xic) XSetICFocus(xic); if (window_events_aware) push(KIND(9) | 2); break;
+        case FocusOut: XUndefineCursor(display, target->w_window); target->key_active = 0; if (xic) XUnsetICFocus(xic); if (window_events_aware) push(KIND(9) | 3); break;
         case MotionNotify:
             pointer_sample(buttons_down ? HMJE_POINTER_PHASE_MOVE : HMJE_POINTER_PHASE_HOVER,
                            e.xmotion.x, e.xmotion.y, 0, 0, 0);
@@ -1152,6 +1168,9 @@ i64 hmje_posix_ui_clipboard(i64 operation, i64 address, i64 length) {
             for (unsigned f = 0; f < 2 && !text; f++) {
                 free(selection_result); selection_result = NULL;
                 selection_result_length = 0; selection_finished = 0;
+                selection_wanted_selection = selections[s];
+                selection_wanted_target = formats[f];
+                selection_waiting = 1;
                 XConvertSelection(display, selections[s], formats[f], selection_property,
                                   selection_window, CurrentTime);
                 XFlush(display);
@@ -1162,6 +1181,7 @@ i64 hmje_posix_ui_clipboard(i64 operation, i64 address, i64 length) {
                         struct timespec delay = {0, 1000000}; nanosleep(&delay, NULL);
                     }
                 }
+                selection_waiting = 0;
                 if (selection_result) {
                     text = selection_result; count = selection_result_length;
                 }
@@ -1213,6 +1233,7 @@ static unsigned live_count(void) {
     return count;
 }
 static void destroy_active_window(void) {
+    if (active->pointer_shape) { XFreeCursor(display, active->pointer_shape); active->pointer_shape = 0; }
     ax_bus_close(active);
     if (!cur_window) return;
     if (active->w_drag_source)
@@ -1300,6 +1321,18 @@ static i64 window_primitive_open(i64 a, i64 b) {
     if (!ensure_window()) { active = opener; free(child->w_title); free(child); return ENOSYS_; }
     if ((descriptor[9] & 1) != 0)
         XMoveWindow(display, cur_window, (int)(i64)descriptor[3], (int)(i64)descriptor[4]);
+    else if (opener && opener->w_window && !child->had_saved_frame) {
+        int x, y; Window ignored;
+        child->center_unsaved = opener->closing;
+        if (child->center_unsaved) {
+            XTranslateCoordinates(display, opener->w_window, DefaultRootWindow(display),
+                                  (int)opener->w_width / 2, (int)opener->w_height / 2,
+                                  &child->opener_center_x, &child->opener_center_y, &ignored);
+        } else if (XTranslateCoordinates(display, opener->w_window, DefaultRootWindow(display),
+                                         32, 32, &x, &y, &ignored)) {
+            XMoveWindow(display, cur_window, x, y);
+        }
+    }
     active = opener;
     return hmje_window_core_open((uintptr_t)g_window_core, child->id, (uintptr_t)descriptor);
 }
@@ -1350,6 +1383,7 @@ static i64 window_primitive_activate(i64 a, i64 b) {
     if (!target || !target->w_window || target->closing) return -2;
     pending_activation_id = target->id;
     XMapRaised(display, target->w_window);
+    target->shown = 1;
     XFlush(display); return 0;
 }
 
@@ -1399,13 +1433,51 @@ static i64 window_primitive_window_state(i64 a, i64 b) {
     return target->key_active ? 1 : 2;
 }
 
-static i64 window_primitive_fit_content(i64 a, i64 b) {
-    (void)b;
-    /* FIT_CONTENT: EWMH work area excludes panels/taskbars */
-    if (!display || !active->w_window || !a) return -22;
-    const u64 *size = (const u64 *)(uintptr_t)a;
-    if (size[0] > 2 || size[1] > 2) return -22;
-    if (active->had_saved_frame && (size[0] == 2 || size[1] == 2)) return 0;
+/* RandR 1.5 monitor records; loaded optionally so old X11 hosts still run. */
+typedef struct {
+    Atom name; Bool primary, automatic; int noutput;
+    int x, y, width, height, mwidth, mheight; XID *outputs;
+} HmjeXRRMonitor;
+static int main_has_fit;
+static void window_monitor_bounds(long *left, long *top, unsigned *width, unsigned *height) {
+    static void *library;
+    static int loaded;
+    if (!loaded) { loaded = 1; library = dlopen("libXrandr.so.2", RTLD_NOW | RTLD_LOCAL); }
+    if (!library) return;
+    HmjeXRRMonitor *(*get_monitors)(Display *, Window, Bool, int *) = dlsym(library, "XRRGetMonitors");
+    void (*free_monitors)(HmjeXRRMonitor *) = dlsym(library, "XRRFreeMonitors");
+    if (!get_monitors || !free_monitors) return;
+    int count = 0;
+    HmjeXRRMonitor *monitors = get_monitors(display, DefaultRootWindow(display), True, &count);
+    if (!monitors || count <= 0) { if (monitors) free_monitors(monitors); return; }
+    int selected = 0;
+    for (int i = 0; i < count; i++) if (monitors[i].primary) selected = i;
+    if (active && active->w_window && (active != &main_state || active->had_saved_frame || main_has_fit)) {
+        XWindowAttributes attributes;
+        int x = active->opener_center_x, y = active->opener_center_y;
+        Window child;
+        if ((active->center_unsaved && !active->had_saved_frame) ||
+            (XGetWindowAttributes(display, active->w_window, &attributes) &&
+             XTranslateCoordinates(display, active->w_window, DefaultRootWindow(display),
+                                   attributes.width / 2, attributes.height / 2, &x, &y, &child))) {
+            for (int i = 0; i < count; i++)
+                if (x >= monitors[i].x && y >= monitors[i].y &&
+                    x < monitors[i].x + monitors[i].width && y < monitors[i].y + monitors[i].height) selected = i;
+        }
+    }
+    HmjeXRRMonitor m = monitors[selected];
+    long right = *left + *width, bottom = *top + *height;
+    if (*left < m.x) *left = m.x;
+    if (*top < m.y) *top = m.y;
+    if (right > m.x + m.width) right = m.x + m.width;
+    if (bottom > m.y + m.height) bottom = m.y + m.height;
+    if (right > *left && bottom > *top) { *width = (unsigned)(right - *left); *height = (unsigned)(bottom - *top); }
+    else { *left = m.x; *top = m.y; *width = m.width; *height = m.height; }
+    free_monitors(monitors);
+}
+
+static i64 window_primitive_visible_frame(i64 address, i64 length) {
+    if (!display || !address || length < 32) return -22;
     int screen = DefaultScreen(display);
     long left = 0, top = 0;
     unsigned work_w = (unsigned)DisplayWidth(display, screen);
@@ -1423,19 +1495,51 @@ static i64 window_primitive_fit_content(i64 a, i64 b) {
         }
         if (data) XFree(data);
     }
+    window_monitor_bounds(&left, &top, &work_w, &work_h);
+    i64 *out = (i64 *)(uintptr_t)address;
+    out[0] = (i64)((double)left * 65536.0 / host_scale_fixed); out[1] = (i64)((double)top * 65536.0 / host_scale_fixed);
+    out[2] = pixels_to_points((int)work_w); out[3] = pixels_to_points((int)work_h);
+    return 0;
+}
+
+static i64 window_primitive_fit_content(i64 a, i64 b) {
+    (void)b;
+    /* FIT_CONTENT: EWMH work area excludes panels/taskbars */
+    if (!display || !active->w_window || !a) return -22;
+    const u64 *size = (const u64 *)(uintptr_t)a;
+    if (size[0] > 2 || size[1] > 2) return -22;
+
+    i64 visible[4];
+    if (window_primitive_visible_frame((i64)(uintptr_t)visible, sizeof(visible)) < 0) return -38;
+    long left = (long)((double)visible[0] * host_scale_fixed / 65536.0), top = (long)((double)visible[1] * host_scale_fixed / 65536.0);
+    unsigned work_w = points_to_pixels(visible[2]), work_h = points_to_pixels(visible[3]);
     unsigned width = cur_width, height = cur_height;
-    if (active == &main_state && size[0] == 2) width = work_w;
+    if (!active->had_saved_frame && size[0] == 2) width = work_w;
     else if (size[0] != 2 && size[2] > 0) width = points_to_pixels(size[2]);
-    if (active == &main_state && size[1] == 2) height = work_h;
+    if (!active->had_saved_frame && size[1] == 2) height = work_h;
     else if (size[1] != 2 && size[3] > 0) height = points_to_pixels(size[3]);
+    unsigned min_w = points_to_pixels(b >= 64 && size[6] ? size[6] : 320);
+    unsigned min_h = points_to_pixels(b >= 64 && size[7] ? size[7] : 240);
+    if (size[0] == 2 || size[1] == 2) {
+        if (!active->had_saved_frame && b >= 64) {
+            if (size[0] == 2 && size[4]) width = points_to_pixels(size[4]) < work_w ? points_to_pixels(size[4]) : work_w;
+            if (size[1] == 2 && size[5]) height = points_to_pixels(size[5]) < work_h ? points_to_pixels(size[5]) : work_h;
+        }
+        if (width < min_w) width = min_w;
+        if (height < min_h) height = min_h;
+    }
     if (width == 0 || height == 0 || width > 16384 || height > 16384) return -22;
     XWindowAttributes attributes;
     XGetWindowAttributes(display, cur_window, &attributes);
-    int x = active == &main_state && !active->had_saved_frame ? (int)(left + ((long)work_w - width) / 2) : attributes.x;
-    int y = active == &main_state && !active->had_saved_frame ? (int)(top + ((long)work_h - height) / 2) : attributes.y;
+    int center = (active == &main_state || active->center_unsaved) && !active->had_saved_frame;
+    active->center_unsaved = 0;
+    int x = center ? (int)(left + ((long)work_w - width) / 2) : attributes.x;
+    int y = center ? (int)(top + ((long)work_h - height) / 2) : attributes.y;
     XMoveResizeWindow(display, cur_window, x, y, width, height);
+    if (active == &main_state) main_has_fit = 1;
     hmje_persist_frame(active->id, x, y, pixels_to_points((int)width), pixels_to_points((int)height));
     XSizeHints hints = {0};
+    hints.flags = PMinSize; hints.min_width = min_w; hints.min_height = min_h;
     if (size[0] != 2 && size[1] != 2) {
         hints.flags = PMinSize | PMaxSize;
         hints.min_width = hints.max_width = (int)width;
@@ -1543,6 +1647,40 @@ static i64 window_native_flags(i64 a, i64 b) {
 static i64 window_native_block(i64 a, i64 b) { (void)b; sleep_ms((u64)a); return 0; }
 static i64 window_native_release(i64 a, i64 b) { (void)b; release_window((u64)a); return 0; }
 
+/* X11 cursorfont has no open/closed hand pair. Use the same native hand silhouettes as Win32. */
+static Cursor window_hand_cursor(int closed) {
+    static const unsigned char source[2][32] = {{0x60,0x0,0xa0,0x36,0xa0,0x2d,0xa0,0xad,0xa0,0x6d,0xa6,0x6d,0x29,0x0,0x32,0x0,0x4,0x80,0x8,0x80,0x8,0x40,0x10,0x40,0x10,0x20,0x20,0x20,0xe0,0x1f,0x0,0x0}, {0x0,0x0,0x0,0x0,0x0,0x0,0xe0,0x1f,0x90,0x24,0x88,0x44,0x4,0x80,0x4,0x80,0x8,0x80,0x8,0x80,0x10,0x40,0x10,0x40,0x20,0x20,0x20,0x20,0xe0,0x1f,0x0,0x0}};
+    static const unsigned char mask[2][32] = {{0x60,0x0,0xe0,0x36,0xe0,0x3f,0xe0,0xbf,0xe0,0xff,0xe6,0xff,0xef,0xff,0xfe,0xff,0xfc,0xff,0xf8,0xff,0xf8,0x7f,0xf0,0x7f,0xf0,0x3f,0xe0,0x3f,0xe0,0x1f,0x0,0x0}, {0x0,0x0,0x0,0x0,0x0,0x0,0xe0,0x1f,0xf0,0x3f,0xf8,0x7f,0xfc,0xff,0xfc,0xff,0xf8,0xff,0xf8,0xff,0xf0,0x7f,0xf0,0x7f,0xe0,0x3f,0xe0,0x3f,0xe0,0x1f,0x0,0x0}};
+    Pixmap image = XCreateBitmapFromData(display, DefaultRootWindow(display), (const char *)source[closed], 16, 16);
+    Pixmap opaque = XCreateBitmapFromData(display, DefaultRootWindow(display), (const char *)mask[closed], 16, 16);
+    if (!image || !opaque) {
+        if (image) XFreePixmap(display, image);
+        if (opaque) XFreePixmap(display, opaque);
+        return 0;
+    }
+    XColor black = {0}, white = {0};
+    white.red = white.green = white.blue = 65535;
+    Cursor result = XCreatePixmapCursor(display, image, opaque, &black, &white, 7, 7);
+    XFreePixmap(display, image); XFreePixmap(display, opaque);
+    return result;
+}
+
+static i64 window_primitive_pointer_shape(i64 window_id, i64 shape) {
+    XWindowState *window = window_id ? find_id((u64)window_id) : active;
+    if (!display || !window || !window->w_window || shape < 1 || shape > 7) return -22;
+    if (window->pointer_shape_kind == shape) return 0;
+    unsigned names[] = {0, XC_left_ptr, XC_hand2, XC_xterm, XC_sb_h_double_arrow,
+        XC_sb_v_double_arrow};
+    Cursor cursor = shape >= 6 ? window_hand_cursor(shape == 7) : XCreateFontCursor(display, names[shape]);
+    if (!cursor) return -38;
+    if (window->key_active) XDefineCursor(display, window->w_window, cursor);
+    if (window->pointer_shape) XFreeCursor(display, window->pointer_shape);
+    window->pointer_shape = cursor;
+    window->pointer_shape_kind = shape;
+    XFlush(display);
+    return 0;
+}
+
 static const hmje_window_primitive *window_primitives(void) {
     static const hmje_window_primitive primitives[HMJE_WINDOW_NATIVE_SLOTS] = {
         [0] = window_primitive_query,
@@ -1578,6 +1716,8 @@ static const hmje_window_primitive *window_primitives(void) {
         [32] = window_native_block,
         [33] = window_native_release,
         [34] = window_native_zero,
+        [35] = window_primitive_pointer_shape,
+        [36] = window_primitive_visible_frame,
     };
     return primitives;
 }

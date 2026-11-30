@@ -1,0 +1,1403 @@
+# 생성물: tools/loaded-ast/generate_keys.py. 손으로 고치지 않는다.
+기반을 가져온다.
+
+# 노드 키(필드) 열거. 초안·파서·적재 노드의 `키순서`(키 존재·순서)가 같은 열거를 쓴다.
+# 열거 배열은 구조체 원소로 담는다(평탄 열거 배열 ABI를 쓰지 않는다).
+AST초안필드의 프로젝트 내부 종류는
+    access_imports과,
+    access_owner과,
+    address과,
+    alignment과,
+    animate과,
+    animate_params과,
+    args과,
+    array과,
+    assignment_error과,
+    assignments과,
+    associated_type_bounds과,
+    associated_types과,
+    auto과,
+    base과,
+    base_type과,
+    body과,
+    body_inspection과,
+    body_warnings과,
+    bound_phrase과,
+    branches과,
+    buffer과,
+    c_layout과,
+    call과,
+    callee과,
+    can_fail과,
+    capacity과,
+    captures과,
+    cases과,
+    class과,
+    class_construct과,
+    class_field_defaults과,
+    class_field_names과,
+    class_field_weak과,
+    class_handle과,
+    class_name과,
+    class_observed과,
+    class_owner과,
+    class_shareable과,
+    class_storage_fields과,
+    class_synchronized과,
+    class_ui_only과,
+    closures과,
+    code과,
+    column과,
+    columns과,
+    compiler_closure_hoisted과,
+    compiler_discarded_result과,
+    compiler_generated과,
+    compiler_generated_fields과,
+    compiler_generation_phase과,
+    compiler_generic_specialization과,
+    compiler_inferred_context과,
+    compiler_internal_dependency과,
+    compiler_module_dependency과,
+    compiler_move_projection과,
+    compiler_replay과,
+    compiler_self_update과,
+    compiler_storage_move과,
+    compiler_storage_projection과,
+    compiler_storage_raw과,
+    compiler_ui_requires_body_replay과,
+    compiler_ui_timer과,
+    condition과,
+    conjugation과,
+    consuming과,
+    count과,
+    db_body과,
+    db_default과,
+    db_field과,
+    db_stored_class과,
+    declaration_id과,
+    declaring_module과,
+    default과,
+    default_case과,
+    deinit_body과,
+    dependency_global_storage과,
+    dependency_module_id과,
+    dependency_runtime_initializer과,
+    deprecated과,
+    deprecated_bare_call과,
+    deprecated_block과,
+    descending과,
+    diagnostic_source_line과,
+    diagnostic_source_path과,
+    display_arrays과,
+    elements과,
+    else_body과,
+    emit_name과,
+    endian과,
+    entry_param_types과,
+    enum과,
+    enum_cases과,
+    enum_name과,
+    error_type과,
+    event_connector과,
+    event_value_parameter과,
+    exported_name과,
+    exported_thread과,
+    expr과,
+    extension_method과,
+    external_name과,
+    fail과,
+    failure_body과,
+    field과,
+    field_metadata과,
+    field_modifiers과,
+    field_name과,
+    field_type과,
+    fields과,
+    finally_body과,
+    finish과,
+    function_modifier_hook과,
+    function_modifiers과,
+    function_name과,
+    generic과,
+    generic_arguments과,
+    generic_base과,
+    global_emit_name과,
+    has_value과,
+    header과,
+    hooks과,
+    indent과,
+    index과,
+    indirect과,
+    init과,
+    init_body과,
+    initializers과,
+    is_array과,
+    is_async과,
+    is_try과,
+    item_name과,
+    key_expr과,
+    kind과,
+    left과,
+    left_name과,
+    legacy과,
+    line과,
+    line_no과,
+    lines과,
+    member_functions과,
+    method_call과,
+    method_of과,
+    methods과,
+    milliseconds과,
+    modifier_words과,
+    modifiers과,
+    module_name과,
+    module_qualifier과,
+    module_renamed과,
+    move_global과,
+    mutability과,
+    mutable과,
+    mutating_receiver과,
+    name과,
+    named_args과,
+    names과,
+    narrowed과,
+    natural과,
+    negate과,
+    nominal_key과,
+    nominal_owner과,
+    nullable과,
+    one_to_many과,
+    op과,
+    opaque_trait_name과,
+    operand과,
+    optimization_body과,
+    packed과,
+    params과,
+    path과,
+    payload_enum과,
+    phrase과,
+    position_name과,
+    prepare_owner과,
+    prepare_shared과,
+    prepare_source_line_base과,
+    prepare_source_path과,
+    primary_key과,
+    quoted_properties과,
+    read과,
+    receiver과,
+    receiver_name과,
+    reexport과,
+    reexport_name과,
+    ref_column과,
+    ref_table과,
+    registry_phrase과,
+    relation과,
+    renamed_from과,
+    requirements과,
+    retain_borrowed_owner과,
+    return_type과,
+    right과,
+    right_name과,
+    role과,
+    section과,
+    self_type과,
+    sender과,
+    sender_name과,
+    sentence_warnings과,
+    setup과,
+    source과,
+    source_cast_column과,
+    source_cast_line과,
+    source_declaration_line과,
+    source_expr_column과,
+    source_expr_end_column과,
+    source_expr_end_line과,
+    source_expr_line과,
+    source_expr_tokens과,
+    source_hash과,
+    source_line_base과,
+    source_path과,
+    specialization_arguments과,
+    specialization_constraints과,
+    specialization_parameters과,
+    step과,
+    storage_init과,
+    storage_modify과,
+    storage_phrase과,
+    storage_read과,
+    storage_registry_key과,
+    storage_type과,
+    storage_use_imports과,
+    storage_use_owner과,
+    storage_write과,
+    struct_name과,
+    subject_value과,
+    supertraits과,
+    table과,
+    target과,
+    targets과,
+    text과,
+    thread과,
+    token과,
+    type_constraints과,
+    type_modifiers과,
+    type_name과,
+    type_params과,
+    ui_event_parameter과,
+    unique과,
+    unique_sets과,
+    unknown과,
+    unsafe과,
+    untyped_failure_output과,
+    value과,
+    value_type과,
+    visibility과,
+    wait_statement과,
+    weak과,
+    write과,
+    write_params과,
+    초기화과,
+    표현식위치이다.
+
+프로젝트 내부 구조체 AST초안키표기의
+    프로젝트 내부 필드는 AST초안필드이다.
+
+프로젝트 내부 함수 AST초안키는 (필드: AST초안필드)를 받아
+    AST초안키표기(필드: 필드)를 AST초안키표기로 반환한다.
+
+프로젝트 내부 함수 AST초안필드같음은 (왼쪽: AST초안필드, 오른쪽: AST초안필드)를 받아
+    (왼쪽.원시값 == 오른쪽.원시값)을 참거짓으로 반환한다.
+
+프로젝트 내부 함수 AST초안필드문자열은 (키: AST초안필드)를 받아
+    키가 access_imports인 경우
+        "access_imports"를 문자열로 반환한다.
+    access_owner인 경우
+        "access_owner"를 문자열로 반환한다.
+    address인 경우
+        "address"를 문자열로 반환한다.
+    alignment인 경우
+        "alignment"를 문자열로 반환한다.
+    animate인 경우
+        "animate"를 문자열로 반환한다.
+    animate_params인 경우
+        "animate_params"를 문자열로 반환한다.
+    args인 경우
+        "args"를 문자열로 반환한다.
+    array인 경우
+        "array"를 문자열로 반환한다.
+    assignment_error인 경우
+        "assignment_error"를 문자열로 반환한다.
+    assignments인 경우
+        "assignments"를 문자열로 반환한다.
+    associated_type_bounds인 경우
+        "associated_type_bounds"를 문자열로 반환한다.
+    associated_types인 경우
+        "associated_types"를 문자열로 반환한다.
+    auto인 경우
+        "auto"를 문자열로 반환한다.
+    base인 경우
+        "base"를 문자열로 반환한다.
+    base_type인 경우
+        "base_type"를 문자열로 반환한다.
+    body인 경우
+        "body"를 문자열로 반환한다.
+    body_inspection인 경우
+        "body_inspection"를 문자열로 반환한다.
+    body_warnings인 경우
+        "body_warnings"를 문자열로 반환한다.
+    bound_phrase인 경우
+        "bound_phrase"를 문자열로 반환한다.
+    branches인 경우
+        "branches"를 문자열로 반환한다.
+    buffer인 경우
+        "buffer"를 문자열로 반환한다.
+    c_layout인 경우
+        "c_layout"를 문자열로 반환한다.
+    call인 경우
+        "call"를 문자열로 반환한다.
+    callee인 경우
+        "callee"를 문자열로 반환한다.
+    can_fail인 경우
+        "can_fail"를 문자열로 반환한다.
+    capacity인 경우
+        "capacity"를 문자열로 반환한다.
+    captures인 경우
+        "captures"를 문자열로 반환한다.
+    cases인 경우
+        "cases"를 문자열로 반환한다.
+    class인 경우
+        "class"를 문자열로 반환한다.
+    class_construct인 경우
+        "class_construct"를 문자열로 반환한다.
+    class_field_defaults인 경우
+        "class_field_defaults"를 문자열로 반환한다.
+    class_field_names인 경우
+        "class_field_names"를 문자열로 반환한다.
+    class_field_weak인 경우
+        "class_field_weak"를 문자열로 반환한다.
+    class_handle인 경우
+        "class_handle"를 문자열로 반환한다.
+    class_name인 경우
+        "class_name"를 문자열로 반환한다.
+    class_observed인 경우
+        "class_observed"를 문자열로 반환한다.
+    class_owner인 경우
+        "class_owner"를 문자열로 반환한다.
+    class_shareable인 경우
+        "class_shareable"를 문자열로 반환한다.
+    class_storage_fields인 경우
+        "class_storage_fields"를 문자열로 반환한다.
+    class_synchronized인 경우
+        "class_synchronized"를 문자열로 반환한다.
+    class_ui_only인 경우
+        "class_ui_only"를 문자열로 반환한다.
+    closures인 경우
+        "closures"를 문자열로 반환한다.
+    code인 경우
+        "code"를 문자열로 반환한다.
+    column인 경우
+        "column"를 문자열로 반환한다.
+    columns인 경우
+        "columns"를 문자열로 반환한다.
+    compiler_closure_hoisted인 경우
+        "compiler_closure_hoisted"를 문자열로 반환한다.
+    compiler_discarded_result인 경우
+        "compiler_discarded_result"를 문자열로 반환한다.
+    compiler_generated인 경우
+        "compiler_generated"를 문자열로 반환한다.
+    compiler_generated_fields인 경우
+        "compiler_generated_fields"를 문자열로 반환한다.
+    compiler_generation_phase인 경우
+        "compiler_generation_phase"를 문자열로 반환한다.
+    compiler_generic_specialization인 경우
+        "compiler_generic_specialization"를 문자열로 반환한다.
+    compiler_inferred_context인 경우
+        "compiler_inferred_context"를 문자열로 반환한다.
+    compiler_internal_dependency인 경우
+        "compiler_internal_dependency"를 문자열로 반환한다.
+    compiler_module_dependency인 경우
+        "compiler_module_dependency"를 문자열로 반환한다.
+    compiler_move_projection인 경우
+        "compiler_move_projection"를 문자열로 반환한다.
+    compiler_replay인 경우
+        "compiler_replay"를 문자열로 반환한다.
+    compiler_self_update인 경우
+        "compiler_self_update"를 문자열로 반환한다.
+    compiler_storage_move인 경우
+        "compiler_storage_move"를 문자열로 반환한다.
+    compiler_storage_projection인 경우
+        "compiler_storage_projection"를 문자열로 반환한다.
+    compiler_storage_raw인 경우
+        "compiler_storage_raw"를 문자열로 반환한다.
+    compiler_ui_requires_body_replay인 경우
+        "compiler_ui_requires_body_replay"를 문자열로 반환한다.
+    compiler_ui_timer인 경우
+        "compiler_ui_timer"를 문자열로 반환한다.
+    condition인 경우
+        "condition"를 문자열로 반환한다.
+    conjugation인 경우
+        "conjugation"를 문자열로 반환한다.
+    consuming인 경우
+        "consuming"를 문자열로 반환한다.
+    count인 경우
+        "count"를 문자열로 반환한다.
+    db_body인 경우
+        "db_body"를 문자열로 반환한다.
+    db_default인 경우
+        "db_default"를 문자열로 반환한다.
+    db_field인 경우
+        "db_field"를 문자열로 반환한다.
+    db_stored_class인 경우
+        "db_stored_class"를 문자열로 반환한다.
+    declaration_id인 경우
+        "declaration_id"를 문자열로 반환한다.
+    declaring_module인 경우
+        "declaring_module"를 문자열로 반환한다.
+    default인 경우
+        "default"를 문자열로 반환한다.
+    default_case인 경우
+        "default_case"를 문자열로 반환한다.
+    deinit_body인 경우
+        "deinit_body"를 문자열로 반환한다.
+    dependency_global_storage인 경우
+        "dependency_global_storage"를 문자열로 반환한다.
+    dependency_module_id인 경우
+        "dependency_module_id"를 문자열로 반환한다.
+    dependency_runtime_initializer인 경우
+        "dependency_runtime_initializer"를 문자열로 반환한다.
+    deprecated인 경우
+        "deprecated"를 문자열로 반환한다.
+    deprecated_bare_call인 경우
+        "deprecated_bare_call"를 문자열로 반환한다.
+    deprecated_block인 경우
+        "deprecated_block"를 문자열로 반환한다.
+    descending인 경우
+        "descending"를 문자열로 반환한다.
+    diagnostic_source_line인 경우
+        "diagnostic_source_line"를 문자열로 반환한다.
+    diagnostic_source_path인 경우
+        "diagnostic_source_path"를 문자열로 반환한다.
+    display_arrays인 경우
+        "display_arrays"를 문자열로 반환한다.
+    elements인 경우
+        "elements"를 문자열로 반환한다.
+    else_body인 경우
+        "else_body"를 문자열로 반환한다.
+    emit_name인 경우
+        "emit_name"를 문자열로 반환한다.
+    endian인 경우
+        "endian"를 문자열로 반환한다.
+    entry_param_types인 경우
+        "entry_param_types"를 문자열로 반환한다.
+    enum인 경우
+        "enum"를 문자열로 반환한다.
+    enum_cases인 경우
+        "enum_cases"를 문자열로 반환한다.
+    enum_name인 경우
+        "enum_name"를 문자열로 반환한다.
+    error_type인 경우
+        "error_type"를 문자열로 반환한다.
+    event_connector인 경우
+        "event_connector"를 문자열로 반환한다.
+    event_value_parameter인 경우
+        "event_value_parameter"를 문자열로 반환한다.
+    exported_name인 경우
+        "exported_name"를 문자열로 반환한다.
+    exported_thread인 경우
+        "exported_thread"를 문자열로 반환한다.
+    expr인 경우
+        "expr"를 문자열로 반환한다.
+    extension_method인 경우
+        "extension_method"를 문자열로 반환한다.
+    external_name인 경우
+        "external_name"를 문자열로 반환한다.
+    fail인 경우
+        "fail"를 문자열로 반환한다.
+    failure_body인 경우
+        "failure_body"를 문자열로 반환한다.
+    field인 경우
+        "field"를 문자열로 반환한다.
+    field_metadata인 경우
+        "field_metadata"를 문자열로 반환한다.
+    field_modifiers인 경우
+        "field_modifiers"를 문자열로 반환한다.
+    field_name인 경우
+        "field_name"를 문자열로 반환한다.
+    field_type인 경우
+        "field_type"를 문자열로 반환한다.
+    fields인 경우
+        "fields"를 문자열로 반환한다.
+    finally_body인 경우
+        "finally_body"를 문자열로 반환한다.
+    finish인 경우
+        "finish"를 문자열로 반환한다.
+    function_modifier_hook인 경우
+        "function_modifier_hook"를 문자열로 반환한다.
+    function_modifiers인 경우
+        "function_modifiers"를 문자열로 반환한다.
+    function_name인 경우
+        "function_name"를 문자열로 반환한다.
+    generic인 경우
+        "generic"를 문자열로 반환한다.
+    generic_arguments인 경우
+        "generic_arguments"를 문자열로 반환한다.
+    generic_base인 경우
+        "generic_base"를 문자열로 반환한다.
+    global_emit_name인 경우
+        "global_emit_name"를 문자열로 반환한다.
+    has_value인 경우
+        "has_value"를 문자열로 반환한다.
+    header인 경우
+        "header"를 문자열로 반환한다.
+    hooks인 경우
+        "hooks"를 문자열로 반환한다.
+    indent인 경우
+        "indent"를 문자열로 반환한다.
+    index인 경우
+        "index"를 문자열로 반환한다.
+    indirect인 경우
+        "indirect"를 문자열로 반환한다.
+    init인 경우
+        "init"를 문자열로 반환한다.
+    init_body인 경우
+        "init_body"를 문자열로 반환한다.
+    initializers인 경우
+        "initializers"를 문자열로 반환한다.
+    is_array인 경우
+        "is_array"를 문자열로 반환한다.
+    is_async인 경우
+        "is_async"를 문자열로 반환한다.
+    is_try인 경우
+        "is_try"를 문자열로 반환한다.
+    item_name인 경우
+        "item_name"를 문자열로 반환한다.
+    key_expr인 경우
+        "key_expr"를 문자열로 반환한다.
+    kind인 경우
+        "kind"를 문자열로 반환한다.
+    left인 경우
+        "left"를 문자열로 반환한다.
+    left_name인 경우
+        "left_name"를 문자열로 반환한다.
+    legacy인 경우
+        "legacy"를 문자열로 반환한다.
+    line인 경우
+        "line"를 문자열로 반환한다.
+    line_no인 경우
+        "line_no"를 문자열로 반환한다.
+    lines인 경우
+        "lines"를 문자열로 반환한다.
+    member_functions인 경우
+        "member_functions"를 문자열로 반환한다.
+    method_call인 경우
+        "method_call"를 문자열로 반환한다.
+    method_of인 경우
+        "method_of"를 문자열로 반환한다.
+    methods인 경우
+        "methods"를 문자열로 반환한다.
+    milliseconds인 경우
+        "milliseconds"를 문자열로 반환한다.
+    modifier_words인 경우
+        "modifier_words"를 문자열로 반환한다.
+    modifiers인 경우
+        "modifiers"를 문자열로 반환한다.
+    module_name인 경우
+        "module_name"를 문자열로 반환한다.
+    module_qualifier인 경우
+        "module_qualifier"를 문자열로 반환한다.
+    module_renamed인 경우
+        "module_renamed"를 문자열로 반환한다.
+    move_global인 경우
+        "move_global"를 문자열로 반환한다.
+    mutability인 경우
+        "mutability"를 문자열로 반환한다.
+    mutable인 경우
+        "mutable"를 문자열로 반환한다.
+    mutating_receiver인 경우
+        "mutating_receiver"를 문자열로 반환한다.
+    name인 경우
+        "name"를 문자열로 반환한다.
+    named_args인 경우
+        "named_args"를 문자열로 반환한다.
+    names인 경우
+        "names"를 문자열로 반환한다.
+    narrowed인 경우
+        "narrowed"를 문자열로 반환한다.
+    natural인 경우
+        "natural"를 문자열로 반환한다.
+    negate인 경우
+        "negate"를 문자열로 반환한다.
+    nominal_key인 경우
+        "nominal_key"를 문자열로 반환한다.
+    nominal_owner인 경우
+        "nominal_owner"를 문자열로 반환한다.
+    nullable인 경우
+        "nullable"를 문자열로 반환한다.
+    one_to_many인 경우
+        "one_to_many"를 문자열로 반환한다.
+    op인 경우
+        "op"를 문자열로 반환한다.
+    opaque_trait_name인 경우
+        "opaque_trait_name"를 문자열로 반환한다.
+    operand인 경우
+        "operand"를 문자열로 반환한다.
+    optimization_body인 경우
+        "optimization_body"를 문자열로 반환한다.
+    packed인 경우
+        "packed"를 문자열로 반환한다.
+    params인 경우
+        "params"를 문자열로 반환한다.
+    path인 경우
+        "path"를 문자열로 반환한다.
+    payload_enum인 경우
+        "payload_enum"를 문자열로 반환한다.
+    phrase인 경우
+        "phrase"를 문자열로 반환한다.
+    position_name인 경우
+        "position_name"를 문자열로 반환한다.
+    prepare_owner인 경우
+        "prepare_owner"를 문자열로 반환한다.
+    prepare_shared인 경우
+        "prepare_shared"를 문자열로 반환한다.
+    prepare_source_line_base인 경우
+        "prepare_source_line_base"를 문자열로 반환한다.
+    prepare_source_path인 경우
+        "prepare_source_path"를 문자열로 반환한다.
+    primary_key인 경우
+        "primary_key"를 문자열로 반환한다.
+    quoted_properties인 경우
+        "quoted_properties"를 문자열로 반환한다.
+    read인 경우
+        "read"를 문자열로 반환한다.
+    receiver인 경우
+        "receiver"를 문자열로 반환한다.
+    receiver_name인 경우
+        "receiver_name"를 문자열로 반환한다.
+    reexport인 경우
+        "reexport"를 문자열로 반환한다.
+    reexport_name인 경우
+        "reexport_name"를 문자열로 반환한다.
+    ref_column인 경우
+        "ref_column"를 문자열로 반환한다.
+    ref_table인 경우
+        "ref_table"를 문자열로 반환한다.
+    registry_phrase인 경우
+        "registry_phrase"를 문자열로 반환한다.
+    relation인 경우
+        "relation"를 문자열로 반환한다.
+    renamed_from인 경우
+        "renamed_from"를 문자열로 반환한다.
+    requirements인 경우
+        "requirements"를 문자열로 반환한다.
+    retain_borrowed_owner인 경우
+        "retain_borrowed_owner"를 문자열로 반환한다.
+    return_type인 경우
+        "return_type"를 문자열로 반환한다.
+    right인 경우
+        "right"를 문자열로 반환한다.
+    right_name인 경우
+        "right_name"를 문자열로 반환한다.
+    role인 경우
+        "role"를 문자열로 반환한다.
+    section인 경우
+        "section"를 문자열로 반환한다.
+    self_type인 경우
+        "self_type"를 문자열로 반환한다.
+    sender인 경우
+        "sender"를 문자열로 반환한다.
+    sender_name인 경우
+        "sender_name"를 문자열로 반환한다.
+    sentence_warnings인 경우
+        "sentence_warnings"를 문자열로 반환한다.
+    setup인 경우
+        "setup"를 문자열로 반환한다.
+    source인 경우
+        "source"를 문자열로 반환한다.
+    source_cast_column인 경우
+        "source_cast_column"를 문자열로 반환한다.
+    source_cast_line인 경우
+        "source_cast_line"를 문자열로 반환한다.
+    source_declaration_line인 경우
+        "source_declaration_line"를 문자열로 반환한다.
+    source_expr_column인 경우
+        "source_expr_column"를 문자열로 반환한다.
+    source_expr_end_column인 경우
+        "source_expr_end_column"를 문자열로 반환한다.
+    source_expr_end_line인 경우
+        "source_expr_end_line"를 문자열로 반환한다.
+    source_expr_line인 경우
+        "source_expr_line"를 문자열로 반환한다.
+    source_expr_tokens인 경우
+        "source_expr_tokens"를 문자열로 반환한다.
+    source_hash인 경우
+        "source_hash"를 문자열로 반환한다.
+    source_line_base인 경우
+        "source_line_base"를 문자열로 반환한다.
+    source_path인 경우
+        "source_path"를 문자열로 반환한다.
+    specialization_arguments인 경우
+        "specialization_arguments"를 문자열로 반환한다.
+    specialization_constraints인 경우
+        "specialization_constraints"를 문자열로 반환한다.
+    specialization_parameters인 경우
+        "specialization_parameters"를 문자열로 반환한다.
+    step인 경우
+        "step"를 문자열로 반환한다.
+    storage_init인 경우
+        "storage_init"를 문자열로 반환한다.
+    storage_modify인 경우
+        "storage_modify"를 문자열로 반환한다.
+    storage_phrase인 경우
+        "storage_phrase"를 문자열로 반환한다.
+    storage_read인 경우
+        "storage_read"를 문자열로 반환한다.
+    storage_registry_key인 경우
+        "storage_registry_key"를 문자열로 반환한다.
+    storage_type인 경우
+        "storage_type"를 문자열로 반환한다.
+    storage_use_imports인 경우
+        "storage_use_imports"를 문자열로 반환한다.
+    storage_use_owner인 경우
+        "storage_use_owner"를 문자열로 반환한다.
+    storage_write인 경우
+        "storage_write"를 문자열로 반환한다.
+    struct_name인 경우
+        "struct_name"를 문자열로 반환한다.
+    subject_value인 경우
+        "subject_value"를 문자열로 반환한다.
+    supertraits인 경우
+        "supertraits"를 문자열로 반환한다.
+    table인 경우
+        "table"를 문자열로 반환한다.
+    target인 경우
+        "target"를 문자열로 반환한다.
+    targets인 경우
+        "targets"를 문자열로 반환한다.
+    text인 경우
+        "text"를 문자열로 반환한다.
+    thread인 경우
+        "thread"를 문자열로 반환한다.
+    token인 경우
+        "token"를 문자열로 반환한다.
+    type_constraints인 경우
+        "type_constraints"를 문자열로 반환한다.
+    type_modifiers인 경우
+        "type_modifiers"를 문자열로 반환한다.
+    type_name인 경우
+        "type_name"를 문자열로 반환한다.
+    type_params인 경우
+        "type_params"를 문자열로 반환한다.
+    ui_event_parameter인 경우
+        "ui_event_parameter"를 문자열로 반환한다.
+    unique인 경우
+        "unique"를 문자열로 반환한다.
+    unique_sets인 경우
+        "unique_sets"를 문자열로 반환한다.
+    unknown인 경우
+        "unknown"를 문자열로 반환한다.
+    unsafe인 경우
+        "unsafe"를 문자열로 반환한다.
+    untyped_failure_output인 경우
+        "untyped_failure_output"를 문자열로 반환한다.
+    value인 경우
+        "value"를 문자열로 반환한다.
+    value_type인 경우
+        "value_type"를 문자열로 반환한다.
+    visibility인 경우
+        "visibility"를 문자열로 반환한다.
+    wait_statement인 경우
+        "wait_statement"를 문자열로 반환한다.
+    weak인 경우
+        "weak"를 문자열로 반환한다.
+    write인 경우
+        "write"를 문자열로 반환한다.
+    write_params인 경우
+        "write_params"를 문자열로 반환한다.
+    초기화인 경우
+        "초기화"를 문자열로 반환한다.
+    표현식위치인 경우
+        "표현식위치"를 문자열로 반환한다.
+    "내부 오류: 모르는 노드 키 열거"를 오류로 출력한다.
+    코드 1로 종료한다.
+
+# 저장에서 읽은 키 이름. 모르는 이름은 없음(읽기 실패 → 캐시 놓침)이다. 바이트 길이로 먼저 가른다.
+프로젝트 내부 함수 AST키이름읽기는 (이름: 문자열)를 받아
+    상수 길이는 문자열바이트길이(이름)이고, 자연수이다.
+    만약 길이 == 2이면
+        만약 이름 == "op"이면
+            AST초안필드.op를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 4이면
+        만약 이름 == "args"이면
+            AST초안필드.args를 AST초안필드?로 반환한다.
+        만약 이름 == "auto"이면
+            AST초안필드.auto를 AST초안필드?로 반환한다.
+        만약 이름 == "base"이면
+            AST초안필드.base를 AST초안필드?로 반환한다.
+        만약 이름 == "body"이면
+            AST초안필드.body를 AST초안필드?로 반환한다.
+        만약 이름 == "call"이면
+            AST초안필드.call를 AST초안필드?로 반환한다.
+        만약 이름 == "code"이면
+            AST초안필드.code를 AST초안필드?로 반환한다.
+        만약 이름 == "enum"이면
+            AST초안필드.enum를 AST초안필드?로 반환한다.
+        만약 이름 == "expr"이면
+            AST초안필드.expr를 AST초안필드?로 반환한다.
+        만약 이름 == "fail"이면
+            AST초안필드.fail를 AST초안필드?로 반환한다.
+        만약 이름 == "init"이면
+            AST초안필드.init를 AST초안필드?로 반환한다.
+        만약 이름 == "kind"이면
+            AST초안필드.kind를 AST초안필드?로 반환한다.
+        만약 이름 == "left"이면
+            AST초안필드.left를 AST초안필드?로 반환한다.
+        만약 이름 == "line"이면
+            AST초안필드.line를 AST초안필드?로 반환한다.
+        만약 이름 == "name"이면
+            AST초안필드.name를 AST초안필드?로 반환한다.
+        만약 이름 == "path"이면
+            AST초안필드.path를 AST초안필드?로 반환한다.
+        만약 이름 == "read"이면
+            AST초안필드.read를 AST초안필드?로 반환한다.
+        만약 이름 == "role"이면
+            AST초안필드.role를 AST초안필드?로 반환한다.
+        만약 이름 == "step"이면
+            AST초안필드.step를 AST초안필드?로 반환한다.
+        만약 이름 == "text"이면
+            AST초안필드.text를 AST초안필드?로 반환한다.
+        만약 이름 == "weak"이면
+            AST초안필드.weak를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 5이면
+        만약 이름 == "array"이면
+            AST초안필드.array를 AST초안필드?로 반환한다.
+        만약 이름 == "cases"이면
+            AST초안필드.cases를 AST초안필드?로 반환한다.
+        만약 이름 == "class"이면
+            AST초안필드.class를 AST초안필드?로 반환한다.
+        만약 이름 == "count"이면
+            AST초안필드.count를 AST초안필드?로 반환한다.
+        만약 이름 == "field"이면
+            AST초안필드.field를 AST초안필드?로 반환한다.
+        만약 이름 == "hooks"이면
+            AST초안필드.hooks를 AST초안필드?로 반환한다.
+        만약 이름 == "index"이면
+            AST초안필드.index를 AST초안필드?로 반환한다.
+        만약 이름 == "lines"이면
+            AST초안필드.lines를 AST초안필드?로 반환한다.
+        만약 이름 == "names"이면
+            AST초안필드.names를 AST초안필드?로 반환한다.
+        만약 이름 == "right"이면
+            AST초안필드.right를 AST초안필드?로 반환한다.
+        만약 이름 == "setup"이면
+            AST초안필드.setup를 AST초안필드?로 반환한다.
+        만약 이름 == "table"이면
+            AST초안필드.table를 AST초안필드?로 반환한다.
+        만약 이름 == "token"이면
+            AST초안필드.token를 AST초안필드?로 반환한다.
+        만약 이름 == "value"이면
+            AST초안필드.value를 AST초안필드?로 반환한다.
+        만약 이름 == "write"이면
+            AST초안필드.write를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 6이면
+        만약 이름 == "buffer"이면
+            AST초안필드.buffer를 AST초안필드?로 반환한다.
+        만약 이름 == "callee"이면
+            AST초안필드.callee를 AST초안필드?로 반환한다.
+        만약 이름 == "column"이면
+            AST초안필드.column를 AST초안필드?로 반환한다.
+        만약 이름 == "endian"이면
+            AST초안필드.endian를 AST초안필드?로 반환한다.
+        만약 이름 == "fields"이면
+            AST초안필드.fields를 AST초안필드?로 반환한다.
+        만약 이름 == "finish"이면
+            AST초안필드.finish를 AST초안필드?로 반환한다.
+        만약 이름 == "header"이면
+            AST초안필드.header를 AST초안필드?로 반환한다.
+        만약 이름 == "indent"이면
+            AST초안필드.indent를 AST초안필드?로 반환한다.
+        만약 이름 == "is_try"이면
+            AST초안필드.is_try를 AST초안필드?로 반환한다.
+        만약 이름 == "legacy"이면
+            AST초안필드.legacy를 AST초안필드?로 반환한다.
+        만약 이름 == "negate"이면
+            AST초안필드.negate를 AST초안필드?로 반환한다.
+        만약 이름 == "packed"이면
+            AST초안필드.packed를 AST초안필드?로 반환한다.
+        만약 이름 == "params"이면
+            AST초안필드.params를 AST초안필드?로 반환한다.
+        만약 이름 == "phrase"이면
+            AST초안필드.phrase를 AST초안필드?로 반환한다.
+        만약 이름 == "sender"이면
+            AST초안필드.sender를 AST초안필드?로 반환한다.
+        만약 이름 == "source"이면
+            AST초안필드.source를 AST초안필드?로 반환한다.
+        만약 이름 == "target"이면
+            AST초안필드.target를 AST초안필드?로 반환한다.
+        만약 이름 == "thread"이면
+            AST초안필드.thread를 AST초안필드?로 반환한다.
+        만약 이름 == "unique"이면
+            AST초안필드.unique를 AST초안필드?로 반환한다.
+        만약 이름 == "unsafe"이면
+            AST초안필드.unsafe를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 7이면
+        만약 이름 == "address"이면
+            AST초안필드.address를 AST초안필드?로 반환한다.
+        만약 이름 == "animate"이면
+            AST초안필드.animate를 AST초안필드?로 반환한다.
+        만약 이름 == "columns"이면
+            AST초안필드.columns를 AST초안필드?로 반환한다.
+        만약 이름 == "db_body"이면
+            AST초안필드.db_body를 AST초안필드?로 반환한다.
+        만약 이름 == "default"이면
+            AST초안필드.default를 AST초안필드?로 반환한다.
+        만약 이름 == "generic"이면
+            AST초안필드.generic를 AST초안필드?로 반환한다.
+        만약 이름 == "line_no"이면
+            AST초안필드.line_no를 AST초안필드?로 반환한다.
+        만약 이름 == "methods"이면
+            AST초안필드.methods를 AST초안필드?로 반환한다.
+        만약 이름 == "mutable"이면
+            AST초안필드.mutable를 AST초안필드?로 반환한다.
+        만약 이름 == "natural"이면
+            AST초안필드.natural를 AST초안필드?로 반환한다.
+        만약 이름 == "operand"이면
+            AST초안필드.operand를 AST초안필드?로 반환한다.
+        만약 이름 == "section"이면
+            AST초안필드.section를 AST초안필드?로 반환한다.
+        만약 이름 == "targets"이면
+            AST초안필드.targets를 AST초안필드?로 반환한다.
+        만약 이름 == "unknown"이면
+            AST초안필드.unknown를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 8이면
+        만약 이름 == "branches"이면
+            AST초안필드.branches를 AST초안필드?로 반환한다.
+        만약 이름 == "c_layout"이면
+            AST초안필드.c_layout를 AST초안필드?로 반환한다.
+        만약 이름 == "can_fail"이면
+            AST초안필드.can_fail를 AST초안필드?로 반환한다.
+        만약 이름 == "capacity"이면
+            AST초안필드.capacity를 AST초안필드?로 반환한다.
+        만약 이름 == "captures"이면
+            AST초안필드.captures를 AST초안필드?로 반환한다.
+        만약 이름 == "closures"이면
+            AST초안필드.closures를 AST초안필드?로 반환한다.
+        만약 이름 == "db_field"이면
+            AST초안필드.db_field를 AST초안필드?로 반환한다.
+        만약 이름 == "elements"이면
+            AST초안필드.elements를 AST초안필드?로 반환한다.
+        만약 이름 == "indirect"이면
+            AST초안필드.indirect를 AST초안필드?로 반환한다.
+        만약 이름 == "is_array"이면
+            AST초안필드.is_array를 AST초안필드?로 반환한다.
+        만약 이름 == "is_async"이면
+            AST초안필드.is_async를 AST초안필드?로 반환한다.
+        만약 이름 == "key_expr"이면
+            AST초안필드.key_expr를 AST초안필드?로 반환한다.
+        만약 이름 == "narrowed"이면
+            AST초안필드.narrowed를 AST초안필드?로 반환한다.
+        만약 이름 == "nullable"이면
+            AST초안필드.nullable를 AST초안필드?로 반환한다.
+        만약 이름 == "receiver"이면
+            AST초안필드.receiver를 AST초안필드?로 반환한다.
+        만약 이름 == "reexport"이면
+            AST초안필드.reexport를 AST초안필드?로 반환한다.
+        만약 이름 == "relation"이면
+            AST초안필드.relation를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 9이면
+        만약 이름 == "alignment"이면
+            AST초안필드.alignment를 AST초안필드?로 반환한다.
+        만약 이름 == "base_type"이면
+            AST초안필드.base_type를 AST초안필드?로 반환한다.
+        만약 이름 == "condition"이면
+            AST초안필드.condition를 AST초안필드?로 반환한다.
+        만약 이름 == "consuming"이면
+            AST초안필드.consuming를 AST초안필드?로 반환한다.
+        만약 이름 == "else_body"이면
+            AST초안필드.else_body를 AST초안필드?로 반환한다.
+        만약 이름 == "emit_name"이면
+            AST초안필드.emit_name를 AST초안필드?로 반환한다.
+        만약 이름 == "enum_name"이면
+            AST초안필드.enum_name를 AST초안필드?로 반환한다.
+        만약 이름 == "has_value"이면
+            AST초안필드.has_value를 AST초안필드?로 반환한다.
+        만약 이름 == "init_body"이면
+            AST초안필드.init_body를 AST초안필드?로 반환한다.
+        만약 이름 == "item_name"이면
+            AST초안필드.item_name를 AST초안필드?로 반환한다.
+        만약 이름 == "left_name"이면
+            AST초안필드.left_name를 AST초안필드?로 반환한다.
+        만약 이름 == "method_of"이면
+            AST초안필드.method_of를 AST초안필드?로 반환한다.
+        만약 이름 == "modifiers"이면
+            AST초안필드.modifiers를 AST초안필드?로 반환한다.
+        만약 이름 == "ref_table"이면
+            AST초안필드.ref_table를 AST초안필드?로 반환한다.
+        만약 이름 == "self_type"이면
+            AST초안필드.self_type를 AST초안필드?로 반환한다.
+        만약 이름 == "type_name"이면
+            AST초안필드.type_name를 AST초안필드?로 반환한다.
+        만약 이름 == "초기화"이면
+            AST초안필드.초기화를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 10이면
+        만약 이름 == "class_name"이면
+            AST초안필드.class_name를 AST초안필드?로 반환한다.
+        만약 이름 == "db_default"이면
+            AST초안필드.db_default를 AST초안필드?로 반환한다.
+        만약 이름 == "deprecated"이면
+            AST초안필드.deprecated를 AST초안필드?로 반환한다.
+        만약 이름 == "descending"이면
+            AST초안필드.descending를 AST초안필드?로 반환한다.
+        만약 이름 == "enum_cases"이면
+            AST초안필드.enum_cases를 AST초안필드?로 반환한다.
+        만약 이름 == "error_type"이면
+            AST초안필드.error_type를 AST초안필드?로 반환한다.
+        만약 이름 == "field_name"이면
+            AST초안필드.field_name를 AST초안필드?로 반환한다.
+        만약 이름 == "field_type"이면
+            AST초안필드.field_type를 AST초안필드?로 반환한다.
+        만약 이름 == "mutability"이면
+            AST초안필드.mutability를 AST초안필드?로 반환한다.
+        만약 이름 == "named_args"이면
+            AST초안필드.named_args를 AST초안필드?로 반환한다.
+        만약 이름 == "ref_column"이면
+            AST초안필드.ref_column를 AST초안필드?로 반환한다.
+        만약 이름 == "right_name"이면
+            AST초안필드.right_name를 AST초안필드?로 반환한다.
+        만약 이름 == "value_type"이면
+            AST초안필드.value_type를 AST초안필드?로 반환한다.
+        만약 이름 == "visibility"이면
+            AST초안필드.visibility를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 11이면
+        만약 이름 == "assignments"이면
+            AST초안필드.assignments를 AST초안필드?로 반환한다.
+        만약 이름 == "class_owner"이면
+            AST초안필드.class_owner를 AST초안필드?로 반환한다.
+        만약 이름 == "conjugation"이면
+            AST초안필드.conjugation를 AST초안필드?로 반환한다.
+        만약 이름 == "deinit_body"이면
+            AST초안필드.deinit_body를 AST초안필드?로 반환한다.
+        만약 이름 == "method_call"이면
+            AST초안필드.method_call를 AST초안필드?로 반환한다.
+        만약 이름 == "module_name"이면
+            AST초안필드.module_name를 AST초안필드?로 반환한다.
+        만약 이름 == "move_global"이면
+            AST초안필드.move_global를 AST초안필드?로 반환한다.
+        만약 이름 == "nominal_key"이면
+            AST초안필드.nominal_key를 AST초안필드?로 반환한다.
+        만약 이름 == "one_to_many"이면
+            AST초안필드.one_to_many를 AST초안필드?로 반환한다.
+        만약 이름 == "primary_key"이면
+            AST초안필드.primary_key를 AST초안필드?로 반환한다.
+        만약 이름 == "return_type"이면
+            AST초안필드.return_type를 AST초안필드?로 반환한다.
+        만약 이름 == "sender_name"이면
+            AST초안필드.sender_name를 AST초안필드?로 반환한다.
+        만약 이름 == "source_hash"이면
+            AST초안필드.source_hash를 AST초안필드?로 반환한다.
+        만약 이름 == "source_path"이면
+            AST초안필드.source_path를 AST초안필드?로 반환한다.
+        만약 이름 == "struct_name"이면
+            AST초안필드.struct_name를 AST초안필드?로 반환한다.
+        만약 이름 == "supertraits"이면
+            AST초안필드.supertraits를 AST초안필드?로 반환한다.
+        만약 이름 == "type_params"이면
+            AST초안필드.type_params를 AST초안필드?로 반환한다.
+        만약 이름 == "unique_sets"이면
+            AST초안필드.unique_sets를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 12이면
+        만약 이름 == "access_owner"이면
+            AST초안필드.access_owner를 AST초안필드?로 반환한다.
+        만약 이름 == "bound_phrase"이면
+            AST초안필드.bound_phrase를 AST초안필드?로 반환한다.
+        만약 이름 == "class_handle"이면
+            AST초안필드.class_handle를 AST초안필드?로 반환한다.
+        만약 이름 == "default_case"이면
+            AST초안필드.default_case를 AST초안필드?로 반환한다.
+        만약 이름 == "failure_body"이면
+            AST초안필드.failure_body를 AST초안필드?로 반환한다.
+        만약 이름 == "finally_body"이면
+            AST초안필드.finally_body를 AST초안필드?로 반환한다.
+        만약 이름 == "generic_base"이면
+            AST초안필드.generic_base를 AST초안필드?로 반환한다.
+        만약 이름 == "initializers"이면
+            AST초안필드.initializers를 AST초안필드?로 반환한다.
+        만약 이름 == "milliseconds"이면
+            AST초안필드.milliseconds를 AST초안필드?로 반환한다.
+        만약 이름 == "payload_enum"이면
+            AST초안필드.payload_enum를 AST초안필드?로 반환한다.
+        만약 이름 == "renamed_from"이면
+            AST초안필드.renamed_from를 AST초안필드?로 반환한다.
+        만약 이름 == "requirements"이면
+            AST초안필드.requirements를 AST초안필드?로 반환한다.
+        만약 이름 == "storage_init"이면
+            AST초안필드.storage_init를 AST초안필드?로 반환한다.
+        만약 이름 == "storage_read"이면
+            AST초안필드.storage_read를 AST초안필드?로 반환한다.
+        만약 이름 == "storage_type"이면
+            AST초안필드.storage_type를 AST초안필드?로 반환한다.
+        만약 이름 == "write_params"이면
+            AST초안필드.write_params를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 13이면
+        만약 이름 == "body_warnings"이면
+            AST초안필드.body_warnings를 AST초안필드?로 반환한다.
+        만약 이름 == "class_ui_only"이면
+            AST초안필드.class_ui_only를 AST초안필드?로 반환한다.
+        만약 이름 == "exported_name"이면
+            AST초안필드.exported_name를 AST초안필드?로 반환한다.
+        만약 이름 == "external_name"이면
+            AST초안필드.external_name를 AST초안필드?로 반환한다.
+        만약 이름 == "function_name"이면
+            AST초안필드.function_name를 AST초안필드?로 반환한다.
+        만약 이름 == "nominal_owner"이면
+            AST초안필드.nominal_owner를 AST초안필드?로 반환한다.
+        만약 이름 == "position_name"이면
+            AST초안필드.position_name를 AST초안필드?로 반환한다.
+        만약 이름 == "prepare_owner"이면
+            AST초안필드.prepare_owner를 AST초안필드?로 반환한다.
+        만약 이름 == "receiver_name"이면
+            AST초안필드.receiver_name를 AST초안필드?로 반환한다.
+        만약 이름 == "reexport_name"이면
+            AST초안필드.reexport_name를 AST초안필드?로 반환한다.
+        만약 이름 == "storage_write"이면
+            AST초안필드.storage_write를 AST초안필드?로 반환한다.
+        만약 이름 == "subject_value"이면
+            AST초안필드.subject_value를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 14이면
+        만약 이름 == "access_imports"이면
+            AST초안필드.access_imports를 AST초안필드?로 반환한다.
+        만약 이름 == "animate_params"이면
+            AST초안필드.animate_params를 AST초안필드?로 반환한다.
+        만약 이름 == "class_observed"이면
+            AST초안필드.class_observed를 AST초안필드?로 반환한다.
+        만약 이름 == "declaration_id"이면
+            AST초안필드.declaration_id를 AST초안필드?로 반환한다.
+        만약 이름 == "display_arrays"이면
+            AST초안필드.display_arrays를 AST초안필드?로 반환한다.
+        만약 이름 == "field_metadata"이면
+            AST초안필드.field_metadata를 AST초안필드?로 반환한다.
+        만약 이름 == "modifier_words"이면
+            AST초안필드.modifier_words를 AST초안필드?로 반환한다.
+        만약 이름 == "module_renamed"이면
+            AST초안필드.module_renamed를 AST초안필드?로 반환한다.
+        만약 이름 == "prepare_shared"이면
+            AST초안필드.prepare_shared를 AST초안필드?로 반환한다.
+        만약 이름 == "storage_modify"이면
+            AST초안필드.storage_modify를 AST초안필드?로 반환한다.
+        만약 이름 == "storage_phrase"이면
+            AST초안필드.storage_phrase를 AST초안필드?로 반환한다.
+        만약 이름 == "type_modifiers"이면
+            AST초안필드.type_modifiers를 AST초안필드?로 반환한다.
+        만약 이름 == "wait_statement"이면
+            AST초안필드.wait_statement를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 15이면
+        만약 이름 == "body_inspection"이면
+            AST초안필드.body_inspection를 AST초안필드?로 반환한다.
+        만약 이름 == "class_construct"이면
+            AST초안필드.class_construct를 AST초안필드?로 반환한다.
+        만약 이름 == "class_shareable"이면
+            AST초안필드.class_shareable를 AST초안필드?로 반환한다.
+        만약 이름 == "compiler_replay"이면
+            AST초안필드.compiler_replay를 AST초안필드?로 반환한다.
+        만약 이름 == "db_stored_class"이면
+            AST초안필드.db_stored_class를 AST초안필드?로 반환한다.
+        만약 이름 == "event_connector"이면
+            AST초안필드.event_connector를 AST초안필드?로 반환한다.
+        만약 이름 == "exported_thread"이면
+            AST초안필드.exported_thread를 AST초안필드?로 반환한다.
+        만약 이름 == "field_modifiers"이면
+            AST초안필드.field_modifiers를 AST초안필드?로 반환한다.
+        만약 이름 == "registry_phrase"이면
+            AST초안필드.registry_phrase를 AST초안필드?로 반환한다.
+        만약 이름 == "표현식위치"이면
+            AST초안필드.표현식위치를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 16이면
+        만약 이름 == "assignment_error"이면
+            AST초안필드.assignment_error를 AST초안필드?로 반환한다.
+        만약 이름 == "associated_types"이면
+            AST초안필드.associated_types를 AST초안필드?로 반환한다.
+        만약 이름 == "class_field_weak"이면
+            AST초안필드.class_field_weak를 AST초안필드?로 반환한다.
+        만약 이름 == "declaring_module"이면
+            AST초안필드.declaring_module를 AST초안필드?로 반환한다.
+        만약 이름 == "deprecated_block"이면
+            AST초안필드.deprecated_block를 AST초안필드?로 반환한다.
+        만약 이름 == "extension_method"이면
+            AST초안필드.extension_method를 AST초안필드?로 반환한다.
+        만약 이름 == "global_emit_name"이면
+            AST초안필드.global_emit_name를 AST초안필드?로 반환한다.
+        만약 이름 == "member_functions"이면
+            AST초안필드.member_functions를 AST초안필드?로 반환한다.
+        만약 이름 == "module_qualifier"이면
+            AST초안필드.module_qualifier를 AST초안필드?로 반환한다.
+        만약 이름 == "source_cast_line"이면
+            AST초안필드.source_cast_line를 AST초안필드?로 반환한다.
+        만약 이름 == "source_expr_line"이면
+            AST초안필드.source_expr_line를 AST초안필드?로 반환한다.
+        만약 이름 == "source_line_base"이면
+            AST초안필드.source_line_base를 AST초안필드?로 반환한다.
+        만약 이름 == "type_constraints"이면
+            AST초안필드.type_constraints를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 17이면
+        만약 이름 == "class_field_names"이면
+            AST초안필드.class_field_names를 AST초안필드?로 반환한다.
+        만약 이름 == "compiler_ui_timer"이면
+            AST초안필드.compiler_ui_timer를 AST초안필드?로 반환한다.
+        만약 이름 == "entry_param_types"이면
+            AST초안필드.entry_param_types를 AST초안필드?로 반환한다.
+        만약 이름 == "generic_arguments"이면
+            AST초안필드.generic_arguments를 AST초안필드?로 반환한다.
+        만약 이름 == "mutating_receiver"이면
+            AST초안필드.mutating_receiver를 AST초안필드?로 반환한다.
+        만약 이름 == "opaque_trait_name"이면
+            AST초안필드.opaque_trait_name를 AST초안필드?로 반환한다.
+        만약 이름 == "optimization_body"이면
+            AST초안필드.optimization_body를 AST초안필드?로 반환한다.
+        만약 이름 == "quoted_properties"이면
+            AST초안필드.quoted_properties를 AST초안필드?로 반환한다.
+        만약 이름 == "sentence_warnings"이면
+            AST초안필드.sentence_warnings를 AST초안필드?로 반환한다.
+        만약 이름 == "storage_use_owner"이면
+            AST초안필드.storage_use_owner를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 18이면
+        만약 이름 == "class_synchronized"이면
+            AST초안필드.class_synchronized를 AST초안필드?로 반환한다.
+        만약 이름 == "compiler_generated"이면
+            AST초안필드.compiler_generated를 AST초안필드?로 반환한다.
+        만약 이름 == "function_modifiers"이면
+            AST초안필드.function_modifiers를 AST초안필드?로 반환한다.
+        만약 이름 == "source_cast_column"이면
+            AST초안필드.source_cast_column를 AST초안필드?로 반환한다.
+        만약 이름 == "source_expr_column"이면
+            AST초안필드.source_expr_column를 AST초안필드?로 반환한다.
+        만약 이름 == "source_expr_tokens"이면
+            AST초안필드.source_expr_tokens를 AST초안필드?로 반환한다.
+        만약 이름 == "ui_event_parameter"이면
+            AST초안필드.ui_event_parameter를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 19이면
+        만약 이름 == "prepare_source_path"이면
+            AST초안필드.prepare_source_path를 AST초안필드?로 반환한다.
+        만약 이름 == "storage_use_imports"이면
+            AST초안필드.storage_use_imports를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 20이면
+        만약 이름 == "class_field_defaults"이면
+            AST초안필드.class_field_defaults를 AST초안필드?로 반환한다.
+        만약 이름 == "class_storage_fields"이면
+            AST초안필드.class_storage_fields를 AST초안필드?로 반환한다.
+        만약 이름 == "compiler_self_update"이면
+            AST초안필드.compiler_self_update를 AST초안필드?로 반환한다.
+        만약 이름 == "compiler_storage_raw"이면
+            AST초안필드.compiler_storage_raw를 AST초안필드?로 반환한다.
+        만약 이름 == "dependency_module_id"이면
+            AST초안필드.dependency_module_id를 AST초안필드?로 반환한다.
+        만약 이름 == "deprecated_bare_call"이면
+            AST초안필드.deprecated_bare_call를 AST초안필드?로 반환한다.
+        만약 이름 == "source_expr_end_line"이면
+            AST초안필드.source_expr_end_line를 AST초안필드?로 반환한다.
+        만약 이름 == "storage_registry_key"이면
+            AST초안필드.storage_registry_key를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 21이면
+        만약 이름 == "compiler_storage_move"이면
+            AST초안필드.compiler_storage_move를 AST초안필드?로 반환한다.
+        만약 이름 == "event_value_parameter"이면
+            AST초안필드.event_value_parameter를 AST초안필드?로 반환한다.
+        만약 이름 == "retain_borrowed_owner"이면
+            AST초안필드.retain_borrowed_owner를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 22이면
+        만약 이름 == "associated_type_bounds"이면
+            AST초안필드.associated_type_bounds를 AST초안필드?로 반환한다.
+        만약 이름 == "diagnostic_source_line"이면
+            AST초안필드.diagnostic_source_line를 AST초안필드?로 반환한다.
+        만약 이름 == "diagnostic_source_path"이면
+            AST초안필드.diagnostic_source_path를 AST초안필드?로 반환한다.
+        만약 이름 == "function_modifier_hook"이면
+            AST초안필드.function_modifier_hook를 AST초안필드?로 반환한다.
+        만약 이름 == "source_expr_end_column"이면
+            AST초안필드.source_expr_end_column를 AST초안필드?로 반환한다.
+        만약 이름 == "untyped_failure_output"이면
+            AST초안필드.untyped_failure_output를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 23이면
+        만약 이름 == "source_declaration_line"이면
+            AST초안필드.source_declaration_line를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 24이면
+        만약 이름 == "compiler_closure_hoisted"이면
+            AST초안필드.compiler_closure_hoisted를 AST초안필드?로 반환한다.
+        만약 이름 == "compiler_move_projection"이면
+            AST초안필드.compiler_move_projection를 AST초안필드?로 반환한다.
+        만약 이름 == "prepare_source_line_base"이면
+            AST초안필드.prepare_source_line_base를 AST초안필드?로 반환한다.
+        만약 이름 == "specialization_arguments"이면
+            AST초안필드.specialization_arguments를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 25이면
+        만약 이름 == "compiler_discarded_result"이면
+            AST초안필드.compiler_discarded_result를 AST초안필드?로 반환한다.
+        만약 이름 == "compiler_generated_fields"이면
+            AST초안필드.compiler_generated_fields를 AST초안필드?로 반환한다.
+        만약 이름 == "compiler_generation_phase"이면
+            AST초안필드.compiler_generation_phase를 AST초안필드?로 반환한다.
+        만약 이름 == "compiler_inferred_context"이면
+            AST초안필드.compiler_inferred_context를 AST초안필드?로 반환한다.
+        만약 이름 == "dependency_global_storage"이면
+            AST초안필드.dependency_global_storage를 AST초안필드?로 반환한다.
+        만약 이름 == "specialization_parameters"이면
+            AST초안필드.specialization_parameters를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 26이면
+        만약 이름 == "compiler_module_dependency"이면
+            AST초안필드.compiler_module_dependency를 AST초안필드?로 반환한다.
+        만약 이름 == "specialization_constraints"이면
+            AST초안필드.specialization_constraints를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 27이면
+        만약 이름 == "compiler_storage_projection"이면
+            AST초안필드.compiler_storage_projection를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 28이면
+        만약 이름 == "compiler_internal_dependency"이면
+            AST초안필드.compiler_internal_dependency를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 30이면
+        만약 이름 == "dependency_runtime_initializer"이면
+            AST초안필드.dependency_runtime_initializer를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 31이면
+        만약 이름 == "compiler_generic_specialization"이면
+            AST초안필드.compiler_generic_specialization를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    만약 길이 == 32이면
+        만약 이름 == "compiler_ui_requires_body_replay"이면
+            AST초안필드.compiler_ui_requires_body_replay를 AST초안필드?로 반환한다.
+        없음을 AST초안필드?로 반환한다.
+    없음을 AST초안필드?로 반환한다.
+
+# 키 이름 배열 → 키 배열(시험 JSON 다리). 모르는 이름은 내부 오류다.
+프로젝트 내부 함수 AST키이름들은 (이름들: 문자열의 배열)를 받아
+    변수 결과는 []이고, AST초안키표기의 배열이다.
+    이름들에서 각 이름마다
+        상수 키는 AST키이름읽기(이름)이고, AST초안필드?이다.
+        만약 키가 없으면
+            "내부 오류: 모르는 노드 키 이름"을 오류로 출력한다.
+            코드 1로 종료한다.
+        결과에 AST초안키(키!)를 추가한다.
+    결과를 AST초안키표기의 배열로 반환한다.
+
+프로젝트 내부 함수 AST초안필드들문자열은 (키들: AST초안키표기의 배열)를 받아
+    변수 결과는 []이고, 문자열의 배열이다.
+    결과가 키들.길이개를 담을 메모리를 확보한다.
+    키들에서 각 키마다
+        결과에 AST초안필드문자열(키.필드)를 추가한다.
+    결과를 문자열의 배열로 반환한다.
+
+# 키 하나 확인·보장·빼기. 바뀌지 않으면 받은 배열을 그대로 돌려준다(값 의미라 공유가 안전하다).
+프로젝트 내부 함수 AST키있음은 (키들: AST초안키표기의 배열, 필드: AST초안필드)를 받아
+    키들에서 각 키마다
+        만약 키.필드.원시값 == 필드.원시값이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+프로젝트 내부 함수 AST키보장은 (키들: AST초안키표기의 배열, 필드: AST초안필드)를 받아
+    만약 AST키있음(키들, 필드)이면
+        키들을 AST초안키표기의 배열로 반환한다.
+    변수 결과는 키들이고, AST초안키표기의 배열이다.
+    결과에 AST초안키(필드)를 추가한다.
+    결과를 AST초안키표기의 배열로 반환한다.
+
+프로젝트 내부 함수 AST키빼기는 (키들: AST초안키표기의 배열, 필드: AST초안필드)를 받아
+    만약 AST키있음(키들, 필드) == 거짓이면
+        키들을 AST초안키표기의 배열로 반환한다.
+    변수 결과는 []이고, AST초안키표기의 배열이다.
+    키들에서 각 키마다
+        만약 키.필드.원시값 != 필드.원시값이면
+            결과에 키를 추가한다.
+    결과를 AST초안키표기의 배열로 반환한다.
+
+프로젝트 내부 함수 AST키들같음은 (앞: AST초안키표기의 배열, 뒤: AST초안키표기의 배열)를 받아
+    만약 앞.길이 != 뒤.길이이면
+        거짓을 참거짓으로 반환한다.
+    변수 번은 자연수(0)이고, 자연수이다.
+    번 < 앞.길이일 동안
+        만약 앞[번].필드.원시값 != 뒤[번].필드.원시값이면
+            거짓을 참거짓으로 반환한다.
+        번은 번 + 1이다.
+    참을 참거짓으로 반환한다.

@@ -1,0 +1,420 @@
+컴파일러파서모형을 가져온다.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+
+# ── 지역 이름 가림 ─────────────────────────────────────────
+# 언어 규칙: 안쪽 선언은 바깥 이름을 가리고, 범위를 나오면 바깥 값이 다시 보인다
+# (타입검사 검사블록한번). 그런데 HMIR 지역 이름은 함수 하나의 공간이다.
+#   - 백엔드의 환경포인터·소유 검증은 이름을 열쇠로 쓰고 블록 경계를 모른다.
+#     안쪽 선언이 바깥 슬롯을 덮으므로, 조건을 건너뛴 길에서 초기화 안 된 슬롯을
+#     해제하고 조건을 지난 길에서 안쪽 값을 두 번 해제한다.
+#   - 안쪽에서 조기 반환할 때의 범위 정리는 안쪽과 바깥을 모두 `읽기 x`로 내므로
+#     슬롯을 되돌려도 둘을 가를 수 없다.
+# 그래서 슬롯이 아니라 이름을 가른다. 살아 있는 지역을 가리는 선언만 새 이름을 받고,
+# 가리지 않는 코드의 HMIR은 한 바이트도 바뀌지 않는다. 안쪽에 또 같은 이름이 있으면
+# 그 블록을 낮출 때 다시 갈라지므로 개명 자체는 범위를 볼 필요가 없다.
+
+함수 HMIR가림접미자리는 (이름: 문자열)를 받아
+    문자열바이트찾기(이름, "__가림")을 자연수?로 반환한다.
+
+# 사용자에게 보이는 글에는 원래 이름을 쓴다.
+함수 HMIR가림표시글은 (글: 문자열)를 받아
+    변수 결과는 글이고, 문자열이다.
+    변수 계속은 참이고, 참거짓이다.
+    계속일 동안
+        상수 자리묶음은 HMIR가림접미자리(결과)이고, 자연수?이다.
+        만약 자리묶음이 없으면
+            반복을 종료한다.
+        상수 자리는 자리묶음!이고, 자연수이다.
+        변수 끝은 자리 + 문자열바이트길이("__가림")이고, 자연수이다.
+        변수 숫자중은 참이고, 참거짓이다.
+        숫자중 그리고 끝 < 문자열바이트길이(결과)일 동안
+            상수 바이트는 자연수(문자열바이트(결과, 끝))이고, 자연수이다.
+            만약 바이트 >= 48 그리고 바이트 <= 57이면
+                끝은 끝 + 1이다.
+            아니면
+                숫자중은 거짓이다.
+        결과는 문자열바이트부분(결과, 0, 자리) + 문자열바이트부분(결과, 끝, 문자열바이트길이(결과) - 끝)이다.
+    결과를 문자열로 반환한다.
+
+함수 HMIR가림목록에있는가는 (이름들: 문자열의 배열, 이름: 문자열)를 받아
+    이름들에서 각 후보마다
+        만약 후보 == 이름이면
+            참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+# 함수 시작 표지(`@현재함수`) 뒤에 붙은 심볼만 지역이다. 전역을 가리는 지역은
+# 이름으로 구별되므로 그대로 두고, 함수 밖 최상위 문장은 다루지 않는다.
+함수 HMIR가림지역인가는 (상태: HMIR생성상태, 이름: 문자열)를 받아
+    상수 함수자리는 HMIR심볼목록찾기(상태.심볼이름들, "@현재함수")이고, 자연수이다.
+    만약 함수자리 >= 상태.심볼이름들.길이이면
+        거짓을 참거짓으로 반환한다.
+    상수 자리는 HMIR심볼목록찾기(상태.심볼이름들, 이름)이고, 자연수이다.
+    (자리 < 상태.심볼이름들.길이 그리고 자리 > 함수자리)를 참거짓으로 반환한다.
+
+함수 HMIR가림새이름은 (상태: HMIR생성상태, 이름: 문자열, 블록이름들: 문자열의 배열)를 받아
+    변수 바탕은 이름이고, 문자열이다.
+    상수 접미묶음은 HMIR가림접미자리(이름)이고, 자연수?이다.
+    만약 접미묶음이 있으면
+        바탕은 문자열바이트부분(이름, 0, 접미묶음!)이다.
+    변수 번은 1이고, 자연수이다.
+    변수 후보는 "\(바탕)__가림\(번)"이고, 문자열이다.
+    HMIR심볼타입(상태, 후보) != "" 또는 HMIR가림목록에있는가(블록이름들, 후보)일 동안
+        번은 번 + 1이다.
+        후보는 "\(바탕)__가림\(번)"이다.
+    후보를 문자열로 반환한다.
+
+# 호출 이름은 지역 함수값일 때만 지역을 가리킨다. 타입을 적었으면 그 타입으로,
+# 적지 않았으면 같은 이름의 함수가 없을 때만 지역 함수값으로 본다.
+함수 HMIR가림호출도개명인가는 (타입이름: 문자열, 이름: 문자열, 함수들: AST검사함수환경)를 받아
+    만약 타입이름 != ""이면
+        상수 타입은 HMIR타입해석(타입이름)이고, 문자열이다.
+        (HMIR함수값타입인가(타입) 또는 HMIR외부함수타입인가(타입))을 참거짓으로 반환한다.
+    (HMIR함수이름있는가(함수들, 이름) == 거짓)을 참거짓으로 반환한다.
+
+함수 HMIR가림이름필드인가는 (종류: AST적재종류)를 받아
+    만약 종류 == AST적재종류.NameExpr 또는 종류 == AST적재종류.NameTarget 또는 종류 == AST적재종류.AddressOfExpr 또는 종류 == AST적재종류.Define 또는 종류 == AST적재종류.MoveDefine 또는 종류 == AST적재종류.TakeDefine 또는 종류 == AST적재종류.BorrowDefine 또는 종류 == AST적재종류.ReferenceDefine이면
+        참을 참거짓으로 반환한다.
+    만약 종류 == AST적재종류.DynamicArrayAppend 또는 종류 == AST적재종류.DynamicArrayClear 또는 종류 == AST적재종류.DynamicArrayReserve 또는 종류 == AST적재종류.DynamicArrayPopExpr이면
+        참을 참거짓으로 반환한다.
+    (종류 == AST적재종류.Forget 또는 종류 == AST적재종류.ManualRelease 또는 종류 == AST적재종류.PinAddress 또는 종류 == AST적재종류.TransferOwnership 또는 종류 == AST적재종류.OptionalBindCondition)을 참거짓으로 반환한다.
+
+# `값.항목`처럼 경로로 적힌 이름은 머리만 바꾼다.
+함수 HMIR가림경로개명은 (이름: 문자열, 예전: 문자열, 새: 문자열)를 받아
+    만약 이름 == 예전이면
+        새를 문자열로 반환한다.
+    상수 길이는 문자열바이트길이(예전)이고, 자연수이다.
+    만약 문자열바이트길이(이름) > 길이 그리고 문자열시작하는가(이름, 예전)이면
+        상수 다음은 자연수(문자열바이트(이름, 길이))이고, 자연수이다.
+        만약 다음 == 46 또는 다음 == 91이면
+            (새 + 문자열바이트부분(이름, 길이, 문자열바이트길이(이름) - 길이))를 문자열로 반환한다.
+    이름을 문자열로 반환한다.
+
+# 이름 필드(name)를 새 값으로 바꾼 사본. 이름 필드가 없는 종류면 받은 노드 그대로다.
+# 예전 필드 교체처럼 키 순서와 다른 필드는 유지한다.
+함수 HMIR적재가림이름설정은 (노드: AST적재노드, 새: 문자열)를 받아
+    상수 종류는 AST검사노드종류(노드)이고, AST적재종류이다.
+    만약 종류 == AST적재종류.NameExpr이면
+        변수 자료NameExpr는 AST적재꺼내기NameExpr(노드)!이고, AST적재자료NameExpr이다.
+        자료NameExpr.값_name은 새이다.
+        AST적재만들기NameExpr(자료NameExpr)를 AST적재노드로 반환한다.
+    만약 종류 == AST적재종류.NameTarget이면
+        변수 자료NameTarget는 AST적재꺼내기NameTarget(노드)!이고, AST적재자료NameTarget이다.
+        자료NameTarget.값_name은 새이다.
+        AST적재만들기NameTarget(자료NameTarget)를 AST적재노드로 반환한다.
+    만약 종류 == AST적재종류.AddressOfExpr이면
+        변수 자료AddressOfExpr는 AST적재꺼내기AddressOfExpr(노드)!이고, AST적재자료AddressOfExpr이다.
+        자료AddressOfExpr.값_name은 새이다.
+        AST적재만들기AddressOfExpr(자료AddressOfExpr)를 AST적재노드로 반환한다.
+    만약 종류 == AST적재종류.Define이면
+        변수 자료Define는 AST적재꺼내기Define(노드)!이고, AST적재자료Define이다.
+        자료Define.값_name은 새이다.
+        AST적재만들기Define(자료Define)를 AST적재노드로 반환한다.
+    만약 종류 == AST적재종류.MoveDefine이면
+        변수 자료MoveDefine는 AST적재꺼내기MoveDefine(노드)!이고, AST적재자료MoveDefine이다.
+        자료MoveDefine.값_name은 새이다.
+        AST적재만들기MoveDefine(자료MoveDefine)를 AST적재노드로 반환한다.
+    만약 종류 == AST적재종류.TakeDefine이면
+        변수 자료TakeDefine는 AST적재꺼내기TakeDefine(노드)!이고, AST적재자료TakeDefine이다.
+        자료TakeDefine.값_name은 새이다.
+        AST적재만들기TakeDefine(자료TakeDefine)를 AST적재노드로 반환한다.
+    만약 종류 == AST적재종류.BorrowDefine이면
+        변수 자료BorrowDefine는 AST적재꺼내기BorrowDefine(노드)!이고, AST적재자료BorrowDefine이다.
+        자료BorrowDefine.값_name은 새이다.
+        AST적재만들기BorrowDefine(자료BorrowDefine)를 AST적재노드로 반환한다.
+    만약 종류 == AST적재종류.ReferenceDefine이면
+        변수 자료ReferenceDefine는 AST적재꺼내기ReferenceDefine(노드)!이고, AST적재자료ReferenceDefine이다.
+        자료ReferenceDefine.값_name은 새이다.
+        AST적재만들기ReferenceDefine(자료ReferenceDefine)를 AST적재노드로 반환한다.
+    만약 종류 == AST적재종류.DynamicArrayAppend이면
+        변수 자료DynamicArrayAppend는 AST적재꺼내기DynamicArrayAppend(노드)!이고, AST적재자료DynamicArrayAppend이다.
+        자료DynamicArrayAppend.값_name은 새이다.
+        AST적재만들기DynamicArrayAppend(자료DynamicArrayAppend)를 AST적재노드로 반환한다.
+    만약 종류 == AST적재종류.DynamicArrayClear이면
+        변수 자료DynamicArrayClear는 AST적재꺼내기DynamicArrayClear(노드)!이고, AST적재자료DynamicArrayClear이다.
+        자료DynamicArrayClear.값_name은 새이다.
+        AST적재만들기DynamicArrayClear(자료DynamicArrayClear)를 AST적재노드로 반환한다.
+    만약 종류 == AST적재종류.DynamicArrayReserve이면
+        변수 자료DynamicArrayReserve는 AST적재꺼내기DynamicArrayReserve(노드)!이고, AST적재자료DynamicArrayReserve이다.
+        자료DynamicArrayReserve.값_name은 새이다.
+        AST적재만들기DynamicArrayReserve(자료DynamicArrayReserve)를 AST적재노드로 반환한다.
+    만약 종류 == AST적재종류.DynamicArrayPopExpr이면
+        변수 자료DynamicArrayPopExpr는 AST적재꺼내기DynamicArrayPopExpr(노드)!이고, AST적재자료DynamicArrayPopExpr이다.
+        자료DynamicArrayPopExpr.값_name은 새이다.
+        AST적재만들기DynamicArrayPopExpr(자료DynamicArrayPopExpr)를 AST적재노드로 반환한다.
+    만약 종류 == AST적재종류.Forget이면
+        변수 자료Forget는 AST적재꺼내기Forget(노드)!이고, AST적재자료Forget이다.
+        자료Forget.값_name은 새이다.
+        AST적재만들기Forget(자료Forget)를 AST적재노드로 반환한다.
+    만약 종류 == AST적재종류.ManualRelease이면
+        변수 자료ManualRelease는 AST적재꺼내기ManualRelease(노드)!이고, AST적재자료ManualRelease이다.
+        자료ManualRelease.값_name은 새이다.
+        AST적재만들기ManualRelease(자료ManualRelease)를 AST적재노드로 반환한다.
+    만약 종류 == AST적재종류.PinAddress이면
+        변수 자료PinAddress는 AST적재꺼내기PinAddress(노드)!이고, AST적재자료PinAddress이다.
+        자료PinAddress.값_name은 새이다.
+        AST적재만들기PinAddress(자료PinAddress)를 AST적재노드로 반환한다.
+    만약 종류 == AST적재종류.TransferOwnership이면
+        변수 자료TransferOwnership는 AST적재꺼내기TransferOwnership(노드)!이고, AST적재자료TransferOwnership이다.
+        자료TransferOwnership.값_name은 새이다.
+        AST적재만들기TransferOwnership(자료TransferOwnership)를 AST적재노드로 반환한다.
+    만약 종류 == AST적재종류.OptionalBindCondition이면
+        변수 자료OptionalBindCondition는 AST적재꺼내기OptionalBindCondition(노드)!이고, AST적재자료OptionalBindCondition이다.
+        자료OptionalBindCondition.값_name은 새이다.
+        AST적재만들기OptionalBindCondition(자료OptionalBindCondition)를 AST적재노드로 반환한다.
+    만약 종류 == AST적재종류.CallExpr이면
+        변수 자료CallExpr는 AST적재꺼내기CallExpr(노드)!이고, AST적재자료CallExpr이다.
+        자료CallExpr.값_name은 새이다.
+        AST적재만들기CallExpr(자료CallExpr)를 AST적재노드로 반환한다.
+    만약 종류 == AST적재종류.Execute이면
+        변수 자료Execute는 AST적재꺼내기Execute(노드)!이고, AST적재자료Execute이다.
+        자료Execute.값_name은 새이다.
+        AST적재만들기Execute(자료Execute)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+# 노드 자신의 지역 이름 필드만 바꾼다(자식은 보지 않는다). 바꿀 것이 없으면 받은 노드 그대로다.
+# 필드 이름, 타입 이름, 인자 이름표, 다른 모듈의 이름은 지역이 아니다.
+함수 HMIR적재가림자기개명은 (노드: AST적재노드, 예전: 문자열, 새: 문자열, 호출도: 참거짓)를 받아
+    만약 AST적재읽기_module_qualifier(노드) != ""이면
+        노드를 AST적재노드로 반환한다.
+    상수 종류는 AST검사노드종류(노드)이고, AST적재종류이다.
+    만약 HMIR가림이름필드인가(종류) 또는 (호출도 그리고 (종류 == AST적재종류.CallExpr 또는 종류 == AST적재종류.Execute))이면
+        상수 현재이름은 AST적재읽기_name(노드)이고, 문자열이다.
+        상수 바꾼이름은 HMIR가림경로개명(현재이름, 예전, 새)이고, 문자열이다.
+        변수 결과는 노드이고, AST적재노드이다.
+        만약 현재이름 != 바꾼이름이면
+            결과는 HMIR적재가림이름설정(노드, 바꾼이름)이다.
+        만약 종류 == AST적재종류.MoveDefine이면
+            변수 이동자료는 AST적재꺼내기MoveDefine(결과)!이고, AST적재자료MoveDefine이다.
+            상수 바꾼원본은 HMIR가림경로개명(이동자료.값_source, 예전, 새)이고, 문자열이다.
+            만약 바꾼원본 != 이동자료.값_source이면
+                이동자료.값_source는 바꾼원본이다.
+                결과는 AST적재만들기MoveDefine(이동자료)이다.
+        결과를 AST적재노드로 반환한다.
+    만약 종류 == AST적재종류.ForEach이면
+        변수 반복자료는 AST적재꺼내기ForEach(노드)!이고, AST적재자료ForEach이다.
+        변수 반복바뀜은 거짓이고, 참거짓이다.
+        상수 바꾼항목은 HMIR가림경로개명(반복자료.값_item_name, 예전, 새)이고, 문자열이다.
+        만약 바꾼항목 != 반복자료.값_item_name이면
+            반복자료.값_item_name은 바꾼항목이다.
+            반복바뀜은 참이다.
+        만약 반복자료.값_position_name이 있으면
+            상수 위치이름은 반복자료.값_position_name!이고, 문자열이다.
+            상수 바꾼위치는 HMIR가림경로개명(위치이름, 예전, 새)이고, 문자열이다.
+            만약 바꾼위치 != 위치이름이면
+                반복자료.값_position_name은 바꾼위치이다.
+                반복바뀜은 참이다.
+        만약 반복바뀜 == 거짓이면
+            노드를 AST적재노드로 반환한다.
+        AST적재만들기ForEach(반복자료)를 AST적재노드로 반환한다.
+    만약 종류 == AST적재종류.ClosureValueExpr이면
+        변수 클로저자료는 AST적재꺼내기ClosureValueExpr(노드)!이고, AST적재자료ClosureValueExpr이다.
+        변수 캡처들은 []이고, AST적재클로저캡처의 배열이다.
+        변수 캡처바뀜은 거짓이고, 참거짓이다.
+        클로저자료.값_captures에서 각 캡처마다
+            만약 캡처.값_name == 예전이면
+                캡처들에 AST적재클로저캡처(값_name: 새, 값_type_name: 캡처.값_type_name)를 추가한다.
+                캡처바뀜은 참이다.
+            아니면
+                캡처들에 캡처를 추가한다.
+        만약 캡처바뀜 == 거짓이면
+            노드를 AST적재노드로 반환한다.
+        클로저자료.값_captures는 캡처들이다.
+        AST적재만들기ClosureValueExpr(클로저자료)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+# 노드나 그 자손의 이름이 바뀌는가. 바뀌지 않는 부분 나무는 같은 객체로 둔다.
+함수 HMIR적재가림노드바뀌나는 (노드: AST적재노드, 예전: 문자열, 새: 문자열, 호출도: 참거짓)를 받아
+    만약 HMIR적재같은노드인가(HMIR적재가림자기개명(노드, 예전, 새, 호출도), 노드) == 거짓이면
+        참을 참거짓으로 반환한다.
+    AST적재직계항목들(노드)에서 각 자식마다
+        자식이 노드(값)인 경우
+            만약 HMIR적재가림노드바뀌나(값, 예전, 새, 호출도)이면
+                참을 참거짓으로 반환한다.
+        문장(값)인 경우
+            만약 HMIR적재가림노드바뀌나(값.값_node, 예전, 새, 호출도)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+# 자식부터 바꾼 뒤 자기 이름 필드를 바꾼다(예전 순회와 같은 순서).
+# 바꿀 것이 없으면 받은 노드를 그대로 돌려준다.
+함수 HMIR적재가림노드개명은 (노드: AST적재노드, 예전: 문자열, 새: 문자열, 호출도: 참거짓)를 받아
+    만약 HMIR적재가림노드바뀌나(노드, 예전, 새, 호출도) == 거짓이면
+        노드를 AST적재노드로 반환한다.
+    상수 자식바꾸기는 (자식: AST적재노드)를 받아
+        HMIR적재가림노드개명(자식, 예전, 새, 호출도)를 AST적재노드로 반환한다.
+    상수 안바꾼노드는 적재자식유지바꾸기(노드, 자식바꾸기)이고, AST적재노드이다.
+    HMIR적재가림자기개명(안바꾼노드, 예전, 새, 호출도)를 AST적재노드로 반환한다.
+
+# 문장 목록의 이름을 바꾼다. 바뀐 문장이 없으면 받은 목록을 그대로 돌려준다.
+함수 HMIR적재가림문장들개명은 (문장들: AST적재문장줄의 배열, 예전: 문자열, 새: 문자열, 호출도: 참거짓)를 받아
+    변수 결과는 []이고, AST적재문장줄의 배열이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    문장들에서 각 문장마다
+        상수 새노드는 HMIR적재가림노드개명(문장.값_node, 예전, 새, 호출도)이고, AST적재노드이다.
+        만약 HMIR적재같은노드인가(새노드, 문장.값_node)이면
+            결과에 문장을 추가한다.
+        아니면
+            결과에 AST적재문장줄(값_line: 문장.값_line, 값_node: 새노드)를 추가한다.
+            바뀜은 참이다.
+    만약 바뀜 == 거짓이면
+        문장들을 AST적재문장줄의 배열로 반환한다.
+    결과를 AST적재문장줄의 배열로 반환한다.
+
+# 문장 목록(없을 수 있는 실패 처리 몸통 포함)의 지역 이름을 바꾼다. 없음이면 없음이다.
+함수 HMIR가림개명은 (값: AST적재문장줄의 배열?, 예전: 문자열, 새: 문자열, 호출도: 참거짓)를 받아
+    만약 값이 없으면
+        값을 AST적재문장줄의 배열?로 반환한다.
+    HMIR적재가림문장들개명(값!, 예전, 새, 호출도)를 AST적재문장줄의 배열?로 반환한다.
+
+함수 HMIR가림묶는문장인가는 (종류: AST적재종류)를 받아
+    (종류 == AST적재종류.Define 또는 종류 == AST적재종류.MoveDefine 또는 종류 == AST적재종류.TakeDefine 또는 종류 == AST적재종류.BorrowDefine 또는 종류 == AST적재종류.ReferenceDefine)을 참거짓으로 반환한다.
+
+# 지금 범위에서 이 이름을 선언하면 살아 있는 지역을 가리는가.
+함수 HMIR가림겹치는가는 (상태: HMIR생성상태, 이름: 문자열, 블록이름들: 문자열의 배열)를 받아
+    (이름 != "" 그리고 (HMIR가림목록에있는가(블록이름들, 이름) 또는 HMIR가림지역인가(상태, 이름)))을 참거짓으로 반환한다.
+
+# `번` 뒤 문장들의 이름을 바꾼다. 앞 문장은 바깥 이름을 봤으므로 그대로 둔다.
+함수 HMIR가림뒤문장개명은 (문장들: AST적재문장줄의 배열, 번: 자연수, 예전: 문자열, 새: 문자열, 호출도: 참거짓)를 받아
+    변수 결과는 []이고, AST적재문장줄의 배열이다.
+    변수 자리는 0이고, 자연수이다.
+    자리 < 문장들.길이일 동안
+        만약 자리 <= 번이면
+            결과에 문장들[자리]을 추가한다.
+        아니면
+            상수 문장은 문장들[자리]이고, AST적재문장줄이다.
+            상수 새노드는 HMIR적재가림노드개명(문장.값_node, 예전, 새, 호출도)이고, AST적재노드이다.
+            만약 HMIR적재같은노드인가(새노드, 문장.값_node)이면
+                결과에 문장을 추가한다.
+            아니면
+                결과에 AST적재문장줄(값_line: 문장.값_line, 값_node: 새노드)를 추가한다.
+        자리는 자리 + 1이다.
+    결과를 AST적재문장줄의 배열로 반환한다.
+
+# 반복 변수는 몸통에서만 보이며 반복 대상 식은 바깥 이름을 본다.
+함수 HMIR가림반복풀기는 (상태: HMIR생성상태, 노드: AST적재노드, 블록이름들: 문자열의 배열, 함수들: AST검사함수환경)를 받아
+    변수 자료는 AST적재꺼내기ForEach(노드)!이고, AST적재자료ForEach이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    상수 항목이름은 자료.값_item_name이고, 문자열이다.
+    만약 HMIR가림겹치는가(상태, 항목이름, 블록이름들)이면
+        상수 항목새는 HMIR가림새이름(상태, 항목이름, 블록이름들)이고, 문자열이다.
+        상수 항목호출도는 HMIR가림호출도개명인가("", 항목이름, 함수들)이고, 참거짓이다.
+        자료.값_item_name은 항목새이다.
+        자료.값_body는 HMIR적재가림문장들개명(자료.값_body, 항목이름, 항목새, 항목호출도)이다.
+        바뀜은 참이다.
+    상수 위치이름은 HMIR서명선택문자열값(자료.값_position_name)이고, 문자열이다.
+    만약 HMIR가림겹치는가(상태, 위치이름, 블록이름들)이면
+        상수 위치새는 HMIR가림새이름(상태, 위치이름, 블록이름들)이고, 문자열이다.
+        상수 위치호출도는 HMIR가림호출도개명인가("", 위치이름, 함수들)이고, 참거짓이다.
+        자료.값_position_name은 위치새이다.
+        자료.값_body는 HMIR적재가림문장들개명(자료.값_body, 위치이름, 위치새, 위치호출도)이다.
+        바뀜은 참이다.
+    만약 바뀜 == 거짓이면
+        노드를 AST적재노드로 반환한다.
+    AST적재만들기ForEach(자료)를 AST적재노드로 반환한다.
+
+함수 HMIR가림조건겹치는가는 (상태: HMIR생성상태, 노드: AST적재노드, 블록이름들: 문자열의 배열)를 받아
+    AST적재읽기_branches(노드)에서 각 가지마다
+        만약 AST검사노드종류(가지.값_condition) == AST적재종류.OptionalBindCondition이면
+            만약 HMIR가림겹치는가(상태, AST적재꺼내기OptionalBindCondition(가지.값_condition)!.값_name, 블록이름들)이면
+                참을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+# 옛 `만약 x가 값이면`의 묶는 이름은 그 가지에서만 보인다.
+함수 HMIR가림조건풀기는 (상태: HMIR생성상태, 노드: AST적재노드, 블록이름들: 문자열의 배열, 함수들: AST검사함수환경)를 받아
+    변수 자료는 AST적재꺼내기If(노드)!이고, AST적재자료If이다.
+    변수 가지들은 []이고, AST적재분기의 배열이다.
+    자료.값_branches에서 각 가지마다
+        변수 새가지는 가지이고, AST적재분기이다.
+        만약 AST검사노드종류(가지.값_condition) == AST적재종류.OptionalBindCondition이면
+            변수 조건자료는 AST적재꺼내기OptionalBindCondition(가지.값_condition)!이고, AST적재자료OptionalBindCondition이다.
+            상수 이름은 조건자료.값_name이고, 문자열이다.
+            만약 HMIR가림겹치는가(상태, 이름, 블록이름들)이면
+                상수 새는 HMIR가림새이름(상태, 이름, 블록이름들)이고, 문자열이다.
+                상수 호출도는 HMIR가림호출도개명인가("", 이름, 함수들)이고, 참거짓이다.
+                조건자료.값_name은 새이다.
+                새가지는 AST적재분기(값_condition: AST적재만들기OptionalBindCondition(조건자료), 값_body: HMIR적재가림문장들개명(가지.값_body, 이름, 새, 호출도))이다.
+        가지들에 새가지를 추가한다.
+    자료.값_branches는 가지들이다.
+    AST적재만들기If(자료)를 AST적재노드로 반환한다.
+
+# 비동기 호출만 나열한 묶음의 결과는 합류 뒤 바깥 블록에 정의된다(HMIR 문장의
+# 동시 묶음과 같은 판정). 그 밖의 묶음은 몸통이 자기 범위를 갖는다.
+함수 HMIR가림평평한묶음인가는 (몸통: AST적재문장줄의 배열)를 받아
+    몸통에서 각 문장마다
+        상수 안노드는 문장.값_node이고, AST적재노드이다.
+        상수 안종류는 AST검사노드종류(안노드)이고, AST적재종류이다.
+        만약 안종류 != AST적재종류.Define 그리고 안종류 != AST적재종류.ExprStmt 그리고 안종류 != AST적재종류.Execute이면
+            거짓을 참거짓으로 반환한다.
+        만약 안종류 == AST적재종류.Define 또는 안종류 == AST적재종류.ExprStmt이면
+            만약 AST적재선택종류(AST적재읽기_expr(안노드)) != AST적재종류.CallExpr이면
+                거짓을 참거짓으로 반환한다.
+    참을 참거짓으로 반환한다.
+
+# 한 블록의 문장들을 낮추기 전에 부른다. 바뀔 것이 없으면 입력을 그대로 돌려준다.
+함수 HMIR가림몸통풀기는 (상태: HMIR생성상태, 몸통: AST적재문장줄의 배열, 함수들: AST검사함수환경)를 받아
+    만약 몸통.길이 == 0이면
+        몸통을 AST적재문장줄의 배열로 반환한다.
+    상수 함수자리는 HMIR심볼목록찾기(상태.심볼이름들, "@현재함수")이고, 자연수이다.
+    만약 함수자리 >= 상태.심볼이름들.길이이면
+        몸통을 AST적재문장줄의 배열로 반환한다.
+    변수 문장들은 몸통이고, AST적재문장줄의 배열이다.
+    변수 블록이름들은 []이고, 문자열의 배열이다.
+    변수 바뀜은 거짓이고, 참거짓이다.
+    변수 번은 0이고, 자연수이다.
+    번 < 문장들.길이일 동안
+        상수 문장은 문장들[번]이고, AST적재문장줄이다.
+        상수 줄값은 문장.값_line이고, AST적재줄표기이다.
+        상수 노드는 문장.값_node이고, AST적재노드이다.
+        상수 종류는 AST검사노드종류(노드)이고, AST적재종류이다.
+        만약 HMIR가림묶는문장인가(종류)이면
+            상수 이름은 AST적재읽기_name(노드)이고, 문자열이다.
+            만약 HMIR가림겹치는가(상태, 이름, 블록이름들)이면
+                상수 새는 HMIR가림새이름(상태, 이름, 블록이름들)이고, 문자열이다.
+                상수 호출도는 HMIR가림호출도개명인가(AST적재읽기_type_name(노드), 이름, 함수들)이고, 참거짓이다.
+                문장들[번]은 AST적재문장줄(값_line: 줄값, 값_node: HMIR적재가림이름설정(노드, 새))이다.
+                문장들은 HMIR가림뒤문장개명(문장들, 번, 이름, 새, 호출도)이다.
+                블록이름들에 새를 추가한다.
+                바뀜은 참이다.
+            아니면
+                블록이름들에 이름을 추가한다.
+        그렇지 않고 종류 == AST적재종류.ForEach이면
+            만약 HMIR가림겹치는가(상태, AST적재읽기_item_name(노드), 블록이름들) 또는 HMIR가림겹치는가(상태, AST적재읽기_position_name(노드), 블록이름들)이면
+                문장들[번]은 AST적재문장줄(값_line: 줄값, 값_node: HMIR가림반복풀기(상태, 노드, 블록이름들, 함수들))이다.
+                바뀜은 참이다.
+        그렇지 않고 종류 == AST적재종류.If이면
+            만약 HMIR가림조건겹치는가(상태, 노드, 블록이름들)이면
+                문장들[번]은 AST적재문장줄(값_line: 줄값, 값_node: HMIR가림조건풀기(상태, 노드, 블록이름들, 함수들))이다.
+                바뀜은 참이다.
+        그렇지 않고 종류 == AST적재종류.ConcurrentBlock이면
+            변수 동시자료는 AST적재꺼내기ConcurrentBlock(노드)!이고, AST적재자료ConcurrentBlock이다.
+            상수 동시몸통은 동시자료.값_body이고, AST적재문장줄의 배열이다.
+            만약 HMIR가림평평한묶음인가(동시몸통)이면
+                변수 안문장들은 동시몸통이고, AST적재문장줄의 배열이다.
+                변수 안바뀜은 거짓이고, 참거짓이다.
+                변수 안번은 0이고, 자연수이다.
+                안번 < 안문장들.길이일 동안
+                    상수 안문장은 안문장들[안번]이고, AST적재문장줄이다.
+                    상수 안노드는 안문장.값_node이고, AST적재노드이다.
+                    만약 AST검사노드종류(안노드) == AST적재종류.Define이면
+                        상수 안이름은 AST적재읽기_name(안노드)이고, 문자열이다.
+                        만약 HMIR가림겹치는가(상태, 안이름, 블록이름들)이면
+                            상수 안새는 HMIR가림새이름(상태, 안이름, 블록이름들)이고, 문자열이다.
+                            상수 안호출도는 HMIR가림호출도개명인가(AST적재읽기_type_name(안노드), 안이름, 함수들)이고, 참거짓이다.
+                            안문장들[안번]은 AST적재문장줄(값_line: 안문장.값_line, 값_node: HMIR적재가림이름설정(안노드, 안새))이다.
+                            안문장들은 HMIR가림뒤문장개명(안문장들, 안번, 안이름, 안새, 안호출도)이다.
+                            문장들은 HMIR가림뒤문장개명(문장들, 번, 안이름, 안새, 안호출도)이다.
+                            블록이름들에 안새를 추가한다.
+                            바뀜은 참이다.
+                            안바뀜은 참이다.
+                        아니면
+                            블록이름들에 안이름을 추가한다.
+                    안번은 안번 + 1이다.
+                # 안쪽이 바뀌지 않았으면 예전과 내용이 같은 원래 노드를 둔다.
+                만약 안바뀜이면
+                    동시자료.값_body는 안문장들이다.
+                    문장들[번]은 AST적재문장줄(값_line: 줄값, 값_node: AST적재만들기ConcurrentBlock(동시자료))이다.
+        번은 번 + 1이다.
+    만약 바뀜이면
+        문장들을 AST적재문장줄의 배열로 반환한다.
+    몸통을 AST적재문장줄의 배열로 반환한다.

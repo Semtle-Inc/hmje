@@ -19,5 +19,10 @@ int64_t hmje_host_list_hmje_sources(uint64_t input_address, uint64_t input_lengt
                                     uint64_t output_address, uint64_t output_capacity);
 int64_t hmje_host_list_project_files(uint64_t input_address, uint64_t input_length,
                                      uint64_t output_address, uint64_t output_capacity);
+/* After a discovery call failed for `input`: writes "<kind>\t<relative path>" of
+ * the first rejected entry (kind: symlink, reparse or unreadable) and returns its
+ * byte count, or 0 when no single entry is to blame. Repeats the walk. */
+int64_t hmje_host_explain_list_failure(uint64_t input_address, uint64_t input_length,
+                                       uint64_t output_address, uint64_t output_capacity);
 
 #endif

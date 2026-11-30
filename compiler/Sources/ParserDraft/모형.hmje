@@ -1,0 +1,1243 @@
+# 생성물: tools/loaded-ast/parser-draft/generate.py. 손으로 고치지 않는다.
+기반을 가져온다.
+컴파일러파서모형을 가져온다.
+
+# 값이 아직 없는 필드는 선택값이다. 필드 열거의 존재·순서와 함께 보관하여
+# 미완성 구문을 임의 노드로 메우지 않고 완성 문서에서 한 번 검증한다.
+AST초안종류의 프로젝트 내부 종류는
+    AddressOfExpr과,
+    ArrayBufferViewExpr과,
+    ArrayLiteral과,
+    Assign과,
+    AsyncRootRun과,
+    AwaitExpr과,
+    BinaryExpr과,
+    BlockInheritedDecl과,
+    BlockModifierDef과,
+    BlockModifierParam과,
+    BoolExprCondition과,
+    BoolLiteral과,
+    BorrowDefine과,
+    Break과,
+    CallExpr과,
+    CastExpr과,
+    ChannelAsyncReceiveExpr과,
+    ChannelAsyncSendExpr과,
+    ChannelClose과,
+    ChannelCreate과,
+    ChannelReceiveExpr과,
+    ChannelSend과,
+    ChannelTrySendExpr과,
+    ClassDef과,
+    ClassField과,
+    CompareCondition과,
+    ConcurrentBlock과,
+    Continue과,
+    DeadlineBlock과,
+    DeferredDefaultExpr과,
+    Define과,
+    DynamicArrayAppend과,
+    DynamicArrayClear과,
+    DynamicArrayInsert과,
+    DynamicArrayPopExpr과,
+    DynamicArrayRemove과,
+    DynamicArrayReserve과,
+    EnumDef과,
+    Execute과,
+    ExprStmt과,
+    ExtensionDef과,
+    ExternalGlobal과,
+    FieldAccessExpr과,
+    FieldTarget과,
+    FileDataExpr과,
+    FilterDefine과,
+    FixedArrayFillExpr과,
+    FloatLiteral과,
+    ForEach과,
+    Forget과,
+    FunctionAddressExpr과,
+    FunctionDef과,
+    FunctionModifierDef과,
+    FunctionValueDefine과,
+    GlobalDefine과,
+    IdentityCompareExpr과,
+    If과,
+    Import과,
+    IndexAccessExpr과,
+    IndexTarget과,
+    IntLiteral과,
+    LogicalCondition과,
+    LoopModifierDef과,
+    ManualRelease과,
+    MapDefine과,
+    MemoryReadExpr과,
+    MemoryTarget과,
+    ModifierDef과,
+    ModuleImport과,
+    ModuleReexport과,
+    MoveDefine과,
+    NameExpr과,
+    NameTarget과,
+    NotCondition과,
+    OffsetMemoryReadExpr과,
+    OffsetMemoryTarget과,
+    OptionalBindCondition과,
+    OptionalHasValueCondition과,
+    OptionalNoneExpr과,
+    OptionalUnwrapExpr과,
+    OverlayBindExpr과,
+    Parameter과,
+    PinAddress과,
+    PreemptDisableBlock과,
+    ReferenceDefine과,
+    Return과,
+    SortDefine과,
+    SourceLine과,
+    StorageModifierDef과,
+    StoredBody과,
+    StoredField과,
+    StringLiteral과,
+    StructDef과,
+    StructFieldMetadata과,
+    StructInitExpr과,
+    StructInitializerAssignment과,
+    StructInitializerDef과,
+    SurfaceDatabaseBlock과,
+    SurfaceDatabaseStatement과,
+    SurfaceDisplayFunctionDef과,
+    SurfaceInheritDef과,
+    SurfacePreviewDef과,
+    SurfaceRouteBlock과,
+    SurfaceRouteMount과,
+    SurfaceScreenDef과,
+    SurfaceWindowFunctionDef과,
+    Switch과,
+    TakeDefine과,
+    Throw과,
+    TraitDef과,
+    TraitRequirement과,
+    TransferOwnership과,
+    TryBlock과,
+    TryExpr과,
+    TypeSizeExpr과,
+    UnaryExpr과,
+    UnsafeBlock과,
+    UnstructuredTaskStart과,
+    While과,
+    알수없음이다.
+
+AST초안내용의 프로젝트 내부 종류는
+    그룹0(값: AST초안묶음0)과,
+    그룹1(값: AST초안묶음1)과,
+    그룹2(값: AST초안묶음2)과,
+    그룹3(값: AST초안묶음3)과,
+    그룹4(값: AST초안묶음4)과,
+    그룹5(값: AST초안묶음5)과,
+    그룹6(값: AST초안묶음6)과,
+    그룹7(값: AST초안묶음7)과,
+    그룹8(값: AST초안묶음8)과,
+    그룹9(값: AST초안묶음9)이다.
+
+프로젝트 내부 클래스 AST초안노드의
+    프로젝트 내부 상수 내용은 AST초안내용이고,
+    프로젝트 내부 상수 원본출처는 문자열이다.
+
+AST초안묶음종류0의 프로젝트 내부 종류는
+    AddressOfExpr(자료: AST초안자료AddressOfExpr)과,
+    ArrayBufferViewExpr(자료: AST초안자료ArrayBufferViewExpr)과,
+    ArrayLiteral(자료: AST초안자료ArrayLiteral)과,
+    Assign(자료: AST초안자료Assign)과,
+    AsyncRootRun(자료: AST초안자료AsyncRootRun)과,
+    AwaitExpr(자료: AST초안자료AwaitExpr)과,
+    BinaryExpr(자료: AST초안자료BinaryExpr)과,
+    BlockInheritedDecl(자료: AST초안자료BlockInheritedDecl)과,
+    BlockModifierDef(자료: AST초안자료BlockModifierDef)과,
+    BlockModifierParam(자료: AST초안자료BlockModifierParam)과,
+    BoolExprCondition(자료: AST초안자료BoolExprCondition)과,
+    BoolLiteral(자료: AST초안자료BoolLiteral)이다.
+
+프로젝트 내부 클래스 AST초안묶음0의
+    프로젝트 내부 상수 내용은 AST초안묶음종류0이다.
+
+프로젝트 내부 구조체 AST초안자료AddressOfExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료ArrayBufferViewExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_array은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료ArrayLiteral의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_elements은 AST초안노드?의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료Assign의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_target은 AST초안노드?이고,
+    프로젝트 내부 값_expr은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료AsyncRootRun의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_call은 AST초안노드?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료AwaitExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_call은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료BinaryExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_left은 AST초안노드?이고,
+    프로젝트 내부 값_op은 문자열?이고,
+    프로젝트 내부 값_right은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이고,
+    프로젝트 내부 값_표현식위치은 AST초안표현식위치?이다.
+
+프로젝트 내부 구조체 AST초안자료BlockInheritedDecl의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_type_name은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료BlockModifierDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_phrase은 문자열?이고,
+    프로젝트 내부 값_params은 AST초안노드?의 배열?이고,
+    프로젝트 내부 값_body은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료BlockModifierParam의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_type_name은 문자열?이고,
+    프로젝트 내부 값_default은 AST초안노드?이고,
+    프로젝트 내부 값_renamed_from은 문자열?이고,
+    프로젝트 내부 값_event_value_parameter은 문자열?이고,
+    프로젝트 내부 값_event_connector은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료BoolExprCondition의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_expr은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료BoolLiteral의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_value은 참거짓?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+AST초안묶음종류1의 프로젝트 내부 종류는
+    BorrowDefine(자료: AST초안자료BorrowDefine)과,
+    Break(자료: AST초안자료Break)과,
+    CallExpr(자료: AST초안자료CallExpr)과,
+    CastExpr(자료: AST초안자료CastExpr)과,
+    ChannelAsyncReceiveExpr(자료: AST초안자료ChannelAsyncReceiveExpr)과,
+    ChannelAsyncSendExpr(자료: AST초안자료ChannelAsyncSendExpr)과,
+    ChannelClose(자료: AST초안자료ChannelClose)과,
+    ChannelCreate(자료: AST초안자료ChannelCreate)과,
+    ChannelReceiveExpr(자료: AST초안자료ChannelReceiveExpr)과,
+    ChannelSend(자료: AST초안자료ChannelSend)과,
+    ChannelTrySendExpr(자료: AST초안자료ChannelTrySendExpr)과,
+    ClassDef(자료: AST초안자료ClassDef)이다.
+
+프로젝트 내부 클래스 AST초안묶음1의
+    프로젝트 내부 상수 내용은 AST초안묶음종류1이다.
+
+프로젝트 내부 구조체 AST초안자료BorrowDefine의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_address은 AST초안노드?이고,
+    프로젝트 내부 값_type_name은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료Break의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료CallExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_args은 AST초안식인자의 배열?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_natural은 참거짓?이고,
+    프로젝트 내부 값_subject_value은 참거짓?이고,
+    프로젝트 내부 값_deprecated은 문자열?이고,
+    프로젝트 내부 값_module_qualifier은 문자열?이고,
+    프로젝트 내부 값_method_call은 참거짓?이고,
+    프로젝트 내부 값_wait_statement은 참거짓?이고,
+    프로젝트 내부 값_named_args은 참거짓?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이고,
+    프로젝트 내부 값_표현식위치은 AST초안표현식위치?이다.
+
+프로젝트 내부 구조체 AST초안자료CastExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_type_name은 문자열?이고,
+    프로젝트 내부 값_expr은 AST초안노드?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_source_cast_line은 문자열?이고,
+    프로젝트 내부 값_source_cast_column은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이고,
+    프로젝트 내부 값_표현식위치은 AST초안표현식위치?이다.
+
+프로젝트 내부 구조체 AST초안자료ChannelAsyncReceiveExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_receiver은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료ChannelAsyncSendExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_value은 AST초안노드?이고,
+    프로젝트 내부 값_sender은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료ChannelClose의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_sender은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료ChannelCreate의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_sender_name은 문자열?이고,
+    프로젝트 내부 값_receiver_name은 문자열?이고,
+    프로젝트 내부 값_capacity은 AST초안노드?이고,
+    프로젝트 내부 값_type_name은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료ChannelReceiveExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_receiver은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료ChannelSend의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_value은 AST초안노드?이고,
+    프로젝트 내부 값_sender은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료ChannelTrySendExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_value은 AST초안노드?이고,
+    프로젝트 내부 값_sender은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료ClassDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_visibility은 AST초안열거원문?이고,
+    프로젝트 내부 값_modifiers은 문자열의 배열?이고,
+    프로젝트 내부 값_type_params은 문자열의 배열?이고,
+    프로젝트 내부 값_type_constraints은 AST초안타입제약의 배열?이고,
+    프로젝트 내부 값_fields은 AST초안노드?의 배열?이고,
+    프로젝트 내부 값_methods은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_init_body은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_deinit_body은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_db_body은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+AST초안묶음종류2의 프로젝트 내부 종류는
+    ClassField(자료: AST초안자료ClassField)과,
+    CompareCondition(자료: AST초안자료CompareCondition)과,
+    ConcurrentBlock(자료: AST초안자료ConcurrentBlock)과,
+    Continue(자료: AST초안자료Continue)과,
+    DeadlineBlock(자료: AST초안자료DeadlineBlock)과,
+    DeferredDefaultExpr(자료: AST초안자료DeferredDefaultExpr)과,
+    Define(자료: AST초안자료Define)과,
+    DynamicArrayAppend(자료: AST초안자료DynamicArrayAppend)과,
+    DynamicArrayClear(자료: AST초안자료DynamicArrayClear)과,
+    DynamicArrayInsert(자료: AST초안자료DynamicArrayInsert)과,
+    DynamicArrayPopExpr(자료: AST초안자료DynamicArrayPopExpr)과,
+    DynamicArrayRemove(자료: AST초안자료DynamicArrayRemove)이다.
+
+프로젝트 내부 클래스 AST초안묶음2의
+    프로젝트 내부 상수 내용은 AST초안묶음종류2이다.
+
+프로젝트 내부 구조체 AST초안자료ClassField의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_type_name은 문자열?이고,
+    프로젝트 내부 값_default은 AST초안노드?이고,
+    프로젝트 내부 값_mutability은 문자열?이고,
+    프로젝트 내부 값_weak은 참거짓?이고,
+    프로젝트 내부 값_modifier_words은 문자열?이고,
+    프로젝트 내부 값_visibility은 AST초안열거원문?이고,
+    프로젝트 내부 값_line은 AST초안정수원문?이고,
+    프로젝트 내부 값_db_field은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료CompareCondition의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_left은 AST초안노드?이고,
+    프로젝트 내부 값_op은 문자열?이고,
+    프로젝트 내부 값_right은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료ConcurrentBlock의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_body은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료Continue의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료DeadlineBlock의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_milliseconds은 AST초안노드?이고,
+    프로젝트 내부 값_body은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료DeferredDefaultExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료Define의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_mutable은 참거짓?이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_type_name은 문자열?이고,
+    프로젝트 내부 값_expr은 AST초안노드?이고,
+    프로젝트 내부 값_retain_borrowed_owner은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_storage_phrase은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료DynamicArrayAppend의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_expr은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료DynamicArrayClear의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료DynamicArrayInsert의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_target은 AST초안노드?이고,
+    프로젝트 내부 값_expr은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료DynamicArrayPopExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료DynamicArrayRemove의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_target은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+AST초안묶음종류3의 프로젝트 내부 종류는
+    DynamicArrayReserve(자료: AST초안자료DynamicArrayReserve)과,
+    EnumDef(자료: AST초안자료EnumDef)과,
+    Execute(자료: AST초안자료Execute)과,
+    ExprStmt(자료: AST초안자료ExprStmt)과,
+    ExtensionDef(자료: AST초안자료ExtensionDef)과,
+    ExternalGlobal(자료: AST초안자료ExternalGlobal)과,
+    FieldAccessExpr(자료: AST초안자료FieldAccessExpr)과,
+    FieldTarget(자료: AST초안자료FieldTarget)과,
+    FileDataExpr(자료: AST초안자료FileDataExpr)과,
+    FilterDefine(자료: AST초안자료FilterDefine)과,
+    FixedArrayFillExpr(자료: AST초안자료FixedArrayFillExpr)과,
+    FloatLiteral(자료: AST초안자료FloatLiteral)이다.
+
+프로젝트 내부 클래스 AST초안묶음3의
+    프로젝트 내부 상수 내용은 AST초안묶음종류3이다.
+
+프로젝트 내부 구조체 AST초안자료DynamicArrayReserve의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_capacity은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료EnumDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_base_type은 문자열?이고,
+    프로젝트 내부 값_cases은 AST초안열거사례의 배열?이고,
+    프로젝트 내부 값_visibility은 AST초안열거원문?이고,
+    프로젝트 내부 값_deprecated_block은 참거짓?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료Execute의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_args은 AST초안호출인자의 배열?이고,
+    프로젝트 내부 값_is_try은 참거짓?이고,
+    프로젝트 내부 값_module_qualifier은 문자열?이고,
+    프로젝트 내부 값_method_call은 참거짓?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료ExprStmt의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_expr은 AST초안노드?이고,
+    프로젝트 내부 값_deprecated_bare_call은 참거짓?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료ExtensionDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_methods은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료ExternalGlobal의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_type_name은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료FieldAccessExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_base은 AST초안노드?이고,
+    프로젝트 내부 값_field은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이고,
+    프로젝트 내부 값_표현식위치은 AST초안표현식위치?이다.
+
+프로젝트 내부 구조체 AST초안자료FieldTarget의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_base은 AST초안노드?이고,
+    프로젝트 내부 값_field은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료FileDataExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_path은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료FilterDefine의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_mutable은 참거짓?이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_array은 AST초안노드?이고,
+    프로젝트 내부 값_item_name은 문자열?이고,
+    프로젝트 내부 값_position_name은 문자열?이고,
+    프로젝트 내부 값_condition은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료FixedArrayFillExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_value은 AST초안노드?이고,
+    프로젝트 내부 값_type_name은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료FloatLiteral의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_value은 AST초안실수원문?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이고,
+    프로젝트 내부 값_표현식위치은 AST초안표현식위치?이다.
+
+AST초안묶음종류4의 프로젝트 내부 종류는
+    ForEach(자료: AST초안자료ForEach)과,
+    Forget(자료: AST초안자료Forget)과,
+    FunctionAddressExpr(자료: AST초안자료FunctionAddressExpr)과,
+    FunctionDef(자료: AST초안자료FunctionDef)과,
+    FunctionModifierDef(자료: AST초안자료FunctionModifierDef)과,
+    FunctionValueDefine(자료: AST초안자료FunctionValueDefine)과,
+    GlobalDefine(자료: AST초안자료GlobalDefine)과,
+    IdentityCompareExpr(자료: AST초안자료IdentityCompareExpr)과,
+    If(자료: AST초안자료If)과,
+    Import(자료: AST초안자료Import)과,
+    IndexAccessExpr(자료: AST초안자료IndexAccessExpr)과,
+    IndexTarget(자료: AST초안자료IndexTarget)이다.
+
+프로젝트 내부 클래스 AST초안묶음4의
+    프로젝트 내부 상수 내용은 AST초안묶음종류4이다.
+
+프로젝트 내부 구조체 AST초안자료ForEach의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_array은 AST초안노드?이고,
+    프로젝트 내부 값_item_name은 문자열?이고,
+    프로젝트 내부 값_position_name은 문자열?이고,
+    프로젝트 내부 값_body은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료Forget의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료FunctionAddressExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_entry_param_types은 문자열의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료FunctionDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_params은 AST초안노드?의 배열?이고,
+    프로젝트 내부 값_body은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_return_type은 문자열?이고,
+    프로젝트 내부 값_external_name은 문자열?이고,
+    프로젝트 내부 값_unsafe은 참거짓?이고,
+    프로젝트 내부 값_can_fail은 참거짓?이고,
+    프로젝트 내부 값_type_params은 문자열의 배열?이고,
+    프로젝트 내부 값_type_constraints은 AST초안타입제약의 배열?이고,
+    프로젝트 내부 값_visibility은 AST초안열거원문?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_is_async은 참거짓?이고,
+    프로젝트 내부 값_opaque_trait_name은 문자열?이고,
+    프로젝트 내부 값_error_type은 문자열?이고,
+    프로젝트 내부 값_source_path은 문자열?이고,
+    프로젝트 내부 값_nominal_owner은 문자열?이고,
+    프로젝트 내부 값_nominal_key은 문자열?이고,
+    프로젝트 내부 값_exported_name은 문자열?이고,
+    프로젝트 내부 값_exported_thread은 문자열?이고,
+    프로젝트 내부 값_function_modifiers은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료FunctionModifierDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_phrase은 문자열?이고,
+    프로젝트 내부 값_params은 AST초안노드?의 배열?이고,
+    프로젝트 내부 값_setup은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_finish은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_type_params은 문자열의 배열?이고,
+    프로젝트 내부 값_type_constraints은 AST초안타입제약의 배열?이고,
+    프로젝트 내부 값_conjugation은 문자열?이고,
+    프로젝트 내부 값_fail은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료FunctionValueDefine의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_mutable은 참거짓?이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_function_name은 문자열?이고,
+    프로젝트 내부 값_params은 AST초안노드?의 배열?이고,
+    프로젝트 내부 값_return_type은 문자열?이고,
+    프로젝트 내부 값_body은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_is_async은 참거짓?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료GlobalDefine의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_mutable은 참거짓?이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_type_name은 문자열?이고,
+    프로젝트 내부 값_expr은 AST초안노드?이고,
+    프로젝트 내부 값_section은 문자열?이고,
+    프로젝트 내부 값_alignment은 AST초안정수원문?이고,
+    프로젝트 내부 값_visibility은 AST초안열거원문?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료IdentityCompareExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_left은 AST초안노드?이고,
+    프로젝트 내부 값_right은 AST초안노드?이고,
+    프로젝트 내부 값_negate은 참거짓?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료If의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_branches은 AST초안분기의 배열?이고,
+    프로젝트 내부 값_else_body은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료Import의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_path은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료IndexAccessExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_base은 AST초안노드?이고,
+    프로젝트 내부 값_index은 AST초안노드?이고,
+    프로젝트 내부 값_natural은 참거짓?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이고,
+    프로젝트 내부 값_표현식위치은 AST초안표현식위치?이다.
+
+프로젝트 내부 구조체 AST초안자료IndexTarget의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_base은 AST초안노드?이고,
+    프로젝트 내부 값_index은 AST초안노드?이고,
+    프로젝트 내부 값_natural은 참거짓?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+AST초안묶음종류5의 프로젝트 내부 종류는
+    IntLiteral(자료: AST초안자료IntLiteral)과,
+    LogicalCondition(자료: AST초안자료LogicalCondition)과,
+    LoopModifierDef(자료: AST초안자료LoopModifierDef)과,
+    ManualRelease(자료: AST초안자료ManualRelease)과,
+    MapDefine(자료: AST초안자료MapDefine)과,
+    MemoryReadExpr(자료: AST초안자료MemoryReadExpr)과,
+    MemoryTarget(자료: AST초안자료MemoryTarget)과,
+    ModifierDef(자료: AST초안자료ModifierDef)과,
+    ModuleImport(자료: AST초안자료ModuleImport)과,
+    ModuleReexport(자료: AST초안자료ModuleReexport)과,
+    MoveDefine(자료: AST초안자료MoveDefine)과,
+    NameExpr(자료: AST초안자료NameExpr)이다.
+
+프로젝트 내부 클래스 AST초안묶음5의
+    프로젝트 내부 상수 내용은 AST초안묶음종류5이다.
+
+프로젝트 내부 구조체 AST초안자료IntLiteral의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_value은 AST초안정수원문?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료LogicalCondition의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_left은 AST초안노드?이고,
+    프로젝트 내부 값_op은 문자열?이고,
+    프로젝트 내부 값_right은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료LoopModifierDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_phrase은 문자열?이고,
+    프로젝트 내부 값_params은 AST초안노드?의 배열?이고,
+    프로젝트 내부 값_setup은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_step은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_finish은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료ManualRelease의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료MapDefine의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_mutable은 참거짓?이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_array은 AST초안노드?이고,
+    프로젝트 내부 값_item_name은 문자열?이고,
+    프로젝트 내부 값_expr은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료MemoryReadExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_base은 AST초안노드?이고,
+    프로젝트 내부 값_index은 AST초안노드?이고,
+    프로젝트 내부 값_value_type은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료MemoryTarget의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_base은 AST초안노드?이고,
+    프로젝트 내부 값_index은 AST초안노드?이고,
+    프로젝트 내부 값_value_type은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료ModifierDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_kind은 문자열?이고,
+    프로젝트 내부 값_phrase은 문자열?이고,
+    프로젝트 내부 값_conjugation은 문자열?이고,
+    프로젝트 내부 값_targets은 문자열?이고,
+    프로젝트 내부 값_field_type은 문자열?이고,
+    프로젝트 내부 값_count은 문자열?이고,
+    프로젝트 내부 값_thread은 문자열?이고,
+    프로젝트 내부 값_role은 문자열?이고,
+    프로젝트 내부 값_hooks은 AST초안훅의 배열?이고,
+    프로젝트 내부 값_visibility은 AST초안열거원문?이고,
+    프로젝트 내부 값_quoted_properties은 AST초안문자경고의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료ModuleImport의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_module_name은 문자열?이고,
+    프로젝트 내부 값_reexport은 참거짓?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료ModuleReexport의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_module_name은 문자열?이고,
+    프로젝트 내부 값_names은 문자열의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료MoveDefine의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_source은 문자열?이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료NameExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_module_qualifier은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이고,
+    프로젝트 내부 값_표현식위치은 AST초안표현식위치?이다.
+
+AST초안묶음종류6의 프로젝트 내부 종류는
+    NameTarget(자료: AST초안자료NameTarget)과,
+    NotCondition(자료: AST초안자료NotCondition)과,
+    OffsetMemoryReadExpr(자료: AST초안자료OffsetMemoryReadExpr)과,
+    OffsetMemoryTarget(자료: AST초안자료OffsetMemoryTarget)과,
+    OptionalBindCondition(자료: AST초안자료OptionalBindCondition)과,
+    OptionalHasValueCondition(자료: AST초안자료OptionalHasValueCondition)과,
+    OptionalNoneExpr(자료: AST초안자료OptionalNoneExpr)과,
+    OptionalUnwrapExpr(자료: AST초안자료OptionalUnwrapExpr)과,
+    OverlayBindExpr(자료: AST초안자료OverlayBindExpr)과,
+    Parameter(자료: AST초안자료Parameter)과,
+    PinAddress(자료: AST초안자료PinAddress)과,
+    PreemptDisableBlock(자료: AST초안자료PreemptDisableBlock)이다.
+
+프로젝트 내부 클래스 AST초안묶음6의
+    프로젝트 내부 상수 내용은 AST초안묶음종류6이다.
+
+프로젝트 내부 구조체 AST초안자료NameTarget의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_module_qualifier은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료NotCondition의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_condition은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료OffsetMemoryReadExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_address은 AST초안노드?이고,
+    프로젝트 내부 값_value_type은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료OffsetMemoryTarget의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_address은 AST초안노드?이고,
+    프로젝트 내부 값_value_type은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료OptionalBindCondition의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_expr은 AST초안노드?이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_narrowed은 참거짓?이고,
+    프로젝트 내부 값_deprecated은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료OptionalHasValueCondition의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_expr은 AST초안노드?이고,
+    프로젝트 내부 값_has_value은 참거짓?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료OptionalNoneExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료OptionalUnwrapExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_expr은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이고,
+    프로젝트 내부 값_표현식위치은 AST초안표현식위치?이다.
+
+프로젝트 내부 구조체 AST초안자료OverlayBindExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_buffer은 AST초안노드?이고,
+    프로젝트 내부 값_struct_name은 문자열?이고,
+    프로젝트 내부 값_is_array은 참거짓?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료Parameter의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_type_name은 문자열?이고,
+    프로젝트 내부 값_consuming은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료PinAddress의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료PreemptDisableBlock의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_body은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+AST초안묶음종류7의 프로젝트 내부 종류는
+    ReferenceDefine(자료: AST초안자료ReferenceDefine)과,
+    Return(자료: AST초안자료Return)과,
+    SortDefine(자료: AST초안자료SortDefine)과,
+    SourceLine(자료: AST초안자료SourceLine)과,
+    StorageModifierDef(자료: AST초안자료StorageModifierDef)과,
+    StoredBody(자료: AST초안자료StoredBody)과,
+    StoredField(자료: AST초안자료StoredField)과,
+    StringLiteral(자료: AST초안자료StringLiteral)과,
+    StructDef(자료: AST초안자료StructDef)과,
+    StructFieldMetadata(자료: AST초안자료StructFieldMetadata)과,
+    StructInitExpr(자료: AST초안자료StructInitExpr)과,
+    StructInitializerAssignment(자료: AST초안자료StructInitializerAssignment)이다.
+
+프로젝트 내부 클래스 AST초안묶음7의
+    프로젝트 내부 상수 내용은 AST초안묶음종류7이다.
+
+프로젝트 내부 구조체 AST초안자료ReferenceDefine의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_expr은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료Return의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_expr은 AST초안노드?이고,
+    프로젝트 내부 값_type_name은 문자열?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_opaque_trait_name은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료SortDefine의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_mutable은 참거짓?이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_array은 AST초안노드?이고,
+    프로젝트 내부 값_left_name은 문자열?이고,
+    프로젝트 내부 값_right_name은 문자열?이고,
+    프로젝트 내부 값_condition은 AST초안노드?이고,
+    프로젝트 내부 값_item_name은 문자열?이고,
+    프로젝트 내부 값_key_expr은 AST초안노드?이고,
+    프로젝트 내부 값_descending은 참거짓?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료SourceLine의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_line_no은 AST초안정수원문?이고,
+    프로젝트 내부 값_indent은 AST초안정수원문?이고,
+    프로젝트 내부 값_text은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료StorageModifierDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_phrase은 문자열?이고,
+    프로젝트 내부 값_params은 AST초안노드?의 배열?이고,
+    프로젝트 내부 값_setup은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_read은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_write은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_write_params은 AST초안노드?의 배열?이고,
+    프로젝트 내부 값_finish은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_type_params은 문자열의 배열?이고,
+    프로젝트 내부 값_type_constraints은 AST초안타입제약의 배열?이고,
+    프로젝트 내부 값_animate은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_animate_params은 AST초안노드?의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료StoredBody의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_table은 AST초안노드?이고,
+    프로젝트 내부 값_line은 AST초안정수원문?이고,
+    프로젝트 내부 값_unique_sets은 AST초안고유조합의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료StoredField의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_column은 문자열?이고,
+    프로젝트 내부 값_primary_key은 참거짓?이고,
+    프로젝트 내부 값_unique은 참거짓?이고,
+    프로젝트 내부 값_auto은 참거짓?이고,
+    프로젝트 내부 값_db_default은 AST초안노드?이고,
+    프로젝트 내부 값_default_case은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료StringLiteral의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_value은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료StructDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_fields은 AST초안문자지도?이고,
+    프로젝트 내부 값_packed은 참거짓?이고,
+    프로젝트 내부 값_endian은 문자열?이고,
+    프로젝트 내부 값_type_params은 문자열의 배열?이고,
+    프로젝트 내부 값_type_constraints은 AST초안타입제약의 배열?이고,
+    프로젝트 내부 값_visibility은 AST초안열거원문?이고,
+    프로젝트 내부 값_field_metadata은 AST초안노드?의 배열?이고,
+    프로젝트 내부 값_initializers은 AST초안노드?의 배열?이고,
+    프로젝트 내부 값_member_functions은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated_fields은 문자열의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이고,
+    프로젝트 내부 값_modifier_words은 문자열의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료StructFieldMetadata의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_type_name은 문자열?이고,
+    프로젝트 내부 값_visibility은 AST초안열거원문?이고,
+    프로젝트 내부 값_mutability은 문자열?이고,
+    프로젝트 내부 값_line은 AST초안정수원문?이고,
+    프로젝트 내부 값_modifier_words은 문자열의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료StructInitExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_fields은 AST초안노드지도?이고,
+    프로젝트 내부 값_unsafe은 참거짓?이고,
+    프로젝트 내부 값_base은 AST초안노드?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_module_qualifier은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료StructInitializerAssignment의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_field_name은 문자열?이고,
+    프로젝트 내부 값_expr은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+AST초안묶음종류8의 프로젝트 내부 종류는
+    StructInitializerDef(자료: AST초안자료StructInitializerDef)과,
+    SurfaceDatabaseBlock(자료: AST초안자료SurfaceDatabaseBlock)과,
+    SurfaceDatabaseStatement(자료: AST초안자료SurfaceDatabaseStatement)과,
+    SurfaceDisplayFunctionDef(자료: AST초안자료SurfaceDisplayFunctionDef)과,
+    SurfaceInheritDef(자료: AST초안자료SurfaceInheritDef)과,
+    SurfacePreviewDef(자료: AST초안자료SurfacePreviewDef)과,
+    SurfaceRouteBlock(자료: AST초안자료SurfaceRouteBlock)과,
+    SurfaceRouteMount(자료: AST초안자료SurfaceRouteMount)과,
+    SurfaceScreenDef(자료: AST초안자료SurfaceScreenDef)과,
+    SurfaceWindowFunctionDef(자료: AST초안자료SurfaceWindowFunctionDef)과,
+    Switch(자료: AST초안자료Switch)과,
+    TakeDefine(자료: AST초안자료TakeDefine)이다.
+
+프로젝트 내부 클래스 AST초안묶음8의
+    프로젝트 내부 상수 내용은 AST초안묶음종류8이다.
+
+프로젝트 내부 구조체 AST초안자료StructInitializerDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_params은 AST초안노드?의 배열?이고,
+    프로젝트 내부 값_assignments은 AST초안노드?의 배열?이고,
+    프로젝트 내부 값_visibility은 AST초안열거원문?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료SurfaceDatabaseBlock의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_header은 문자열?이고,
+    프로젝트 내부 값_lines은 AST초안노드?의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료SurfaceDatabaseStatement의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_header은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료SurfaceDisplayFunctionDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_header은 문자열?이고,
+    프로젝트 내부 값_lines은 AST초안노드?의 배열?이고,
+    프로젝트 내부 값_visibility은 AST초안열거원문?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료SurfaceInheritDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_init은 문자열?이고,
+    프로젝트 내부 값_type_name은 문자열?이고,
+    프로젝트 내부 값_visibility은 AST초안열거원문?이고,
+    프로젝트 내부 값_legacy은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료SurfacePreviewDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_lines은 AST초안노드?의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료SurfaceRouteBlock의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_header은 문자열?이고,
+    프로젝트 내부 값_lines은 AST초안노드?의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료SurfaceRouteMount의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_header은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료SurfaceScreenDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_lines은 AST초안노드?의 배열?이고,
+    프로젝트 내부 값_visibility은 AST초안열거원문?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료SurfaceWindowFunctionDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_header은 문자열?이고,
+    프로젝트 내부 값_params은 AST초안노드?의 배열?이고,
+    프로젝트 내부 값_lines은 AST초안노드?의 배열?이고,
+    프로젝트 내부 값_visibility은 AST초안열거원문?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료Switch의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_branches은 AST초안분기의 배열?이고,
+    프로젝트 내부 값_else_body은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료TakeDefine의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_address은 AST초안노드?이고,
+    프로젝트 내부 값_type_name은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+AST초안묶음종류9의 프로젝트 내부 종류는
+    Throw(자료: AST초안자료Throw)과,
+    TraitDef(자료: AST초안자료TraitDef)과,
+    TraitRequirement(자료: AST초안자료TraitRequirement)과,
+    TransferOwnership(자료: AST초안자료TransferOwnership)과,
+    TryBlock(자료: AST초안자료TryBlock)과,
+    TryExpr(자료: AST초안자료TryExpr)과,
+    TypeSizeExpr(자료: AST초안자료TypeSizeExpr)과,
+    UnaryExpr(자료: AST초안자료UnaryExpr)과,
+    UnsafeBlock(자료: AST초안자료UnsafeBlock)과,
+    UnstructuredTaskStart(자료: AST초안자료UnstructuredTaskStart)과,
+    While(자료: AST초안자료While)이다.
+
+프로젝트 내부 클래스 AST초안묶음9의
+    프로젝트 내부 상수 내용은 AST초안묶음종류9이다.
+
+프로젝트 내부 구조체 AST초안자료Throw의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_expr은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료TraitDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_self_type은 문자열?이고,
+    프로젝트 내부 값_supertraits은 문자열의 배열?이고,
+    프로젝트 내부 값_associated_types은 문자열의 배열?이고,
+    프로젝트 내부 값_associated_type_bounds은 AST초안타입제약의 배열?이고,
+    프로젝트 내부 값_requirements은 AST초안노드?의 배열?이고,
+    프로젝트 내부 값_visibility은 AST초안열거원문?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료TraitRequirement의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_params은 AST초안노드?의 배열?이고,
+    프로젝트 내부 값_return_type은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료TransferOwnership의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열?이고,
+    프로젝트 내부 값_target은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료TryBlock의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_body은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_failure_body은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_finally_body은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료TryExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_expr은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료TypeSizeExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_type_name은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료UnaryExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_op은 문자열?이고,
+    프로젝트 내부 값_operand은 AST초안노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이고,
+    프로젝트 내부 값_표현식위치은 AST초안표현식위치?이다.
+
+프로젝트 내부 구조체 AST초안자료UnsafeBlock의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_body은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료UnstructuredTaskStart의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_call은 AST초안노드?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안자료While의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_condition은 AST초안노드?이고,
+    프로젝트 내부 값_body은 AST초안문장줄의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST초안문장경고의 배열?이다.
+
+프로젝트 내부 구조체 AST초안정수원문의
+    프로젝트 내부 값_raw은 문자열이다.
+
+프로젝트 내부 구조체 AST초안실수원문의
+    프로젝트 내부 값_raw은 문자열이다.
+
+프로젝트 내부 구조체 AST초안열거원문의
+    프로젝트 내부 값_enum은 문자열이고,
+    프로젝트 내부 값_value은 문자열이다.
+
+프로젝트 내부 구조체 AST초안문장줄의
+    프로젝트 내부 값_line은 AST초안줄표기?이고,
+    프로젝트 내부 값_node은 AST초안노드?이다.
+
+프로젝트 내부 구조체 AST초안분기의
+    프로젝트 내부 값_condition은 AST초안노드?이고,
+    프로젝트 내부 값_body은 AST초안문장줄의 배열이다.
+
+프로젝트 내부 구조체 AST초안타입제약의
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_traits은 문자열의 배열이다.
+
+프로젝트 내부 구조체 AST초안호출인자의
+    프로젝트 내부 값_label은 문자열이고,
+    프로젝트 내부 값_value은 AST초안노드?이다.
+
+프로젝트 내부 구조체 AST초안열거사례의
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_value은 AST초안노드?이고,
+    프로젝트 내부 값_params은 AST초안노드?의 배열이다.
+
+프로젝트 내부 구조체 AST초안훅의
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_body은 AST초안문장줄의 배열이다.
+
+프로젝트 내부 구조체 AST초안문장경고의
+    프로젝트 내부 값_line은 AST초안정수원문이고,
+    프로젝트 내부 값_message은 문자열이다.
+
+프로젝트 내부 구조체 AST초안문자경고의
+    프로젝트 내부 값_line은 문자열이고,
+    프로젝트 내부 값_message은 문자열이다.
+
+프로젝트 내부 구조체 AST초안고유조합의
+    프로젝트 내부 값_line은 AST초안정수원문이고,
+    프로젝트 내부 값_names은 문자열의 배열이다.
+
+프로젝트 내부 구조체 AST초안문자지도의
+    프로젝트 내부 순서은 문자열의 배열이고,
+    프로젝트 내부 값들은 문자열의 배열이다.
+
+프로젝트 내부 구조체 AST초안노드지도의
+    프로젝트 내부 순서은 문자열의 배열이고,
+    프로젝트 내부 값들은 AST초안노드?의 배열이다.
+
+프로젝트 내부 클래스 AST초안표현식위치의
+    프로젝트 내부 상수 값_source_expr_line은 문자열?이고,
+    프로젝트 내부 상수 값_source_expr_column은 문자열?이고,
+    프로젝트 내부 상수 값_source_expr_end_line은 문자열?이고,
+    프로젝트 내부 상수 값_source_expr_end_column은 문자열?이고,
+    프로젝트 내부 상수 값_source_expr_tokens은 문자열?이다.
+
+AST초안식인자의 프로젝트 내부 종류는
+    위치(값: AST초안노드?)과,
+    이름(값: AST초안호출인자)이다.
+
+AST초안줄표기의 프로젝트 내부 종류는
+    원문정수(값: AST초안정수원문)과,
+    합성숫자(값: 실수, 원문: 문자열)이다.

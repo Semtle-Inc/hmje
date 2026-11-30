@@ -77,6 +77,7 @@ static NSString *hmje_ax_text(u64 address, u64 length) {
 }
 
 i64 hmje_posix_ui_accessibility(i64 operation, i64 address, i64 length) {
+    if (operation == 5) return UIAccessibilityIsReduceMotionEnabled() ? 1 : 0;
     if (operation == 0) return 1;
     if (operation == 2) {
         if (!address || length < (i64)sizeof(HmjeAXAction)) return -22;

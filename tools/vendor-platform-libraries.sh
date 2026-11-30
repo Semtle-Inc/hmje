@@ -145,11 +145,16 @@ while read -r name url commit path rest; do
         tree=$extract/$path
     fi
     [ -f "$tree/Project.hmjep" ] || { echo "error: $name has no Project.hmjep at $path" >&2; exit 2; }
-    # Tests, examples, docs and development links are not part of the library.
-    for pruned in Tests tests docs Examples examples scratch_check Dependencies \
+    # Tests, examples and development links are not part of the library. docs/ ships with the
+    # internal profile so that app developers can read the API documentation of the exact
+    # version they build against; the public profile has no such docs yet.
+    for pruned in Tests tests Examples examples scratch_check Dependencies \
                   .gitlab-ci.yml .gitignore .gitattributes .github; do
         rm -rf "${tree:?}/$pruned"
     done
+    if [ "$PROFILE" = public ]; then
+        rm -rf "${tree:?}/docs"
+    fi
     find "$tree" -type l -exec rm -f {} +
     mv "$tree" "$STAGING/out/$name"
     rm -rf "$extract"

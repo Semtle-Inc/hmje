@@ -1,0 +1,20 @@
+# 생성물: tools/loaded-ast/generate_class_threads.py. 손으로 고치지 않는다.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러파서모형을 가져온다.
+
+함수 닫힌클래스스레드감싸개주소는 (이름: 문자열)를 받아
+    AST적재만들기FunctionAddressExpr(AST적재자료FunctionAddressExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.entry_param_types)], 값_name: 이름, 값_entry_param_types: ["address"], 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 닫힌클래스진단노드줄고정은 (노드: AST적재노드, 줄: 자연수)를 받아
+    상수 자식고정은 (자식: AST적재노드)를 받아
+        닫힌클래스진단노드줄고정(자식, 줄)를 AST적재노드로 반환한다.
+    상수 줄고정은 (문장: AST적재문장줄)를 받아
+        닫힌클래스진단줄고정(문장, 줄)를 AST적재문장줄로 반환한다.
+    닫힌클래스줄방문유지바꾸기(노드, 자식고정, 줄고정)를 AST적재노드로 반환한다.
+
+함수 닫힌클래스진단줄고정은 (문장: AST적재문장줄, 줄: 자연수)를 받아
+    변수 새줄은 문장.값_line이고, AST적재줄표기이다.
+    만약 AST적재줄원문(새줄) != ""이면
+        새줄은 AST적재줄표기.원문정수(AST적재정수원문(값_raw: 문자열로만들기(줄)))이다.
+    AST적재문장줄(값_line: 새줄, 값_node: 닫힌클래스진단노드줄고정(문장.값_node, 줄))를 AST적재문장줄로 반환한다.

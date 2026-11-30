@@ -29,3 +29,16 @@ int64_t hmje_network_verify_server_ecdsa_p256_sha256(
     (void)signature_length;
     return -1;
 }
+
+int64_t hmje_network_server_name_extension(
+    int64_t certificate_address,
+    int64_t certificate_length,
+    int64_t output_address,
+    int64_t output_capacity
+) {
+    (void)certificate_address;
+    (void)certificate_length;
+    (void)output_address;
+    (void)output_capacity;
+    return -1;
+}

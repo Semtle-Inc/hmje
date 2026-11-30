@@ -11,7 +11,8 @@ static wchar_t *hmje_remove_child_path(const wchar_t *directory, const wchar_t *
     memcpy(child, directory, a * sizeof(wchar_t));
     child[a] = L'\\';
     memcpy(child + a + 1, name, (b + 1) * sizeof(wchar_t));
-    return child;
+    /* A short work root can still hold entries beyond MAX_PATH. */
+    return hmje_windows_extended_path(child);
 }
 
 static int64_t hmje_remove_work_tree(const wchar_t *path, unsigned depth) {
@@ -113,7 +114,8 @@ static wchar_t *hmje_scratch_path(const wchar_t *target) {
     int written = swprintf(path, length + 64, L"%ls.hmje-tmp-%lu-%lld",
                            target, (unsigned long)GetCurrentProcessId(), sequence);
     if (written < 0 || (size_t)written >= length + 64) { free(path); return NULL; }
-    return path;
+    /* The suffix can push a target just under the limit past MAX_PATH. */
+    return hmje_windows_extended_path(path);
 }
 
 static HANDLE hmje_open_scratch(const wchar_t *target, wchar_t **scratch) {

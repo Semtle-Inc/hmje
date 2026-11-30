@@ -1,0 +1,1359 @@
+# 생성물: tools/loaded-ast/parser-draft/generate.py. 손으로 고치지 않는다.
+기반을 가져온다.
+컴파일러파서모형을 가져온다.
+
+AST초안환경오류의 프로젝트 내부 종류는
+    모형(이유: 문자열)이다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기노드는 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        AST초안가져오기그룹0(묶음)를 AST초안노드로 반환한다.
+    그룹1(묶음)인 경우
+        AST초안가져오기그룹1(묶음)를 AST초안노드로 반환한다.
+    그룹2(묶음)인 경우
+        AST초안가져오기그룹2(묶음)를 AST초안노드로 반환한다.
+    그룹3(묶음)인 경우
+        AST초안가져오기그룹3(묶음)를 AST초안노드로 반환한다.
+    그룹4(묶음)인 경우
+        AST초안가져오기그룹4(묶음)를 AST초안노드로 반환한다.
+    그룹5(묶음)인 경우
+        AST초안가져오기그룹5(묶음)를 AST초안노드로 반환한다.
+    그룹6(묶음)인 경우
+        AST초안가져오기그룹6(묶음)를 AST초안노드로 반환한다.
+    그룹7(묶음)인 경우
+        AST초안가져오기그룹7(묶음)를 AST초안노드로 반환한다.
+    그룹8(묶음)인 경우
+        AST초안가져오기그룹8(묶음)를 AST초안노드로 반환한다.
+    그룹9(묶음)인 경우
+        AST초안가져오기그룹9(묶음)를 AST초안노드로 반환한다.
+    그 밖의 경우
+        AST초안환경오류.모형(이유: "내부 오류: 파서 환경에 준비 이후 노드가 있습니다")로 실패한다.
+    AST초안환경오류.모형(이유: "내부 오류: 파서 환경에 준비 이후 노드가 있습니다")로 실패한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기그룹0은 (묶음: AST적재묶음0)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류0이다.
+    내용이 AddressOfExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AddressOfExpr이다.
+        AST초안가져오기자료AddressOfExpr(자료)를 AST초안노드로 반환한다.
+    ArrayBufferViewExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayBufferViewExpr이다.
+        AST초안가져오기자료ArrayBufferViewExpr(자료)를 AST초안노드로 반환한다.
+    ArrayLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayLiteral이다.
+        AST초안가져오기자료ArrayLiteral(자료)를 AST초안노드로 반환한다.
+    Assign(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Assign이다.
+        AST초안가져오기자료Assign(자료)를 AST초안노드로 반환한다.
+    AsyncRootRun(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AsyncRootRun이다.
+        AST초안가져오기자료AsyncRootRun(자료)를 AST초안노드로 반환한다.
+    AwaitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AwaitExpr이다.
+        AST초안가져오기자료AwaitExpr(자료)를 AST초안노드로 반환한다.
+    BinaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BinaryExpr이다.
+        AST초안가져오기자료BinaryExpr(자료)를 AST초안노드로 반환한다.
+    BlockInheritedDecl(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockInheritedDecl이다.
+        AST초안가져오기자료BlockInheritedDecl(자료)를 AST초안노드로 반환한다.
+    BlockModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierDef이다.
+        AST초안가져오기자료BlockModifierDef(자료)를 AST초안노드로 반환한다.
+    BlockModifierParam(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierParam이다.
+        AST초안가져오기자료BlockModifierParam(자료)를 AST초안노드로 반환한다.
+    BoolExprCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolExprCondition이다.
+        AST초안가져오기자료BoolExprCondition(자료)를 AST초안노드로 반환한다.
+    BoolLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolLiteral이다.
+        AST초안가져오기자료BoolLiteral(자료)를 AST초안노드로 반환한다.
+    그 밖의 경우
+        AST초안환경오류.모형(이유: "내부 오류: 파서 환경에 준비 이후 노드가 있습니다")로 실패한다.
+    AST초안환경오류.모형(이유: "내부 오류: 파서 환경에 준비 이후 노드가 있습니다")로 실패한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기그룹1은 (묶음: AST적재묶음1)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류1이다.
+    내용이 BorrowDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BorrowDefine이다.
+        AST초안가져오기자료BorrowDefine(자료)를 AST초안노드로 반환한다.
+    Break(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Break이다.
+        AST초안가져오기자료Break(자료)를 AST초안노드로 반환한다.
+    CallExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CallExpr이다.
+        AST초안가져오기자료CallExpr(자료)를 AST초안노드로 반환한다.
+    CastExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CastExpr이다.
+        AST초안가져오기자료CastExpr(자료)를 AST초안노드로 반환한다.
+    ChannelAsyncReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        AST초안가져오기자료ChannelAsyncReceiveExpr(자료)를 AST초안노드로 반환한다.
+    ChannelAsyncSendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        AST초안가져오기자료ChannelAsyncSendExpr(자료)를 AST초안노드로 반환한다.
+    ChannelClose(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelClose이다.
+        AST초안가져오기자료ChannelClose(자료)를 AST초안노드로 반환한다.
+    ChannelCreate(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelCreate이다.
+        AST초안가져오기자료ChannelCreate(자료)를 AST초안노드로 반환한다.
+    ChannelReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelReceiveExpr이다.
+        AST초안가져오기자료ChannelReceiveExpr(자료)를 AST초안노드로 반환한다.
+    ChannelSend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelSend이다.
+        AST초안가져오기자료ChannelSend(자료)를 AST초안노드로 반환한다.
+    ChannelTrySendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelTrySendExpr이다.
+        AST초안가져오기자료ChannelTrySendExpr(자료)를 AST초안노드로 반환한다.
+    ClassDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassDef이다.
+        AST초안가져오기자료ClassDef(자료)를 AST초안노드로 반환한다.
+    그 밖의 경우
+        AST초안환경오류.모형(이유: "내부 오류: 파서 환경에 준비 이후 노드가 있습니다")로 실패한다.
+    AST초안환경오류.모형(이유: "내부 오류: 파서 환경에 준비 이후 노드가 있습니다")로 실패한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기그룹2은 (묶음: AST적재묶음2)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류2이다.
+    내용이 ClassField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassField이다.
+        AST초안가져오기자료ClassField(자료)를 AST초안노드로 반환한다.
+    CompareCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CompareCondition이다.
+        AST초안가져오기자료CompareCondition(자료)를 AST초안노드로 반환한다.
+    ConcurrentBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ConcurrentBlock이다.
+        AST초안가져오기자료ConcurrentBlock(자료)를 AST초안노드로 반환한다.
+    Continue(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Continue이다.
+        AST초안가져오기자료Continue(자료)를 AST초안노드로 반환한다.
+    DeadlineBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeadlineBlock이다.
+        AST초안가져오기자료DeadlineBlock(자료)를 AST초안노드로 반환한다.
+    DeferredDefaultExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeferredDefaultExpr이다.
+        AST초안가져오기자료DeferredDefaultExpr(자료)를 AST초안노드로 반환한다.
+    Define(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Define이다.
+        AST초안가져오기자료Define(자료)를 AST초안노드로 반환한다.
+    DynamicArrayAppend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayAppend이다.
+        AST초안가져오기자료DynamicArrayAppend(자료)를 AST초안노드로 반환한다.
+    DynamicArrayClear(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayClear이다.
+        AST초안가져오기자료DynamicArrayClear(자료)를 AST초안노드로 반환한다.
+    DynamicArrayInsert(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayInsert이다.
+        AST초안가져오기자료DynamicArrayInsert(자료)를 AST초안노드로 반환한다.
+    DynamicArrayPopExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayPopExpr이다.
+        AST초안가져오기자료DynamicArrayPopExpr(자료)를 AST초안노드로 반환한다.
+    DynamicArrayRemove(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayRemove이다.
+        AST초안가져오기자료DynamicArrayRemove(자료)를 AST초안노드로 반환한다.
+    그 밖의 경우
+        AST초안환경오류.모형(이유: "내부 오류: 파서 환경에 준비 이후 노드가 있습니다")로 실패한다.
+    AST초안환경오류.모형(이유: "내부 오류: 파서 환경에 준비 이후 노드가 있습니다")로 실패한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기그룹3은 (묶음: AST적재묶음3)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류3이다.
+    내용이 DynamicArrayReserve(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayReserve이다.
+        AST초안가져오기자료DynamicArrayReserve(자료)를 AST초안노드로 반환한다.
+    EnumDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumDef이다.
+        AST초안가져오기자료EnumDef(자료)를 AST초안노드로 반환한다.
+    Execute(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Execute이다.
+        AST초안가져오기자료Execute(자료)를 AST초안노드로 반환한다.
+    ExprStmt(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExprStmt이다.
+        AST초안가져오기자료ExprStmt(자료)를 AST초안노드로 반환한다.
+    ExtensionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExtensionDef이다.
+        AST초안가져오기자료ExtensionDef(자료)를 AST초안노드로 반환한다.
+    ExternalGlobal(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExternalGlobal이다.
+        AST초안가져오기자료ExternalGlobal(자료)를 AST초안노드로 반환한다.
+    FieldAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldAccessExpr이다.
+        AST초안가져오기자료FieldAccessExpr(자료)를 AST초안노드로 반환한다.
+    FieldTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldTarget이다.
+        AST초안가져오기자료FieldTarget(자료)를 AST초안노드로 반환한다.
+    FileDataExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FileDataExpr이다.
+        AST초안가져오기자료FileDataExpr(자료)를 AST초안노드로 반환한다.
+    FilterDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FilterDefine이다.
+        AST초안가져오기자료FilterDefine(자료)를 AST초안노드로 반환한다.
+    FixedArrayFillExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FixedArrayFillExpr이다.
+        AST초안가져오기자료FixedArrayFillExpr(자료)를 AST초안노드로 반환한다.
+    FloatLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FloatLiteral이다.
+        AST초안가져오기자료FloatLiteral(자료)를 AST초안노드로 반환한다.
+    그 밖의 경우
+        AST초안환경오류.모형(이유: "내부 오류: 파서 환경에 준비 이후 노드가 있습니다")로 실패한다.
+    AST초안환경오류.모형(이유: "내부 오류: 파서 환경에 준비 이후 노드가 있습니다")로 실패한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기그룹4은 (묶음: AST적재묶음4)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류4이다.
+    내용이 ForEach(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ForEach이다.
+        AST초안가져오기자료ForEach(자료)를 AST초안노드로 반환한다.
+    Forget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Forget이다.
+        AST초안가져오기자료Forget(자료)를 AST초안노드로 반환한다.
+    FunctionAddressExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionAddressExpr이다.
+        AST초안가져오기자료FunctionAddressExpr(자료)를 AST초안노드로 반환한다.
+    FunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionDef이다.
+        AST초안가져오기자료FunctionDef(자료)를 AST초안노드로 반환한다.
+    FunctionModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionModifierDef이다.
+        AST초안가져오기자료FunctionModifierDef(자료)를 AST초안노드로 반환한다.
+    FunctionValueDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionValueDefine이다.
+        AST초안가져오기자료FunctionValueDefine(자료)를 AST초안노드로 반환한다.
+    GlobalDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료GlobalDefine이다.
+        AST초안가져오기자료GlobalDefine(자료)를 AST초안노드로 반환한다.
+    IdentityCompareExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IdentityCompareExpr이다.
+        AST초안가져오기자료IdentityCompareExpr(자료)를 AST초안노드로 반환한다.
+    If(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료If이다.
+        AST초안가져오기자료If(자료)를 AST초안노드로 반환한다.
+    Import(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Import이다.
+        AST초안가져오기자료Import(자료)를 AST초안노드로 반환한다.
+    IndexAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexAccessExpr이다.
+        AST초안가져오기자료IndexAccessExpr(자료)를 AST초안노드로 반환한다.
+    IndexTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexTarget이다.
+        AST초안가져오기자료IndexTarget(자료)를 AST초안노드로 반환한다.
+    그 밖의 경우
+        AST초안환경오류.모형(이유: "내부 오류: 파서 환경에 준비 이후 노드가 있습니다")로 실패한다.
+    AST초안환경오류.모형(이유: "내부 오류: 파서 환경에 준비 이후 노드가 있습니다")로 실패한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기그룹5은 (묶음: AST적재묶음5)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류5이다.
+    내용이 IntLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IntLiteral이다.
+        AST초안가져오기자료IntLiteral(자료)를 AST초안노드로 반환한다.
+    LogicalCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LogicalCondition이다.
+        AST초안가져오기자료LogicalCondition(자료)를 AST초안노드로 반환한다.
+    LoopModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LoopModifierDef이다.
+        AST초안가져오기자료LoopModifierDef(자료)를 AST초안노드로 반환한다.
+    ManualRelease(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ManualRelease이다.
+        AST초안가져오기자료ManualRelease(자료)를 AST초안노드로 반환한다.
+    MapDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MapDefine이다.
+        AST초안가져오기자료MapDefine(자료)를 AST초안노드로 반환한다.
+    MemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryReadExpr이다.
+        AST초안가져오기자료MemoryReadExpr(자료)를 AST초안노드로 반환한다.
+    MemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryTarget이다.
+        AST초안가져오기자료MemoryTarget(자료)를 AST초안노드로 반환한다.
+    ModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModifierDef이다.
+        AST초안가져오기자료ModifierDef(자료)를 AST초안노드로 반환한다.
+    ModuleImport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleImport이다.
+        AST초안가져오기자료ModuleImport(자료)를 AST초안노드로 반환한다.
+    ModuleReexport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleReexport이다.
+        AST초안가져오기자료ModuleReexport(자료)를 AST초안노드로 반환한다.
+    MoveDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MoveDefine이다.
+        AST초안가져오기자료MoveDefine(자료)를 AST초안노드로 반환한다.
+    NameExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameExpr이다.
+        AST초안가져오기자료NameExpr(자료)를 AST초안노드로 반환한다.
+    그 밖의 경우
+        AST초안환경오류.모형(이유: "내부 오류: 파서 환경에 준비 이후 노드가 있습니다")로 실패한다.
+    AST초안환경오류.모형(이유: "내부 오류: 파서 환경에 준비 이후 노드가 있습니다")로 실패한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기그룹6은 (묶음: AST적재묶음6)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류6이다.
+    내용이 NameTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameTarget이다.
+        AST초안가져오기자료NameTarget(자료)를 AST초안노드로 반환한다.
+    NotCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NotCondition이다.
+        AST초안가져오기자료NotCondition(자료)를 AST초안노드로 반환한다.
+    OffsetMemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        AST초안가져오기자료OffsetMemoryReadExpr(자료)를 AST초안노드로 반환한다.
+    OffsetMemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryTarget이다.
+        AST초안가져오기자료OffsetMemoryTarget(자료)를 AST초안노드로 반환한다.
+    OptionalBindCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalBindCondition이다.
+        AST초안가져오기자료OptionalBindCondition(자료)를 AST초안노드로 반환한다.
+    OptionalHasValueCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalHasValueCondition이다.
+        AST초안가져오기자료OptionalHasValueCondition(자료)를 AST초안노드로 반환한다.
+    OptionalNoneExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalNoneExpr이다.
+        AST초안가져오기자료OptionalNoneExpr(자료)를 AST초안노드로 반환한다.
+    OptionalUnwrapExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalUnwrapExpr이다.
+        AST초안가져오기자료OptionalUnwrapExpr(자료)를 AST초안노드로 반환한다.
+    OverlayBindExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OverlayBindExpr이다.
+        AST초안가져오기자료OverlayBindExpr(자료)를 AST초안노드로 반환한다.
+    Parameter(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Parameter이다.
+        AST초안가져오기자료Parameter(자료)를 AST초안노드로 반환한다.
+    PinAddress(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PinAddress이다.
+        AST초안가져오기자료PinAddress(자료)를 AST초안노드로 반환한다.
+    PreemptDisableBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PreemptDisableBlock이다.
+        AST초안가져오기자료PreemptDisableBlock(자료)를 AST초안노드로 반환한다.
+    그 밖의 경우
+        AST초안환경오류.모형(이유: "내부 오류: 파서 환경에 준비 이후 노드가 있습니다")로 실패한다.
+    AST초안환경오류.모형(이유: "내부 오류: 파서 환경에 준비 이후 노드가 있습니다")로 실패한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기그룹7은 (묶음: AST적재묶음7)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류7이다.
+    내용이 ReferenceDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ReferenceDefine이다.
+        AST초안가져오기자료ReferenceDefine(자료)를 AST초안노드로 반환한다.
+    Return(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Return이다.
+        AST초안가져오기자료Return(자료)를 AST초안노드로 반환한다.
+    SortDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SortDefine이다.
+        AST초안가져오기자료SortDefine(자료)를 AST초안노드로 반환한다.
+    SourceLine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SourceLine이다.
+        AST초안가져오기자료SourceLine(자료)를 AST초안노드로 반환한다.
+    StorageModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StorageModifierDef이다.
+        AST초안가져오기자료StorageModifierDef(자료)를 AST초안노드로 반환한다.
+    StoredBody(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredBody이다.
+        AST초안가져오기자료StoredBody(자료)를 AST초안노드로 반환한다.
+    StoredField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredField이다.
+        AST초안가져오기자료StoredField(자료)를 AST초안노드로 반환한다.
+    StringLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StringLiteral이다.
+        AST초안가져오기자료StringLiteral(자료)를 AST초안노드로 반환한다.
+    StructDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructDef이다.
+        AST초안가져오기자료StructDef(자료)를 AST초안노드로 반환한다.
+    StructFieldMetadata(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructFieldMetadata이다.
+        AST초안가져오기자료StructFieldMetadata(자료)를 AST초안노드로 반환한다.
+    StructInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitExpr이다.
+        AST초안가져오기자료StructInitExpr(자료)를 AST초안노드로 반환한다.
+    StructInitializerAssignment(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerAssignment이다.
+        AST초안가져오기자료StructInitializerAssignment(자료)를 AST초안노드로 반환한다.
+    그 밖의 경우
+        AST초안환경오류.모형(이유: "내부 오류: 파서 환경에 준비 이후 노드가 있습니다")로 실패한다.
+    AST초안환경오류.모형(이유: "내부 오류: 파서 환경에 준비 이후 노드가 있습니다")로 실패한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기그룹8은 (묶음: AST적재묶음8)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류8이다.
+    내용이 StructInitializerDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerDef이다.
+        AST초안가져오기자료StructInitializerDef(자료)를 AST초안노드로 반환한다.
+    SurfaceDatabaseBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        AST초안가져오기자료SurfaceDatabaseBlock(자료)를 AST초안노드로 반환한다.
+    SurfaceDatabaseStatement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        AST초안가져오기자료SurfaceDatabaseStatement(자료)를 AST초안노드로 반환한다.
+    SurfaceDisplayFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        AST초안가져오기자료SurfaceDisplayFunctionDef(자료)를 AST초안노드로 반환한다.
+    SurfaceInheritDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceInheritDef이다.
+        AST초안가져오기자료SurfaceInheritDef(자료)를 AST초안노드로 반환한다.
+    SurfacePreviewDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfacePreviewDef이다.
+        AST초안가져오기자료SurfacePreviewDef(자료)를 AST초안노드로 반환한다.
+    SurfaceRouteBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteBlock이다.
+        AST초안가져오기자료SurfaceRouteBlock(자료)를 AST초안노드로 반환한다.
+    SurfaceRouteMount(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteMount이다.
+        AST초안가져오기자료SurfaceRouteMount(자료)를 AST초안노드로 반환한다.
+    SurfaceScreenDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceScreenDef이다.
+        AST초안가져오기자료SurfaceScreenDef(자료)를 AST초안노드로 반환한다.
+    SurfaceWindowFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        AST초안가져오기자료SurfaceWindowFunctionDef(자료)를 AST초안노드로 반환한다.
+    Switch(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Switch이다.
+        AST초안가져오기자료Switch(자료)를 AST초안노드로 반환한다.
+    TakeDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TakeDefine이다.
+        AST초안가져오기자료TakeDefine(자료)를 AST초안노드로 반환한다.
+    그 밖의 경우
+        AST초안환경오류.모형(이유: "내부 오류: 파서 환경에 준비 이후 노드가 있습니다")로 실패한다.
+    AST초안환경오류.모형(이유: "내부 오류: 파서 환경에 준비 이후 노드가 있습니다")로 실패한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기그룹9은 (묶음: AST적재묶음9)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류9이다.
+    내용이 Throw(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Throw이다.
+        AST초안가져오기자료Throw(자료)를 AST초안노드로 반환한다.
+    TraitDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitDef이다.
+        AST초안가져오기자료TraitDef(자료)를 AST초안노드로 반환한다.
+    TraitRequirement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitRequirement이다.
+        AST초안가져오기자료TraitRequirement(자료)를 AST초안노드로 반환한다.
+    TransferOwnership(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TransferOwnership이다.
+        AST초안가져오기자료TransferOwnership(자료)를 AST초안노드로 반환한다.
+    TryBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryBlock이다.
+        AST초안가져오기자료TryBlock(자료)를 AST초안노드로 반환한다.
+    TryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryExpr이다.
+        AST초안가져오기자료TryExpr(자료)를 AST초안노드로 반환한다.
+    TypeSizeExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TypeSizeExpr이다.
+        AST초안가져오기자료TypeSizeExpr(자료)를 AST초안노드로 반환한다.
+    UnaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnaryExpr이다.
+        AST초안가져오기자료UnaryExpr(자료)를 AST초안노드로 반환한다.
+    UnsafeBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnsafeBlock이다.
+        AST초안가져오기자료UnsafeBlock(자료)를 AST초안노드로 반환한다.
+    UnstructuredTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnstructuredTaskStart이다.
+        AST초안가져오기자료UnstructuredTaskStart(자료)를 AST초안노드로 반환한다.
+    While(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료While이다.
+        AST초안가져오기자료While(자료)를 AST초안노드로 반환한다.
+    그 밖의 경우
+        AST초안환경오류.모형(이유: "내부 오류: 파서 환경에 준비 이후 노드가 있습니다")로 실패한다.
+    AST초안환경오류.모형(이유: "내부 오류: 파서 환경에 준비 이후 노드가 있습니다")로 실패한다.
+
+함수 AST초안환경키들은 (키들: AST초안키표기의 배열, 허용: AST초안키표기의 배열)를 받아
+    변수 결과는 []이고, AST초안키표기의 배열이다.
+    키들에서 각 키마다
+        상수 이름은 AST초안필드문자열(키.필드)이고, 문자열이다.
+        변수 찾음은 문자열시작하는가(이름, "source_expr_")이고, 참거짓이다.
+        허용에서 각 후보마다
+            만약 AST초안필드같음(키.필드, 후보.필드)이면
+                찾음은 참이다.
+        만약 찾음이면
+            상수 읽기는 AST초안필드읽기(이름)이고, AST초안필드?이다.
+            만약 읽기가 있으면
+                결과에 AST초안키(읽기!)를 추가한다.
+    결과를 AST초안키표기의 배열로 반환한다.
+
+AST초안환경결과의 프로젝트 내부 종류는
+    읽음(문장들: AST초안문장줄의 배열)과,
+    오류(이유: 문자열)이다.
+
+프로젝트 내부 함수 AST초안환경올리기는 (문장들: AST적재문장줄의 배열)를 받아
+    시도할 작업은
+        상수 결과는 AST초안가져오기배열문장줄(문장들)이고, AST초안문장줄의 배열이다.
+        AST초안환경결과.읽음(문장들: 결과)를 AST초안환경결과로 반환한다.
+    실패하면
+        실패값이 모형(이유)인 경우
+            AST초안환경결과.오류(이유: 이유)를 AST초안환경결과로 반환한다.
+    AST초안환경결과.오류(이유: "내부 오류: 파서 환경 투영")를 AST초안환경결과로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안정수원문을 반환하는 함수 AST초안가져오기정수원문은 (값: AST적재정수원문)를 받아
+    AST초안정수원문(값_raw: 값.값_raw)를 AST초안정수원문로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안문장경고을 반환하는 함수 AST초안가져오기문장경고은 (값: AST적재문장경고)를 받아
+    AST초안문장경고(값_line: AST초안가져오기정수원문(값.값_line), 값_message: 값.값_message)를 AST초안문장경고로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안문장경고의 배열을 반환하는 함수 AST초안가져오기배열문장경고은 (값: AST적재문장경고의 배열)를 받아
+    변수 결과는 []이고, AST초안문장경고의 배열이다.
+    값에서 각 원소마다
+        결과에 AST초안가져오기문장경고(원소)를 추가한다.
+    결과를 AST초안문장경고의 배열로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안문장경고의 배열?을 반환하는 함수 AST초안가져오기선택배열문장경고은 (값: AST적재문장경고의 배열?)를 받아
+    만약 값이 있으면
+        AST초안가져오기배열문장경고(값!)를 AST초안문장경고의 배열?로 반환한다.
+    없음을 AST초안문장경고의 배열?로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료AddressOfExpr은 (자료: AST적재자료AddressOfExpr)를 받아
+    상수 결과는 AST초안만들기AddressOfExpr(AST초안자료AddressOfExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료ArrayBufferViewExpr은 (자료: AST적재자료ArrayBufferViewExpr)를 받아
+    상수 결과는 AST초안만들기ArrayBufferViewExpr(AST초안자료ArrayBufferViewExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.array), AST초안키(AST초안필드.sentence_warnings)]), 값_array: AST초안가져오기노드(자료.값_array), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드?의 배열을 반환하는 함수 AST초안가져오기배열노드은 (값: AST적재노드의 배열)를 받아
+    변수 결과는 []이고, AST초안노드?의 배열이다.
+    값에서 각 원소마다
+        결과에 AST초안가져오기노드(원소)를 추가한다.
+    결과를 AST초안노드?의 배열로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료ArrayLiteral은 (자료: AST적재자료ArrayLiteral)를 받아
+    상수 결과는 AST초안만들기ArrayLiteral(AST초안자료ArrayLiteral(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.elements), AST초안키(AST초안필드.sentence_warnings)]), 값_elements: AST초안가져오기배열노드(자료.값_elements), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료Assign은 (자료: AST적재자료Assign)를 받아
+    상수 결과는 AST초안만들기Assign(AST초안자료Assign(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.target), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.sentence_warnings)]), 값_target: AST초안가져오기노드(자료.값_target), 값_expr: AST초안가져오기노드(자료.값_expr), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료AsyncRootRun은 (자료: AST적재자료AsyncRootRun)를 받아
+    상수 결과는 AST초안만들기AsyncRootRun(AST초안자료AsyncRootRun(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.call), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.sentence_warnings)]), 값_call: AST초안가져오기노드(자료.값_call), 값_compiler_generated: 자료.값_compiler_generated, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료AwaitExpr은 (자료: AST적재자료AwaitExpr)를 받아
+    상수 결과는 AST초안만들기AwaitExpr(AST초안자료AwaitExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.call), AST초안키(AST초안필드.sentence_warnings)]), 값_call: AST초안가져오기노드(자료.값_call), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안표현식위치을 반환하는 함수 AST초안가져오기표현식위치은 (값: AST적재표현식위치)를 받아
+    AST초안표현식위치(값_source_expr_line: 값.값_source_expr_line, 값_source_expr_column: 값.값_source_expr_column, 값_source_expr_end_line: 값.값_source_expr_end_line, 값_source_expr_end_column: 값.값_source_expr_end_column, 값_source_expr_tokens: 값.값_source_expr_tokens)를 AST초안표현식위치로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안표현식위치?을 반환하는 함수 AST초안가져오기선택표현식위치은 (값: AST적재표현식위치?)를 받아
+    만약 값이 있으면
+        AST초안가져오기표현식위치(값!)를 AST초안표현식위치?로 반환한다.
+    없음을 AST초안표현식위치?로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료BinaryExpr은 (자료: AST적재자료BinaryExpr)를 받아
+    상수 결과는 AST초안만들기BinaryExpr(AST초안자료BinaryExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.left), AST초안키(AST초안필드.op), AST초안키(AST초안필드.right), AST초안키(AST초안필드.sentence_warnings)]), 값_left: AST초안가져오기노드(자료.값_left), 값_op: 자료.값_op, 값_right: AST초안가져오기노드(자료.값_right), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings), 값_표현식위치: AST초안가져오기선택표현식위치(자료.값_표현식위치)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료BlockInheritedDecl은 (자료: AST적재자료BlockInheritedDecl)를 받아
+    상수 결과는 AST초안만들기BlockInheritedDecl(AST초안자료BlockInheritedDecl(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_type_name: 자료.값_type_name, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안줄표기을 반환하는 함수 AST초안가져오기줄표기은 (값: AST적재줄표기)를 받아
+    값이 원문정수(원문)인 경우
+        AST초안줄표기.원문정수(값: AST초안가져오기정수원문(원문))를 AST초안줄표기로 반환한다.
+    합성숫자(숫자, 원문)인 경우
+        AST초안줄표기.합성숫자(값: 숫자, 원문: 원문)를 AST초안줄표기로 반환한다.
+    AST초안환경오류.모형(이유: "내부 오류: 모르는 파서 환경 줄")로 실패한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안문장줄을 반환하는 함수 AST초안가져오기문장줄은 (값: AST적재문장줄)를 받아
+    AST초안문장줄(값_line: AST초안가져오기줄표기(값.값_line), 값_node: AST초안가져오기노드(값.값_node))를 AST초안문장줄로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안문장줄의 배열을 반환하는 함수 AST초안가져오기배열문장줄은 (값: AST적재문장줄의 배열)를 받아
+    변수 결과는 []이고, AST초안문장줄의 배열이다.
+    값에서 각 원소마다
+        결과에 AST초안가져오기문장줄(원소)를 추가한다.
+    결과를 AST초안문장줄의 배열로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료BlockModifierDef은 (자료: AST적재자료BlockModifierDef)를 받아
+    상수 결과는 AST초안만들기BlockModifierDef(AST초안자료BlockModifierDef(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.phrase), AST초안키(AST초안필드.params), AST초안키(AST초안필드.body), AST초안키(AST초안필드.sentence_warnings)]), 값_phrase: 자료.값_phrase, 값_params: AST초안가져오기배열노드(자료.값_params), 값_body: AST초안가져오기배열문장줄(자료.값_body), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드?을 반환하는 함수 AST초안가져오기선택노드은 (값: AST적재노드?)를 받아
+    만약 값이 있으면
+        AST초안가져오기노드(값!)를 AST초안노드?로 반환한다.
+    없음을 AST초안노드?로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료BlockModifierParam은 (자료: AST적재자료BlockModifierParam)를 받아
+    상수 결과는 AST초안만들기BlockModifierParam(AST초안자료BlockModifierParam(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.default), AST초안키(AST초안필드.renamed_from), AST초안키(AST초안필드.event_value_parameter), AST초안키(AST초안필드.event_connector), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_type_name: 자료.값_type_name, 값_default: AST초안가져오기선택노드(자료.값_default), 값_renamed_from: 자료.값_renamed_from, 값_event_value_parameter: 자료.값_event_value_parameter, 값_event_connector: 자료.값_event_connector, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료BoolExprCondition은 (자료: AST적재자료BoolExprCondition)를 받아
+    상수 결과는 AST초안만들기BoolExprCondition(AST초안자료BoolExprCondition(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.sentence_warnings)]), 값_expr: AST초안가져오기노드(자료.값_expr), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료BoolLiteral은 (자료: AST적재자료BoolLiteral)를 받아
+    상수 결과는 AST초안만들기BoolLiteral(AST초안자료BoolLiteral(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.value), AST초안키(AST초안필드.sentence_warnings)]), 값_value: 자료.값_value, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료BorrowDefine은 (자료: AST적재자료BorrowDefine)를 받아
+    상수 결과는 AST초안만들기BorrowDefine(AST초안자료BorrowDefine(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.address), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_address: AST초안가져오기노드(자료.값_address), 값_type_name: 자료.값_type_name, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료Break은 (자료: AST적재자료Break)를 받아
+    상수 결과는 AST초안만들기Break(AST초안자료Break(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.sentence_warnings)]), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안호출인자을 반환하는 함수 AST초안가져오기호출인자은 (값: AST적재호출인자)를 받아
+    AST초안호출인자(값_label: 값.값_label, 값_value: AST초안가져오기노드(값.값_value))를 AST초안호출인자로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안식인자을 반환하는 함수 AST초안가져오기식인자은 (값: AST적재식인자)를 받아
+    값이 위치(노드)인 경우
+        상수 선택노드는 AST초안가져오기노드(노드)이고, AST초안노드?이다.
+        AST초안식인자.위치(값: 선택노드)를 AST초안식인자로 반환한다.
+    이름(쌍)인 경우
+        AST초안식인자.이름(값: AST초안가져오기호출인자(쌍))를 AST초안식인자로 반환한다.
+    AST초안환경오류.모형(이유: "내부 오류: 모르는 파서 환경 인자")로 실패한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안식인자의 배열을 반환하는 함수 AST초안가져오기배열식인자은 (값: AST적재식인자의 배열)를 받아
+    변수 결과는 []이고, AST초안식인자의 배열이다.
+    값에서 각 원소마다
+        결과에 AST초안가져오기식인자(원소)를 추가한다.
+    결과를 AST초안식인자의 배열로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료CallExpr은 (자료: AST적재자료CallExpr)를 받아
+    상수 결과는 AST초안만들기CallExpr(AST초안자료CallExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.natural), AST초안키(AST초안필드.subject_value), AST초안키(AST초안필드.deprecated), AST초안키(AST초안필드.module_qualifier), AST초안키(AST초안필드.method_call), AST초안키(AST초안필드.wait_statement), AST초안키(AST초안필드.named_args), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_args: AST초안가져오기배열식인자(자료.값_args), 값_compiler_generated: 자료.값_compiler_generated, 값_natural: 자료.값_natural, 값_subject_value: 자료.값_subject_value, 값_deprecated: 자료.값_deprecated, 값_module_qualifier: 자료.값_module_qualifier, 값_method_call: 자료.값_method_call, 값_wait_statement: 자료.값_wait_statement, 값_named_args: 자료.값_named_args, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings), 값_표현식위치: AST초안가져오기선택표현식위치(자료.값_표현식위치)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료CastExpr은 (자료: AST적재자료CastExpr)를 받아
+    상수 결과는 AST초안만들기CastExpr(AST초안자료CastExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.source_cast_line), AST초안키(AST초안필드.source_cast_column), AST초안키(AST초안필드.sentence_warnings)]), 값_type_name: 자료.값_type_name, 값_expr: AST초안가져오기노드(자료.값_expr), 값_compiler_generated: 자료.값_compiler_generated, 값_source_cast_line: 자료.값_source_cast_line, 값_source_cast_column: 자료.값_source_cast_column, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings), 값_표현식위치: AST초안가져오기선택표현식위치(자료.값_표현식위치)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료ChannelAsyncReceiveExpr은 (자료: AST적재자료ChannelAsyncReceiveExpr)를 받아
+    상수 결과는 AST초안만들기ChannelAsyncReceiveExpr(AST초안자료ChannelAsyncReceiveExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.receiver), AST초안키(AST초안필드.sentence_warnings)]), 값_receiver: AST초안가져오기노드(자료.값_receiver), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료ChannelAsyncSendExpr은 (자료: AST적재자료ChannelAsyncSendExpr)를 받아
+    상수 결과는 AST초안만들기ChannelAsyncSendExpr(AST초안자료ChannelAsyncSendExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.value), AST초안키(AST초안필드.sender), AST초안키(AST초안필드.sentence_warnings)]), 값_value: AST초안가져오기노드(자료.값_value), 값_sender: AST초안가져오기노드(자료.값_sender), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료ChannelClose은 (자료: AST적재자료ChannelClose)를 받아
+    상수 결과는 AST초안만들기ChannelClose(AST초안자료ChannelClose(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.sender), AST초안키(AST초안필드.sentence_warnings)]), 값_sender: AST초안가져오기노드(자료.값_sender), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료ChannelCreate은 (자료: AST적재자료ChannelCreate)를 받아
+    상수 결과는 AST초안만들기ChannelCreate(AST초안자료ChannelCreate(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.sender_name), AST초안키(AST초안필드.receiver_name), AST초안키(AST초안필드.capacity), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.sentence_warnings)]), 값_sender_name: 자료.값_sender_name, 값_receiver_name: 자료.값_receiver_name, 값_capacity: AST초안가져오기노드(자료.값_capacity), 값_type_name: 자료.값_type_name, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료ChannelReceiveExpr은 (자료: AST적재자료ChannelReceiveExpr)를 받아
+    상수 결과는 AST초안만들기ChannelReceiveExpr(AST초안자료ChannelReceiveExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.receiver), AST초안키(AST초안필드.sentence_warnings)]), 값_receiver: AST초안가져오기노드(자료.값_receiver), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료ChannelSend은 (자료: AST적재자료ChannelSend)를 받아
+    상수 결과는 AST초안만들기ChannelSend(AST초안자료ChannelSend(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.value), AST초안키(AST초안필드.sender), AST초안키(AST초안필드.sentence_warnings)]), 값_value: AST초안가져오기노드(자료.값_value), 값_sender: AST초안가져오기노드(자료.값_sender), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료ChannelTrySendExpr은 (자료: AST적재자료ChannelTrySendExpr)를 받아
+    상수 결과는 AST초안만들기ChannelTrySendExpr(AST초안자료ChannelTrySendExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.value), AST초안키(AST초안필드.sender), AST초안키(AST초안필드.sentence_warnings)]), 값_value: AST초안가져오기노드(자료.값_value), 값_sender: AST초안가져오기노드(자료.값_sender), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안열거원문을 반환하는 함수 AST초안가져오기열거원문은 (값: AST적재열거원문)를 받아
+    AST초안열거원문(값_enum: 값.값_enum, 값_value: 값.값_value)를 AST초안열거원문로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안타입제약을 반환하는 함수 AST초안가져오기타입제약은 (값: AST적재타입제약)를 받아
+    AST초안타입제약(값_name: 값.값_name, 값_traits: 값.값_traits)를 AST초안타입제약로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안타입제약의 배열을 반환하는 함수 AST초안가져오기배열타입제약은 (값: AST적재타입제약의 배열)를 받아
+    변수 결과는 []이고, AST초안타입제약의 배열이다.
+    값에서 각 원소마다
+        결과에 AST초안가져오기타입제약(원소)를 추가한다.
+    결과를 AST초안타입제약의 배열로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안문장줄의 배열?을 반환하는 함수 AST초안가져오기선택배열문장줄은 (값: AST적재문장줄의 배열?)를 받아
+    만약 값이 있으면
+        AST초안가져오기배열문장줄(값!)를 AST초안문장줄의 배열?로 반환한다.
+    없음을 AST초안문장줄의 배열?로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료ClassDef은 (자료: AST적재자료ClassDef)를 받아
+    상수 결과는 AST초안만들기ClassDef(AST초안자료ClassDef(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.modifiers), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.fields), AST초안키(AST초안필드.methods), AST초안키(AST초안필드.init_body), AST초안키(AST초안필드.deinit_body), AST초안키(AST초안필드.db_body), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_visibility: AST초안가져오기열거원문(자료.값_visibility), 값_modifiers: 자료.값_modifiers, 값_type_params: 자료.값_type_params, 값_type_constraints: AST초안가져오기배열타입제약(자료.값_type_constraints), 값_fields: AST초안가져오기배열노드(자료.값_fields), 값_methods: AST초안가져오기배열문장줄(자료.값_methods), 값_init_body: AST초안가져오기선택배열문장줄(자료.값_init_body), 값_deinit_body: AST초안가져오기선택배열문장줄(자료.값_deinit_body), 값_db_body: AST초안가져오기선택노드(자료.값_db_body), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료ClassField은 (자료: AST적재자료ClassField)를 받아
+    상수 결과는 AST초안만들기ClassField(AST초안자료ClassField(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.default), AST초안키(AST초안필드.mutability), AST초안키(AST초안필드.weak), AST초안키(AST초안필드.modifier_words), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.line), AST초안키(AST초안필드.db_field), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_type_name: 자료.값_type_name, 값_default: AST초안가져오기선택노드(자료.값_default), 값_mutability: 자료.값_mutability, 값_weak: 자료.값_weak, 값_modifier_words: 자료.값_modifier_words, 값_visibility: AST초안가져오기열거원문(자료.값_visibility), 값_line: AST초안가져오기정수원문(자료.값_line), 값_db_field: AST초안가져오기선택노드(자료.값_db_field), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료CompareCondition은 (자료: AST적재자료CompareCondition)를 받아
+    상수 결과는 AST초안만들기CompareCondition(AST초안자료CompareCondition(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.left), AST초안키(AST초안필드.op), AST초안키(AST초안필드.right), AST초안키(AST초안필드.sentence_warnings)]), 값_left: AST초안가져오기노드(자료.값_left), 값_op: 자료.값_op, 값_right: AST초안가져오기노드(자료.값_right), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료ConcurrentBlock은 (자료: AST적재자료ConcurrentBlock)를 받아
+    상수 결과는 AST초안만들기ConcurrentBlock(AST초안자료ConcurrentBlock(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.body), AST초안키(AST초안필드.sentence_warnings)]), 값_body: AST초안가져오기배열문장줄(자료.값_body), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료Continue은 (자료: AST적재자료Continue)를 받아
+    상수 결과는 AST초안만들기Continue(AST초안자료Continue(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.sentence_warnings)]), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료DeadlineBlock은 (자료: AST적재자료DeadlineBlock)를 받아
+    상수 결과는 AST초안만들기DeadlineBlock(AST초안자료DeadlineBlock(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.milliseconds), AST초안키(AST초안필드.body), AST초안키(AST초안필드.sentence_warnings)]), 값_milliseconds: AST초안가져오기노드(자료.값_milliseconds), 값_body: AST초안가져오기배열문장줄(자료.값_body), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료DeferredDefaultExpr은 (자료: AST적재자료DeferredDefaultExpr)를 받아
+    상수 결과는 AST초안만들기DeferredDefaultExpr(AST초안자료DeferredDefaultExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.sentence_warnings)]), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료Define은 (자료: AST적재자료Define)를 받아
+    상수 결과는 AST초안만들기Define(AST초안자료Define(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.retain_borrowed_owner), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.storage_phrase), AST초안키(AST초안필드.sentence_warnings)]), 값_mutable: 자료.값_mutable, 값_name: 자료.값_name, 값_type_name: 자료.값_type_name, 값_expr: AST초안가져오기노드(자료.값_expr), 값_retain_borrowed_owner: 자료.값_retain_borrowed_owner, 값_compiler_generated: 자료.값_compiler_generated, 값_storage_phrase: 자료.값_storage_phrase, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료DynamicArrayAppend은 (자료: AST적재자료DynamicArrayAppend)를 받아
+    상수 결과는 AST초안만들기DynamicArrayAppend(AST초안자료DynamicArrayAppend(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_expr: AST초안가져오기노드(자료.값_expr), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료DynamicArrayClear은 (자료: AST적재자료DynamicArrayClear)를 받아
+    상수 결과는 AST초안만들기DynamicArrayClear(AST초안자료DynamicArrayClear(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료DynamicArrayInsert은 (자료: AST적재자료DynamicArrayInsert)를 받아
+    상수 결과는 AST초안만들기DynamicArrayInsert(AST초안자료DynamicArrayInsert(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.target), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.sentence_warnings)]), 값_target: AST초안가져오기노드(자료.값_target), 값_expr: AST초안가져오기노드(자료.값_expr), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료DynamicArrayPopExpr은 (자료: AST적재자료DynamicArrayPopExpr)를 받아
+    상수 결과는 AST초안만들기DynamicArrayPopExpr(AST초안자료DynamicArrayPopExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료DynamicArrayRemove은 (자료: AST적재자료DynamicArrayRemove)를 받아
+    상수 결과는 AST초안만들기DynamicArrayRemove(AST초안자료DynamicArrayRemove(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.target), AST초안키(AST초안필드.sentence_warnings)]), 값_target: AST초안가져오기노드(자료.값_target), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료DynamicArrayReserve은 (자료: AST적재자료DynamicArrayReserve)를 받아
+    상수 결과는 AST초안만들기DynamicArrayReserve(AST초안자료DynamicArrayReserve(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.capacity), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_capacity: AST초안가져오기노드(자료.값_capacity), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안열거사례을 반환하는 함수 AST초안가져오기열거사례은 (값: AST적재열거사례)를 받아
+    AST초안열거사례(값_name: 값.값_name, 값_value: AST초안가져오기선택노드(값.값_value), 값_params: AST초안가져오기배열노드(값.값_params))를 AST초안열거사례로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안열거사례의 배열을 반환하는 함수 AST초안가져오기배열열거사례은 (값: AST적재열거사례의 배열)를 받아
+    변수 결과는 []이고, AST초안열거사례의 배열이다.
+    값에서 각 원소마다
+        결과에 AST초안가져오기열거사례(원소)를 추가한다.
+    결과를 AST초안열거사례의 배열로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료EnumDef은 (자료: AST적재자료EnumDef)를 받아
+    상수 결과는 AST초안만들기EnumDef(AST초안자료EnumDef(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.base_type), AST초안키(AST초안필드.cases), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.deprecated_block), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_base_type: 자료.값_base_type, 값_cases: AST초안가져오기배열열거사례(자료.값_cases), 값_visibility: AST초안가져오기열거원문(자료.값_visibility), 값_deprecated_block: 자료.값_deprecated_block, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안호출인자의 배열을 반환하는 함수 AST초안가져오기배열호출인자은 (값: AST적재호출인자의 배열)를 받아
+    변수 결과는 []이고, AST초안호출인자의 배열이다.
+    값에서 각 원소마다
+        결과에 AST초안가져오기호출인자(원소)를 추가한다.
+    결과를 AST초안호출인자의 배열로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료Execute은 (자료: AST적재자료Execute)를 받아
+    상수 결과는 AST초안만들기Execute(AST초안자료Execute(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args), AST초안키(AST초안필드.is_try), AST초안키(AST초안필드.module_qualifier), AST초안키(AST초안필드.method_call), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_args: AST초안가져오기배열호출인자(자료.값_args), 값_is_try: 자료.값_is_try, 값_module_qualifier: 자료.값_module_qualifier, 값_method_call: 자료.값_method_call, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료ExprStmt은 (자료: AST적재자료ExprStmt)를 받아
+    상수 결과는 AST초안만들기ExprStmt(AST초안자료ExprStmt(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.deprecated_bare_call), AST초안키(AST초안필드.sentence_warnings)]), 값_expr: AST초안가져오기노드(자료.값_expr), 값_deprecated_bare_call: 자료.값_deprecated_bare_call, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료ExtensionDef은 (자료: AST적재자료ExtensionDef)를 받아
+    상수 결과는 AST초안만들기ExtensionDef(AST초안자료ExtensionDef(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.methods), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_methods: AST초안가져오기배열문장줄(자료.값_methods), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료ExternalGlobal은 (자료: AST적재자료ExternalGlobal)를 받아
+    상수 결과는 AST초안만들기ExternalGlobal(AST초안자료ExternalGlobal(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_type_name: 자료.값_type_name, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료FieldAccessExpr은 (자료: AST적재자료FieldAccessExpr)를 받아
+    상수 결과는 AST초안만들기FieldAccessExpr(AST초안자료FieldAccessExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.base), AST초안키(AST초안필드.field), AST초안키(AST초안필드.sentence_warnings)]), 값_base: AST초안가져오기노드(자료.값_base), 값_field: 자료.값_field, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings), 값_표현식위치: AST초안가져오기선택표현식위치(자료.값_표현식위치)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료FieldTarget은 (자료: AST적재자료FieldTarget)를 받아
+    상수 결과는 AST초안만들기FieldTarget(AST초안자료FieldTarget(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.base), AST초안키(AST초안필드.field), AST초안키(AST초안필드.sentence_warnings)]), 값_base: AST초안가져오기선택노드(자료.값_base), 값_field: 자료.값_field, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료FileDataExpr은 (자료: AST적재자료FileDataExpr)를 받아
+    상수 결과는 AST초안만들기FileDataExpr(AST초안자료FileDataExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.path), AST초안키(AST초안필드.sentence_warnings)]), 값_path: 자료.값_path, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료FilterDefine은 (자료: AST적재자료FilterDefine)를 받아
+    상수 결과는 AST초안만들기FilterDefine(AST초안자료FilterDefine(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.array), AST초안키(AST초안필드.item_name), AST초안키(AST초안필드.position_name), AST초안키(AST초안필드.condition), AST초안키(AST초안필드.sentence_warnings)]), 값_mutable: 자료.값_mutable, 값_name: 자료.값_name, 값_array: AST초안가져오기노드(자료.값_array), 값_item_name: 자료.값_item_name, 값_position_name: 자료.값_position_name, 값_condition: AST초안가져오기노드(자료.값_condition), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료FixedArrayFillExpr은 (자료: AST적재자료FixedArrayFillExpr)를 받아
+    상수 결과는 AST초안만들기FixedArrayFillExpr(AST초안자료FixedArrayFillExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.value), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.sentence_warnings)]), 값_value: AST초안가져오기노드(자료.값_value), 값_type_name: 자료.값_type_name, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안실수원문을 반환하는 함수 AST초안가져오기실수원문은 (값: AST적재실수원문)를 받아
+    AST초안실수원문(값_raw: 값.값_raw)를 AST초안실수원문로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료FloatLiteral은 (자료: AST적재자료FloatLiteral)를 받아
+    상수 결과는 AST초안만들기FloatLiteral(AST초안자료FloatLiteral(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.value), AST초안키(AST초안필드.sentence_warnings)]), 값_value: AST초안가져오기실수원문(자료.값_value), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings), 값_표현식위치: AST초안가져오기선택표현식위치(자료.값_표현식위치)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료ForEach은 (자료: AST적재자료ForEach)를 받아
+    상수 결과는 AST초안만들기ForEach(AST초안자료ForEach(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.array), AST초안키(AST초안필드.item_name), AST초안키(AST초안필드.position_name), AST초안키(AST초안필드.body), AST초안키(AST초안필드.sentence_warnings)]), 값_array: AST초안가져오기노드(자료.값_array), 값_item_name: 자료.값_item_name, 값_position_name: 자료.값_position_name, 값_body: AST초안가져오기배열문장줄(자료.값_body), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료Forget은 (자료: AST적재자료Forget)를 받아
+    상수 결과는 AST초안만들기Forget(AST초안자료Forget(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료FunctionAddressExpr은 (자료: AST적재자료FunctionAddressExpr)를 받아
+    상수 결과는 AST초안만들기FunctionAddressExpr(AST초안자료FunctionAddressExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.entry_param_types), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_entry_param_types: 자료.값_entry_param_types, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료FunctionDef은 (자료: AST적재자료FunctionDef)를 받아
+    상수 결과는 AST초안만들기FunctionDef(AST초안자료FunctionDef(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.params), AST초안키(AST초안필드.body), AST초안키(AST초안필드.return_type), AST초안키(AST초안필드.external_name), AST초안키(AST초안필드.unsafe), AST초안키(AST초안필드.can_fail), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.is_async), AST초안키(AST초안필드.opaque_trait_name), AST초안키(AST초안필드.error_type), AST초안키(AST초안필드.source_path), AST초안키(AST초안필드.nominal_owner), AST초안키(AST초안필드.nominal_key), AST초안키(AST초안필드.exported_name), AST초안키(AST초안필드.exported_thread), AST초안키(AST초안필드.function_modifiers), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_params: AST초안가져오기배열노드(자료.값_params), 값_body: AST초안가져오기배열문장줄(자료.값_body), 값_return_type: 자료.값_return_type, 값_external_name: 자료.값_external_name, 값_unsafe: 자료.값_unsafe, 값_can_fail: 자료.값_can_fail, 값_type_params: 자료.값_type_params, 값_type_constraints: AST초안가져오기배열타입제약(자료.값_type_constraints), 값_visibility: AST초안가져오기열거원문(자료.값_visibility), 값_compiler_generated: 자료.값_compiler_generated, 값_is_async: 자료.값_is_async, 값_opaque_trait_name: 자료.값_opaque_trait_name, 값_error_type: 자료.값_error_type, 값_source_path: 공통값_source_path(자료.값_공통), 값_nominal_owner: 공통값_nominal_owner(자료.값_공통), 값_nominal_key: 공통값_nominal_key(자료.값_공통), 값_exported_name: 자료.값_exported_name, 값_exported_thread: 자료.값_exported_thread, 값_function_modifiers: 자료.값_function_modifiers, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료FunctionModifierDef은 (자료: AST적재자료FunctionModifierDef)를 받아
+    상수 결과는 AST초안만들기FunctionModifierDef(AST초안자료FunctionModifierDef(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.phrase), AST초안키(AST초안필드.params), AST초안키(AST초안필드.setup), AST초안키(AST초안필드.finish), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.conjugation), AST초안키(AST초안필드.fail), AST초안키(AST초안필드.sentence_warnings)]), 값_phrase: 자료.값_phrase, 값_params: AST초안가져오기배열노드(자료.값_params), 값_setup: AST초안가져오기배열문장줄(자료.값_setup), 값_finish: AST초안가져오기배열문장줄(자료.값_finish), 값_type_params: 자료.값_type_params, 값_type_constraints: AST초안가져오기배열타입제약(자료.값_type_constraints), 값_conjugation: 자료.값_conjugation, 값_fail: AST초안가져오기선택배열문장줄(자료.값_fail), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료FunctionValueDefine은 (자료: AST적재자료FunctionValueDefine)를 받아
+    상수 결과는 AST초안만들기FunctionValueDefine(AST초안자료FunctionValueDefine(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.function_name), AST초안키(AST초안필드.params), AST초안키(AST초안필드.return_type), AST초안키(AST초안필드.body), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.is_async), AST초안키(AST초안필드.sentence_warnings)]), 값_mutable: 자료.값_mutable, 값_name: 자료.값_name, 값_function_name: 자료.값_function_name, 값_params: AST초안가져오기배열노드(자료.값_params), 값_return_type: 자료.값_return_type, 값_body: AST초안가져오기배열문장줄(자료.값_body), 값_compiler_generated: 자료.값_compiler_generated, 값_is_async: 자료.값_is_async, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안정수원문?을 반환하는 함수 AST초안가져오기선택정수원문은 (값: AST적재정수원문?)를 받아
+    만약 값이 있으면
+        AST초안가져오기정수원문(값!)를 AST초안정수원문?로 반환한다.
+    없음을 AST초안정수원문?로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료GlobalDefine은 (자료: AST적재자료GlobalDefine)를 받아
+    상수 결과는 AST초안만들기GlobalDefine(AST초안자료GlobalDefine(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.section), AST초안키(AST초안필드.alignment), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.sentence_warnings)]), 값_mutable: 자료.값_mutable, 값_name: 자료.값_name, 값_type_name: 자료.값_type_name, 값_expr: AST초안가져오기선택노드(자료.값_expr), 값_section: 자료.값_section, 값_alignment: AST초안가져오기선택정수원문(자료.값_alignment), 값_visibility: AST초안가져오기열거원문(자료.값_visibility), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료IdentityCompareExpr은 (자료: AST적재자료IdentityCompareExpr)를 받아
+    상수 결과는 AST초안만들기IdentityCompareExpr(AST초안자료IdentityCompareExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.left), AST초안키(AST초안필드.right), AST초안키(AST초안필드.negate), AST초안키(AST초안필드.sentence_warnings)]), 값_left: AST초안가져오기노드(자료.값_left), 값_right: AST초안가져오기노드(자료.값_right), 값_negate: 자료.값_negate, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안분기을 반환하는 함수 AST초안가져오기분기은 (값: AST적재분기)를 받아
+    AST초안분기(값_condition: AST초안가져오기노드(값.값_condition), 값_body: AST초안가져오기배열문장줄(값.값_body))를 AST초안분기로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안분기의 배열을 반환하는 함수 AST초안가져오기배열분기은 (값: AST적재분기의 배열)를 받아
+    변수 결과는 []이고, AST초안분기의 배열이다.
+    값에서 각 원소마다
+        결과에 AST초안가져오기분기(원소)를 추가한다.
+    결과를 AST초안분기의 배열로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료If은 (자료: AST적재자료If)를 받아
+    상수 결과는 AST초안만들기If(AST초안자료If(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.branches), AST초안키(AST초안필드.else_body), AST초안키(AST초안필드.sentence_warnings)]), 값_branches: AST초안가져오기배열분기(자료.값_branches), 값_else_body: AST초안가져오기선택배열문장줄(자료.값_else_body), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료Import은 (자료: AST적재자료Import)를 받아
+    상수 결과는 AST초안만들기Import(AST초안자료Import(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.path), AST초안키(AST초안필드.sentence_warnings)]), 값_path: 자료.값_path, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료IndexAccessExpr은 (자료: AST적재자료IndexAccessExpr)를 받아
+    상수 결과는 AST초안만들기IndexAccessExpr(AST초안자료IndexAccessExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.base), AST초안키(AST초안필드.index), AST초안키(AST초안필드.natural), AST초안키(AST초안필드.sentence_warnings)]), 값_base: AST초안가져오기노드(자료.값_base), 값_index: AST초안가져오기노드(자료.값_index), 값_natural: 자료.값_natural, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings), 값_표현식위치: AST초안가져오기선택표현식위치(자료.값_표현식위치)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료IndexTarget은 (자료: AST적재자료IndexTarget)를 받아
+    상수 결과는 AST초안만들기IndexTarget(AST초안자료IndexTarget(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.base), AST초안키(AST초안필드.index), AST초안키(AST초안필드.natural), AST초안키(AST초안필드.sentence_warnings)]), 값_base: AST초안가져오기선택노드(자료.값_base), 값_index: AST초안가져오기노드(자료.값_index), 값_natural: 자료.값_natural, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료IntLiteral은 (자료: AST적재자료IntLiteral)를 받아
+    상수 결과는 AST초안만들기IntLiteral(AST초안자료IntLiteral(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.value), AST초안키(AST초안필드.sentence_warnings)]), 값_value: AST초안가져오기정수원문(자료.값_value), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료LogicalCondition은 (자료: AST적재자료LogicalCondition)를 받아
+    상수 결과는 AST초안만들기LogicalCondition(AST초안자료LogicalCondition(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.left), AST초안키(AST초안필드.op), AST초안키(AST초안필드.right), AST초안키(AST초안필드.sentence_warnings)]), 값_left: AST초안가져오기노드(자료.값_left), 값_op: 자료.값_op, 값_right: AST초안가져오기노드(자료.값_right), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료LoopModifierDef은 (자료: AST적재자료LoopModifierDef)를 받아
+    상수 결과는 AST초안만들기LoopModifierDef(AST초안자료LoopModifierDef(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.phrase), AST초안키(AST초안필드.params), AST초안키(AST초안필드.setup), AST초안키(AST초안필드.step), AST초안키(AST초안필드.finish), AST초안키(AST초안필드.sentence_warnings)]), 값_phrase: 자료.값_phrase, 값_params: AST초안가져오기배열노드(자료.값_params), 값_setup: AST초안가져오기배열문장줄(자료.값_setup), 값_step: AST초안가져오기배열문장줄(자료.값_step), 값_finish: AST초안가져오기배열문장줄(자료.값_finish), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료ManualRelease은 (자료: AST적재자료ManualRelease)를 받아
+    상수 결과는 AST초안만들기ManualRelease(AST초안자료ManualRelease(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료MapDefine은 (자료: AST적재자료MapDefine)를 받아
+    상수 결과는 AST초안만들기MapDefine(AST초안자료MapDefine(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.array), AST초안키(AST초안필드.item_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.sentence_warnings)]), 값_mutable: 자료.값_mutable, 값_name: 자료.값_name, 값_array: AST초안가져오기노드(자료.값_array), 값_item_name: 자료.값_item_name, 값_expr: AST초안가져오기노드(자료.값_expr), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료MemoryReadExpr은 (자료: AST적재자료MemoryReadExpr)를 받아
+    상수 결과는 AST초안만들기MemoryReadExpr(AST초안자료MemoryReadExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.base), AST초안키(AST초안필드.index), AST초안키(AST초안필드.value_type), AST초안키(AST초안필드.sentence_warnings)]), 값_base: AST초안가져오기노드(자료.값_base), 값_index: AST초안가져오기노드(자료.값_index), 값_value_type: 자료.값_value_type, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료MemoryTarget은 (자료: AST적재자료MemoryTarget)를 받아
+    상수 결과는 AST초안만들기MemoryTarget(AST초안자료MemoryTarget(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.base), AST초안키(AST초안필드.index), AST초안키(AST초안필드.value_type), AST초안키(AST초안필드.sentence_warnings)]), 값_base: AST초안가져오기노드(자료.값_base), 값_index: AST초안가져오기노드(자료.값_index), 값_value_type: 자료.값_value_type, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안훅을 반환하는 함수 AST초안가져오기훅은 (값: AST적재훅)를 받아
+    AST초안훅(값_name: 값.값_name, 값_body: AST초안가져오기배열문장줄(값.값_body))를 AST초안훅로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안훅의 배열을 반환하는 함수 AST초안가져오기배열훅은 (값: AST적재훅의 배열)를 받아
+    변수 결과는 []이고, AST초안훅의 배열이다.
+    값에서 각 원소마다
+        결과에 AST초안가져오기훅(원소)를 추가한다.
+    결과를 AST초안훅의 배열로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안문자경고을 반환하는 함수 AST초안가져오기문자경고은 (값: AST적재문자경고)를 받아
+    AST초안문자경고(값_line: 값.값_line, 값_message: 값.값_message)를 AST초안문자경고로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안문자경고의 배열을 반환하는 함수 AST초안가져오기배열문자경고은 (값: AST적재문자경고의 배열)를 받아
+    변수 결과는 []이고, AST초안문자경고의 배열이다.
+    값에서 각 원소마다
+        결과에 AST초안가져오기문자경고(원소)를 추가한다.
+    결과를 AST초안문자경고의 배열로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료ModifierDef은 (자료: AST적재자료ModifierDef)를 받아
+    상수 결과는 AST초안만들기ModifierDef(AST초안자료ModifierDef(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.kind), AST초안키(AST초안필드.phrase), AST초안키(AST초안필드.conjugation), AST초안키(AST초안필드.targets), AST초안키(AST초안필드.field_type), AST초안키(AST초안필드.count), AST초안키(AST초안필드.thread), AST초안키(AST초안필드.role), AST초안키(AST초안필드.hooks), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.quoted_properties), AST초안키(AST초안필드.sentence_warnings)]), 값_kind: 자료.값_kind, 값_phrase: 자료.값_phrase, 값_conjugation: 자료.값_conjugation, 값_targets: 자료.값_targets, 값_field_type: 자료.값_field_type, 값_count: 자료.값_count, 값_thread: 자료.값_thread, 값_role: 자료.값_role, 값_hooks: AST초안가져오기배열훅(자료.값_hooks), 값_visibility: AST초안가져오기열거원문(자료.값_visibility), 값_quoted_properties: AST초안가져오기배열문자경고(자료.값_quoted_properties), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료ModuleImport은 (자료: AST적재자료ModuleImport)를 받아
+    상수 결과는 AST초안만들기ModuleImport(AST초안자료ModuleImport(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.module_name), AST초안키(AST초안필드.reexport), AST초안키(AST초안필드.sentence_warnings)]), 값_module_name: 자료.값_module_name, 값_reexport: 자료.값_reexport, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료ModuleReexport은 (자료: AST적재자료ModuleReexport)를 받아
+    상수 결과는 AST초안만들기ModuleReexport(AST초안자료ModuleReexport(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.module_name), AST초안키(AST초안필드.names), AST초안키(AST초안필드.sentence_warnings)]), 값_module_name: 자료.값_module_name, 값_names: 자료.값_names, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료MoveDefine은 (자료: AST적재자료MoveDefine)를 받아
+    상수 결과는 AST초안만들기MoveDefine(AST초안자료MoveDefine(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.source), AST초안키(AST초안필드.name), AST초안키(AST초안필드.sentence_warnings)]), 값_source: 자료.값_source, 값_name: 자료.값_name, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료NameExpr은 (자료: AST적재자료NameExpr)를 받아
+    상수 결과는 AST초안만들기NameExpr(AST초안자료NameExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.module_qualifier), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_compiler_generated: 자료.값_compiler_generated, 값_module_qualifier: 자료.값_module_qualifier, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings), 값_표현식위치: AST초안가져오기선택표현식위치(자료.값_표현식위치)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료NameTarget은 (자료: AST적재자료NameTarget)를 받아
+    상수 결과는 AST초안만들기NameTarget(AST초안자료NameTarget(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.module_qualifier), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_module_qualifier: 자료.값_module_qualifier, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료NotCondition은 (자료: AST적재자료NotCondition)를 받아
+    상수 결과는 AST초안만들기NotCondition(AST초안자료NotCondition(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.condition), AST초안키(AST초안필드.sentence_warnings)]), 값_condition: AST초안가져오기노드(자료.값_condition), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료OffsetMemoryReadExpr은 (자료: AST적재자료OffsetMemoryReadExpr)를 받아
+    상수 결과는 AST초안만들기OffsetMemoryReadExpr(AST초안자료OffsetMemoryReadExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.address), AST초안키(AST초안필드.value_type), AST초안키(AST초안필드.sentence_warnings)]), 값_address: AST초안가져오기노드(자료.값_address), 값_value_type: 자료.값_value_type, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료OffsetMemoryTarget은 (자료: AST적재자료OffsetMemoryTarget)를 받아
+    상수 결과는 AST초안만들기OffsetMemoryTarget(AST초안자료OffsetMemoryTarget(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.address), AST초안키(AST초안필드.value_type), AST초안키(AST초안필드.sentence_warnings)]), 값_address: AST초안가져오기노드(자료.값_address), 값_value_type: 자료.값_value_type, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료OptionalBindCondition은 (자료: AST적재자료OptionalBindCondition)를 받아
+    상수 결과는 AST초안만들기OptionalBindCondition(AST초안자료OptionalBindCondition(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.name), AST초안키(AST초안필드.narrowed), AST초안키(AST초안필드.deprecated), AST초안키(AST초안필드.sentence_warnings)]), 값_expr: AST초안가져오기노드(자료.값_expr), 값_name: 자료.값_name, 값_narrowed: 자료.값_narrowed, 값_deprecated: 자료.값_deprecated, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료OptionalHasValueCondition은 (자료: AST적재자료OptionalHasValueCondition)를 받아
+    상수 결과는 AST초안만들기OptionalHasValueCondition(AST초안자료OptionalHasValueCondition(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.has_value), AST초안키(AST초안필드.sentence_warnings)]), 값_expr: AST초안가져오기노드(자료.값_expr), 값_has_value: 자료.값_has_value, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료OptionalNoneExpr은 (자료: AST적재자료OptionalNoneExpr)를 받아
+    상수 결과는 AST초안만들기OptionalNoneExpr(AST초안자료OptionalNoneExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.sentence_warnings)]), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료OptionalUnwrapExpr은 (자료: AST적재자료OptionalUnwrapExpr)를 받아
+    상수 결과는 AST초안만들기OptionalUnwrapExpr(AST초안자료OptionalUnwrapExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.sentence_warnings)]), 값_expr: AST초안가져오기노드(자료.값_expr), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings), 값_표현식위치: AST초안가져오기선택표현식위치(자료.값_표현식위치)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료OverlayBindExpr은 (자료: AST적재자료OverlayBindExpr)를 받아
+    상수 결과는 AST초안만들기OverlayBindExpr(AST초안자료OverlayBindExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.buffer), AST초안키(AST초안필드.struct_name), AST초안키(AST초안필드.is_array), AST초안키(AST초안필드.sentence_warnings)]), 값_buffer: AST초안가져오기노드(자료.값_buffer), 값_struct_name: 자료.값_struct_name, 값_is_array: 자료.값_is_array, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료Parameter은 (자료: AST적재자료Parameter)를 받아
+    상수 결과는 AST초안만들기Parameter(AST초안자료Parameter(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.consuming), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_type_name: 자료.값_type_name, 값_consuming: 자료.값_consuming, 값_compiler_generated: 자료.값_compiler_generated, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료PinAddress은 (자료: AST적재자료PinAddress)를 받아
+    상수 결과는 AST초안만들기PinAddress(AST초안자료PinAddress(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료PreemptDisableBlock은 (자료: AST적재자료PreemptDisableBlock)를 받아
+    상수 결과는 AST초안만들기PreemptDisableBlock(AST초안자료PreemptDisableBlock(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.body), AST초안키(AST초안필드.sentence_warnings)]), 값_body: AST초안가져오기배열문장줄(자료.값_body), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료ReferenceDefine은 (자료: AST적재자료ReferenceDefine)를 받아
+    상수 결과는 AST초안만들기ReferenceDefine(AST초안자료ReferenceDefine(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_expr: AST초안가져오기노드(자료.값_expr), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료Return은 (자료: AST적재자료Return)를 받아
+    상수 결과는 AST초안만들기Return(AST초안자료Return(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.opaque_trait_name), AST초안키(AST초안필드.sentence_warnings)]), 값_expr: AST초안가져오기선택노드(자료.값_expr), 값_type_name: 자료.값_type_name, 값_compiler_generated: 자료.값_compiler_generated, 값_opaque_trait_name: 자료.값_opaque_trait_name, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료SortDefine은 (자료: AST적재자료SortDefine)를 받아
+    상수 결과는 AST초안만들기SortDefine(AST초안자료SortDefine(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.array), AST초안키(AST초안필드.left_name), AST초안키(AST초안필드.right_name), AST초안키(AST초안필드.condition), AST초안키(AST초안필드.item_name), AST초안키(AST초안필드.key_expr), AST초안키(AST초안필드.descending), AST초안키(AST초안필드.sentence_warnings)]), 값_mutable: 자료.값_mutable, 값_name: 자료.값_name, 값_array: AST초안가져오기노드(자료.값_array), 값_left_name: 자료.값_left_name, 값_right_name: 자료.값_right_name, 값_condition: AST초안가져오기선택노드(자료.값_condition), 값_item_name: 자료.값_item_name, 값_key_expr: AST초안가져오기선택노드(자료.값_key_expr), 값_descending: 자료.값_descending, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료SourceLine은 (자료: AST적재자료SourceLine)를 받아
+    상수 결과는 AST초안만들기SourceLine(AST초안자료SourceLine(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.line_no), AST초안키(AST초안필드.indent), AST초안키(AST초안필드.text), AST초안키(AST초안필드.sentence_warnings)]), 값_line_no: AST초안가져오기정수원문(자료.값_line_no), 값_indent: AST초안가져오기정수원문(자료.값_indent), 값_text: 자료.값_text, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드?의 배열?을 반환하는 함수 AST초안가져오기선택배열노드은 (값: AST적재노드의 배열?)를 받아
+    만약 값이 있으면
+        AST초안가져오기배열노드(값!)를 AST초안노드?의 배열?로 반환한다.
+    없음을 AST초안노드?의 배열?로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료StorageModifierDef은 (자료: AST적재자료StorageModifierDef)를 받아
+    상수 결과는 AST초안만들기StorageModifierDef(AST초안자료StorageModifierDef(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.phrase), AST초안키(AST초안필드.params), AST초안키(AST초안필드.setup), AST초안키(AST초안필드.read), AST초안키(AST초안필드.write), AST초안키(AST초안필드.write_params), AST초안키(AST초안필드.finish), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.animate), AST초안키(AST초안필드.animate_params), AST초안키(AST초안필드.sentence_warnings)]), 값_phrase: 자료.값_phrase, 값_params: AST초안가져오기배열노드(자료.값_params), 값_setup: AST초안가져오기배열문장줄(자료.값_setup), 값_read: AST초안가져오기배열문장줄(자료.값_read), 값_write: AST초안가져오기배열문장줄(자료.값_write), 값_write_params: AST초안가져오기배열노드(자료.값_write_params), 값_finish: AST초안가져오기배열문장줄(자료.값_finish), 값_type_params: 자료.값_type_params, 값_type_constraints: AST초안가져오기배열타입제약(자료.값_type_constraints), 값_animate: AST초안가져오기선택배열문장줄(자료.값_animate), 값_animate_params: AST초안가져오기선택배열노드(자료.값_animate_params), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안고유조합을 반환하는 함수 AST초안가져오기고유조합은 (값: AST적재고유조합)를 받아
+    AST초안고유조합(값_line: AST초안가져오기정수원문(값.값_line), 값_names: 값.값_names)를 AST초안고유조합로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안고유조합의 배열을 반환하는 함수 AST초안가져오기배열고유조합은 (값: AST적재고유조합의 배열)를 받아
+    변수 결과는 []이고, AST초안고유조합의 배열이다.
+    값에서 각 원소마다
+        결과에 AST초안가져오기고유조합(원소)를 추가한다.
+    결과를 AST초안고유조합의 배열로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료StoredBody은 (자료: AST적재자료StoredBody)를 받아
+    상수 결과는 AST초안만들기StoredBody(AST초안자료StoredBody(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.table), AST초안키(AST초안필드.line), AST초안키(AST초안필드.unique_sets), AST초안키(AST초안필드.sentence_warnings)]), 값_table: AST초안가져오기선택노드(자료.값_table), 값_line: AST초안가져오기정수원문(자료.값_line), 값_unique_sets: AST초안가져오기배열고유조합(자료.값_unique_sets), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료StoredField은 (자료: AST적재자료StoredField)를 받아
+    상수 결과는 AST초안만들기StoredField(AST초안자료StoredField(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.column), AST초안키(AST초안필드.primary_key), AST초안키(AST초안필드.unique), AST초안키(AST초안필드.auto), AST초안키(AST초안필드.db_default), AST초안키(AST초안필드.default_case), AST초안키(AST초안필드.sentence_warnings)]), 값_column: 자료.값_column, 값_primary_key: 자료.값_primary_key, 값_unique: 자료.값_unique, 값_auto: 자료.값_auto, 값_db_default: AST초안가져오기선택노드(자료.값_db_default), 값_default_case: 자료.값_default_case, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료StringLiteral은 (자료: AST적재자료StringLiteral)를 받아
+    상수 결과는 AST초안만들기StringLiteral(AST초안자료StringLiteral(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.value), AST초안키(AST초안필드.sentence_warnings)]), 값_value: 자료.값_value, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안문자지도을 반환하는 함수 AST초안가져오기문자지도은 (값: AST적재문자지도)를 받아
+    AST초안문자지도(순서: 값.순서, 값들: 값.값들)를 AST초안문자지도로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료StructDef은 (자료: AST적재자료StructDef)를 받아
+    상수 결과는 AST초안만들기StructDef(AST초안자료StructDef(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.fields), AST초안키(AST초안필드.packed), AST초안키(AST초안필드.endian), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.field_metadata), AST초안키(AST초안필드.initializers), AST초안키(AST초안필드.member_functions), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.compiler_generated_fields), AST초안키(AST초안필드.sentence_warnings), AST초안키(AST초안필드.modifier_words)]), 값_name: 자료.값_name, 값_fields: AST초안가져오기문자지도(자료.값_fields), 값_packed: 자료.값_packed, 값_endian: 자료.값_endian, 값_type_params: 자료.값_type_params, 값_type_constraints: AST초안가져오기배열타입제약(자료.값_type_constraints), 값_visibility: AST초안가져오기열거원문(자료.값_visibility), 값_field_metadata: AST초안가져오기배열노드(자료.값_field_metadata), 값_initializers: AST초안가져오기배열노드(자료.값_initializers), 값_member_functions: AST초안가져오기배열문장줄(자료.값_member_functions), 값_compiler_generated: 자료.값_compiler_generated, 값_compiler_generated_fields: 자료.값_compiler_generated_fields, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings), 값_modifier_words: 자료.값_modifier_words))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료StructFieldMetadata은 (자료: AST적재자료StructFieldMetadata)를 받아
+    상수 결과는 AST초안만들기StructFieldMetadata(AST초안자료StructFieldMetadata(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.mutability), AST초안키(AST초안필드.line), AST초안키(AST초안필드.modifier_words), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_type_name: 자료.값_type_name, 값_visibility: AST초안가져오기열거원문(자료.값_visibility), 값_mutability: 자료.값_mutability, 값_line: AST초안가져오기선택정수원문(자료.값_line), 값_modifier_words: 자료.값_modifier_words, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드지도을 반환하는 함수 AST초안가져오기노드지도은 (값: AST적재노드지도)를 받아
+    변수 값들은 []이고, AST초안노드?의 배열이다.
+    값.값들에서 각 원소마다
+        값들에 AST초안가져오기선택노드(원소)를 추가한다.
+    AST초안노드지도(순서: 값.순서, 값들: 값들)를 AST초안노드지도로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료StructInitExpr은 (자료: AST적재자료StructInitExpr)를 받아
+    상수 결과는 AST초안만들기StructInitExpr(AST초안자료StructInitExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.fields), AST초안키(AST초안필드.unsafe), AST초안키(AST초안필드.base), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.module_qualifier), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_fields: AST초안가져오기노드지도(자료.값_fields), 값_unsafe: 자료.값_unsafe, 값_base: AST초안가져오기선택노드(자료.값_base), 값_compiler_generated: 자료.값_compiler_generated, 값_module_qualifier: 자료.값_module_qualifier, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료StructInitializerAssignment은 (자료: AST적재자료StructInitializerAssignment)를 받아
+    상수 결과는 AST초안만들기StructInitializerAssignment(AST초안자료StructInitializerAssignment(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.field_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.sentence_warnings)]), 값_field_name: 자료.값_field_name, 값_expr: AST초안가져오기노드(자료.값_expr), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료StructInitializerDef은 (자료: AST적재자료StructInitializerDef)를 받아
+    상수 결과는 AST초안만들기StructInitializerDef(AST초안자료StructInitializerDef(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.params), AST초안키(AST초안필드.assignments), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.sentence_warnings)]), 값_params: AST초안가져오기배열노드(자료.값_params), 값_assignments: AST초안가져오기배열노드(자료.값_assignments), 값_visibility: AST초안가져오기열거원문(자료.값_visibility), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료SurfaceDatabaseBlock은 (자료: AST적재자료SurfaceDatabaseBlock)를 받아
+    상수 결과는 AST초안만들기SurfaceDatabaseBlock(AST초안자료SurfaceDatabaseBlock(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.header), AST초안키(AST초안필드.lines), AST초안키(AST초안필드.sentence_warnings)]), 값_header: 자료.값_header, 값_lines: AST초안가져오기배열노드(자료.값_lines), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료SurfaceDatabaseStatement은 (자료: AST적재자료SurfaceDatabaseStatement)를 받아
+    상수 결과는 AST초안만들기SurfaceDatabaseStatement(AST초안자료SurfaceDatabaseStatement(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.header), AST초안키(AST초안필드.sentence_warnings)]), 값_header: 자료.값_header, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료SurfaceDisplayFunctionDef은 (자료: AST적재자료SurfaceDisplayFunctionDef)를 받아
+    상수 결과는 AST초안만들기SurfaceDisplayFunctionDef(AST초안자료SurfaceDisplayFunctionDef(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.header), AST초안키(AST초안필드.lines), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_header: 자료.값_header, 값_lines: AST초안가져오기배열노드(자료.값_lines), 값_visibility: AST초안가져오기열거원문(자료.값_visibility), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료SurfaceInheritDef은 (자료: AST적재자료SurfaceInheritDef)를 받아
+    상수 결과는 AST초안만들기SurfaceInheritDef(AST초안자료SurfaceInheritDef(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.init), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.legacy), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_init: 자료.값_init, 값_type_name: 자료.값_type_name, 값_visibility: AST초안가져오기열거원문(자료.값_visibility), 값_legacy: 자료.값_legacy, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료SurfacePreviewDef은 (자료: AST적재자료SurfacePreviewDef)를 받아
+    상수 결과는 AST초안만들기SurfacePreviewDef(AST초안자료SurfacePreviewDef(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.lines), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_lines: AST초안가져오기배열노드(자료.값_lines), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료SurfaceRouteBlock은 (자료: AST적재자료SurfaceRouteBlock)를 받아
+    상수 결과는 AST초안만들기SurfaceRouteBlock(AST초안자료SurfaceRouteBlock(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.header), AST초안키(AST초안필드.lines), AST초안키(AST초안필드.sentence_warnings)]), 값_header: 자료.값_header, 값_lines: AST초안가져오기배열노드(자료.값_lines), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료SurfaceRouteMount은 (자료: AST적재자료SurfaceRouteMount)를 받아
+    상수 결과는 AST초안만들기SurfaceRouteMount(AST초안자료SurfaceRouteMount(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.header), AST초안키(AST초안필드.sentence_warnings)]), 값_header: 자료.값_header, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료SurfaceScreenDef은 (자료: AST적재자료SurfaceScreenDef)를 받아
+    상수 결과는 AST초안만들기SurfaceScreenDef(AST초안자료SurfaceScreenDef(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.lines), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_lines: AST초안가져오기배열노드(자료.값_lines), 값_visibility: AST초안가져오기열거원문(자료.값_visibility), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료SurfaceWindowFunctionDef은 (자료: AST적재자료SurfaceWindowFunctionDef)를 받아
+    상수 결과는 AST초안만들기SurfaceWindowFunctionDef(AST초안자료SurfaceWindowFunctionDef(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.header), AST초안키(AST초안필드.params), AST초안키(AST초안필드.lines), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_header: 자료.값_header, 값_params: AST초안가져오기배열노드(자료.값_params), 값_lines: AST초안가져오기배열노드(자료.값_lines), 값_visibility: AST초안가져오기열거원문(자료.값_visibility), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료Switch은 (자료: AST적재자료Switch)를 받아
+    상수 결과는 AST초안만들기Switch(AST초안자료Switch(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.branches), AST초안키(AST초안필드.else_body), AST초안키(AST초안필드.sentence_warnings)]), 값_branches: AST초안가져오기배열분기(자료.값_branches), 값_else_body: AST초안가져오기선택배열문장줄(자료.값_else_body), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료TakeDefine은 (자료: AST적재자료TakeDefine)를 받아
+    상수 결과는 AST초안만들기TakeDefine(AST초안자료TakeDefine(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.address), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_address: AST초안가져오기노드(자료.값_address), 값_type_name: 자료.값_type_name, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료Throw은 (자료: AST적재자료Throw)를 받아
+    상수 결과는 AST초안만들기Throw(AST초안자료Throw(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.sentence_warnings)]), 값_expr: AST초안가져오기노드(자료.값_expr), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료TraitDef은 (자료: AST적재자료TraitDef)를 받아
+    상수 결과는 AST초안만들기TraitDef(AST초안자료TraitDef(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.self_type), AST초안키(AST초안필드.supertraits), AST초안키(AST초안필드.associated_types), AST초안키(AST초안필드.associated_type_bounds), AST초안키(AST초안필드.requirements), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_self_type: 자료.값_self_type, 값_supertraits: 자료.값_supertraits, 값_associated_types: 자료.값_associated_types, 값_associated_type_bounds: AST초안가져오기배열타입제약(자료.값_associated_type_bounds), 값_requirements: AST초안가져오기배열노드(자료.값_requirements), 값_visibility: AST초안가져오기열거원문(자료.값_visibility), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료TraitRequirement은 (자료: AST적재자료TraitRequirement)를 받아
+    상수 결과는 AST초안만들기TraitRequirement(AST초안자료TraitRequirement(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.params), AST초안키(AST초안필드.return_type), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_params: AST초안가져오기배열노드(자료.값_params), 값_return_type: 자료.값_return_type, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료TransferOwnership은 (자료: AST적재자료TransferOwnership)를 받아
+    상수 결과는 AST초안만들기TransferOwnership(AST초안자료TransferOwnership(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.name), AST초안키(AST초안필드.target), AST초안키(AST초안필드.sentence_warnings)]), 값_name: 자료.값_name, 값_target: 자료.값_target, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료TryBlock은 (자료: AST적재자료TryBlock)를 받아
+    상수 결과는 AST초안만들기TryBlock(AST초안자료TryBlock(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.body), AST초안키(AST초안필드.failure_body), AST초안키(AST초안필드.finally_body), AST초안키(AST초안필드.sentence_warnings)]), 값_body: AST초안가져오기배열문장줄(자료.값_body), 값_failure_body: AST초안가져오기선택배열문장줄(자료.값_failure_body), 값_finally_body: AST초안가져오기선택배열문장줄(자료.값_finally_body), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료TryExpr은 (자료: AST적재자료TryExpr)를 받아
+    상수 결과는 AST초안만들기TryExpr(AST초안자료TryExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.sentence_warnings)]), 값_expr: AST초안가져오기노드(자료.값_expr), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료TypeSizeExpr은 (자료: AST적재자료TypeSizeExpr)를 받아
+    상수 결과는 AST초안만들기TypeSizeExpr(AST초안자료TypeSizeExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.sentence_warnings)]), 값_type_name: 자료.값_type_name, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료UnaryExpr은 (자료: AST적재자료UnaryExpr)를 받아
+    상수 결과는 AST초안만들기UnaryExpr(AST초안자료UnaryExpr(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.op), AST초안키(AST초안필드.operand), AST초안키(AST초안필드.sentence_warnings)]), 값_op: 자료.값_op, 값_operand: AST초안가져오기노드(자료.값_operand), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings), 값_표현식위치: AST초안가져오기선택표현식위치(자료.값_표현식위치)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료UnsafeBlock은 (자료: AST적재자료UnsafeBlock)를 받아
+    상수 결과는 AST초안만들기UnsafeBlock(AST초안자료UnsafeBlock(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.body), AST초안키(AST초안필드.sentence_warnings)]), 값_body: AST초안가져오기배열문장줄(자료.값_body), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료UnstructuredTaskStart은 (자료: AST적재자료UnstructuredTaskStart)를 받아
+    상수 결과는 AST초안만들기UnstructuredTaskStart(AST초안자료UnstructuredTaskStart(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.call), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.sentence_warnings)]), 값_call: AST초안가져오기노드(자료.값_call), 값_compiler_generated: 자료.값_compiler_generated, 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안노드을 반환하는 함수 AST초안가져오기자료While은 (자료: AST적재자료While)를 받아
+    상수 결과는 AST초안만들기While(AST초안자료While(키순서: AST초안환경키들(자료.키순서, [AST초안키(AST초안필드.condition), AST초안키(AST초안필드.body), AST초안키(AST초안필드.sentence_warnings)]), 값_condition: AST초안가져오기노드(자료.값_condition), 값_body: AST초안가져오기배열문장줄(자료.값_body), 값_sentence_warnings: AST초안가져오기선택배열문장경고(자료.값_sentence_warnings)))이고, AST초안노드이다.
+    만약 공통값_source_path(자료.값_공통)가 있으면
+        AST초안출처붙이기(결과, 공통값_source_path(자료.값_공통)!)를 AST초안노드로 반환한다.
+    결과를 AST초안노드로 반환한다.
+
+AST초안환경오류로 실패할 수 있고 AST초안정수원문?을 반환하는 함수 AST초안가져오기줄정수는 (값: AST적재줄표기?)를 받아
+    만약 값이 없으면
+        없음을 AST초안정수원문?로 반환한다.
+    상수 표기는 값!이고, AST적재줄표기이다.
+    표기가 원문정수(원문)인 경우
+        AST초안정수원문(값_raw: 원문.값_raw)를 AST초안정수원문?로 반환한다.
+    합성숫자(숫자, 원문)인 경우
+        AST초안환경오류.모형(이유: "내부 오류: 파서 환경 줄이 원문 정수가 아닙니다")로 실패한다.
+    AST초안환경오류.모형(이유: "내부 오류: 모르는 파서 환경 줄")로 실패한다.

@@ -35,6 +35,7 @@ while [ "$HMJE_OPTION_COUNT" -gt 0 ]; do
             HMJE_DIAGNOSTICS_FORMAT=$1; export HMJE_DIAGNOSTICS_FORMAT
             shift; HMJE_OPTION_COUNT=$((HMJE_OPTION_COUNT - 1)) ;;
         --dependency-warnings|--의존경고보기) HMJE_DEPENDENCY_WARNINGS=1; export HMJE_DEPENDENCY_WARNINGS ;;
+        --strict-bare-calls) HMJE_STRICT_BARE_CALLS=1; export HMJE_STRICT_BARE_CALLS ;;
         --check) HMJE_CHECK_ONLY=1; export HMJE_CHECK_ONLY ;;
         --check-server)
             HMJE_CHECK_SERVER=1 HMJE_CHECK_ONLY=1 HMJE_DIAGNOSTICS_FORMAT=json
@@ -250,13 +251,16 @@ if [ "$PROJECT_MODE" -eq 0 ]; then
 fi
 
 TARGET= PROJECT_ROOT= PROJECT_ARTIFACT= PROJECT_OUTPUT= PROJECT_CACHE=
-TARGET_ARCH= TARGET_OS= IOS_DEPLOYMENT= OS_ROOT= UI_ROOT= LLVM_IR=
-PROJECT_DEFINES= PROJECT_NO_CACHE=0 PROJECT_DUMP_DEPS=0 MEASURE=0 PROJECT_CACHE_EXPLICIT=0
+BUILD_NUMBER= TARGET_ARCH= TARGET_OS= IOS_DEPLOYMENT= OS_ROOT= UI_ROOT= LLVM_IR=
+PROJECT_DEFINES= PROJECT_NO_CACHE=0 PROJECT_DUMP_DEPS=0 MEASURE=0 PROJECT_CACHE_EXPLICIT=0 PROJECT_CACHE_GC=0
 trap 'HMJE_EXIT_STATUS=$?; hmje_failed_output_remove "$HMJE_EXIT_STATUS" "$PROJECT_OUTPUT"; exit "$HMJE_EXIT_STATUS"' EXIT
 PROJECT_PROFILE=
+PROJECT_SANITIZE=
 while [ "$#" -gt 0 ]; do
     case "$1" in
         -g) PROJECT_PROFILE=development; shift ;;
+        --sanitize=address) PROJECT_SANITIZE=--sanitize=address; shift ;;
+        --sanitize|--sanitize=*) hmje_error '--sanitize의 지원 값은 address입니다(--sanitize=address)'; exit 2 ;;
         --profile)
             [ "$#" -ge 2 ] || { hmje_error '--profile에는 development 또는 release가 필요합니다'; exit 2; }
             case "$2" in development|release) ;; *) hmje_error '--profile에는 development 또는 release가 필요합니다'; exit 2 ;; esac
@@ -264,12 +268,13 @@ while [ "$#" -gt 0 ]; do
         --jobs|-j)
             [ "$#" -ge 2 ] || { hmje_error '--jobs에는 값이 필요합니다'; exit 2; }
             HMJE_JOBS=$2; hmje_validate_jobs; export HMJE_JOBS; shift 2 ;;
-        --target|--project|--artifact|-o|--output|--cache-dir|--cache-root|--define|--target-arch|--platform|--ios-deployment-target|--os-root|--ui-root|--llvm-ir)
+        --target|--project|--artifact|-o|--output|--cache-dir|--cache-root|--define|--target-arch|--platform|--build-number|--ios-deployment-target|--os-root|--ui-root|--llvm-ir)
             [ "$#" -ge 2 ] && [ -n "$2" ] || { hmje_error "$1에는 값이 필요합니다"; exit 2; }
             case "$1" in
                 --target) TARGET=$2 ;; --project) PROJECT_ROOT=$2 ;;
                 --artifact) PROJECT_ARTIFACT=$2 ;; -o|--output) PROJECT_OUTPUT=$2 ;;
                 --cache-dir|--cache-root) PROJECT_CACHE=$2; PROJECT_CACHE_EXPLICIT=1 ;; --target-arch) TARGET_ARCH=$2 ;;
+                --build-number) BUILD_NUMBER=$2 ;;
                 --platform) TARGET_OS=$2 ;; --ios-deployment-target) IOS_DEPLOYMENT=$2 ;;
                 --os-root) OS_ROOT=$2 ;; --ui-root) UI_ROOT=$2 ;; --llvm-ir) LLVM_IR=$2 ;;
                 --define) PROJECT_DEFINES="${PROJECT_DEFINES}${PROJECT_DEFINES:+
@@ -277,6 +282,7 @@ while [ "$#" -gt 0 ]; do
             esac
             shift 2 ;;
         --no-cache|--캐시끄기) PROJECT_NO_CACHE=1; shift ;;
+        --cache-gc|--캐시정리) PROJECT_CACHE_GC=1; shift ;;
         --dump-deps) PROJECT_DUMP_DEPS=1; shift ;;
         --계측) MEASURE=1; shift ;;
         # 의존 라이브러리가 어디서 풀렸는지(플랫폼 라이브러리·로컬 의존 프로젝트) 알린다.
@@ -285,6 +291,10 @@ while [ "$#" -gt 0 ]; do
     esac
 done
 [ -z "${HMJE_JOBS+x}" ] || hmje_validate_jobs
+# 개발 프로필은 모든 HMJE 함수에 프레임 포인터를 둔다(compiler/docs/debug-info.md).
+# HMJE_FRAME_POINTERS를 직접 준 값(0 포함)이 이긴다. 출시 프로필은 바꾸지 않는다.
+# 검사는 코드를 만들지 않으므로 켜지 않는다(사전 게시 요약의 의미 옵션이 프로필로 갈리지 않게).
+if [ "$PROJECT_PROFILE" = development ] && [ "${HMJE_CHECK_ONLY:-0}" != 1 ] && [ -z "${HMJE_FRAME_POINTERS+x}" ]; then HMJE_FRAME_POINTERS=1; export HMJE_FRAME_POINTERS; fi
 [ -n "$TARGET" ] || { hmje_error '--target이 필요합니다. 콘솔 프로그램이면 --target posix-host-exe를 쓰세요(hmjec --help에 타깃 목록이 있습니다)'; exit 2; }
 [ -n "$PROJECT_ARTIFACT" ] || { hmje_error '--artifact가 필요합니다'; exit 2; }
 if [ "$PROJECT_DUMP_DEPS" -eq 1 ] && [ -z "$PROJECT_OUTPUT" ]; then PROJECT_OUTPUT=/dev/null; fi
@@ -303,6 +313,14 @@ case "$TARGET" in
     llvm-ir|hmir|limine-*|app-*|aarch64-*) PROJECT_PLATFORM=semtleOS ;;
     *) hmje_error "지원하지 않는 프로젝트 타깃입니다: $TARGET (hmjec --help)"; exit 2 ;;
 esac
+if [ -n "$PROJECT_SANITIZE" ]; then
+    hmje_sanitize_target "$TARGET" "$TARGET_OS" "$PROJECT_DUMP_DEPS"
+    [ -z "$LLVM_IR" ] || { hmje_error '--sanitize=address에는 HMJE 원본 빌드가 필요합니다'; exit 2; }
+    # 사전 게시 SDK의 HMJE 오브젝트는 계측되지 않았다. 분리 컴파일과 사전 게시 소비를
+    # 끄고(빈 힌트는 설치 기본값보다 우선한다) 라이브러리 원본까지 계측해 빌드한다.
+    HMJE_SEPARATE_COMPILATION=off HMJE_INTERNAL_PREPUBLISHED_PLATFORM= HMJE_INTERNAL_PREPUBLISHED_PROJECT=
+    export HMJE_SEPARATE_COMPILATION HMJE_INTERNAL_PREPUBLISHED_PLATFORM HMJE_INTERNAL_PREPUBLISHED_PROJECT
+fi
 hmje_project_coordinator
 case "$TARGET_OS" in macOS) TARGET_OS=darwin ;; Linux) TARGET_OS=linux ;; esac
 # 빌드 전 사전 점검(clang·macOS 명령줄 도구·iOS SDK)과 실패 요약에 쓰는 운영체제 이름.
@@ -344,9 +362,16 @@ fi
 export HMJE_CACHE_ROOT HMJE_PARSE_CACHE
 # Project coordinators canonicalize cache paths. Run maintenance here, before
 # that handoff, so a symlinked cache home cannot bypass the child driver's string
-# comparison. Explicit caller-owned caches keep their existing opt-out.
-if [ "$PROJECT_NO_CACHE" -eq 0 ] && [ "$PROJECT_CACHE_EXPLICIT" -eq 0 ] \
-    && [ "${HMJE_CACHE_GC:-on}" != off ] && [ "$PROJECT_CACHE" -ef "$HMJE_CACHE_HOME/v1" ]; then
+# comparison. An explicit --cache-dir is caller-owned: it is pruned only when
+# the caller adds --cache-gc (same policy, budget variables and throttle as the
+# default cache). HMJE_CACHE_GC=off still disables every automatic check.
+HMJE_GC_WANTED=0
+if [ "$PROJECT_CACHE_EXPLICIT" -eq 1 ]; then
+    HMJE_GC_WANTED=$PROJECT_CACHE_GC
+elif [ "$PROJECT_CACHE" -ef "$HMJE_CACHE_HOME/v1" ]; then
+    HMJE_GC_WANTED=1
+fi
+if [ "$PROJECT_NO_CACHE" -eq 0 ] && [ "${HMJE_CACHE_GC:-on}" != off ] && [ "$HMJE_GC_WANTED" -eq 1 ]; then
     HMJE_GC_TOOL=$(hmje_cache_tool "${HMJE_TOOL_BIN:-${HMJE_BOOTSTRAP_BIN:-}}" 2>/dev/null) || HMJE_GC_TOOL=
     [ -z "$HMJE_GC_TOOL" ] || "$HMJE_GC_TOOL" prune "$PROJECT_CACHE" --automatic >/dev/null 2>&1 || true
 fi
@@ -360,6 +385,25 @@ trap 'HMJE_EXIT_STATUS=$?; hmje_failed_output_remove "$HMJE_EXIT_STATUS" "$PROJE
 trap 'exit 129' HUP
 trap 'exit 130' INT
 trap 'exit 143' TERM
+# 명시 힌트(빈 값 포함)와 전체 경로 요청은 설치 기본값보다 우선한다.
+if [ "$BOOTSTRAP_SLOT" = darwin-aarch64 ] && [ -d "$ROOT/prepublished" ] && [ -z "${HMJE_INTERNAL_PREPUBLISHED_PROJECT+x}${HMJE_INTERNAL_PREPUBLISHED_PLATFORM+x}" ] && [ -z "${HMJE_INTERNAL_PREPUBLISH_ONLY:-}" ]; then
+    HMJE_INTERNAL_PREPUBLISHED_PLATFORM=$ROOT/prepublished
+    export HMJE_INTERNAL_PREPUBLISHED_PLATFORM
+fi
+if [ "$BOOTSTRAP_SLOT" = darwin-aarch64 ] && [ -z "${HMJE_SEPARATE_COMPILATION+x}" ]; then
+    if [ -n "${HMJE_INTERNAL_PREPUBLISHED_PLATFORM:-}${HMJE_INTERNAL_PREPUBLISHED_PROJECT:-}" ]; then
+        HMJE_SEPARATE_COMPILATION=internal
+        export HMJE_SEPARATE_COMPILATION
+    elif [ "$PROJECT_PROFILE" = development ] && [ "${HMJE_CHECK_ONLY:-0}" != 1 ]; then
+        HMJE_SEPARATE_COMPILATION=internal
+        HMJE_INTERNAL_PARTIAL_MODULES=${HMJE_INTERNAL_PARTIAL_MODULES-표준}
+        export HMJE_SEPARATE_COMPILATION HMJE_INTERNAL_PARTIAL_MODULES
+    fi
+fi
+if [ "${HMJE_IDE_FAST_BUILD:-}" = 1 ] && [ -z "${HMJE_INTERNAL_PREPUBLISHED_PLATFORM:-}${HMJE_INTERNAL_PREPUBLISHED_PROJECT:-}" ] && [ -z "${HMJE_INTERNAL_PARTIAL_MODULES+x}" ]; then
+    HMJE_INTERNAL_PARTIAL_MODULES=표준
+    export HMJE_INTERNAL_PARTIAL_MODULES
+fi
 # The experimental coordinator pins the same tool selection as the child driver.
 if [ "${HMJE_SEPARATE_COMPILATION:-}" = 1 ] || [ "${HMJE_SEPARATE_COMPILATION:-}" = verify ] || [ "${HMJE_SEPARATE_COMPILATION:-}" = internal ] || [ "${HMJE_SEPARATE_COMPILATION:-}" = internal-verify ]; then
     HMJE_SEPARATE_TOOL_DEFAULT=$ROOT/bootstrap/current/bin
@@ -370,7 +414,9 @@ if [ "${HMJE_SEPARATE_COMPILATION:-}" = 1 ] || [ "${HMJE_SEPARATE_COMPILATION:-}
     export HMJE_SEPARATE_FRONTEND HMJE_SEPARATE_BACKEND
 fi
 set -- "$PROJECT_COORDINATOR" "$ROOT/bin/hmjec-selfhost" "$PROJECT_ROOT" "$PROJECT_ARTIFACT" "$TARGET" "$PROJECT_OUTPUT" "$PROJECT_CACHE" "$PROJECT_PLATFORM"
+[ -z "$BUILD_NUMBER" ] || set -- "$@" --build-number "$BUILD_NUMBER"
 [ -z "$PROJECT_PROFILE" ] || set -- "$@" --profile "$PROJECT_PROFILE"
+[ -z "$PROJECT_SANITIZE" ] || set -- "$@" "$PROJECT_SANITIZE"
 [ "$PROJECT_NO_CACHE" -eq 0 ] || set -- "$@" --캐시끄기
 [ "$PROJECT_DUMP_DEPS" -eq 0 ] || set -- "$@" --dump-deps
 [ "$MEASURE" -eq 0 ] || set -- "$@" --계측

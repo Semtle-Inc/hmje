@@ -1,6 +1,8 @@
 #define _GNU_SOURCE
 #include "file_dialog.h"
+#include "file_dialog_pending.c"
 #include <dlfcn.h>
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -12,11 +14,30 @@
 typedef void GVariant;
 typedef void GDBusConnection;
 typedef void GError;
+/* Internal picker kinds. The public hmje_ui_choose_file action 3 is KIND_OPEN_MANY;
+ * folders have no public action number (hmje_ui_choose_folder). */
+enum { KIND_OPEN = 1, KIND_SAVE = 2, KIND_FOLDER = 3, KIND_OPEN_MANY = 4 };
+/* A result is a malloc'd buffer of NUL-separated items (no trailing NUL). */
+typedef struct {
+    char *data;
+    size_t length;
+} Joined;
 typedef struct {
     int finished;
     unsigned response;
-    char *uri;
+    Joined uris;
 } PortalResult;
+
+static int joined_append(Joined *joined, const char *item, size_t length) {
+    size_t extra = length + (joined->length ? 1 : 0);
+    char *grown = realloc(joined->data, joined->length + extra);
+    if (!grown) return 0;
+    joined->data = grown;
+    if (joined->length) joined->data[joined->length++] = 0;
+    memcpy(joined->data + joined->length, item, length);
+    joined->length += length;
+    return 1;
+}
 
 static struct {
     void *gio, *glib;
@@ -93,8 +114,14 @@ static void response_signal(GDBusConnection *connection, const char *sender,
     api.variant_get(parameters, "(u@a{sv})", &result->response, &options);
     if (result->response == 0) {
         char **uris = NULL;
-        if (api.variant_lookup(options, "uris", "^as", &uris) && uris && uris[0])
-            result->uri = strdup(uris[0]);
+        if (api.variant_lookup(options, "uris", "^as", &uris) && uris)
+            for (size_t i = 0; uris[i]; ++i)
+                if (!joined_append(&result->uris, uris[i], strlen(uris[i]))) {
+                    free(result->uris.data);
+                    result->uris.data = NULL;
+                    result->uris.length = 0;
+                    break;
+                }
         if (uris) api.strfreev(uris);
     }
     api.variant_unref(options);
@@ -102,7 +129,7 @@ static void response_signal(GDBusConnection *connection, const char *sender,
 }
 
 /* Returns -4 if the portal cannot be reached, to allow the fallback. */
-static int portal_choose(int64_t action, char **path) {
+static int portal_choose(int64_t action, Joined *paths) {
     if (!load_portal()) return -4;
     GError *error = NULL;
     GDBusConnection *connection = api.bus_get_sync(2, NULL, &error);
@@ -125,30 +152,40 @@ static int portal_choose(int64_t action, char **path) {
              "/org/freedesktop/portal/desktop/request/%s/%s", sender, token);
     snprintf(parameter, sizeof(parameter),
              "('', '%s', {'handle_token': <'%s'>%s})",
-             action == 1 ? "Open File" : action == 3 ? "Open Folder" : "Save File",
-             token, action == 3 ? ", 'directory': <true>" : "");
-    PortalResult result = {0, 0, NULL};
+             action == KIND_OPEN || action == KIND_OPEN_MANY ? "Open File" :
+             action == KIND_FOLDER ? "Open Folder" : "Save File",
+             token, action == KIND_FOLDER ? ", 'directory': <true>" :
+                    action == KIND_OPEN_MANY ? ", 'multiple': <true>" : "");
+    PortalResult result = {0, 0, {NULL, 0}};
     unsigned subscription = api.signal_subscribe(connection,
         "org.freedesktop.portal.Desktop", "org.freedesktop.portal.Request",
         "Response", request_path, NULL, 0, (void *)response_signal, &result, NULL);
     GVariant *reply = api.call_sync(connection, "org.freedesktop.portal.Desktop",
         "/org/freedesktop/portal/desktop", "org.freedesktop.portal.FileChooser",
-        action == 2 ? "SaveFile" : "OpenFile",
+        action == KIND_SAVE ? "SaveFile" : "OpenFile",
         api.variant_new_parsed(parameter), NULL, 0, 10000, NULL, &error);
     int status = -4;
     if (reply) {
         unsigned timer = api.timeout_add_seconds(300, timeout_request, &result);
         while (!result.finished) api.main_context_iteration(NULL, 1);
         if (timer && result.finished == 1) api.source_remove(timer);
-        status = result.uri ? 1 : (result.response == 1 ? 0 : -2);
-        if (result.uri) {
-            char *decoded = api.filename_from_uri(result.uri, NULL, NULL);
-            if (decoded) {
-                *path = strdup(decoded);
-                api.free(decoded);
+        status = result.uris.data ? 1 : (result.response == 1 ? 0 : -2);
+        if (result.uris.data) {
+            /* Single pickers take the first URI only; several keep them all. */
+            const char *item = result.uris.data, *end = result.uris.data + result.uris.length;
+            while (item < end && status == 1) {
+                size_t item_length = strnlen(item, (size_t)(end - item));
+                char *uri = strndup(item, item_length);
+                char *decoded = uri ? api.filename_from_uri(uri, NULL, NULL) : NULL;
+                free(uri);
+                if (!decoded || !*decoded ||
+                    !joined_append(paths, decoded, strlen(decoded))) status = -2;
+                if (decoded) api.free(decoded);
+                if (action != KIND_OPEN_MANY) break;
+                item += item_length + 1;
             }
-            free(result.uri);
-            if (!*path) status = -2;
+            free(result.uris.data);
+            if (status != 1) { free(paths->data); paths->data = NULL; paths->length = 0; }
         }
         api.variant_unref(reply);
     }
@@ -174,7 +211,7 @@ static int zenity_available(void) {
     return found;
 }
 
-static int zenity_choose(int64_t action, const char *initial, const char *prompt, char **path) {
+static int zenity_choose(int64_t action, const char *initial, const char *prompt, Joined *paths) {
     if (!zenity_available()) return -2;
     int pipefd[2];
     if (pipe(pipefd) != 0) return -2;
@@ -184,10 +221,11 @@ static int zenity_choose(int64_t action, const char *initial, const char *prompt
         close(pipefd[0]);
         dup2(pipefd[1], STDOUT_FILENO);
         close(pipefd[1]);
-        const char *args[9] = {"zenity", "--file-selection", NULL};
+        const char *args[12] = {"zenity", "--file-selection", NULL};
         int next = 2;
-        if (action == 2) args[next++] = "--save";
-        if (action == 3) args[next++] = "--directory";
+        if (action == KIND_SAVE) args[next++] = "--save";
+        if (action == KIND_FOLDER) args[next++] = "--directory";
+        if (action == KIND_OPEN_MANY) { args[next++] = "--multiple"; args[next++] = "--separator=\n"; }
         if (initial && *initial) { args[next++] = "--filename"; args[next++] = initial; }
         if (prompt && *prompt) { args[next++] = "--ok-label"; args[next++] = prompt; }
         args[next] = NULL;
@@ -195,22 +233,44 @@ static int zenity_choose(int64_t action, const char *initial, const char *prompt
         _exit(127);
     }
     close(pipefd[1]);
-    char buffer[8192];
-    size_t used = 0;
-    ssize_t got;
-    while (used < sizeof(buffer) - 1 &&
-           (got = read(pipefd[0], buffer + used, sizeof(buffer) - 1 - used)) > 0)
+    /* The output is not bounded: grow until EOF. */
+    char *buffer = NULL;
+    size_t used = 0, room = 0;
+    int failed = 0;
+    for (;;) {
+        if (used == room) {
+            size_t bigger = room ? room * 2 : 8192;
+            char *grown = realloc(buffer, bigger);
+            if (!grown) { failed = 1; break; }
+            buffer = grown;
+            room = bigger;
+        }
+        ssize_t got = read(pipefd[0], buffer + used, room - used);
+        if (got < 0 && errno == EINTR) continue;
+        if (got <= 0) break;
         used += (size_t)got;
+    }
     close(pipefd[0]);
     int wait_status = 0;
-    if (waitpid(pid, &wait_status, 0) != pid || !WIFEXITED(wait_status)) return -2;
-    if (WEXITSTATUS(wait_status) == 1) return 0;
-    if (WEXITSTATUS(wait_status) != 0 || !used) return -2;
+    if (waitpid(pid, &wait_status, 0) != pid || !WIFEXITED(wait_status) || failed) { free(buffer); return -2; }
+    if (WEXITSTATUS(wait_status) == 1) { free(buffer); return 0; }
+    if (WEXITSTATUS(wait_status) != 0 || !used) { free(buffer); return -2; }
     if (buffer[used - 1] == '\n') --used;
-    buffer[used] = 0;
-    if (!used || buffer[0] != '/') return -2;
-    *path = strdup(buffer);
-    return *path ? 1 : -2;
+    int status = used ? 1 : -2;
+    /* Multiple paths come back separated by newlines (a path that itself
+     * contains a newline cannot be told apart; the portal route has no such limit). */
+    size_t start = 0;
+    while (status == 1 && start < used) {
+        size_t stop = start;
+        if (action == KIND_OPEN_MANY) while (stop < used && buffer[stop] != '\n') ++stop;
+        else stop = used;
+        if (stop == start || buffer[start] != '/' || memchr(buffer + start, 0, stop - start) ||
+            !joined_append(paths, buffer + start, stop - start)) status = -2;
+        start = stop + 1;
+    }
+    free(buffer);
+    if (status != 1) { free(paths->data); paths->data = NULL; paths->length = 0; }
+    return status;
 }
 
 int64_t hmje_ui_file_dialog_supported(void) {
@@ -236,19 +296,27 @@ int64_t hmje_ui_file_dialog_supported(void) {
     return available;
 }
 
+/* Delivers the joined paths (see file_dialog.h) and frees them. */
+static int64_t deliver_joined(Joined *paths, uint8_t *output, uint64_t capacity, uint64_t *written) {
+    int64_t status = hmje_ui_pending_deliver((const uint8_t *)paths->data, paths->length,
+                                             output, capacity, written);
+    free(paths->data);
+    paths->data = NULL;
+    paths->length = 0;
+    return status;
+}
+
 int64_t hmje_ui_choose_file(int64_t action, uint8_t *output,
                             uint64_t capacity, uint64_t *written) {
     if (written) *written = 0;
-    if (!written || !output || !capacity || (action != 1 && action != 2)) return -1;
-    char *path = NULL;
-    int status = portal_choose(action, &path);
-    if (status == -4) status = zenity_choose(action, NULL, NULL, &path);
+    if (!written || !output || !capacity || (action != 1 && action != 2 && action != 3)) return -1;
+    hmje_ui_pending_clear();
+    int kind = action == 3 ? KIND_OPEN_MANY : (int)action;
+    Joined paths = {NULL, 0};
+    int status = portal_choose(kind, &paths);
+    if (status == -4) status = zenity_choose(kind, NULL, NULL, &paths);
     if (status != 1) return status;
-    size_t length = strlen(path);
-    if (length > capacity) status = -3;
-    else { memcpy(output, path, length); *written = length; }
-    free(path);
-    return status;
+    return deliver_joined(&paths, output, capacity, written);
 }
 
 int64_t hmje_ui_choose_folder(const uint8_t *initial, uint64_t initial_length,
@@ -256,26 +324,23 @@ int64_t hmje_ui_choose_folder(const uint8_t *initial, uint64_t initial_length,
                               uint8_t *output, uint64_t capacity, uint64_t *written) {
     if (written) *written = 0;
     if (!written || !output || !capacity || (initial_length && !initial) ||
-        (prompt_length && !prompt) || initial_length > 131072 || prompt_length > 131072 ||
+        (prompt_length && !prompt) ||
         (initial_length && initial[0] != '/') ||
         (initial_length && memchr(initial, 0, initial_length)) ||
         (prompt_length && memchr(prompt, 0, prompt_length))) return -1;
+    hmje_ui_pending_clear();
     char *initial_text = initial_length ? strndup((const char *)initial, (size_t)initial_length) : NULL;
     char *prompt_text = prompt_length ? strndup((const char *)prompt, (size_t)prompt_length) : NULL;
     if ((initial_length && !initial_text) || (prompt_length && !prompt_text)) {
         free(initial_text); free(prompt_text); return -2;
     }
-    char *path = NULL;
-    int status = (initial_length || prompt_length) ? -4 : portal_choose(3, &path);
-    if (status == -4) status = zenity_choose(3, initial_text, prompt_text, &path);
+    Joined paths = {NULL, 0};
+    int status = (initial_length || prompt_length) ? -4 : portal_choose(KIND_FOLDER, &paths);
+    if (status == -4) status = zenity_choose(KIND_FOLDER, initial_text, prompt_text, &paths);
     free(initial_text);
     free(prompt_text);
     if (status != 1) return status;
-    size_t length = strlen(path);
-    if (length > capacity) status = -3;
-    else { memcpy(output, path, length); *written = length; }
-    free(path);
-    return status;
+    return deliver_joined(&paths, output, capacity, written);
 }
 
 #include "file_dialog_async_stub.c"

@@ -1,0 +1,681 @@
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러파서모형을 가져온다.
+
+# 명시적 초기화는 닫힌 생성식·구조체·함수 자료로 낮춘다. 방문 상태는
+# 호출마다 따로 만들며 자식 방문 순서는 노드에 보존된 키순서를 따른다.
+프로젝트 내부 구조체 명목초기화모형결과의
+    프로젝트 내부 문장들은 AST적재문장줄의 배열이고,
+    프로젝트 내부 오류는 문자열이다.
+
+프로젝트 내부 클래스 명목초기화모형상태의
+    프로젝트 내부 변수 오류는 문자열이고,
+    프로젝트 내부 변수 추가들은 AST적재노드의 배열이다.
+
+함수 닫힌초기화실패는 (오류: 문자열)를 받아
+    명목초기화모형결과(문장들: [], 오류: 오류)를 명목초기화모형결과로 반환한다.
+
+함수 닫힌초기화생성그룹0은 (묶음: AST적재묶음0)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류0이다.
+    내용이 AddressOfExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AddressOfExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    ArrayBufferViewExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayBufferViewExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    ArrayLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayLiteral이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    Assign(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Assign이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    AsyncRootRun(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AsyncRootRun이다.
+        자료.값_compiler_generated을 참거짓으로 반환한다.
+    AwaitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AwaitExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    BinaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BinaryExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    BlockInheritedDecl(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockInheritedDecl이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    BlockModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierDef이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    BlockModifierParam(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierParam이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    BoolExprCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolExprCondition이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    BoolLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolLiteral이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+
+함수 닫힌초기화생성그룹1은 (묶음: AST적재묶음1)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류1이다.
+    내용이 BorrowDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BorrowDefine이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    Break(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Break이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    CallExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CallExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    CastExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CastExpr이다.
+        자료.값_compiler_generated을 참거짓으로 반환한다.
+    ChannelAsyncReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    ChannelAsyncSendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    ChannelClose(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelClose이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    ChannelCreate(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelCreate이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    ChannelReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelReceiveExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    ChannelSend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelSend이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    ChannelTrySendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelTrySendExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    ClassDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassDef이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+
+함수 닫힌초기화생성그룹2은 (묶음: AST적재묶음2)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류2이다.
+    내용이 ClassField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassField이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    CompareCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CompareCondition이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    ConcurrentBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ConcurrentBlock이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    Continue(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Continue이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    DeadlineBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeadlineBlock이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    DeferredDefaultExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeferredDefaultExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    Define(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Define이다.
+        자료.값_compiler_generated을 참거짓으로 반환한다.
+    DynamicArrayAppend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayAppend이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    DynamicArrayClear(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayClear이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    DynamicArrayInsert(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayInsert이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    DynamicArrayPopExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayPopExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    DynamicArrayRemove(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayRemove이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+
+함수 닫힌초기화생성그룹3은 (묶음: AST적재묶음3)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류3이다.
+    내용이 DynamicArrayReserve(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayReserve이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    EnumDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumDef이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    Execute(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Execute이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    ExprStmt(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExprStmt이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    ExtensionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExtensionDef이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    ExternalGlobal(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExternalGlobal이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    FieldAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldAccessExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    FieldTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldTarget이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    FileDataExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FileDataExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    FilterDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FilterDefine이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    FixedArrayFillExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FixedArrayFillExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    FloatLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FloatLiteral이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+
+함수 닫힌초기화생성그룹4은 (묶음: AST적재묶음4)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류4이다.
+    내용이 ForEach(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ForEach이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    Forget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Forget이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    FunctionAddressExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionAddressExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    FunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionDef이다.
+        자료.값_compiler_generated을 참거짓으로 반환한다.
+    FunctionModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionModifierDef이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    FunctionValueDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionValueDefine이다.
+        자료.값_compiler_generated을 참거짓으로 반환한다.
+    GlobalDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료GlobalDefine이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    IdentityCompareExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IdentityCompareExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    If(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료If이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    Import(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Import이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    IndexAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexAccessExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    IndexTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexTarget이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+
+함수 닫힌초기화생성그룹5은 (묶음: AST적재묶음5)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류5이다.
+    내용이 IntLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IntLiteral이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    LogicalCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LogicalCondition이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    LoopModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LoopModifierDef이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    ManualRelease(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ManualRelease이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    MapDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MapDefine이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    MemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryReadExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    MemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryTarget이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    ModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModifierDef이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    ModuleImport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleImport이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    ModuleReexport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleReexport이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    MoveDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MoveDefine이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    NameExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+
+함수 닫힌초기화생성그룹6은 (묶음: AST적재묶음6)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류6이다.
+    내용이 NameTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameTarget이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    NotCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NotCondition이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    OffsetMemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    OffsetMemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryTarget이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    OptionalBindCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalBindCondition이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    OptionalHasValueCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalHasValueCondition이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    OptionalNoneExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalNoneExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    OptionalUnwrapExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalUnwrapExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    OverlayBindExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OverlayBindExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    Parameter(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Parameter이다.
+        자료.값_compiler_generated을 참거짓으로 반환한다.
+    PinAddress(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PinAddress이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    PreemptDisableBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PreemptDisableBlock이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+
+함수 닫힌초기화생성그룹7은 (묶음: AST적재묶음7)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류7이다.
+    내용이 ReferenceDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ReferenceDefine이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    Return(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Return이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    SortDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SortDefine이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    SourceLine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SourceLine이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    StorageModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StorageModifierDef이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    StoredBody(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredBody이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    StoredField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredField이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    StringLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StringLiteral이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    StructDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructDef이다.
+        자료.값_compiler_generated을 참거짓으로 반환한다.
+    StructFieldMetadata(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructFieldMetadata이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    StructInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitExpr이다.
+        자료.값_compiler_generated을 참거짓으로 반환한다.
+    StructInitializerAssignment(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerAssignment이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+
+함수 닫힌초기화생성그룹8은 (묶음: AST적재묶음8)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류8이다.
+    내용이 StructInitializerDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerDef이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    SurfaceDatabaseBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    SurfaceDatabaseStatement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    SurfaceDisplayFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    SurfaceInheritDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceInheritDef이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    SurfacePreviewDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfacePreviewDef이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    SurfaceRouteBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteBlock이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    SurfaceRouteMount(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteMount이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    SurfaceScreenDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceScreenDef이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    SurfaceWindowFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    Switch(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Switch이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    TakeDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TakeDefine이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+
+함수 닫힌초기화생성그룹9은 (묶음: AST적재묶음9)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류9이다.
+    내용이 Throw(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Throw이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    TraitDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitDef이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    TraitRequirement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitRequirement이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    TransferOwnership(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TransferOwnership이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    TryBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryBlock이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    TryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    TypeSizeExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TypeSizeExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    UnaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnaryExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    UnsafeBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnsafeBlock이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    UnstructuredTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnstructuredTaskStart이다.
+        자료.값_compiler_generated을 참거짓으로 반환한다.
+    While(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료While이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+
+함수 닫힌초기화생성그룹10은 (묶음: AST적재묶음10)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류10이다.
+    내용이 DBFailure(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DBFailure이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    EnumInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumInitExpr이다.
+        닫힌초기화열거생성여부(자료)를 참거짓으로 반환한다.
+    StoredClass(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClass이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    ClassMissingFieldExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassMissingFieldExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    ClosureValueExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClosureValueExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    UIAsyncTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UIAsyncTaskStart이다.
+        자료.값_compiler_generated을 참거짓으로 반환한다.
+    StoredClassColumn(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClassColumn이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    EnumUnreachable(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumUnreachable이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+    EnumZeroExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumZeroExpr이다.
+        적재접근선택참거짓(자료.값_compiler_generated)을 참거짓으로 반환한다.
+
+함수 닫힌초기화생성됨인가는 (노드: AST적재노드)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        닫힌초기화생성그룹0(묶음)을 참거짓으로 반환한다.
+    그룹1(묶음)인 경우
+        닫힌초기화생성그룹1(묶음)을 참거짓으로 반환한다.
+    그룹2(묶음)인 경우
+        닫힌초기화생성그룹2(묶음)을 참거짓으로 반환한다.
+    그룹3(묶음)인 경우
+        닫힌초기화생성그룹3(묶음)을 참거짓으로 반환한다.
+    그룹4(묶음)인 경우
+        닫힌초기화생성그룹4(묶음)을 참거짓으로 반환한다.
+    그룹5(묶음)인 경우
+        닫힌초기화생성그룹5(묶음)을 참거짓으로 반환한다.
+    그룹6(묶음)인 경우
+        닫힌초기화생성그룹6(묶음)을 참거짓으로 반환한다.
+    그룹7(묶음)인 경우
+        닫힌초기화생성그룹7(묶음)을 참거짓으로 반환한다.
+    그룹8(묶음)인 경우
+        닫힌초기화생성그룹8(묶음)을 참거짓으로 반환한다.
+    그룹9(묶음)인 경우
+        닫힌초기화생성그룹9(묶음)을 참거짓으로 반환한다.
+    그룹10(묶음)인 경우
+        닫힌초기화생성그룹10(묶음)을 참거짓으로 반환한다.
+
+함수 닫힌초기화열거생성여부는 (자료: AST적재자료EnumInitExpr)를 받아
+    상수 초기화는 자료.값_초기화이고, AST적재열거초기화내용이다.
+    초기화가 구조체(원자료)인 경우
+        원자료.값_compiler_generated를 참거짓으로 반환한다.
+    호출(원자료)인 경우
+        적재접근선택참거짓(원자료.값_compiler_generated)를 참거짓으로 반환한다.
+
+함수 닫힌초기화찾기는 (구조체들: AST적재자료StructDef의 배열, 이름: 문자열)를 받아
+    구조체들에서 각 구조체마다
+        만약 구조체.값_name == 이름이면
+            구조체를 AST적재자료StructDef?로 반환한다.
+    없음을 AST적재자료StructDef?로 반환한다.
+
+함수 닫힌초기화라벨들은 (초기화: AST적재자료StructInitializerDef)를 받아
+    변수 결과들은 []이고, 문자열의 배열이다.
+    초기화.값_params에서 각 매개노드마다
+        상수 매개는 AST적재꺼내기Parameter(매개노드)이고, AST적재자료Parameter?이다.
+        만약 매개가 있으면
+            결과들에 매개!.값_name을 추가한다.
+    결과들을 문자열의 배열로 반환한다.
+
+함수 닫힌초기화선언검사는 (구조체: AST적재자료StructDef)를 받아
+    변수 번은 0이고, 자연수이다.
+    번 < 구조체.값_initializers.길이일 동안
+        상수 초기선택은 AST적재꺼내기StructInitializerDef(구조체.값_initializers[번])이고, AST적재자료StructInitializerDef?이다.
+        만약 초기선택이 있으면
+            상수 초기화는 초기선택!이고, AST적재자료StructInitializerDef이다.
+            상수 라벨들은 닫힌초기화라벨들(초기화)이고, 문자열의 배열이다.
+            변수 이전은 0이고, 자연수이다.
+            이전 < 번일 동안
+                상수 앞선택은 AST적재꺼내기StructInitializerDef(구조체.값_initializers[이전])이고, AST적재자료StructInitializerDef?이다.
+                만약 앞선택이 있으면
+                    상수 앞초기화는 앞선택!이고, AST적재자료StructInitializerDef이다.
+                    만약 명목초기화라벨같음(라벨들, 닫힌초기화라벨들(앞초기화))이면
+                        변수 같은타입은 참이고, 참거짓이다.
+                        변수 매개번은 0이고, 자연수이다.
+                        매개번 < 초기화.값_params.길이일 동안
+                            상수 매개는 AST적재꺼내기Parameter(초기화.값_params[매개번])이고, AST적재자료Parameter?이다.
+                            상수 앞매개는 AST적재꺼내기Parameter(앞초기화.값_params[매개번])이고, AST적재자료Parameter?이다.
+                            만약 매개가 있으면
+                                만약 앞매개가 있으면
+                                    만약 매개!.값_name != 앞매개!.값_name이면
+                                        "초기화의 매개변수 순서가 모호합니다"를 문자열로 반환한다.
+                                    만약 매개!.값_type_name != 앞매개!.값_type_name이면
+                                        같은타입은 거짓이다.
+                            매개번은 매개번 + 1이다.
+                        만약 같은타입이면
+                            "초기화 서명이 중복됩니다"를 문자열로 반환한다.
+                이전은 이전 + 1이다.
+        번은 번 + 1이다.
+    ""를 문자열로 반환한다.
+
+함수 닫힌초기화함수는 (구조체: AST적재자료StructDef, 초기화: AST적재자료StructInitializerDef, 이름: 문자열, 번호: 자연수)를 받아
+    변수 필드이름들은 []이고, 문자열의 배열이다.
+    변수 필드값들은 []이고, AST적재노드?의 배열이다.
+    초기화.값_assignments에서 각 대입노드마다
+        상수 대입은 AST적재꺼내기StructInitializerAssignment(대입노드)이고, AST적재자료StructInitializerAssignment?이다.
+        만약 대입이 있으면
+            필드이름들에 대입!.값_field_name을 추가한다.
+            필드값들에 대입!.값_expr을 추가한다.
+    상수 타입은 구조체.값_name이고, 문자열이다.
+    상수 원시값은 AST적재만들기StructInitExpr(AST적재자료StructInitExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.fields), AST초안키(AST초안필드.unsafe), AST초안키(AST초안필드.base), AST초안키(AST초안필드.compiler_generated)], 값_name: 타입, 값_fields: AST적재노드지도(순서: 필드이름들, 값들: 필드값들), 값_unsafe: 거짓, 값_base: 없음, 값_compiler_generated: 참, 값_module_qualifier: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))이고, AST적재노드이다.
+    상수 반환은 AST적재만들기Return(AST적재자료Return(키순서: [AST초안키(AST초안필드.expr), AST초안키(AST초안필드.type_name)], 값_expr: 원시값, 값_type_name: 타입숫자표기정규화(타입), 값_compiler_generated: 없음, 값_opaque_trait_name: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))이고, AST적재노드이다.
+    AST적재만들기FunctionDef(AST적재자료FunctionDef(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.params), AST초안키(AST초안필드.body), AST초안키(AST초안필드.return_type), AST초안키(AST초안필드.external_name), AST초안키(AST초안필드.unsafe), AST초안키(AST초안필드.can_fail), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.is_async), AST초안키(AST초안필드.opaque_trait_name), AST초안키(AST초안필드.source_path), AST초안키(AST초안필드.nominal_owner), AST초안키(AST초안필드.nominal_key)], 값_name: 이름, 값_params: 초기화.값_params, 값_body: [AST적재문장줄(값_line: AST적재줄표기.원문정수(값: AST적재정수원문(값_raw: "0")), 값_node: 반환)], 값_return_type: 타입숫자표기정규화(타입), 값_external_name: 없음, 값_unsafe: 거짓, 값_can_fail: 거짓, 값_type_params: 구조체.값_type_params, 값_type_constraints: 구조체.값_type_constraints, 값_visibility: AST적재열거원문(값_enum: "Visibility", 값_value: "public"), 값_compiler_generated: 참, 값_is_async: 거짓, 값_opaque_trait_name: 없음, 값_error_type: 없음, 값_공통: AST적재공통값(값_source_path: 공통값_source_path(구조체.값_공통), 값_nominal_owner: 타입, 값_nominal_key: 문자열붙인값(이름, 문자열붙인값("/", 문자열로만들기(번호))), 값_source_line_base: 없음, 값_source_hash: 없음, 값_prepare_owner: 없음, 값_prepare_source_path: 없음, 값_declaration_id: 없음, 값_access_owner: 없음, 값_access_imports: 없음, 값_storage_use_owner: 없음, 값_storage_use_imports: 없음, 값_compiler_generation_phase: 없음, 값_diagnostic_source_path: 없음, 값_diagnostic_source_line: 없음, 값_dependency_module_id: 없음, 값_dependency_global_storage: 없음, 값_reexport_name: 없음, 값_compiler_replay: 없음), 값_exported_name: 없음, 값_exported_thread: 없음, 값_function_modifiers: 없음, 값_sentence_warnings: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_class_owner: 없음, 값_method_of: 없음, 값_source_declaration_line: 없음, 값_mutating_receiver: 없음, 값_extension_method: 없음, 값_emit_name: 없음, 값_untyped_failure_output: 없음, 값_body_inspection: 없음, 값_body_warnings: 없음, 값_optimization_body: 없음, 값_compiler_closure_hoisted: 없음, 값_compiler_generic_specialization: 없음, 값_specialization_parameters: 없음, 값_specialization_arguments: 없음, 값_specialization_constraints: 없음))을 AST적재노드로 반환한다.
+
+함수 닫힌초기화필드찾기는 (필드들: AST적재노드지도, 이름: 문자열)를 받아
+    변수 번은 0이고, 자연수이다.
+    번 < 필드들.순서.길이일 동안
+        만약 필드들.순서[번] == 이름이면
+            필드들.값들[번]을 AST적재노드?로 반환한다.
+        번은 번 + 1이다.
+    없음을 AST적재노드?로 반환한다.
+
+함수 닫힌초기화식변환은 (입력: AST적재노드, 구조체들: AST적재자료StructDef의 배열, 색인: 모듈접근모형색인, 사용파일: 문자열, 소속타입: 문자열, 상태: 명목초기화모형상태)를 받아
+    만약 상태.오류 != ""이면
+        입력을 AST적재노드로 반환한다.
+    상수 정보파일은 적재노드파일(입력)이고, 문자열이다.
+    상수 정보소속은 적재노드소속(입력)이고, 문자열이다.
+    변수 파일은 사용파일이고, 문자열이다.
+    변수 소속은 소속타입이고, 문자열이다.
+    만약 정보파일 != ""이면
+        파일은 정보파일이다.
+    만약 정보소속 != ""이면
+        소속은 정보소속이다.
+    변수 값은 입력이고, AST적재노드이다.
+    상수 구조선택은 AST적재꺼내기StructDef(입력)이고, AST적재자료StructDef?이다.
+    만약 구조선택이 있으면
+        변수 새구조는 구조선택!이고, AST적재자료StructDef이다.
+        새구조.값_initializers는 []이다.
+        값은 AST적재만들기StructDef(새구조)이다.
+    상수 자식바꾸기는 (자식: AST적재노드)를 받아
+        닫힌초기화식변환(자식, 구조체들, 색인, 파일, 소속, 상태)를 AST적재노드로 반환한다.
+    값은 적재자식유지바꾸기(값, 자식바꾸기)이다.
+    만약 상태.오류 != ""이면
+        값을 AST적재노드로 반환한다.
+    상수 새정보이름은 적재노드이름(값)이고, 문자열이다.
+    상수 이름은 새정보이름이고, 문자열이다.
+    상수 생성선택은 AST적재꺼내기StructInitExpr(값)이고, AST적재자료StructInitExpr?이다.
+    상수 호출선택은 AST적재꺼내기CallExpr(값)이고, AST적재자료CallExpr?이다.
+    변수 생성됨은 거짓이고, 참거짓이다.
+    변수 생성호출은 거짓이고, 참거짓이다.
+    변수 필드들은 AST적재노드지도(순서: [], 값들: [])이고, AST적재노드지도이다.
+    변수 바탕있음은 거짓이고, 참거짓이다.
+    만약 생성선택이 있으면
+        생성호출은 참이다.
+        생성됨은 생성선택!.값_compiler_generated이다.
+        필드들은 생성선택!.값_fields이다.
+        바탕있음은 생성선택!.값_base.있음이다.
+    만약 호출선택이 있으면
+        생성호출은 호출선택!.값_args.길이 == 0이다.
+        생성됨은 적재접근선택참거짓(호출선택!.값_compiler_generated)이다.
+    # 다른 종류의 compiler_generated도 예약 이름 검사를 건너뛸 수 있다.
+    만약 문자열시작하는가(이름, "__hmje_초기화_")이면
+        만약 생성호출 == 거짓이면
+            생성됨은 닫힌초기화생성됨인가(값)이다.
+        만약 생성됨 == 거짓이면
+            상태.오류는 "초기화 생성 함수 이름은 컴파일러 전용입니다"이다.
+            값을 AST적재노드로 반환한다.
+    만약 생성호출 그리고 생성됨 == 거짓이면
+        상수 선택은 닫힌초기화찾기(구조체들, 이름)이고, AST적재자료StructDef?이다.
+        만약 선택이 있으면
+            상수 구조체는 선택!이고, AST적재자료StructDef이다.
+            만약 모듈접근허용모형(AST적재만들기StructDef(구조체), 파일, 색인) == 거짓이면
+                상태.오류는 문자열붙인값("모듈 접근 거부: ", 이름)이다.
+                값을 AST적재노드로 반환한다.
+            만약 바탕있음이면
+                상태.오류는 "명시적 초기화 타입의 저장 필드 갱신은 허용하지 않습니다"이다.
+                값을 AST적재노드로 반환한다.
+            변수 후보들은 []이고, AST적재자료StructInitializerDef의 배열이다.
+            변수 후보번호들은 []이고, 자연수의 배열이다.
+            변수 라벨일치는 거짓이고, 참거짓이다.
+            변수 번호는 0이고, 자연수이다.
+            변수 함수이름은 명목초기화이름접두(이름)이고, 문자열이다.
+            번호 < 구조체.값_initializers.길이일 동안
+                상수 후보선택은 AST적재꺼내기StructInitializerDef(구조체.값_initializers[번호])이고, AST적재자료StructInitializerDef?이다.
+                만약 후보선택이 있으면
+                    상수 후보는 후보선택!이고, AST적재자료StructInitializerDef이다.
+                    만약 명목초기화라벨같음(닫힌초기화라벨들(후보), 필드들.순서)이면
+                        라벨일치는 참이다.
+                        변수 선언은 후보이고, AST적재자료StructInitializerDef이다.
+                        선언.값_공통은 공통바꾼_source_path(선언.값_공통, 공통값_source_path(구조체.값_공통))이다.
+                        변수 허용은 모듈접근허용모형(AST적재만들기StructInitializerDef(선언), 파일, 색인)이고, 참거짓이다.
+                        만약 후보.값_visibility.값_value == "type"이면
+                            허용은 소속 == 이름이다.
+                        만약 허용이면
+                            후보들에 후보를 추가한다.
+                            후보번호들에 번호를 추가한다.
+                            함수이름은 문자열붙인값(함수이름, 문자열붙인값("_", 문자열로만들기(번호)))이다.
+                번호는 번호 + 1이다.
+            만약 후보들.길이 == 0이면
+                만약 라벨일치이면
+                    상태.오류는 문자열붙인값("초기화 접근 거부: ", 이름)이다.
+                아니면
+                    상태.오류는 문자열붙인값("일치하는 초기화 매개변수 라벨이 없습니다: ", 이름)이다.
+                값을 AST적재노드로 반환한다.
+            변수 인자들은 []이고, AST적재식인자의 배열이다.
+            후보들[0].값_params에서 각 매개노드마다
+                상수 매개선택은 AST적재꺼내기Parameter(매개노드)이고, AST적재자료Parameter?이다.
+                만약 매개선택이 있으면
+                    상수 인자선택은 닫힌초기화필드찾기(필드들, 매개선택!.값_name)이고, AST적재노드?이다.
+                    만약 인자선택이 있으면
+                        인자들에 AST적재식인자.위치(값: 인자선택!)를 추가한다.
+            번호는 0이다.
+            번호 < 후보들.길이일 동안
+                상태.추가들에 닫힌초기화함수(구조체, 후보들[번호], 함수이름, 후보번호들[번호])를 추가한다.
+                번호는 번호 + 1이다.
+            값은 AST적재만들기CallExpr(AST적재자료CallExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args), AST초안키(AST초안필드.compiler_generated)], 값_name: 함수이름, 값_args: 인자들, 값_compiler_generated: 참, 값_natural: 없음, 값_subject_value: 없음, 값_deprecated: 없음, 값_module_qualifier: 없음, 값_method_call: 없음, 값_wait_statement: 없음, 값_named_args: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_class_construct: 없음, 값_callee: 없음, 값_compiler_discarded_result: 없음))이다.
+    값을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 명목초기화문서낮추기모형은 (문장들: AST적재문장줄의 배열, 이름들: 문자열의 배열, 경로들: 문자열의 배열, 지도경로: 문자열)를 받아
+    변수 구조체들은 []이고, AST적재자료StructDef의 배열이다.
+    문장들에서 각 문장마다
+        상수 선택은 AST적재꺼내기StructDef(문장.값_node)이고, AST적재자료StructDef?이다.
+        만약 선택이 있으면
+            상수 구조체는 선택!이고, AST적재자료StructDef이다.
+            만약 구조체.값_initializers.길이 > 0이면
+                상수 오류는 닫힌초기화선언검사(구조체)이고, 문자열이다.
+                만약 오류 != ""이면
+                    닫힌초기화실패(오류)를 명목초기화모형결과로 반환한다.
+                구조체들에 구조체를 추가한다.
+    만약 구조체들.길이 == 0이면
+        명목초기화모형결과(문장들: 문장들, 오류: "")를 명목초기화모형결과로 반환한다.
+    상수 색인은 모듈접근색인만들기모형(문장들, 이름들, 경로들, 지도경로)이고, 모듈접근모형색인이다.
+    상수 상태는 명목초기화모형상태(오류: "", 추가들: [])이고, 명목초기화모형상태이다.
+    변수 결과문장들은 []이고, AST적재문장줄의 배열이다.
+    문장들에서 각 문장마다
+        상수 새노드는 닫힌초기화식변환(문장.값_node, 구조체들, 색인, "", "", 상태)이고, AST적재노드이다.
+        만약 상태.오류 != ""이면
+            닫힌초기화실패(상태.오류)를 명목초기화모형결과로 반환한다.
+        결과문장들에 AST적재문장줄(값_line: 문장.값_line, 값_node: 새노드)를 추가한다.
+    변수 대기들은 상태.추가들이고, AST적재노드의 배열이다.
+    구조체들에서 각 구조체마다
+        변수 번호는 0이고, 자연수이다.
+        번호 < 구조체.값_initializers.길이일 동안
+            상수 선택은 AST적재꺼내기StructInitializerDef(구조체.값_initializers[번호])이고, AST적재자료StructInitializerDef?이다.
+            만약 선택이 있으면
+                상수 이름은 문자열붙인값(명목초기화이름접두(구조체.값_name), 문자열붙인값("_검증_", 문자열로만들기(번호)))이고, 문자열이다.
+                대기들에 닫힌초기화함수(구조체, 선택!, 이름, 번호)를 추가한다.
+            번호는 번호 + 1이다.
+    변수 처리키들은 []이고, 문자열의 배열이다.
+    변수 위치는 0이고, 자연수이다.
+    위치 < 대기들.길이일 동안
+        상수 함수는 대기들[위치]이고, AST적재노드이다.
+        상수 자료선택은 AST적재꺼내기FunctionDef(함수)이고, AST적재자료FunctionDef?이다.
+        만약 자료선택이 있으면
+            상수 자료는 자료선택!이고, AST적재자료FunctionDef이다.
+            상수 키는 적재접근선택문자열(공통값_nominal_key(자료.값_공통))이고, 문자열이다.
+            변수 중복은 거짓이고, 참거짓이다.
+            처리키들에서 각 기존마다
+                만약 기존 == 키이면
+                    중복은 참이다.
+            만약 중복 == 거짓이면
+                처리키들에 키를 추가한다.
+                상수 함수상태는 명목초기화모형상태(오류: "", 추가들: [])이고, 명목초기화모형상태이다.
+                상수 새함수는 닫힌초기화식변환(함수, 구조체들, 색인, 적재접근선택문자열(공통값_source_path(자료.값_공통)), 적재접근선택문자열(공통값_nominal_owner(자료.값_공통)), 함수상태)이고, AST적재노드이다.
+                만약 함수상태.오류 != ""이면
+                    닫힌초기화실패(함수상태.오류)를 명목초기화모형결과로 반환한다.
+                결과문장들에 AST적재문장줄(값_line: AST적재줄표기.원문정수(값: AST적재정수원문(값_raw: "0")), 값_node: 새함수)를 추가한다.
+                함수상태.추가들에서 각 추가마다
+                    대기들에 추가를 추가한다.
+        위치는 위치 + 1이다.
+    명목초기화모형결과(문장들: 결과문장들, 오류: "")를 명목초기화모형결과로 반환한다.

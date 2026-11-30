@@ -140,8 +140,11 @@ try {
         $tree = if ($path -eq '.') { $extract } else { Join-Path $extract $path }
         }
         if (!(Test-Path -LiteralPath (Join-Path $tree 'Project.hmjep'))) { throw "$name has no Project.hmjep at $path" }
-        foreach ($pruned in @('Tests', 'tests', 'docs', 'Examples', 'examples', 'scratch_check', 'Dependencies',
-                              '.gitlab-ci.yml', '.gitignore', '.gitattributes', '.github')) {
+        # docs\ ships with the internal profile; the public profile has no such docs yet.
+        $prunedNames = @('Tests', 'tests', 'Examples', 'examples', 'scratch_check', 'Dependencies',
+                         '.gitlab-ci.yml', '.gitignore', '.gitattributes', '.github')
+        if ($profile -eq 'public') { $prunedNames += 'docs' }
+        foreach ($pruned in $prunedNames) {
             $target = Join-Path $tree $pruned
             if (Test-Path -LiteralPath $target) { Remove-Item -LiteralPath $target -Recurse -Force }
         }

@@ -165,3 +165,32 @@
         원본 파일은 "gesture_stub.c"이다.
     semtleOS 설정의
         원본 파일은 "gesture_stub.c"이다.
+
+# 영상 소비자만 불러오는 프레임·표면 수명 계층. 코어 명령 버퍼의 표면 원본에 연결한다.
+모듈 HmjeGraphicsVideo의
+    원본 경로는 "Sources/HmjeGraphicsVideo"이고,
+    의존 모듈은 HmjeGraphics이고,
+    의존 라이브러리는
+        기반과,
+        운영체제이다.
+
+라이브러리 HmjeGraphicsVideo의
+    내보내는 모듈은
+        HmjeGraphics와,
+        HmjeGraphicsVideo이다.
+
+# 선택 영상 블록은 기존 화면 수명 작업으로 갱신한다. 수동 장면 API도 같은 코어 명령을 쓴다.
+모듈 HmjeUIVideo의
+    원본 경로는 "Sources/HmjeUIVideo"이고,
+    의존 모듈은
+        HmjeGraphics와,
+        HmjeGraphicsVideo와,
+        HmjeUI이고,
+    의존 라이브러리는 기반이다.
+
+라이브러리 HmjeUIVideo의
+    내보내는 모듈은
+        HmjeGraphics와,
+        HmjeGraphicsVideo와,
+        HmjeUI와,
+        HmjeUIVideo이다.

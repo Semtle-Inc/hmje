@@ -27,7 +27,7 @@ Apps that import HmjeNetwork, including HunminIDE, also need `libssl-dev` at
 build time and `libssl3t64` at runtime on Ubuntu 24.04. The Linux installer
 uses `sha256sum` when `shasum` is absent.
 
-Beta 2 packages require glibc 2.38 or newer and were verified on Ubuntu 24.04.
+Beta 3 packages require glibc 2.38 or newer and were verified on Ubuntu 24.04.
 Ubuntu 22.04 is not a supported or verified package target for this release.
 `hmjec --환경점검` reports missing build packages. A failed clang/linker invocation
 prints a Korean summary before the original tool output.

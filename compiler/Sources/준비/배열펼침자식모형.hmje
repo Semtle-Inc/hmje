@@ -1,0 +1,1449 @@
+# 생성물: tools/loaded-ast/generate_children.py. 손으로 고치지 않는다.
+기반을 가져온다.
+컴파일러파서모형을 가져온다.
+
+프로젝트 내부 함수 배열펼침자식바꾸기는 (노드: AST적재노드, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    상수 내용은 노드.내용이고, AST적재내용이다.
+    내용이 그룹0(묶음)인 경우
+        배열펼침자식그룹0(묶음, 바꾸기, 문장바꾸기)를 AST적재노드로 반환한다.
+    그룹1(묶음)인 경우
+        배열펼침자식그룹1(묶음, 바꾸기, 문장바꾸기)를 AST적재노드로 반환한다.
+    그룹2(묶음)인 경우
+        배열펼침자식그룹2(묶음, 바꾸기, 문장바꾸기)를 AST적재노드로 반환한다.
+    그룹3(묶음)인 경우
+        배열펼침자식그룹3(묶음, 바꾸기, 문장바꾸기)를 AST적재노드로 반환한다.
+    그룹4(묶음)인 경우
+        배열펼침자식그룹4(묶음, 바꾸기, 문장바꾸기)를 AST적재노드로 반환한다.
+    그룹5(묶음)인 경우
+        배열펼침자식그룹5(묶음, 바꾸기, 문장바꾸기)를 AST적재노드로 반환한다.
+    그룹6(묶음)인 경우
+        배열펼침자식그룹6(묶음, 바꾸기, 문장바꾸기)를 AST적재노드로 반환한다.
+    그룹7(묶음)인 경우
+        배열펼침자식그룹7(묶음, 바꾸기, 문장바꾸기)를 AST적재노드로 반환한다.
+    그룹8(묶음)인 경우
+        배열펼침자식그룹8(묶음, 바꾸기, 문장바꾸기)를 AST적재노드로 반환한다.
+    그룹9(묶음)인 경우
+        배열펼침자식그룹9(묶음, 바꾸기, 문장바꾸기)를 AST적재노드로 반환한다.
+    그룹10(묶음)인 경우
+        배열펼침자식그룹10(묶음, 바꾸기, 문장바꾸기)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.
+
+함수 배열펼침자식그룹0은 (묶음: AST적재묶음0, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류0이다.
+    내용이 AddressOfExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AddressOfExpr이다.
+        AST적재만들기AddressOfExpr(배열펼침자식자료AddressOfExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    ArrayBufferViewExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayBufferViewExpr이다.
+        AST적재만들기ArrayBufferViewExpr(배열펼침자식자료ArrayBufferViewExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    ArrayLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ArrayLiteral이다.
+        AST적재만들기ArrayLiteral(배열펼침자식자료ArrayLiteral(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    Assign(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Assign이다.
+        AST적재만들기Assign(배열펼침자식자료Assign(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    AsyncRootRun(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AsyncRootRun이다.
+        AST적재만들기AsyncRootRun(배열펼침자식자료AsyncRootRun(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    AwaitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료AwaitExpr이다.
+        AST적재만들기AwaitExpr(배열펼침자식자료AwaitExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    BinaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BinaryExpr이다.
+        AST적재만들기BinaryExpr(배열펼침자식자료BinaryExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    BlockInheritedDecl(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockInheritedDecl이다.
+        AST적재만들기BlockInheritedDecl(배열펼침자식자료BlockInheritedDecl(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    BlockModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierDef이다.
+        AST적재만들기BlockModifierDef(배열펼침자식자료BlockModifierDef(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    BlockModifierParam(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BlockModifierParam이다.
+        AST적재만들기BlockModifierParam(배열펼침자식자료BlockModifierParam(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    BoolExprCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolExprCondition이다.
+        AST적재만들기BoolExprCondition(배열펼침자식자료BoolExprCondition(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    BoolLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BoolLiteral이다.
+        AST적재만들기BoolLiteral(배열펼침자식자료BoolLiteral(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+
+함수 배열펼침자식그룹1은 (묶음: AST적재묶음1, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류1이다.
+    내용이 BorrowDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료BorrowDefine이다.
+        AST적재만들기BorrowDefine(배열펼침자식자료BorrowDefine(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    Break(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Break이다.
+        AST적재만들기Break(배열펼침자식자료Break(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    CallExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CallExpr이다.
+        AST적재만들기CallExpr(배열펼침자식자료CallExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    CastExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CastExpr이다.
+        AST적재만들기CastExpr(배열펼침자식자료CastExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    ChannelAsyncReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+        AST적재만들기ChannelAsyncReceiveExpr(배열펼침자식자료ChannelAsyncReceiveExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    ChannelAsyncSendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelAsyncSendExpr이다.
+        AST적재만들기ChannelAsyncSendExpr(배열펼침자식자료ChannelAsyncSendExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    ChannelClose(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelClose이다.
+        AST적재만들기ChannelClose(배열펼침자식자료ChannelClose(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    ChannelCreate(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelCreate이다.
+        AST적재만들기ChannelCreate(배열펼침자식자료ChannelCreate(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    ChannelReceiveExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelReceiveExpr이다.
+        AST적재만들기ChannelReceiveExpr(배열펼침자식자료ChannelReceiveExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    ChannelSend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelSend이다.
+        AST적재만들기ChannelSend(배열펼침자식자료ChannelSend(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    ChannelTrySendExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ChannelTrySendExpr이다.
+        AST적재만들기ChannelTrySendExpr(배열펼침자식자료ChannelTrySendExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    ClassDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassDef이다.
+        AST적재만들기ClassDef(배열펼침자식자료ClassDef(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+
+함수 배열펼침자식그룹2은 (묶음: AST적재묶음2, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류2이다.
+    내용이 ClassField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassField이다.
+        AST적재만들기ClassField(배열펼침자식자료ClassField(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    CompareCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료CompareCondition이다.
+        AST적재만들기CompareCondition(배열펼침자식자료CompareCondition(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    ConcurrentBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ConcurrentBlock이다.
+        AST적재만들기ConcurrentBlock(배열펼침자식자료ConcurrentBlock(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    Continue(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Continue이다.
+        AST적재만들기Continue(배열펼침자식자료Continue(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    DeadlineBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeadlineBlock이다.
+        AST적재만들기DeadlineBlock(배열펼침자식자료DeadlineBlock(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    DeferredDefaultExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DeferredDefaultExpr이다.
+        AST적재만들기DeferredDefaultExpr(배열펼침자식자료DeferredDefaultExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    Define(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Define이다.
+        AST적재만들기Define(배열펼침자식자료Define(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    DynamicArrayAppend(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayAppend이다.
+        AST적재만들기DynamicArrayAppend(배열펼침자식자료DynamicArrayAppend(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    DynamicArrayClear(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayClear이다.
+        AST적재만들기DynamicArrayClear(배열펼침자식자료DynamicArrayClear(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    DynamicArrayInsert(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayInsert이다.
+        AST적재만들기DynamicArrayInsert(배열펼침자식자료DynamicArrayInsert(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    DynamicArrayPopExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayPopExpr이다.
+        AST적재만들기DynamicArrayPopExpr(배열펼침자식자료DynamicArrayPopExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    DynamicArrayRemove(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayRemove이다.
+        AST적재만들기DynamicArrayRemove(배열펼침자식자료DynamicArrayRemove(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+
+함수 배열펼침자식그룹3은 (묶음: AST적재묶음3, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류3이다.
+    내용이 DynamicArrayReserve(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DynamicArrayReserve이다.
+        AST적재만들기DynamicArrayReserve(배열펼침자식자료DynamicArrayReserve(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    EnumDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumDef이다.
+        AST적재만들기EnumDef(배열펼침자식자료EnumDef(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    Execute(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Execute이다.
+        AST적재만들기Execute(배열펼침자식자료Execute(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    ExprStmt(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExprStmt이다.
+        AST적재만들기ExprStmt(배열펼침자식자료ExprStmt(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    ExtensionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExtensionDef이다.
+        AST적재만들기ExtensionDef(배열펼침자식자료ExtensionDef(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    ExternalGlobal(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ExternalGlobal이다.
+        AST적재만들기ExternalGlobal(배열펼침자식자료ExternalGlobal(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    FieldAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldAccessExpr이다.
+        AST적재만들기FieldAccessExpr(배열펼침자식자료FieldAccessExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    FieldTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FieldTarget이다.
+        AST적재만들기FieldTarget(배열펼침자식자료FieldTarget(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    FileDataExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FileDataExpr이다.
+        AST적재만들기FileDataExpr(배열펼침자식자료FileDataExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    FilterDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FilterDefine이다.
+        AST적재만들기FilterDefine(배열펼침자식자료FilterDefine(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    FixedArrayFillExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FixedArrayFillExpr이다.
+        AST적재만들기FixedArrayFillExpr(배열펼침자식자료FixedArrayFillExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    FloatLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FloatLiteral이다.
+        AST적재만들기FloatLiteral(배열펼침자식자료FloatLiteral(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+
+함수 배열펼침자식그룹4은 (묶음: AST적재묶음4, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류4이다.
+    내용이 ForEach(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ForEach이다.
+        AST적재만들기ForEach(배열펼침자식자료ForEach(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    Forget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Forget이다.
+        AST적재만들기Forget(배열펼침자식자료Forget(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    FunctionAddressExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionAddressExpr이다.
+        AST적재만들기FunctionAddressExpr(배열펼침자식자료FunctionAddressExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    FunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionDef이다.
+        AST적재만들기FunctionDef(배열펼침자식자료FunctionDef(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    FunctionModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionModifierDef이다.
+        AST적재만들기FunctionModifierDef(배열펼침자식자료FunctionModifierDef(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    FunctionValueDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료FunctionValueDefine이다.
+        AST적재만들기FunctionValueDefine(배열펼침자식자료FunctionValueDefine(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    GlobalDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료GlobalDefine이다.
+        AST적재만들기GlobalDefine(배열펼침자식자료GlobalDefine(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    IdentityCompareExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IdentityCompareExpr이다.
+        AST적재만들기IdentityCompareExpr(배열펼침자식자료IdentityCompareExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    If(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료If이다.
+        AST적재만들기If(배열펼침자식자료If(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    Import(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Import이다.
+        AST적재만들기Import(배열펼침자식자료Import(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    IndexAccessExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexAccessExpr이다.
+        AST적재만들기IndexAccessExpr(배열펼침자식자료IndexAccessExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    IndexTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IndexTarget이다.
+        AST적재만들기IndexTarget(배열펼침자식자료IndexTarget(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+
+함수 배열펼침자식그룹5은 (묶음: AST적재묶음5, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류5이다.
+    내용이 IntLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료IntLiteral이다.
+        AST적재만들기IntLiteral(배열펼침자식자료IntLiteral(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    LogicalCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LogicalCondition이다.
+        AST적재만들기LogicalCondition(배열펼침자식자료LogicalCondition(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    LoopModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료LoopModifierDef이다.
+        AST적재만들기LoopModifierDef(배열펼침자식자료LoopModifierDef(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    ManualRelease(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ManualRelease이다.
+        AST적재만들기ManualRelease(배열펼침자식자료ManualRelease(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    MapDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MapDefine이다.
+        AST적재만들기MapDefine(배열펼침자식자료MapDefine(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    MemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryReadExpr이다.
+        AST적재만들기MemoryReadExpr(배열펼침자식자료MemoryReadExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    MemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MemoryTarget이다.
+        AST적재만들기MemoryTarget(배열펼침자식자료MemoryTarget(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    ModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModifierDef이다.
+        AST적재만들기ModifierDef(배열펼침자식자료ModifierDef(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    ModuleImport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleImport이다.
+        AST적재만들기ModuleImport(배열펼침자식자료ModuleImport(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    ModuleReexport(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ModuleReexport이다.
+        AST적재만들기ModuleReexport(배열펼침자식자료ModuleReexport(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    MoveDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료MoveDefine이다.
+        AST적재만들기MoveDefine(배열펼침자식자료MoveDefine(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    NameExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameExpr이다.
+        AST적재만들기NameExpr(배열펼침자식자료NameExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+
+함수 배열펼침자식그룹6은 (묶음: AST적재묶음6, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류6이다.
+    내용이 NameTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NameTarget이다.
+        AST적재만들기NameTarget(배열펼침자식자료NameTarget(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    NotCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료NotCondition이다.
+        AST적재만들기NotCondition(배열펼침자식자료NotCondition(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    OffsetMemoryReadExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryReadExpr이다.
+        AST적재만들기OffsetMemoryReadExpr(배열펼침자식자료OffsetMemoryReadExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    OffsetMemoryTarget(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OffsetMemoryTarget이다.
+        AST적재만들기OffsetMemoryTarget(배열펼침자식자료OffsetMemoryTarget(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    OptionalBindCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalBindCondition이다.
+        AST적재만들기OptionalBindCondition(배열펼침자식자료OptionalBindCondition(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    OptionalHasValueCondition(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalHasValueCondition이다.
+        AST적재만들기OptionalHasValueCondition(배열펼침자식자료OptionalHasValueCondition(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    OptionalNoneExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalNoneExpr이다.
+        AST적재만들기OptionalNoneExpr(배열펼침자식자료OptionalNoneExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    OptionalUnwrapExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OptionalUnwrapExpr이다.
+        AST적재만들기OptionalUnwrapExpr(배열펼침자식자료OptionalUnwrapExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    OverlayBindExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료OverlayBindExpr이다.
+        AST적재만들기OverlayBindExpr(배열펼침자식자료OverlayBindExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    Parameter(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Parameter이다.
+        AST적재만들기Parameter(배열펼침자식자료Parameter(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    PinAddress(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PinAddress이다.
+        AST적재만들기PinAddress(배열펼침자식자료PinAddress(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    PreemptDisableBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료PreemptDisableBlock이다.
+        AST적재만들기PreemptDisableBlock(배열펼침자식자료PreemptDisableBlock(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+
+함수 배열펼침자식그룹7은 (묶음: AST적재묶음7, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류7이다.
+    내용이 ReferenceDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ReferenceDefine이다.
+        AST적재만들기ReferenceDefine(배열펼침자식자료ReferenceDefine(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    Return(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Return이다.
+        AST적재만들기Return(배열펼침자식자료Return(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    SortDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SortDefine이다.
+        AST적재만들기SortDefine(배열펼침자식자료SortDefine(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    SourceLine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SourceLine이다.
+        AST적재만들기SourceLine(배열펼침자식자료SourceLine(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    StorageModifierDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StorageModifierDef이다.
+        AST적재만들기StorageModifierDef(배열펼침자식자료StorageModifierDef(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    StoredBody(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredBody이다.
+        AST적재만들기StoredBody(배열펼침자식자료StoredBody(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    StoredField(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredField이다.
+        AST적재만들기StoredField(배열펼침자식자료StoredField(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    StringLiteral(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StringLiteral이다.
+        AST적재만들기StringLiteral(배열펼침자식자료StringLiteral(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    StructDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructDef이다.
+        AST적재만들기StructDef(배열펼침자식자료StructDef(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    StructFieldMetadata(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructFieldMetadata이다.
+        AST적재만들기StructFieldMetadata(배열펼침자식자료StructFieldMetadata(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    StructInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitExpr이다.
+        AST적재만들기StructInitExpr(배열펼침자식자료StructInitExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    StructInitializerAssignment(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerAssignment이다.
+        AST적재만들기StructInitializerAssignment(배열펼침자식자료StructInitializerAssignment(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+
+함수 배열펼침자식그룹8은 (묶음: AST적재묶음8, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류8이다.
+    내용이 StructInitializerDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StructInitializerDef이다.
+        AST적재만들기StructInitializerDef(배열펼침자식자료StructInitializerDef(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    SurfaceDatabaseBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseBlock이다.
+        AST적재만들기SurfaceDatabaseBlock(배열펼침자식자료SurfaceDatabaseBlock(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    SurfaceDatabaseStatement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDatabaseStatement이다.
+        AST적재만들기SurfaceDatabaseStatement(배열펼침자식자료SurfaceDatabaseStatement(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    SurfaceDisplayFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+        AST적재만들기SurfaceDisplayFunctionDef(배열펼침자식자료SurfaceDisplayFunctionDef(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    SurfaceInheritDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceInheritDef이다.
+        AST적재만들기SurfaceInheritDef(배열펼침자식자료SurfaceInheritDef(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    SurfacePreviewDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfacePreviewDef이다.
+        AST적재만들기SurfacePreviewDef(배열펼침자식자료SurfacePreviewDef(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    SurfaceRouteBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteBlock이다.
+        AST적재만들기SurfaceRouteBlock(배열펼침자식자료SurfaceRouteBlock(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    SurfaceRouteMount(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceRouteMount이다.
+        AST적재만들기SurfaceRouteMount(배열펼침자식자료SurfaceRouteMount(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    SurfaceScreenDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceScreenDef이다.
+        AST적재만들기SurfaceScreenDef(배열펼침자식자료SurfaceScreenDef(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    SurfaceWindowFunctionDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+        AST적재만들기SurfaceWindowFunctionDef(배열펼침자식자료SurfaceWindowFunctionDef(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    Switch(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Switch이다.
+        AST적재만들기Switch(배열펼침자식자료Switch(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    TakeDefine(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TakeDefine이다.
+        AST적재만들기TakeDefine(배열펼침자식자료TakeDefine(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+
+함수 배열펼침자식그룹9은 (묶음: AST적재묶음9, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류9이다.
+    내용이 Throw(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료Throw이다.
+        AST적재만들기Throw(배열펼침자식자료Throw(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    TraitDef(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitDef이다.
+        AST적재만들기TraitDef(배열펼침자식자료TraitDef(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    TraitRequirement(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TraitRequirement이다.
+        AST적재만들기TraitRequirement(배열펼침자식자료TraitRequirement(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    TransferOwnership(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TransferOwnership이다.
+        AST적재만들기TransferOwnership(배열펼침자식자료TransferOwnership(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    TryBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryBlock이다.
+        AST적재만들기TryBlock(배열펼침자식자료TryBlock(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    TryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TryExpr이다.
+        AST적재만들기TryExpr(배열펼침자식자료TryExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    TypeSizeExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료TypeSizeExpr이다.
+        AST적재만들기TypeSizeExpr(배열펼침자식자료TypeSizeExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    UnaryExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnaryExpr이다.
+        AST적재만들기UnaryExpr(배열펼침자식자료UnaryExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    UnsafeBlock(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnsafeBlock이다.
+        AST적재만들기UnsafeBlock(배열펼침자식자료UnsafeBlock(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    UnstructuredTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UnstructuredTaskStart이다.
+        AST적재만들기UnstructuredTaskStart(배열펼침자식자료UnstructuredTaskStart(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    While(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료While이다.
+        AST적재만들기While(배열펼침자식자료While(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+
+함수 배열펼침자식그룹10은 (묶음: AST적재묶음10, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    상수 내용은 묶음.내용이고, AST적재묶음종류10이다.
+    내용이 DBFailure(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료DBFailure이다.
+        AST적재만들기DBFailure(배열펼침자식자료DBFailure(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    EnumInitExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumInitExpr이다.
+        AST적재만들기EnumInitExpr(배열펼침자식자료EnumInitExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    StoredClass(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClass이다.
+        AST적재만들기StoredClass(배열펼침자식자료StoredClass(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    ClassMissingFieldExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClassMissingFieldExpr이다.
+        AST적재만들기ClassMissingFieldExpr(배열펼침자식자료ClassMissingFieldExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    ClosureValueExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료ClosureValueExpr이다.
+        AST적재만들기ClosureValueExpr(배열펼침자식자료ClosureValueExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    UIAsyncTaskStart(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료UIAsyncTaskStart이다.
+        AST적재만들기UIAsyncTaskStart(배열펼침자식자료UIAsyncTaskStart(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    StoredClassColumn(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료StoredClassColumn이다.
+        AST적재만들기StoredClassColumn(배열펼침자식자료StoredClassColumn(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    EnumUnreachable(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumUnreachable이다.
+        AST적재만들기EnumUnreachable(배열펼침자식자료EnumUnreachable(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+    EnumZeroExpr(자료보관)인 경우
+        상수 자료는 자료보관.자료이고, AST적재자료EnumZeroExpr이다.
+        AST적재만들기EnumZeroExpr(배열펼침자식자료EnumZeroExpr(자료, 바꾸기, 문장바꾸기))를 AST적재노드로 반환한다.
+
+함수 배열펼침자식자료AddressOfExpr은 (자료: AST적재자료AddressOfExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료AddressOfExpr이다.
+    새자료를 AST적재자료AddressOfExpr로 반환한다.
+
+함수 배열펼침자식자료ArrayBufferViewExpr은 (자료: AST적재자료ArrayBufferViewExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료ArrayBufferViewExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            새자료.값_array는 바꾸기(자료.값_array)이다.
+    새자료를 AST적재자료ArrayBufferViewExpr로 반환한다.
+
+함수 배열펼침자식자료ArrayLiteral은 (자료: AST적재자료ArrayLiteral, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료ArrayLiteral이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.elements이면
+            새자료.값_elements는 배열펼침자식도우미0(자료.값_elements, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료ArrayLiteral로 반환한다.
+
+함수 배열펼침자식자료Assign은 (자료: AST적재자료Assign, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료Assign이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.target이면
+            새자료.값_target는 바꾸기(자료.값_target)이다.
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr는 바꾸기(자료.값_expr)이다.
+    새자료를 AST적재자료Assign로 반환한다.
+
+함수 배열펼침자식자료AsyncRootRun은 (자료: AST적재자료AsyncRootRun, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료AsyncRootRun이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.call이면
+            새자료.값_call는 바꾸기(자료.값_call)이다.
+    새자료를 AST적재자료AsyncRootRun로 반환한다.
+
+함수 배열펼침자식자료AwaitExpr은 (자료: AST적재자료AwaitExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료AwaitExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.call이면
+            새자료.값_call는 바꾸기(자료.값_call)이다.
+    새자료를 AST적재자료AwaitExpr로 반환한다.
+
+함수 배열펼침자식자료BinaryExpr은 (자료: AST적재자료BinaryExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료BinaryExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            새자료.값_left는 바꾸기(자료.값_left)이다.
+        만약 키.필드 == AST초안필드.right이면
+            새자료.값_right는 바꾸기(자료.값_right)이다.
+    새자료를 AST적재자료BinaryExpr로 반환한다.
+
+함수 배열펼침자식자료BlockInheritedDecl은 (자료: AST적재자료BlockInheritedDecl, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료BlockInheritedDecl이다.
+    새자료를 AST적재자료BlockInheritedDecl로 반환한다.
+
+함수 배열펼침자식자료BlockModifierDef은 (자료: AST적재자료BlockModifierDef, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료BlockModifierDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            새자료.값_params는 배열펼침자식도우미0(자료.값_params, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.body이면
+            새자료.값_body는 문장바꾸기(자료.값_body)이다.
+    새자료를 AST적재자료BlockModifierDef로 반환한다.
+
+함수 배열펼침자식자료BlockModifierParam은 (자료: AST적재자료BlockModifierParam, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료BlockModifierParam이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.default이면
+            새자료.값_default는 배열펼침자식도우미1(자료.값_default, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료BlockModifierParam로 반환한다.
+
+함수 배열펼침자식자료BoolExprCondition은 (자료: AST적재자료BoolExprCondition, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료BoolExprCondition이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr는 바꾸기(자료.값_expr)이다.
+    새자료를 AST적재자료BoolExprCondition로 반환한다.
+
+함수 배열펼침자식자료BoolLiteral은 (자료: AST적재자료BoolLiteral, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료BoolLiteral이다.
+    새자료를 AST적재자료BoolLiteral로 반환한다.
+
+함수 배열펼침자식자료BorrowDefine은 (자료: AST적재자료BorrowDefine, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료BorrowDefine이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.address이면
+            새자료.값_address는 바꾸기(자료.값_address)이다.
+    새자료를 AST적재자료BorrowDefine로 반환한다.
+
+함수 배열펼침자식자료Break은 (자료: AST적재자료Break, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료Break이다.
+    새자료를 AST적재자료Break로 반환한다.
+
+함수 배열펼침자식자료CallExpr은 (자료: AST적재자료CallExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료CallExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.args이면
+            새자료.값_args는 배열펼침자식도우미3(자료.값_args, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.callee이면
+            새자료.값_callee는 배열펼침자식도우미1(자료.값_callee, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료CallExpr로 반환한다.
+
+함수 배열펼침자식자료CastExpr은 (자료: AST적재자료CastExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료CastExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr는 바꾸기(자료.값_expr)이다.
+    새자료를 AST적재자료CastExpr로 반환한다.
+
+함수 배열펼침자식자료ChannelAsyncReceiveExpr은 (자료: AST적재자료ChannelAsyncReceiveExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료ChannelAsyncReceiveExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.receiver이면
+            새자료.값_receiver는 바꾸기(자료.값_receiver)이다.
+    새자료를 AST적재자료ChannelAsyncReceiveExpr로 반환한다.
+
+함수 배열펼침자식자료ChannelAsyncSendExpr은 (자료: AST적재자료ChannelAsyncSendExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료ChannelAsyncSendExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            새자료.값_value는 바꾸기(자료.값_value)이다.
+        만약 키.필드 == AST초안필드.sender이면
+            새자료.값_sender는 바꾸기(자료.값_sender)이다.
+    새자료를 AST적재자료ChannelAsyncSendExpr로 반환한다.
+
+함수 배열펼침자식자료ChannelClose은 (자료: AST적재자료ChannelClose, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료ChannelClose이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.sender이면
+            새자료.값_sender는 바꾸기(자료.값_sender)이다.
+    새자료를 AST적재자료ChannelClose로 반환한다.
+
+함수 배열펼침자식자료ChannelCreate은 (자료: AST적재자료ChannelCreate, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료ChannelCreate이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.capacity이면
+            새자료.값_capacity는 바꾸기(자료.값_capacity)이다.
+    새자료를 AST적재자료ChannelCreate로 반환한다.
+
+함수 배열펼침자식자료ChannelReceiveExpr은 (자료: AST적재자료ChannelReceiveExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료ChannelReceiveExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.receiver이면
+            새자료.값_receiver는 바꾸기(자료.값_receiver)이다.
+    새자료를 AST적재자료ChannelReceiveExpr로 반환한다.
+
+함수 배열펼침자식자료ChannelSend은 (자료: AST적재자료ChannelSend, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료ChannelSend이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            새자료.값_value는 바꾸기(자료.값_value)이다.
+        만약 키.필드 == AST초안필드.sender이면
+            새자료.값_sender는 바꾸기(자료.값_sender)이다.
+    새자료를 AST적재자료ChannelSend로 반환한다.
+
+함수 배열펼침자식자료ChannelTrySendExpr은 (자료: AST적재자료ChannelTrySendExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료ChannelTrySendExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            새자료.값_value는 바꾸기(자료.값_value)이다.
+        만약 키.필드 == AST초안필드.sender이면
+            새자료.값_sender는 바꾸기(자료.값_sender)이다.
+    새자료를 AST적재자료ChannelTrySendExpr로 반환한다.
+
+함수 배열펼침자식자료ClassDef은 (자료: AST적재자료ClassDef, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료ClassDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.fields이면
+            새자료.값_fields는 배열펼침자식도우미0(자료.값_fields, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.methods이면
+            새자료.값_methods는 문장바꾸기(자료.값_methods)이다.
+        만약 키.필드 == AST초안필드.init_body이면
+            새자료.값_init_body는 배열펼침자식도우미4(자료.값_init_body, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.deinit_body이면
+            새자료.값_deinit_body는 배열펼침자식도우미4(자료.값_deinit_body, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.db_body이면
+            새자료.값_db_body는 배열펼침자식도우미1(자료.값_db_body, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료ClassDef로 반환한다.
+
+함수 배열펼침자식자료ClassField은 (자료: AST적재자료ClassField, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료ClassField이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.default이면
+            새자료.값_default는 배열펼침자식도우미1(자료.값_default, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.db_field이면
+            새자료.값_db_field는 배열펼침자식도우미1(자료.값_db_field, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료ClassField로 반환한다.
+
+함수 배열펼침자식자료CompareCondition은 (자료: AST적재자료CompareCondition, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료CompareCondition이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            새자료.값_left는 바꾸기(자료.값_left)이다.
+        만약 키.필드 == AST초안필드.right이면
+            새자료.값_right는 바꾸기(자료.값_right)이다.
+    새자료를 AST적재자료CompareCondition로 반환한다.
+
+함수 배열펼침자식자료ConcurrentBlock은 (자료: AST적재자료ConcurrentBlock, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료ConcurrentBlock이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            새자료.값_body는 문장바꾸기(자료.값_body)이다.
+    새자료를 AST적재자료ConcurrentBlock로 반환한다.
+
+함수 배열펼침자식자료Continue은 (자료: AST적재자료Continue, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료Continue이다.
+    새자료를 AST적재자료Continue로 반환한다.
+
+함수 배열펼침자식자료DeadlineBlock은 (자료: AST적재자료DeadlineBlock, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료DeadlineBlock이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.milliseconds이면
+            새자료.값_milliseconds는 바꾸기(자료.값_milliseconds)이다.
+        만약 키.필드 == AST초안필드.body이면
+            새자료.값_body는 문장바꾸기(자료.값_body)이다.
+    새자료를 AST적재자료DeadlineBlock로 반환한다.
+
+함수 배열펼침자식자료DeferredDefaultExpr은 (자료: AST적재자료DeferredDefaultExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료DeferredDefaultExpr이다.
+    새자료를 AST적재자료DeferredDefaultExpr로 반환한다.
+
+함수 배열펼침자식자료Define은 (자료: AST적재자료Define, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료Define이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr는 바꾸기(자료.값_expr)이다.
+    새자료를 AST적재자료Define로 반환한다.
+
+함수 배열펼침자식자료DynamicArrayAppend은 (자료: AST적재자료DynamicArrayAppend, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료DynamicArrayAppend이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr는 바꾸기(자료.값_expr)이다.
+    새자료를 AST적재자료DynamicArrayAppend로 반환한다.
+
+함수 배열펼침자식자료DynamicArrayClear은 (자료: AST적재자료DynamicArrayClear, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료DynamicArrayClear이다.
+    새자료를 AST적재자료DynamicArrayClear로 반환한다.
+
+함수 배열펼침자식자료DynamicArrayInsert은 (자료: AST적재자료DynamicArrayInsert, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료DynamicArrayInsert이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.target이면
+            새자료.값_target는 바꾸기(자료.값_target)이다.
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr는 바꾸기(자료.값_expr)이다.
+    새자료를 AST적재자료DynamicArrayInsert로 반환한다.
+
+함수 배열펼침자식자료DynamicArrayPopExpr은 (자료: AST적재자료DynamicArrayPopExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료DynamicArrayPopExpr이다.
+    새자료를 AST적재자료DynamicArrayPopExpr로 반환한다.
+
+함수 배열펼침자식자료DynamicArrayRemove은 (자료: AST적재자료DynamicArrayRemove, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료DynamicArrayRemove이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.target이면
+            새자료.값_target는 바꾸기(자료.값_target)이다.
+    새자료를 AST적재자료DynamicArrayRemove로 반환한다.
+
+함수 배열펼침자식자료DynamicArrayReserve은 (자료: AST적재자료DynamicArrayReserve, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료DynamicArrayReserve이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.capacity이면
+            새자료.값_capacity는 바꾸기(자료.값_capacity)이다.
+    새자료를 AST적재자료DynamicArrayReserve로 반환한다.
+
+함수 배열펼침자식자료EnumDef은 (자료: AST적재자료EnumDef, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료EnumDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.cases이면
+            새자료.값_cases는 배열펼침자식도우미5(자료.값_cases, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료EnumDef로 반환한다.
+
+함수 배열펼침자식자료Execute은 (자료: AST적재자료Execute, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료Execute이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.args이면
+            새자료.값_args는 배열펼침자식도우미6(자료.값_args, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.callee이면
+            새자료.값_callee는 배열펼침자식도우미1(자료.값_callee, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료Execute로 반환한다.
+
+함수 배열펼침자식자료ExprStmt은 (자료: AST적재자료ExprStmt, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료ExprStmt이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr는 바꾸기(자료.값_expr)이다.
+    새자료를 AST적재자료ExprStmt로 반환한다.
+
+함수 배열펼침자식자료ExtensionDef은 (자료: AST적재자료ExtensionDef, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료ExtensionDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.methods이면
+            새자료.값_methods는 문장바꾸기(자료.값_methods)이다.
+    새자료를 AST적재자료ExtensionDef로 반환한다.
+
+함수 배열펼침자식자료ExternalGlobal은 (자료: AST적재자료ExternalGlobal, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료ExternalGlobal이다.
+    새자료를 AST적재자료ExternalGlobal로 반환한다.
+
+함수 배열펼침자식자료FieldAccessExpr은 (자료: AST적재자료FieldAccessExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료FieldAccessExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            새자료.값_base는 바꾸기(자료.값_base)이다.
+    새자료를 AST적재자료FieldAccessExpr로 반환한다.
+
+함수 배열펼침자식자료FieldTarget은 (자료: AST적재자료FieldTarget, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료FieldTarget이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            새자료.값_base는 배열펼침자식도우미1(자료.값_base, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료FieldTarget로 반환한다.
+
+함수 배열펼침자식자료FileDataExpr은 (자료: AST적재자료FileDataExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료FileDataExpr이다.
+    새자료를 AST적재자료FileDataExpr로 반환한다.
+
+함수 배열펼침자식자료FilterDefine은 (자료: AST적재자료FilterDefine, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료FilterDefine이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            새자료.값_array는 바꾸기(자료.값_array)이다.
+        만약 키.필드 == AST초안필드.condition이면
+            새자료.값_condition는 바꾸기(자료.값_condition)이다.
+    새자료를 AST적재자료FilterDefine로 반환한다.
+
+함수 배열펼침자식자료FixedArrayFillExpr은 (자료: AST적재자료FixedArrayFillExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료FixedArrayFillExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.value이면
+            새자료.값_value는 바꾸기(자료.값_value)이다.
+    새자료를 AST적재자료FixedArrayFillExpr로 반환한다.
+
+함수 배열펼침자식자료FloatLiteral은 (자료: AST적재자료FloatLiteral, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료FloatLiteral이다.
+    새자료를 AST적재자료FloatLiteral로 반환한다.
+
+함수 배열펼침자식자료ForEach은 (자료: AST적재자료ForEach, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료ForEach이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            새자료.값_array는 바꾸기(자료.값_array)이다.
+        만약 키.필드 == AST초안필드.body이면
+            새자료.값_body는 문장바꾸기(자료.값_body)이다.
+    새자료를 AST적재자료ForEach로 반환한다.
+
+함수 배열펼침자식자료Forget은 (자료: AST적재자료Forget, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료Forget이다.
+    새자료를 AST적재자료Forget로 반환한다.
+
+함수 배열펼침자식자료FunctionAddressExpr은 (자료: AST적재자료FunctionAddressExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료FunctionAddressExpr이다.
+    새자료를 AST적재자료FunctionAddressExpr로 반환한다.
+
+함수 배열펼침자식자료FunctionDef은 (자료: AST적재자료FunctionDef, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료FunctionDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            새자료.값_params는 배열펼침자식도우미0(자료.값_params, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.body이면
+            새자료.값_body는 문장바꾸기(자료.값_body)이다.
+        만약 키.필드 == AST초안필드.optimization_body이면
+            새자료.값_optimization_body는 배열펼침자식도우미4(자료.값_optimization_body, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료FunctionDef로 반환한다.
+
+함수 배열펼침자식자료FunctionModifierDef은 (자료: AST적재자료FunctionModifierDef, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료FunctionModifierDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            새자료.값_params는 배열펼침자식도우미0(자료.값_params, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.setup이면
+            새자료.값_setup는 문장바꾸기(자료.값_setup)이다.
+        만약 키.필드 == AST초안필드.finish이면
+            새자료.값_finish는 문장바꾸기(자료.값_finish)이다.
+        만약 키.필드 == AST초안필드.fail이면
+            새자료.값_fail는 배열펼침자식도우미4(자료.값_fail, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료FunctionModifierDef로 반환한다.
+
+함수 배열펼침자식자료FunctionValueDefine은 (자료: AST적재자료FunctionValueDefine, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료FunctionValueDefine이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            새자료.값_params는 배열펼침자식도우미0(자료.값_params, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.body이면
+            새자료.값_body는 문장바꾸기(자료.값_body)이다.
+    새자료를 AST적재자료FunctionValueDefine로 반환한다.
+
+함수 배열펼침자식자료GlobalDefine은 (자료: AST적재자료GlobalDefine, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료GlobalDefine이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr는 배열펼침자식도우미1(자료.값_expr, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료GlobalDefine로 반환한다.
+
+함수 배열펼침자식자료IdentityCompareExpr은 (자료: AST적재자료IdentityCompareExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료IdentityCompareExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            새자료.값_left는 바꾸기(자료.값_left)이다.
+        만약 키.필드 == AST초안필드.right이면
+            새자료.값_right는 바꾸기(자료.값_right)이다.
+    새자료를 AST적재자료IdentityCompareExpr로 반환한다.
+
+함수 배열펼침자식자료If은 (자료: AST적재자료If, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료If이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.branches이면
+            새자료.값_branches는 배열펼침자식도우미7(자료.값_branches, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.else_body이면
+            새자료.값_else_body는 배열펼침자식도우미4(자료.값_else_body, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료If로 반환한다.
+
+함수 배열펼침자식자료Import은 (자료: AST적재자료Import, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료Import이다.
+    새자료를 AST적재자료Import로 반환한다.
+
+함수 배열펼침자식자료IndexAccessExpr은 (자료: AST적재자료IndexAccessExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료IndexAccessExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            새자료.값_base는 바꾸기(자료.값_base)이다.
+        만약 키.필드 == AST초안필드.index이면
+            새자료.값_index는 바꾸기(자료.값_index)이다.
+    새자료를 AST적재자료IndexAccessExpr로 반환한다.
+
+함수 배열펼침자식자료IndexTarget은 (자료: AST적재자료IndexTarget, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료IndexTarget이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            새자료.값_base는 배열펼침자식도우미1(자료.값_base, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.index이면
+            새자료.값_index는 바꾸기(자료.값_index)이다.
+    새자료를 AST적재자료IndexTarget로 반환한다.
+
+함수 배열펼침자식자료IntLiteral은 (자료: AST적재자료IntLiteral, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료IntLiteral이다.
+    새자료를 AST적재자료IntLiteral로 반환한다.
+
+함수 배열펼침자식자료LogicalCondition은 (자료: AST적재자료LogicalCondition, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료LogicalCondition이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.left이면
+            새자료.값_left는 바꾸기(자료.값_left)이다.
+        만약 키.필드 == AST초안필드.right이면
+            새자료.값_right는 바꾸기(자료.값_right)이다.
+    새자료를 AST적재자료LogicalCondition로 반환한다.
+
+함수 배열펼침자식자료LoopModifierDef은 (자료: AST적재자료LoopModifierDef, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료LoopModifierDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            새자료.값_params는 배열펼침자식도우미0(자료.값_params, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.setup이면
+            새자료.값_setup는 문장바꾸기(자료.값_setup)이다.
+        만약 키.필드 == AST초안필드.step이면
+            새자료.값_step는 문장바꾸기(자료.값_step)이다.
+        만약 키.필드 == AST초안필드.finish이면
+            새자료.값_finish는 문장바꾸기(자료.값_finish)이다.
+    새자료를 AST적재자료LoopModifierDef로 반환한다.
+
+함수 배열펼침자식자료ManualRelease은 (자료: AST적재자료ManualRelease, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료ManualRelease이다.
+    새자료를 AST적재자료ManualRelease로 반환한다.
+
+함수 배열펼침자식자료MapDefine은 (자료: AST적재자료MapDefine, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료MapDefine이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            새자료.값_array는 바꾸기(자료.값_array)이다.
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr는 바꾸기(자료.값_expr)이다.
+    새자료를 AST적재자료MapDefine로 반환한다.
+
+함수 배열펼침자식자료MemoryReadExpr은 (자료: AST적재자료MemoryReadExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료MemoryReadExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            새자료.값_base는 바꾸기(자료.값_base)이다.
+        만약 키.필드 == AST초안필드.index이면
+            새자료.값_index는 바꾸기(자료.값_index)이다.
+    새자료를 AST적재자료MemoryReadExpr로 반환한다.
+
+함수 배열펼침자식자료MemoryTarget은 (자료: AST적재자료MemoryTarget, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료MemoryTarget이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.base이면
+            새자료.값_base는 바꾸기(자료.값_base)이다.
+        만약 키.필드 == AST초안필드.index이면
+            새자료.값_index는 바꾸기(자료.값_index)이다.
+    새자료를 AST적재자료MemoryTarget로 반환한다.
+
+함수 배열펼침자식자료ModifierDef은 (자료: AST적재자료ModifierDef, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료ModifierDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.hooks이면
+            새자료.값_hooks는 배열펼침자식도우미8(자료.값_hooks, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료ModifierDef로 반환한다.
+
+함수 배열펼침자식자료ModuleImport은 (자료: AST적재자료ModuleImport, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료ModuleImport이다.
+    새자료를 AST적재자료ModuleImport로 반환한다.
+
+함수 배열펼침자식자료ModuleReexport은 (자료: AST적재자료ModuleReexport, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료ModuleReexport이다.
+    새자료를 AST적재자료ModuleReexport로 반환한다.
+
+함수 배열펼침자식자료MoveDefine은 (자료: AST적재자료MoveDefine, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료MoveDefine이다.
+    새자료를 AST적재자료MoveDefine로 반환한다.
+
+함수 배열펼침자식자료NameExpr은 (자료: AST적재자료NameExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료NameExpr이다.
+    새자료를 AST적재자료NameExpr로 반환한다.
+
+함수 배열펼침자식자료NameTarget은 (자료: AST적재자료NameTarget, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료NameTarget이다.
+    새자료를 AST적재자료NameTarget로 반환한다.
+
+함수 배열펼침자식자료NotCondition은 (자료: AST적재자료NotCondition, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료NotCondition이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.condition이면
+            새자료.값_condition는 바꾸기(자료.값_condition)이다.
+    새자료를 AST적재자료NotCondition로 반환한다.
+
+함수 배열펼침자식자료OffsetMemoryReadExpr은 (자료: AST적재자료OffsetMemoryReadExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료OffsetMemoryReadExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.address이면
+            새자료.값_address는 바꾸기(자료.값_address)이다.
+    새자료를 AST적재자료OffsetMemoryReadExpr로 반환한다.
+
+함수 배열펼침자식자료OffsetMemoryTarget은 (자료: AST적재자료OffsetMemoryTarget, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료OffsetMemoryTarget이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.address이면
+            새자료.값_address는 바꾸기(자료.값_address)이다.
+    새자료를 AST적재자료OffsetMemoryTarget로 반환한다.
+
+함수 배열펼침자식자료OptionalBindCondition은 (자료: AST적재자료OptionalBindCondition, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료OptionalBindCondition이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr는 바꾸기(자료.값_expr)이다.
+    새자료를 AST적재자료OptionalBindCondition로 반환한다.
+
+함수 배열펼침자식자료OptionalHasValueCondition은 (자료: AST적재자료OptionalHasValueCondition, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료OptionalHasValueCondition이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr는 바꾸기(자료.값_expr)이다.
+    새자료를 AST적재자료OptionalHasValueCondition로 반환한다.
+
+함수 배열펼침자식자료OptionalNoneExpr은 (자료: AST적재자료OptionalNoneExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료OptionalNoneExpr이다.
+    새자료를 AST적재자료OptionalNoneExpr로 반환한다.
+
+함수 배열펼침자식자료OptionalUnwrapExpr은 (자료: AST적재자료OptionalUnwrapExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료OptionalUnwrapExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr는 바꾸기(자료.값_expr)이다.
+    새자료를 AST적재자료OptionalUnwrapExpr로 반환한다.
+
+함수 배열펼침자식자료OverlayBindExpr은 (자료: AST적재자료OverlayBindExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료OverlayBindExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.buffer이면
+            새자료.값_buffer는 바꾸기(자료.값_buffer)이다.
+    새자료를 AST적재자료OverlayBindExpr로 반환한다.
+
+함수 배열펼침자식자료Parameter은 (자료: AST적재자료Parameter, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료Parameter이다.
+    새자료를 AST적재자료Parameter로 반환한다.
+
+함수 배열펼침자식자료PinAddress은 (자료: AST적재자료PinAddress, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료PinAddress이다.
+    새자료를 AST적재자료PinAddress로 반환한다.
+
+함수 배열펼침자식자료PreemptDisableBlock은 (자료: AST적재자료PreemptDisableBlock, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료PreemptDisableBlock이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            새자료.값_body는 문장바꾸기(자료.값_body)이다.
+    새자료를 AST적재자료PreemptDisableBlock로 반환한다.
+
+함수 배열펼침자식자료ReferenceDefine은 (자료: AST적재자료ReferenceDefine, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료ReferenceDefine이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr는 바꾸기(자료.값_expr)이다.
+    새자료를 AST적재자료ReferenceDefine로 반환한다.
+
+함수 배열펼침자식자료Return은 (자료: AST적재자료Return, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료Return이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr는 배열펼침자식도우미1(자료.값_expr, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료Return로 반환한다.
+
+함수 배열펼침자식자료SortDefine은 (자료: AST적재자료SortDefine, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료SortDefine이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.array이면
+            새자료.값_array는 바꾸기(자료.값_array)이다.
+        만약 키.필드 == AST초안필드.condition이면
+            새자료.값_condition는 배열펼침자식도우미1(자료.값_condition, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.key_expr이면
+            새자료.값_key_expr는 배열펼침자식도우미1(자료.값_key_expr, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료SortDefine로 반환한다.
+
+함수 배열펼침자식자료SourceLine은 (자료: AST적재자료SourceLine, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료SourceLine이다.
+    새자료를 AST적재자료SourceLine로 반환한다.
+
+함수 배열펼침자식자료StorageModifierDef은 (자료: AST적재자료StorageModifierDef, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료StorageModifierDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            새자료.값_params는 배열펼침자식도우미0(자료.값_params, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.setup이면
+            새자료.값_setup는 문장바꾸기(자료.값_setup)이다.
+        만약 키.필드 == AST초안필드.read이면
+            새자료.값_read는 문장바꾸기(자료.값_read)이다.
+        만약 키.필드 == AST초안필드.write이면
+            새자료.값_write는 문장바꾸기(자료.값_write)이다.
+        만약 키.필드 == AST초안필드.write_params이면
+            새자료.값_write_params는 배열펼침자식도우미0(자료.값_write_params, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.finish이면
+            새자료.값_finish는 문장바꾸기(자료.값_finish)이다.
+        만약 키.필드 == AST초안필드.animate이면
+            새자료.값_animate는 배열펼침자식도우미4(자료.값_animate, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.animate_params이면
+            새자료.값_animate_params는 배열펼침자식도우미9(자료.값_animate_params, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료StorageModifierDef로 반환한다.
+
+함수 배열펼침자식자료StoredBody은 (자료: AST적재자료StoredBody, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료StoredBody이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.table이면
+            새자료.값_table는 배열펼침자식도우미1(자료.값_table, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료StoredBody로 반환한다.
+
+함수 배열펼침자식자료StoredField은 (자료: AST적재자료StoredField, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료StoredField이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.db_default이면
+            새자료.값_db_default는 배열펼침자식도우미1(자료.값_db_default, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료StoredField로 반환한다.
+
+함수 배열펼침자식자료StringLiteral은 (자료: AST적재자료StringLiteral, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료StringLiteral이다.
+    새자료를 AST적재자료StringLiteral로 반환한다.
+
+함수 배열펼침자식자료StructDef은 (자료: AST적재자료StructDef, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료StructDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.field_metadata이면
+            새자료.값_field_metadata는 배열펼침자식도우미0(자료.값_field_metadata, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.initializers이면
+            새자료.값_initializers는 배열펼침자식도우미0(자료.값_initializers, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.member_functions이면
+            새자료.값_member_functions는 문장바꾸기(자료.값_member_functions)이다.
+        만약 키.필드 == AST초안필드.class_field_defaults이면
+            새자료.값_class_field_defaults는 배열펼침자식도우미11(자료.값_class_field_defaults, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.payload_enum이면
+            새자료.값_payload_enum는 배열펼침자식도우미1(자료.값_payload_enum, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.db_stored_class이면
+            새자료.값_db_stored_class는 배열펼침자식도우미1(자료.값_db_stored_class, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.class_storage_fields이면
+            새자료.값_class_storage_fields는 배열펼침자식도우미14(자료.값_class_storage_fields, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료StructDef로 반환한다.
+
+함수 배열펼침자식자료StructFieldMetadata은 (자료: AST적재자료StructFieldMetadata, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료StructFieldMetadata이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.storage_modify이면
+            새자료.값_storage_modify는 배열펼침자식도우미12(자료.값_storage_modify, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료StructFieldMetadata로 반환한다.
+
+함수 배열펼침자식자료StructInitExpr은 (자료: AST적재자료StructInitExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료StructInitExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.fields이면
+            새자료.값_fields는 배열펼침자식도우미15(자료.값_fields, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.base이면
+            새자료.값_base는 배열펼침자식도우미1(자료.값_base, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료StructInitExpr로 반환한다.
+
+함수 배열펼침자식자료StructInitializerAssignment은 (자료: AST적재자료StructInitializerAssignment, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료StructInitializerAssignment이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr는 바꾸기(자료.값_expr)이다.
+    새자료를 AST적재자료StructInitializerAssignment로 반환한다.
+
+함수 배열펼침자식자료StructInitializerDef은 (자료: AST적재자료StructInitializerDef, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료StructInitializerDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            새자료.값_params는 배열펼침자식도우미0(자료.값_params, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.assignments이면
+            새자료.값_assignments는 배열펼침자식도우미0(자료.값_assignments, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료StructInitializerDef로 반환한다.
+
+함수 배열펼침자식자료SurfaceDatabaseBlock은 (자료: AST적재자료SurfaceDatabaseBlock, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료SurfaceDatabaseBlock이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            새자료.값_lines는 배열펼침자식도우미0(자료.값_lines, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료SurfaceDatabaseBlock로 반환한다.
+
+함수 배열펼침자식자료SurfaceDatabaseStatement은 (자료: AST적재자료SurfaceDatabaseStatement, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료SurfaceDatabaseStatement이다.
+    새자료를 AST적재자료SurfaceDatabaseStatement로 반환한다.
+
+함수 배열펼침자식자료SurfaceDisplayFunctionDef은 (자료: AST적재자료SurfaceDisplayFunctionDef, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료SurfaceDisplayFunctionDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            새자료.값_lines는 배열펼침자식도우미0(자료.값_lines, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료SurfaceDisplayFunctionDef로 반환한다.
+
+함수 배열펼침자식자료SurfaceInheritDef은 (자료: AST적재자료SurfaceInheritDef, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료SurfaceInheritDef이다.
+    새자료를 AST적재자료SurfaceInheritDef로 반환한다.
+
+함수 배열펼침자식자료SurfacePreviewDef은 (자료: AST적재자료SurfacePreviewDef, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료SurfacePreviewDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            새자료.값_lines는 배열펼침자식도우미0(자료.값_lines, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료SurfacePreviewDef로 반환한다.
+
+함수 배열펼침자식자료SurfaceRouteBlock은 (자료: AST적재자료SurfaceRouteBlock, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료SurfaceRouteBlock이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            새자료.값_lines는 배열펼침자식도우미0(자료.값_lines, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료SurfaceRouteBlock로 반환한다.
+
+함수 배열펼침자식자료SurfaceRouteMount은 (자료: AST적재자료SurfaceRouteMount, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료SurfaceRouteMount이다.
+    새자료를 AST적재자료SurfaceRouteMount로 반환한다.
+
+함수 배열펼침자식자료SurfaceScreenDef은 (자료: AST적재자료SurfaceScreenDef, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료SurfaceScreenDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.lines이면
+            새자료.값_lines는 배열펼침자식도우미0(자료.값_lines, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료SurfaceScreenDef로 반환한다.
+
+함수 배열펼침자식자료SurfaceWindowFunctionDef은 (자료: AST적재자료SurfaceWindowFunctionDef, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료SurfaceWindowFunctionDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            새자료.값_params는 배열펼침자식도우미0(자료.값_params, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.lines이면
+            새자료.값_lines는 배열펼침자식도우미0(자료.값_lines, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료SurfaceWindowFunctionDef로 반환한다.
+
+함수 배열펼침자식자료Switch은 (자료: AST적재자료Switch, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료Switch이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.branches이면
+            새자료.값_branches는 배열펼침자식도우미7(자료.값_branches, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.else_body이면
+            새자료.값_else_body는 배열펼침자식도우미4(자료.값_else_body, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료Switch로 반환한다.
+
+함수 배열펼침자식자료TakeDefine은 (자료: AST적재자료TakeDefine, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료TakeDefine이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.address이면
+            새자료.값_address는 바꾸기(자료.값_address)이다.
+    새자료를 AST적재자료TakeDefine로 반환한다.
+
+함수 배열펼침자식자료Throw은 (자료: AST적재자료Throw, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료Throw이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr는 바꾸기(자료.값_expr)이다.
+    새자료를 AST적재자료Throw로 반환한다.
+
+함수 배열펼침자식자료TraitDef은 (자료: AST적재자료TraitDef, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료TraitDef이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.requirements이면
+            새자료.값_requirements는 배열펼침자식도우미0(자료.값_requirements, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료TraitDef로 반환한다.
+
+함수 배열펼침자식자료TraitRequirement은 (자료: AST적재자료TraitRequirement, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료TraitRequirement이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.params이면
+            새자료.값_params는 배열펼침자식도우미0(자료.값_params, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료TraitRequirement로 반환한다.
+
+함수 배열펼침자식자료TransferOwnership은 (자료: AST적재자료TransferOwnership, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료TransferOwnership이다.
+    새자료를 AST적재자료TransferOwnership로 반환한다.
+
+함수 배열펼침자식자료TryBlock은 (자료: AST적재자료TryBlock, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료TryBlock이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            새자료.값_body는 문장바꾸기(자료.값_body)이다.
+        만약 키.필드 == AST초안필드.failure_body이면
+            새자료.값_failure_body는 배열펼침자식도우미4(자료.값_failure_body, 바꾸기, 문장바꾸기)이다.
+        만약 키.필드 == AST초안필드.finally_body이면
+            새자료.값_finally_body는 배열펼침자식도우미4(자료.값_finally_body, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료TryBlock로 반환한다.
+
+함수 배열펼침자식자료TryExpr은 (자료: AST적재자료TryExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료TryExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.expr이면
+            새자료.값_expr는 바꾸기(자료.값_expr)이다.
+    새자료를 AST적재자료TryExpr로 반환한다.
+
+함수 배열펼침자식자료TypeSizeExpr은 (자료: AST적재자료TypeSizeExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료TypeSizeExpr이다.
+    새자료를 AST적재자료TypeSizeExpr로 반환한다.
+
+함수 배열펼침자식자료UnaryExpr은 (자료: AST적재자료UnaryExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료UnaryExpr이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.operand이면
+            새자료.값_operand는 바꾸기(자료.값_operand)이다.
+    새자료를 AST적재자료UnaryExpr로 반환한다.
+
+함수 배열펼침자식자료UnsafeBlock은 (자료: AST적재자료UnsafeBlock, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료UnsafeBlock이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.body이면
+            새자료.값_body는 문장바꾸기(자료.값_body)이다.
+    새자료를 AST적재자료UnsafeBlock로 반환한다.
+
+함수 배열펼침자식자료UnstructuredTaskStart은 (자료: AST적재자료UnstructuredTaskStart, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료UnstructuredTaskStart이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.call이면
+            새자료.값_call는 바꾸기(자료.값_call)이다.
+    새자료를 AST적재자료UnstructuredTaskStart로 반환한다.
+
+함수 배열펼침자식자료While은 (자료: AST적재자료While, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료While이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.condition이면
+            새자료.값_condition는 바꾸기(자료.값_condition)이다.
+        만약 키.필드 == AST초안필드.body이면
+            새자료.값_body는 문장바꾸기(자료.값_body)이다.
+    새자료를 AST적재자료While로 반환한다.
+
+함수 배열펼침자식자료DBFailure은 (자료: AST적재자료DBFailure, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료DBFailure이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.code이면
+            새자료.값_code는 바꾸기(자료.값_code)이다.
+    새자료를 AST적재자료DBFailure로 반환한다.
+
+함수 배열펼침자식자료EnumInitExpr은 (자료: AST적재자료EnumInitExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료EnumInitExpr이다.
+    새자료.값_초기화는 배열펼침자식도우미16(자료.값_초기화, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료EnumInitExpr로 반환한다.
+
+함수 배열펼침자식자료StoredClass은 (자료: AST적재자료StoredClass, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료StoredClass이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.columns이면
+            새자료.값_columns는 배열펼침자식도우미0(자료.값_columns, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료StoredClass로 반환한다.
+
+함수 배열펼침자식자료ClassMissingFieldExpr은 (자료: AST적재자료ClassMissingFieldExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료ClassMissingFieldExpr이다.
+    새자료를 AST적재자료ClassMissingFieldExpr로 반환한다.
+
+함수 배열펼침자식자료ClosureValueExpr은 (자료: AST적재자료ClosureValueExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료ClosureValueExpr이다.
+    새자료를 AST적재자료ClosureValueExpr로 반환한다.
+
+함수 배열펼침자식자료UIAsyncTaskStart은 (자료: AST적재자료UIAsyncTaskStart, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료UIAsyncTaskStart이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.token이면
+            새자료.값_token는 바꾸기(자료.값_token)이다.
+        만약 키.필드 == AST초안필드.call이면
+            새자료.값_call는 바꾸기(자료.값_call)이다.
+    새자료를 AST적재자료UIAsyncTaskStart로 반환한다.
+
+함수 배열펼침자식자료StoredClassColumn은 (자료: AST적재자료StoredClassColumn, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료StoredClassColumn이다.
+    자료.키순서에서 각 키마다
+        만약 키.필드 == AST초안필드.default이면
+            새자료.값_default는 배열펼침자식도우미1(자료.값_default, 바꾸기, 문장바꾸기)이다.
+    새자료를 AST적재자료StoredClassColumn로 반환한다.
+
+함수 배열펼침자식자료EnumUnreachable은 (자료: AST적재자료EnumUnreachable, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료EnumUnreachable이다.
+    새자료를 AST적재자료EnumUnreachable로 반환한다.
+
+함수 배열펼침자식자료EnumZeroExpr은 (자료: AST적재자료EnumZeroExpr, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 새자료는 자료이고, AST적재자료EnumZeroExpr이다.
+    새자료를 AST적재자료EnumZeroExpr로 반환한다.
+
+함수 배열펼침자식도우미0은 (값: AST적재노드의 배열, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 결과들은 []이고, AST적재노드의 배열이다.
+    값에서 각 원소마다
+        결과들에 바꾸기(원소)를 추가한다.
+    결과들을 AST적재노드의 배열로 반환한다.
+
+함수 배열펼침자식도우미1은 (값: AST적재노드?, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    만약 값이 있으면
+        바꾸기(값!)를 AST적재노드?로 반환한다.
+    없음을 AST적재노드?로 반환한다.
+
+함수 배열펼침자식도우미2은 (값: AST적재식인자, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    값이 위치(노드)인 경우
+        AST적재식인자.위치(값: 바꾸기(노드))를 AST적재식인자로 반환한다.
+    이름(인자)인 경우
+        AST적재식인자.이름(값: AST적재호출인자(값_label: 인자.값_label, 값_value: 바꾸기(인자.값_value)))를 AST적재식인자로 반환한다.
+    값을 AST적재식인자로 반환한다.
+
+함수 배열펼침자식도우미3은 (값: AST적재식인자의 배열, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 결과들은 []이고, AST적재식인자의 배열이다.
+    값에서 각 원소마다
+        결과들에 배열펼침자식도우미2(원소, 바꾸기, 문장바꾸기)를 추가한다.
+    결과들을 AST적재식인자의 배열로 반환한다.
+
+함수 배열펼침자식도우미4은 (값: AST적재문장줄의 배열?, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    만약 값이 있으면
+        문장바꾸기(값!)를 AST적재문장줄의 배열?로 반환한다.
+    없음을 AST적재문장줄의 배열?로 반환한다.
+
+함수 배열펼침자식도우미5은 (값: AST적재열거사례의 배열, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 결과들은 []이고, AST적재열거사례의 배열이다.
+    값에서 각 원소마다
+        결과들에 AST적재열거사례(값_name: 원소.값_name, 값_value: 배열펼침자식도우미1(원소.값_value, 바꾸기, 문장바꾸기), 값_params: 배열펼침자식도우미0(원소.값_params, 바꾸기, 문장바꾸기))를 추가한다.
+    결과들을 AST적재열거사례의 배열로 반환한다.
+
+함수 배열펼침자식도우미6은 (값: AST적재호출인자의 배열, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 결과들은 []이고, AST적재호출인자의 배열이다.
+    값에서 각 원소마다
+        결과들에 AST적재호출인자(값_label: 원소.값_label, 값_value: 바꾸기(원소.값_value))를 추가한다.
+    결과들을 AST적재호출인자의 배열로 반환한다.
+
+함수 배열펼침자식도우미7은 (값: AST적재분기의 배열, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 결과들은 []이고, AST적재분기의 배열이다.
+    값에서 각 원소마다
+        결과들에 AST적재분기(값_condition: 바꾸기(원소.값_condition), 값_body: 문장바꾸기(원소.값_body))를 추가한다.
+    결과들을 AST적재분기의 배열로 반환한다.
+
+함수 배열펼침자식도우미8은 (값: AST적재훅의 배열, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 결과들은 []이고, AST적재훅의 배열이다.
+    값에서 각 원소마다
+        결과들에 AST적재훅(값_name: 원소.값_name, 값_body: 문장바꾸기(원소.값_body))를 추가한다.
+    결과들을 AST적재훅의 배열로 반환한다.
+
+함수 배열펼침자식도우미9은 (값: AST적재노드의 배열?, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    만약 값이 있으면
+        배열펼침자식도우미0(값!, 바꾸기, 문장바꾸기)를 AST적재노드의 배열?로 반환한다.
+    없음을 AST적재노드의 배열?로 반환한다.
+
+함수 배열펼침자식도우미10은 (값: AST적재노드?의 배열, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 결과들은 []이고, AST적재노드?의 배열이다.
+    값에서 각 원소마다
+        결과들에 배열펼침자식도우미1(원소, 바꾸기, 문장바꾸기)를 추가한다.
+    결과들을 AST적재노드?의 배열로 반환한다.
+
+함수 배열펼침자식도우미11은 (값: AST적재노드?의 배열?, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    만약 값이 있으면
+        배열펼침자식도우미10(값!, 바꾸기, 문장바꾸기)를 AST적재노드?의 배열?로 반환한다.
+    없음을 AST적재노드?의 배열?로 반환한다.
+
+함수 배열펼침자식도우미12은 (값: AST적재저장제자리증명?, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    만약 값이 있으면
+        AST적재저장제자리증명(값_leaf: 값!.값_leaf, 값_scalar_names: 값!.값_scalar_names, 값_write_prefix: 문장바꾸기(값!.값_write_prefix))를 AST적재저장제자리증명?로 반환한다.
+    없음을 AST적재저장제자리증명?로 반환한다.
+
+함수 배열펼침자식도우미13은 (값: AST적재클래스저장필드의 배열, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 결과들은 []이고, AST적재클래스저장필드의 배열이다.
+    값에서 각 원소마다
+        결과들에 AST적재클래스저장필드(값_name: 원소.값_name, 값_logical: 원소.값_logical, 값_type: 원소.값_type, 값_read: 원소.값_read, 값_write: 원소.값_write, 값_proof: 배열펼침자식도우미12(원소.값_proof, 바꾸기, 문장바꾸기), 값_registry_key: 원소.값_registry_key, 값_phrase: 원소.값_phrase)를 추가한다.
+    결과들을 AST적재클래스저장필드의 배열로 반환한다.
+
+함수 배열펼침자식도우미14은 (값: AST적재클래스저장필드의 배열?, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    만약 값이 있으면
+        배열펼침자식도우미13(값!, 바꾸기, 문장바꾸기)를 AST적재클래스저장필드의 배열?로 반환한다.
+    없음을 AST적재클래스저장필드의 배열?로 반환한다.
+
+함수 배열펼침자식도우미15은 (값: AST적재노드지도, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    변수 값들은 []이고, AST적재노드?의 배열이다.
+    값.값들에서 각 원소마다
+        값들에 배열펼침자식도우미1(원소, 바꾸기, 문장바꾸기)를 추가한다.
+    AST적재노드지도(순서: 값.순서, 값들: 값들)를 AST적재노드지도로 반환한다.
+
+함수 배열펼침자식도우미16은 (값: AST적재열거초기화내용, 바꾸기: AST적재노드를 받아 AST적재노드를 반환, 문장바꾸기: AST적재문장줄의 배열을 받아 AST적재문장줄의 배열을 반환)를 받아
+    값이 구조체(자료)인 경우
+        AST적재열거초기화내용.구조체(자료: 배열펼침자식자료StructInitExpr(자료, 바꾸기, 문장바꾸기))를 AST적재열거초기화내용으로 반환한다.
+    호출(자료)인 경우
+        AST적재열거초기화내용.호출(자료: 배열펼침자식자료CallExpr(자료, 바꾸기, 문장바꾸기))를 AST적재열거초기화내용으로 반환한다.
+    값을 AST적재열거초기화내용으로 반환한다.

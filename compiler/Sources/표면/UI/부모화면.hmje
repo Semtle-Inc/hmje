@@ -1,6 +1,7 @@
 기반을 가져온다.
 컴파일러AST를 가져온다.
 컴파일러타입검사를 가져온다.
+컴파일러파서모형을 가져온다.
 
 # 부모화면은 읽을 때만 크기 의존을 기록한다. 일반 함수로 전달된 읽기도
 # 현재 화면의 상태 경로에 기록된다. HmjeUI의 창 크기 보관/자동 기기 판정은 제외한다.
@@ -9,102 +10,277 @@
 
 # 지역 매개/정의/반복 이름은 전역 크기 질의를 가린다. 블록별 범위를 따라
 # 초기식을 먼저 바꾸고 정의 뒤부터 가리므로 분기 안 이름이 바깥 질의를 막지 않는다.
-함수 UI부모읽기범위는 (값: JSON값, 가림: 참거짓, 질의이름: 문자열)를 받아
-    만약 값.종류 == JSON종류_배열이면
-        변수 항목들은 []이고, JSON값의 배열이다.
-        변수 지역가림은 가림이고, 참거짓이다.
-        값.배열값에서 각 항목마다
-            항목들에 UI부모읽기범위(항목, 지역가림, 질의이름)을 추가한다.
-            변수 선언은 항목이고, JSON값이다.
-            만약 항목.종류 == JSON종류_배열 그리고 항목.배열값.길이 == 자연수(2)이면
-                선언은 항목.배열값[1]이다.
-            상수 종류는 파싱AST종류(선언)이고, 문자열이다.
-            만약 종류 == "Define" 또는 종류 == "MoveDefine" 또는 종류 == "ReferenceDefine" 또는 종류 == "BorrowDefine" 또는 종류 == "TakeDefine" 또는 종류 == "FunctionValueDefine"이면
-                만약 파싱AST문자필드(선언, "name") == 질의이름이면
-                    지역가림은 참이다.
-        JSON배열값(항목들)을 JSON값으로 반환한다.
-    만약 값.종류 != JSON종류_객체이면
-        값을 JSON값으로 반환한다.
-    상수 종류는 파싱AST종류(값)이고, 문자열이다.
-    만약 종류 == "FunctionDef" 또는 종류 == "FunctionValueDefine"이면
-        만약 종류 == "FunctionDef" 그리고 UI부모원본함수인가(파싱AST문자필드(값, "name"))이면
-            값을 JSON값으로 반환한다.
-        변수 함수가림은 가림이고, 참거짓이다.
-        만약 종류 == "FunctionDef"이면
-            함수가림은 거짓이다.
-        상수 매개들은 파싱AST필드(값, "params")이고, JSON값이다.
-        매개들.배열값에서 각 매개마다
-            만약 파싱AST문자필드(매개, "name") == 질의이름이면
-                함수가림은 참이다.
-        파싱노드필드교체(값, "body", UI부모읽기범위(파싱AST필드(값, "body"), 함수가림, 질의이름))를 JSON값으로 반환한다.
-    만약 종류 == "ForEach"이면
-        상수 반복가림은 가림 또는 파싱AST문자필드(값, "item_name") == 질의이름 또는 파싱AST문자필드(값, "position_name") == 질의이름이고, 참거짓이다.
-        상수 반복은 파싱노드필드교체(값, "array", UI부모읽기범위(파싱AST필드(값, "array"), 가림, 질의이름))이고, JSON값이다.
-        파싱노드필드교체(반복, "body", UI부모읽기범위(파싱AST필드(값, "body"), 반복가림, 질의이름))를 JSON값으로 반환한다.
-    만약 종류 == "NameExpr" 그리고 파싱AST문자필드(값, "name") == 질의이름 그리고 가림 == 거짓이면
-        표면AST호출("UI부모화면읽기", [])을 JSON값으로 반환한다.
-    변수 필드값들은 []이고, JSON값의 배열이다.
-    값.객체값들에서 각 항목마다
-        필드값들에 UI부모읽기범위(항목, 가림, 질의이름)을 추가한다.
-    JSON객체값(값.객체키들, 필드값들)을 JSON값으로 반환한다.
+# 닫힌 문장만 읽고 쓴다. 옛 JSON 구현과 같은 순서·가림을 시험 원형과 대조한다.
+함수 UI부모정의이름모형은 (노드: AST적재노드)를 받아
+    상수 정의는 AST적재꺼내기Define(노드)이고, AST적재자료Define?이다.
+    만약 정의가 있으면
+        정의!.값_name을 문자열로 반환한다.
+    상수 이동은 AST적재꺼내기MoveDefine(노드)이고, AST적재자료MoveDefine?이다.
+    만약 이동이 있으면
+        이동!.값_name을 문자열로 반환한다.
+    상수 참조는 AST적재꺼내기ReferenceDefine(노드)이고, AST적재자료ReferenceDefine?이다.
+    만약 참조가 있으면
+        참조!.값_name을 문자열로 반환한다.
+    상수 빌림은 AST적재꺼내기BorrowDefine(노드)이고, AST적재자료BorrowDefine?이다.
+    만약 빌림이 있으면
+        빌림!.값_name을 문자열로 반환한다.
+    상수 가져감은 AST적재꺼내기TakeDefine(노드)이고, AST적재자료TakeDefine?이다.
+    만약 가져감이 있으면
+        가져감!.값_name을 문자열로 반환한다.
+    상수 함수값은 AST적재꺼내기FunctionValueDefine(노드)이고, AST적재자료FunctionValueDefine?이다.
+    만약 함수값이 있으면
+        함수값!.값_name을 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 UI부모매개이름모형은 (노드: AST적재노드)를 받아
+    상수 매개는 AST적재꺼내기Parameter(노드)이고, AST적재자료Parameter?이다.
+    만약 매개가 있으면
+        매개!.값_name을 문자열로 반환한다.
+    상수 블록매개는 AST적재꺼내기BlockModifierParam(노드)이고, AST적재자료BlockModifierParam?이다.
+    만약 블록매개가 있으면
+        블록매개!.값_name을 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 UI부모매개가림모형은 (매개들: AST적재노드의 배열, 가림: 참거짓, 질의이름: 문자열)를 받아
+    변수 결과는 가림이고, 참거짓이다.
+    매개들에서 각 매개마다
+        만약 UI부모매개이름모형(매개) == 질의이름이면
+            결과는 참이다.
+    결과를 참거짓으로 반환한다.
+
+함수 UI부모문장들모형은 (문장들: AST적재문장줄의 배열, 가림: 참거짓, 질의이름: 문자열)를 받아
+    변수 결과들은 []이고, AST적재문장줄의 배열이다.
+    변수 지역가림은 가림이고, 참거짓이다.
+    문장들에서 각 문장마다
+        결과들에 AST적재문장줄(값_line: 문장.값_line, 값_node: UI부모노드모형(문장.값_node, 지역가림, 질의이름))를 추가한다.
+        만약 UI부모정의이름모형(문장.값_node) == 질의이름이면
+            지역가림은 참이다.
+    결과들을 AST적재문장줄의 배열로 반환한다.
+
+함수 UI부모선택문장들모형은 (문장들: AST적재문장줄의 배열?, 가림: 참거짓, 질의이름: 문자열)를 받아
+    만약 문장들이 있으면
+        UI부모문장들모형(문장들!, 가림, 질의이름)을 AST적재문장줄의 배열?로 반환한다.
+    없음을 AST적재문장줄의 배열?로 반환한다.
+
+함수 UI부모노드들모형은 (노드들: AST적재노드의 배열, 가림: 참거짓, 질의이름: 문자열)를 받아
+    변수 결과들은 []이고, AST적재노드의 배열이다.
+    노드들에서 각 하위마다
+        결과들에 UI부모노드모형(하위, 가림, 질의이름)을 추가한다.
+    결과들을 AST적재노드의 배열로 반환한다.
+
+함수 UI부모선택노드들모형은 (노드들: AST적재노드의 배열?, 가림: 참거짓, 질의이름: 문자열)를 받아
+    만약 노드들이 있으면
+        UI부모노드들모형(노드들!, 가림, 질의이름)을 AST적재노드의 배열?로 반환한다.
+    없음을 AST적재노드의 배열?로 반환한다.
+
+함수 UI부모분기들모형은 (분기들: AST적재분기의 배열, 가림: 참거짓, 질의이름: 문자열)를 받아
+    변수 결과들은 []이고, AST적재분기의 배열이다.
+    분기들에서 각 분기마다
+        결과들에 AST적재분기(값_condition: UI부모노드모형(분기.값_condition, 가림, 질의이름), 값_body: UI부모문장들모형(분기.값_body, 가림, 질의이름))를 추가한다.
+    결과들을 AST적재분기의 배열로 반환한다.
+
+함수 UI부모훅들모형은 (훅들: AST적재훅의 배열, 가림: 참거짓, 질의이름: 문자열)를 받아
+    변수 결과들은 []이고, AST적재훅의 배열이다.
+    훅들에서 각 훅마다
+        결과들에 AST적재훅(값_name: 훅.값_name, 값_body: UI부모문장들모형(훅.값_body, 가림, 질의이름))를 추가한다.
+    결과들을 AST적재훅의 배열로 반환한다.
+
+함수 UI부모제어종류인가는 (종류: AST적재종류)를 받아
+    (종류 == AST적재종류.If 또는 종류 == AST적재종류.Switch 또는 종류 == AST적재종류.While 또는 종류 == AST적재종류.TryBlock 또는 종류 == AST적재종류.UnsafeBlock 또는 종류 == AST적재종류.PreemptDisableBlock 또는 종류 == AST적재종류.ConcurrentBlock 또는 종류 == AST적재종류.DeadlineBlock 또는 종류 == AST적재종류.BlockModifierDef 또는 종류 == AST적재종류.FunctionModifierDef 또는 종류 == AST적재종류.LoopModifierDef 또는 종류 == AST적재종류.StorageModifierDef 또는 종류 == AST적재종류.ModifierDef)을 참거짓으로 반환한다.
+
+# 문장 배열을 가진 제어·수식어 노드는 배열마다 앞에서부터 지역 가림을 쌓는다.
+# 그 밖의 노드 자식은 같은 가림으로 바꾼다. 선택 본문의 있음/없음과 키 순서는 그대로다.
+함수 UI부모제어모형은 (노드: AST적재노드, 가림: 참거짓, 질의이름: 문자열)를 받아
+    상수 선택If은 AST적재꺼내기If(노드)이고, AST적재자료If?이다.
+    만약 선택If이 있으면
+        변수 자료는 선택If!이고, AST적재자료If이다.
+        자료.값_branches는 UI부모분기들모형(자료.값_branches, 가림, 질의이름)이다.
+        자료.값_else_body는 UI부모선택문장들모형(자료.값_else_body, 가림, 질의이름)이다.
+        AST적재만들기If(자료)를 AST적재노드?로 반환한다.
+    상수 선택Switch은 AST적재꺼내기Switch(노드)이고, AST적재자료Switch?이다.
+    만약 선택Switch이 있으면
+        변수 자료는 선택Switch!이고, AST적재자료Switch이다.
+        자료.값_branches는 UI부모분기들모형(자료.값_branches, 가림, 질의이름)이다.
+        자료.값_else_body는 UI부모선택문장들모형(자료.값_else_body, 가림, 질의이름)이다.
+        AST적재만들기Switch(자료)를 AST적재노드?로 반환한다.
+    상수 선택While은 AST적재꺼내기While(노드)이고, AST적재자료While?이다.
+    만약 선택While이 있으면
+        변수 자료는 선택While!이고, AST적재자료While이다.
+        자료.값_condition는 UI부모노드모형(자료.값_condition, 가림, 질의이름)이다.
+        자료.값_body는 UI부모문장들모형(자료.값_body, 가림, 질의이름)이다.
+        AST적재만들기While(자료)를 AST적재노드?로 반환한다.
+    상수 선택TryBlock은 AST적재꺼내기TryBlock(노드)이고, AST적재자료TryBlock?이다.
+    만약 선택TryBlock이 있으면
+        변수 자료는 선택TryBlock!이고, AST적재자료TryBlock이다.
+        자료.값_body는 UI부모문장들모형(자료.값_body, 가림, 질의이름)이다.
+        자료.값_failure_body는 UI부모선택문장들모형(자료.값_failure_body, 가림, 질의이름)이다.
+        자료.값_finally_body는 UI부모선택문장들모형(자료.값_finally_body, 가림, 질의이름)이다.
+        AST적재만들기TryBlock(자료)를 AST적재노드?로 반환한다.
+    상수 선택UnsafeBlock은 AST적재꺼내기UnsafeBlock(노드)이고, AST적재자료UnsafeBlock?이다.
+    만약 선택UnsafeBlock이 있으면
+        변수 자료는 선택UnsafeBlock!이고, AST적재자료UnsafeBlock이다.
+        자료.값_body는 UI부모문장들모형(자료.값_body, 가림, 질의이름)이다.
+        AST적재만들기UnsafeBlock(자료)를 AST적재노드?로 반환한다.
+    상수 선택PreemptDisableBlock은 AST적재꺼내기PreemptDisableBlock(노드)이고, AST적재자료PreemptDisableBlock?이다.
+    만약 선택PreemptDisableBlock이 있으면
+        변수 자료는 선택PreemptDisableBlock!이고, AST적재자료PreemptDisableBlock이다.
+        자료.값_body는 UI부모문장들모형(자료.값_body, 가림, 질의이름)이다.
+        AST적재만들기PreemptDisableBlock(자료)를 AST적재노드?로 반환한다.
+    상수 선택ConcurrentBlock은 AST적재꺼내기ConcurrentBlock(노드)이고, AST적재자료ConcurrentBlock?이다.
+    만약 선택ConcurrentBlock이 있으면
+        변수 자료는 선택ConcurrentBlock!이고, AST적재자료ConcurrentBlock이다.
+        자료.값_body는 UI부모문장들모형(자료.값_body, 가림, 질의이름)이다.
+        AST적재만들기ConcurrentBlock(자료)를 AST적재노드?로 반환한다.
+    상수 선택DeadlineBlock은 AST적재꺼내기DeadlineBlock(노드)이고, AST적재자료DeadlineBlock?이다.
+    만약 선택DeadlineBlock이 있으면
+        변수 자료는 선택DeadlineBlock!이고, AST적재자료DeadlineBlock이다.
+        자료.값_milliseconds는 UI부모노드모형(자료.값_milliseconds, 가림, 질의이름)이다.
+        자료.값_body는 UI부모문장들모형(자료.값_body, 가림, 질의이름)이다.
+        AST적재만들기DeadlineBlock(자료)를 AST적재노드?로 반환한다.
+    상수 선택BlockModifierDef은 AST적재꺼내기BlockModifierDef(노드)이고, AST적재자료BlockModifierDef?이다.
+    만약 선택BlockModifierDef이 있으면
+        변수 자료는 선택BlockModifierDef!이고, AST적재자료BlockModifierDef이다.
+        자료.값_params는 UI부모노드들모형(자료.값_params, 가림, 질의이름)이다.
+        자료.값_body는 UI부모문장들모형(자료.값_body, 가림, 질의이름)이다.
+        AST적재만들기BlockModifierDef(자료)를 AST적재노드?로 반환한다.
+    상수 선택FunctionModifierDef은 AST적재꺼내기FunctionModifierDef(노드)이고, AST적재자료FunctionModifierDef?이다.
+    만약 선택FunctionModifierDef이 있으면
+        변수 자료는 선택FunctionModifierDef!이고, AST적재자료FunctionModifierDef이다.
+        자료.값_params는 UI부모노드들모형(자료.값_params, 가림, 질의이름)이다.
+        자료.값_setup는 UI부모문장들모형(자료.값_setup, 가림, 질의이름)이다.
+        자료.값_finish는 UI부모문장들모형(자료.값_finish, 가림, 질의이름)이다.
+        자료.값_fail는 UI부모선택문장들모형(자료.값_fail, 가림, 질의이름)이다.
+        AST적재만들기FunctionModifierDef(자료)를 AST적재노드?로 반환한다.
+    상수 선택LoopModifierDef은 AST적재꺼내기LoopModifierDef(노드)이고, AST적재자료LoopModifierDef?이다.
+    만약 선택LoopModifierDef이 있으면
+        변수 자료는 선택LoopModifierDef!이고, AST적재자료LoopModifierDef이다.
+        자료.값_params는 UI부모노드들모형(자료.값_params, 가림, 질의이름)이다.
+        자료.값_setup는 UI부모문장들모형(자료.값_setup, 가림, 질의이름)이다.
+        자료.값_step는 UI부모문장들모형(자료.값_step, 가림, 질의이름)이다.
+        자료.값_finish는 UI부모문장들모형(자료.값_finish, 가림, 질의이름)이다.
+        AST적재만들기LoopModifierDef(자료)를 AST적재노드?로 반환한다.
+    상수 선택StorageModifierDef은 AST적재꺼내기StorageModifierDef(노드)이고, AST적재자료StorageModifierDef?이다.
+    만약 선택StorageModifierDef이 있으면
+        변수 자료는 선택StorageModifierDef!이고, AST적재자료StorageModifierDef이다.
+        자료.값_params는 UI부모노드들모형(자료.값_params, 가림, 질의이름)이다.
+        자료.값_setup는 UI부모문장들모형(자료.값_setup, 가림, 질의이름)이다.
+        자료.값_read는 UI부모문장들모형(자료.값_read, 가림, 질의이름)이다.
+        자료.값_write는 UI부모문장들모형(자료.값_write, 가림, 질의이름)이다.
+        자료.값_write_params는 UI부모노드들모형(자료.값_write_params, 가림, 질의이름)이다.
+        자료.값_finish는 UI부모문장들모형(자료.값_finish, 가림, 질의이름)이다.
+        자료.값_animate는 UI부모선택문장들모형(자료.값_animate, 가림, 질의이름)이다.
+        자료.값_animate_params는 UI부모선택노드들모형(자료.값_animate_params, 가림, 질의이름)이다.
+        AST적재만들기StorageModifierDef(자료)를 AST적재노드?로 반환한다.
+    상수 선택ModifierDef은 AST적재꺼내기ModifierDef(노드)이고, AST적재자료ModifierDef?이다.
+    만약 선택ModifierDef이 있으면
+        변수 자료는 선택ModifierDef!이고, AST적재자료ModifierDef이다.
+        자료.값_hooks는 UI부모훅들모형(자료.값_hooks, 가림, 질의이름)이다.
+        AST적재만들기ModifierDef(자료)를 AST적재노드?로 반환한다.
+    없음을 AST적재노드?로 반환한다.
+
+함수 UI부모노드모형은 (노드: AST적재노드, 가림: 참거짓, 질의이름: 문자열)를 받아
+    상수 종류는 AST검사노드종류(노드)이고, AST적재종류이다.
+    만약 종류 == AST적재종류.FunctionDef이면
+        상수 선택은 AST적재꺼내기FunctionDef(노드)이고, AST적재자료FunctionDef?이다.
+        변수 자료는 선택!이고, AST적재자료FunctionDef이다.
+        만약 UI부모원본함수인가(자료.값_name)이면
+            노드를 AST적재노드로 반환한다.
+        자료.값_body는 UI부모문장들모형(자료.값_body, UI부모매개가림모형(자료.값_params, 거짓, 질의이름), 질의이름)이다.
+        AST적재만들기FunctionDef(자료)를 AST적재노드로 반환한다.
+    만약 종류 == AST적재종류.FunctionValueDefine이면
+        상수 선택은 AST적재꺼내기FunctionValueDefine(노드)이고, AST적재자료FunctionValueDefine?이다.
+        변수 자료는 선택!이고, AST적재자료FunctionValueDefine이다.
+        자료.값_body는 UI부모문장들모형(자료.값_body, UI부모매개가림모형(자료.값_params, 가림, 질의이름), 질의이름)이다.
+        AST적재만들기FunctionValueDefine(자료)를 AST적재노드로 반환한다.
+    만약 종류 == AST적재종류.ForEach이면
+        상수 선택은 AST적재꺼내기ForEach(노드)이고, AST적재자료ForEach?이다.
+        변수 자료는 선택!이고, AST적재자료ForEach이다.
+        변수 반복가림은 가림 또는 자료.값_item_name == 질의이름이고, 참거짓이다.
+        만약 자료.값_position_name이 있으면
+            만약 자료.값_position_name! == 질의이름이면
+                반복가림은 참이다.
+        자료.값_array는 UI부모노드모형(자료.값_array, 가림, 질의이름)이다.
+        자료.값_body는 UI부모문장들모형(자료.값_body, 반복가림, 질의이름)이다.
+        AST적재만들기ForEach(자료)를 AST적재노드로 반환한다.
+    만약 종류 == AST적재종류.NameExpr 그리고 가림 == 거짓이면
+        상수 이름선택은 AST적재꺼내기NameExpr(노드)이고, AST적재자료NameExpr?이다.
+        만약 이름선택!.값_name == 질의이름이면
+            표면모형호출("UI부모화면읽기", [])을 AST적재노드로 반환한다.
+        노드를 AST적재노드로 반환한다.
+    만약 UI부모제어종류인가(종류)이면
+        상수 제어는 UI부모제어모형(노드, 가림, 질의이름)이고, AST적재노드?이다.
+        만약 제어가 있으면
+            제어!를 AST적재노드로 반환한다.
+    상수 바꾸기는 (하위: AST적재노드)를 받아
+        UI부모노드모형(하위, 가림, 질의이름)을 AST적재노드로 반환한다.
+    적재자식유지바꾸기(노드, 바꾸기)를 AST적재노드로 반환한다.
 
 # 모듈 이름 충돌 때에도 UI getter가 사용하는 실제 전역 심벌을 따른다.
-함수 UI부모전역심벌은 (값: JSON값)를 받아
-    만약 파싱AST종류(값) == "NameExpr"이면
-        상수 이름은 파싱AST문자필드(값, "name")이고, 문자열이다.
+# 옛 JSON 구현처럼 자식 순서대로 깊이 우선으로 처음 만난 이름을 쓴다.
+함수 UI부모전역심벌모형은 (노드: AST적재노드)를 받아
+    만약 AST검사노드종류(노드) == AST적재종류.NameExpr이면
+        상수 이름선택은 AST적재꺼내기NameExpr(노드)이고, AST적재자료NameExpr?이다.
+        상수 이름은 이름선택!.값_name이고, 문자열이다.
         만약 AST모듈원래이름(이름) == "부모화면"이면
             이름을 문자열로 반환한다.
-    변수 항목들은 []이고, JSON값의 배열이다.
-    만약 값.종류 == JSON종류_배열이면
-        항목들은 값.배열값이다.
-    그렇지 않고 값.종류 == JSON종류_객체이면
-        항목들은 값.객체값들이다.
-    항목들에서 각 항목마다
-        상수 심벌은 UI부모전역심벌(항목)이고, 문자열이다.
+    AST적재직계자식들(노드)에서 각 하위마다
+        상수 심벌은 UI부모전역심벌모형(하위)이고, 문자열이다.
         만약 심벌 != ""이면
             심벌을 문자열로 반환한다.
     ""를 문자열로 반환한다.
 
-함수 UI부모질의심벌은 (문장들: JSON값)를 받아
-    문장들.배열값에서 각 문장마다
-        상수 정의는 UI줄문장의노드(문장)이고, JSON값이다.
-        만약 파싱AST종류(정의) == "FunctionDef" 그리고 파싱AST문자필드(정의, "name") == "UI부모화면읽기"이면
-            UI부모전역심벌(파싱AST필드(정의, "body"))를 문자열로 반환한다.
+함수 UI부모질의심벌모형은 (문장들: AST적재문장줄의 배열)를 받아
+    문장들에서 각 문장마다
+        상수 정의선택은 AST적재꺼내기FunctionDef(문장.값_node)이고, AST적재자료FunctionDef?이다.
+        만약 정의선택이 있으면
+            만약 정의선택!.값_name == "UI부모화면읽기"이면
+                정의선택!.값_body에서 각 몸통문장마다
+                    상수 심벌은 UI부모전역심벌모형(몸통문장.값_node)이고, 문자열이다.
+                    만약 심벌 != ""이면
+                        심벌을 문자열로 반환한다.
+                ""를 문자열로 반환한다.
     ""를 문자열로 반환한다.
 
-프로젝트 내부 함수 표면부모화면읽기문서는 (문서: JSON값)를 받아
-    상수 선택은 JSON값객체필드(문서, "statements")이고, JSON값?이다.
-    만약 선택이 없으면
-        문서를 JSON값으로 반환한다.
-    상수 문장들은 선택!이고, JSON값이다.
-    상수 질의이름은 UI부모질의심벌(문장들)이고, 문자열이다.
+프로젝트 내부 함수 표면부모화면읽기모형은 (문장들: AST적재문장줄의 배열)를 받아
+    상수 질의이름은 UI부모질의심벌모형(문장들)이고, 문자열이다.
     만약 질의이름 == ""이면
-        문서를 JSON값으로 반환한다.
-    JSON객체필드교체(문서, "statements", UI부모읽기범위(문장들, 거짓, 질의이름))를 JSON값으로 반환한다.
+        문장들을 AST적재문장줄의 배열로 반환한다.
+    UI부모문장들모형(문장들, 거짓, 질의이름)을 AST적재문장줄의 배열로 반환한다.
+
 
 # 실행한 읽음 수를 본문 앞뒤에서 비교한다. 함수값/다른 모듈의 함수를 통해
 # 읽는 경우도 잡으며, 읽지 않은 본문은 표지 생성/상태 조회를 하지 않는다.
 # memo가 되살린 화면은 본문 자체를 실행하지 않으므로 이 검사도 건너뛴다.
-함수 UI부모화면본문표지는 (문장들: JSON값의 배열, 모듈문장들: JSON값, 화면: UI화면모형)를 받아
+함수 UI부모화면본문표지는 (문장들: AST적재문장줄의 배열, 모듈문장들: AST적재문장줄의 배열, 화면: UI화면모형)를 받아
     만약 UI유산함수있는가(모듈문장들, "UI부모화면읽기") == 거짓이면
-        문장들을 JSON값의 배열로 반환한다.
-    변수 결과는 []이고, JSON값의 배열이다.
+        문장들을 AST적재문장줄의 배열로 반환한다.
+    변수 결과는 []이고, AST적재문장줄의 배열이다.
     문장들에서 각 문장마다
-        변수 정의는 UI줄문장의노드(문장)이고, JSON값이다.
-        만약 파싱AST종류(정의) == "FunctionDef" 그리고 파싱AST문자필드(정의, "name") == "\(화면.이름)그리는내용"이면
-            상수 몸통은 파싱AST필드(정의, "body")이고, JSON값이다.
-            상수 줄은 문장.배열값[0]이고, JSON값이다.
-            변수 새몸통은 [JSON배열값([줄, 표면AST정의("__ui_부모읽음전", JSON문자열값("자연수64"), 표면AST호출("UI부모화면읽음순서", []))])]이고, JSON값의 배열이다.
-            몸통.배열값에서 각 줄문장마다
-                변수 노드는 UI줄문장의노드(줄문장)이고, JSON값이다.
-                상수 노드정의는 파싱AST종류(노드) == "Define" 그리고 파싱AST문자필드(노드, "name") == "__ui_화면노드"이고, 참거짓이다.
-                만약 노드정의이면
-                    노드는 파싱노드필드교체(노드, "mutable", JSON참거짓값(참))이다.
-                새몸통에 JSON배열값([줄문장.배열값[0], 노드])을 추가한다.
-                만약 노드정의이면
-                    상수 비교는 파싱AST노드("BinaryExpr", ["left", "op", "right"], [표면AST호출("UI부모화면읽음순서", []), JSON문자열값("!="), 표면AST이름("__ui_부모읽음전")])이고, JSON값이다.
-                    상수 대입은 표면AST대입("__ui_화면노드", 표면AST호출("UI부모화면노드", [표면AST이름("__ui_화면노드"), 표면AST이름("__ui_부모읽음전")]))이고, JSON값이다.
-                    새몸통에 JSON배열값([줄, 표면AST조건(표면AST조건노드(비교), [JSON배열값([줄, 대입])])])을 추가한다.
-            정의는 파싱노드필드교체(정의, "body", JSON배열값(새몸통))이다.
-        결과에 JSON배열값([문장.배열값[0], 정의])을 추가한다.
-    결과를 JSON값의 배열로 반환한다.
+        변수 정의는 문장.값_node이고, AST적재노드이다.
+        상수 선택은 AST적재꺼내기FunctionDef(정의)이고, AST적재자료FunctionDef?이다.
+        만약 선택이 있으면
+            만약 선택!.값_name == "\(화면.이름)그리는내용"이면
+                변수 자료는 선택!이고, AST적재자료FunctionDef이다.
+                상수 줄은 문장.값_line이고, AST적재줄표기이다.
+                변수 새몸통은 [AST적재문장줄(값_line: 줄, 값_node: 표면모형정의("__ui_부모읽음전", "자연수64", 표면모형호출("UI부모화면읽음순서", [])))]이고, AST적재문장줄의 배열이다.
+                자료.값_body에서 각 줄문장마다
+                    변수 노드는 줄문장.값_node이고, AST적재노드이다.
+                    변수 노드정의는 거짓이고, 참거짓이다.
+                    상수 정의선택은 AST적재꺼내기Define(노드)이고, AST적재자료Define?이다.
+                    만약 정의선택이 있으면
+                        만약 정의선택!.값_name == "__ui_화면노드"이면
+                            노드정의는 참이다.
+                            변수 정의자료는 정의선택!이고, AST적재자료Define이다.
+                            정의자료.값_mutable은 참이다.
+                            정의자료.키순서는 AST키보장(정의자료.키순서, AST초안필드.mutable)이다.
+                            노드는 AST적재만들기Define(정의자료)이다.
+                    새몸통에 AST적재문장줄(값_line: 줄문장.값_line, 값_node: 노드)를 추가한다.
+                    만약 노드정의이면
+                        상수 비교는 UI화면이항모형(표면모형호출("UI부모화면읽음순서", []), "!=", 표면모형이름("__ui_부모읽음전"))이고, AST적재노드이다.
+                        상수 대입은 표면모형대입("__ui_화면노드", 표면모형호출("UI부모화면노드", [표면모형이름("__ui_화면노드"), 표면모형이름("__ui_부모읽음전")]))이고, AST적재노드이다.
+                        새몸통에 AST적재문장줄(값_line: 줄, 값_node: 표면모형조건(표면모형조건노드(비교), [AST적재문장줄(값_line: 줄, 값_node: 대입)]))를 추가한다.
+                자료.값_body는 새몸통이다.
+                자료.키순서는 AST키보장(자료.키순서, AST초안필드.body)이다.
+                정의는 AST적재만들기FunctionDef(자료)이다.
+        결과에 AST적재문장줄(값_line: 문장.값_line, 값_node: 정의)를 추가한다.
+    결과를 AST적재문장줄의 배열로 반환한다.

@@ -1,0 +1,63 @@
+# 생성물: tools/loaded-ast/generate_surface_origin.py.
+기반을 가져온다.
+컴파일러파서모형을 가져온다.
+
+함수 표면고정선택줄은 (값: 문자열?, 줄: 문자열)를 받아
+    만약 값이 있으면
+        줄을 문자열?로 반환한다.
+    없음을 문자열?로 반환한다.
+
+함수 표면고정식위치는 (값: AST적재표현식위치?, 줄: 문자열)를 받아
+    만약 값이 없으면
+        없음을 AST적재표현식위치?로 반환한다.
+    상수 위치는 값!이고, AST적재표현식위치이다.
+    AST적재표현식위치(값_source_expr_line: 표면고정선택줄(위치.값_source_expr_line, 줄), 값_source_expr_column: 위치.값_source_expr_column, 값_source_expr_end_line: 표면고정선택줄(위치.값_source_expr_end_line, 줄), 값_source_expr_end_column: 위치.값_source_expr_end_column, 값_source_expr_tokens: 위치.값_source_expr_tokens)를 AST적재표현식위치?로 반환한다.
+
+함수 표면생성위치고정노드는 (노드: AST적재노드, 줄: 문자열)를 받아
+    상수 선택BinaryExpr은 AST적재꺼내기BinaryExpr(노드)이고, AST적재자료BinaryExpr?이다.
+    만약 선택BinaryExpr이 있으면
+        변수 자료는 선택BinaryExpr!이고, AST적재자료BinaryExpr이다.
+        자료.값_표현식위치는 표면고정식위치(자료.값_표현식위치, 줄)이다.
+        AST적재만들기BinaryExpr(자료)를 AST적재노드로 반환한다.
+    상수 선택CallExpr은 AST적재꺼내기CallExpr(노드)이고, AST적재자료CallExpr?이다.
+    만약 선택CallExpr이 있으면
+        변수 자료는 선택CallExpr!이고, AST적재자료CallExpr이다.
+        자료.값_표현식위치는 표면고정식위치(자료.값_표현식위치, 줄)이다.
+        AST적재만들기CallExpr(자료)를 AST적재노드로 반환한다.
+    상수 선택CastExpr은 AST적재꺼내기CastExpr(노드)이고, AST적재자료CastExpr?이다.
+    만약 선택CastExpr이 있으면
+        변수 자료는 선택CastExpr!이고, AST적재자료CastExpr이다.
+        자료.값_표현식위치는 표면고정식위치(자료.값_표현식위치, 줄)이다.
+        자료.값_source_cast_line는 표면고정선택줄(자료.값_source_cast_line, 줄)이다.
+        AST적재만들기CastExpr(자료)를 AST적재노드로 반환한다.
+    상수 선택FieldAccessExpr은 AST적재꺼내기FieldAccessExpr(노드)이고, AST적재자료FieldAccessExpr?이다.
+    만약 선택FieldAccessExpr이 있으면
+        변수 자료는 선택FieldAccessExpr!이고, AST적재자료FieldAccessExpr이다.
+        자료.값_표현식위치는 표면고정식위치(자료.값_표현식위치, 줄)이다.
+        AST적재만들기FieldAccessExpr(자료)를 AST적재노드로 반환한다.
+    상수 선택FloatLiteral은 AST적재꺼내기FloatLiteral(노드)이고, AST적재자료FloatLiteral?이다.
+    만약 선택FloatLiteral이 있으면
+        변수 자료는 선택FloatLiteral!이고, AST적재자료FloatLiteral이다.
+        자료.값_표현식위치는 표면고정식위치(자료.값_표현식위치, 줄)이다.
+        AST적재만들기FloatLiteral(자료)를 AST적재노드로 반환한다.
+    상수 선택IndexAccessExpr은 AST적재꺼내기IndexAccessExpr(노드)이고, AST적재자료IndexAccessExpr?이다.
+    만약 선택IndexAccessExpr이 있으면
+        변수 자료는 선택IndexAccessExpr!이고, AST적재자료IndexAccessExpr이다.
+        자료.값_표현식위치는 표면고정식위치(자료.값_표현식위치, 줄)이다.
+        AST적재만들기IndexAccessExpr(자료)를 AST적재노드로 반환한다.
+    상수 선택NameExpr은 AST적재꺼내기NameExpr(노드)이고, AST적재자료NameExpr?이다.
+    만약 선택NameExpr이 있으면
+        변수 자료는 선택NameExpr!이고, AST적재자료NameExpr이다.
+        자료.값_표현식위치는 표면고정식위치(자료.값_표현식위치, 줄)이다.
+        AST적재만들기NameExpr(자료)를 AST적재노드로 반환한다.
+    상수 선택OptionalUnwrapExpr은 AST적재꺼내기OptionalUnwrapExpr(노드)이고, AST적재자료OptionalUnwrapExpr?이다.
+    만약 선택OptionalUnwrapExpr이 있으면
+        변수 자료는 선택OptionalUnwrapExpr!이고, AST적재자료OptionalUnwrapExpr이다.
+        자료.값_표현식위치는 표면고정식위치(자료.값_표현식위치, 줄)이다.
+        AST적재만들기OptionalUnwrapExpr(자료)를 AST적재노드로 반환한다.
+    상수 선택UnaryExpr은 AST적재꺼내기UnaryExpr(노드)이고, AST적재자료UnaryExpr?이다.
+    만약 선택UnaryExpr이 있으면
+        변수 자료는 선택UnaryExpr!이고, AST적재자료UnaryExpr이다.
+        자료.값_표현식위치는 표면고정식위치(자료.값_표현식위치, 줄)이다.
+        AST적재만들기UnaryExpr(자료)를 AST적재노드로 반환한다.
+    노드를 AST적재노드로 반환한다.

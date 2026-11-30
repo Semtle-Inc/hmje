@@ -1,0 +1,18 @@
+# 생성물: tools/loaded-ast/generate_initializer.py. 손으로 고치지 않는다.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러구문초안을 가져온다.
+컴파일러타입표기를 가져온다.
+컴파일러파서모형을 가져온다.
+
+# 이름 인자의 중복은 순서 있는 typed 지도에 보존한다. 전체 파서 출력의
+# 검증 시점까지 보관하여 원래 사용자 진단의 위치·우선순위를 유지한다.
+
+함수 초기화파서매개은 (매개: 명목초기화파싱매개)를 받아
+    AST초안만들기Parameter(AST초안자료Parameter(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.consuming), AST초안키(AST초안필드.compiler_generated)], 값_name: 매개.이름, 값_type_name: 타입숫자표기정규화(매개.타입), 값_consuming: 매개.소비, 값_compiler_generated: 거짓, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 초기화파서대입은 (필드: 문자열, 식: AST초안노드)를 받아
+    AST초안만들기StructInitializerAssignment(AST초안자료StructInitializerAssignment(키순서: [AST초안키(AST초안필드.field_name), AST초안키(AST초안필드.expr)], 값_field_name: 필드, 값_expr: 식, 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.
+
+함수 초기화파서선언은 (매개들: AST초안노드?의 배열, 대입들: AST초안노드?의 배열, 가시성: 문자열)를 받아
+    AST초안만들기StructInitializerDef(AST초안자료StructInitializerDef(키순서: [AST초안키(AST초안필드.params), AST초안키(AST초안필드.assignments), AST초안키(AST초안필드.visibility)], 값_params: 매개들, 값_assignments: 대입들, 값_visibility: AST초안열거원문(값_enum: "Visibility", 값_value: 가시성), 값_sentence_warnings: 없음))를 AST초안노드로 반환한다.

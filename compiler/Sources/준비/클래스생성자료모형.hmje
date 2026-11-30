@@ -1,0 +1,148 @@
+# 생성물: tools/loaded-ast/generate_class_builders.py. 손으로 고치지 않는다.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러파서모형을 가져온다.
+컴파일러타입표기를 가져온다.
+
+# 클래스 낮추기의 typed 본체. 외부 JSON 호출이나 codec 대체 경로를 두지 않는다.
+프로젝트 내부 구조체 닫힌클래스필드정보의
+    프로젝트 내부 이름은 문자열이고,
+    프로젝트 내부 타입은 문자열이고,
+    프로젝트 내부 기본값은 AST적재노드?이고,
+    프로젝트 내부 가변성은 문자열이고,
+    프로젝트 내부 약한가는 참거짓이고,
+    프로젝트 내부 약한대상은 문자열이고,
+    프로젝트 내부 가시성은 문자열이고,
+    프로젝트 내부 줄은 자연수이고,
+    프로젝트 내부 수식어말은 문자열이고,
+    프로젝트 내부 수식어번호들은 자연수의 배열이고,
+    프로젝트 내부 저장메타는 AST적재노드?이고,
+    프로젝트 내부 저장구절은 문자열이고,
+    프로젝트 내부 저장칸이름은 문자열이고,
+    프로젝트 내부 저장칸타입은 문자열이고,
+    프로젝트 내부 저장읽기는 문자열이고,
+    프로젝트 내부 저장쓰기는 문자열이고,
+    프로젝트 내부 저장새값이름은 문자열이고,
+    프로젝트 내부 저장시작은 문자열이다.
+
+프로젝트 내부 구조체 닫힌클래스정보의
+    프로젝트 내부 이름은 문자열이고,
+    프로젝트 내부 가시성은 문자열이고,
+    프로젝트 내부 원본경로는 문자열?이고,
+    프로젝트 내부 줄기준은 문자열?이고,
+    프로젝트 내부 줄은 자연수이고,
+    프로젝트 내부 필드들은 닫힌클래스필드정보의 배열이고,
+    프로젝트 내부 메서드들은 AST적재문장줄의 배열이고,
+    프로젝트 내부 시작몸통은 AST적재문장줄의 배열?이고,
+    프로젝트 내부 끝몸통은 AST적재문장줄의 배열?이고,
+    프로젝트 내부 공유가능은 참거짓이고,
+    프로젝트 내부 수식어말은 문자열이고,
+    프로젝트 내부 수식어번호들은 자연수의 배열이고,
+    프로젝트 내부 저장메타는 AST적재노드?이고,
+    프로젝트 내부 UI전용은 참거짓이고,
+    프로젝트 내부 관찰은 참거짓이고,
+    프로젝트 내부 동기화는 참거짓이다.
+
+프로젝트 내부 구조체 닫힌클래스본문결과의
+    프로젝트 내부 성공은 참거짓이고,
+    프로젝트 내부 문장들은 AST적재문장줄의 배열이고,
+    프로젝트 내부 오류는 문자열이고,
+    프로젝트 내부 번호는 자연수이고,
+    프로젝트 내부 바꿈은 참거짓이다.
+
+함수 닫힌클래스본문실패는 (오류: 문자열)를 받아
+    닫힌클래스본문결과(성공: 거짓, 문장들: [], 오류: 오류, 번호: 0, 바꿈: 거짓)를 닫힌클래스본문결과로 반환한다.
+
+함수 닫힌클래스자연수는 (원문: 문자열)를 받아
+    상수 파싱은 자연수64파싱(원문)이고, 자연수?이다.
+    만약 파싱이 있으면
+        파싱!을 자연수로 반환한다.
+    0을 자연수로 반환한다.
+
+함수 닫힌클래스선택문자열은 (값: 문자열?)를 받아
+    만약 값이 있으면
+        값!을 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+함수 닫힌클래스선택참거짓은 (값: 참거짓?)를 받아
+    만약 값이 있으면
+        값!을 참거짓으로 반환한다.
+    거짓을 참거짓으로 반환한다.
+
+함수 닫힌클래스노드지도값은 (지도: AST적재노드지도, 키: 문자열)를 받아
+    변수 번은 0이고, 자연수이다.
+    번 < 지도.순서.길이일 동안
+        만약 지도.순서[번] == 키이면
+            지도.값들[번]을 AST적재노드?로 반환한다.
+        번은 번 + 1이다.
+    상수 없음값은 없음이고, AST적재노드?이다.
+    없음값을 AST적재노드?로 반환한다.
+
+함수 닫힌클래스식인자바꾸기는 (인자: AST적재식인자, 바꾸기: AST적재노드를 받아 AST적재노드를 반환)를 받아
+    인자가 위치(노드)인 경우
+        AST적재식인자.위치(값: 바꾸기(노드))를 AST적재식인자로 반환한다.
+    이름(인자값)인 경우
+        AST적재식인자.이름(값: AST적재호출인자(값_label: 인자값.값_label, 값_value: 바꾸기(인자값.값_value)))를 AST적재식인자로 반환한다.
+    인자를 AST적재식인자로 반환한다.
+
+함수 닫힌클래스이름식은 (이름: 문자열)를 받아
+    AST적재만들기NameExpr(AST적재자료NameExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.compiler_generated)], 값_name: 이름, 값_compiler_generated: 참, 값_module_qualifier: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_move_global: 없음))을 AST적재노드로 반환한다.
+
+함수 닫힌클래스필드식은 (바탕: AST적재노드, 필드: 문자열)를 받아
+    AST적재만들기FieldAccessExpr(AST적재자료FieldAccessExpr(키순서: [AST초안키(AST초안필드.base), AST초안키(AST초안필드.field)], 값_base: 바탕, 값_field: 필드, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_compiler_storage_raw: 없음, 값_compiler_move_projection: 없음, 값_enum_name: 없음))을 AST적재노드로 반환한다.
+
+함수 닫힌클래스이름대상은 (이름: 문자열)를 받아
+    AST적재만들기NameTarget(AST적재자료NameTarget(키순서: [AST초안키(AST초안필드.name)], 값_name: 이름, 값_module_qualifier: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+
+함수 닫힌클래스필드대상은 (바탕: AST적재노드, 필드: 문자열)를 받아
+    AST적재만들기FieldTarget(AST적재자료FieldTarget(키순서: [AST초안키(AST초안필드.base), AST초안키(AST초안필드.field)], 값_base: 바탕, 값_field: 필드, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+
+함수 닫힌클래스호출식은 (이름: 문자열, 인자들: AST적재노드의 배열)를 받아
+    변수 인자값들은 []이고, AST적재식인자의 배열이다.
+    인자들에서 각 인자마다
+        인자값들에 AST적재식인자.위치(값: 인자)를 추가한다.
+    AST적재만들기CallExpr(AST적재자료CallExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args), AST초안키(AST초안필드.compiler_generated)], 값_name: 이름, 값_args: 인자값들, 값_compiler_generated: 참, 값_natural: 없음, 값_subject_value: 없음, 값_deprecated: 없음, 값_module_qualifier: 없음, 값_method_call: 없음, 값_wait_statement: 없음, 값_named_args: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_class_construct: 없음, 값_callee: 없음, 값_compiler_discarded_result: 없음))을 AST적재노드로 반환한다.
+
+함수 닫힌클래스이름호출식은 (이름: 문자열, 인자들: AST적재호출인자의 배열)를 받아
+    변수 인자값들은 []이고, AST적재식인자의 배열이다.
+    인자들에서 각 인자마다
+        인자값들에 AST적재식인자.이름(값: 인자)를 추가한다.
+    AST적재만들기CallExpr(AST적재자료CallExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.method_call), AST초안키(AST초안필드.named_args)], 값_name: 이름, 값_args: 인자값들, 값_compiler_generated: 거짓, 값_natural: 없음, 값_subject_value: 없음, 값_deprecated: 없음, 값_module_qualifier: 없음, 값_method_call: 참, 값_wait_statement: 없음, 값_named_args: 참, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_class_construct: 없음, 값_callee: 없음, 값_compiler_discarded_result: 없음))을 AST적재노드로 반환한다.
+
+함수 닫힌클래스실행문은 (이름: 문자열, 인자이름들: 문자열의 배열, 인자식들: AST적재노드의 배열)를 받아
+    변수 인자들은 []이고, AST적재호출인자의 배열이다.
+    변수 번은 0이고, 자연수이다.
+    번 < 인자이름들.길이일 동안
+        인자들에 AST적재호출인자(값_label: 인자이름들[번], 값_value: 인자식들[번])를 추가한다.
+        번은 번 + 1이다.
+    AST적재만들기Execute(AST적재자료Execute(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args), AST초안키(AST초안필드.is_try)], 값_name: 이름, 값_args: 인자들, 값_is_try: 거짓, 값_module_qualifier: 없음, 값_method_call: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_callee: 없음))을 AST적재노드로 반환한다.
+
+함수 닫힌클래스정의문은 (가변: 참거짓, 이름: 문자열, 타입: 문자열, 식: AST적재노드)를 받아
+    변수 타입값은 없음이고, 문자열?이다.
+    만약 문자열바이트길이(타입) > 0이면
+        타입값은 타입숫자표기정규화(타입)이다.
+    AST적재만들기Define(AST적재자료Define(키순서: [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.retain_borrowed_owner), AST초안키(AST초안필드.compiler_generated)], 값_mutable: 가변, 값_name: 이름, 값_type_name: 타입값, 값_expr: 식, 값_retain_borrowed_owner: 거짓, 값_compiler_generated: 참, 값_storage_phrase: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_storage_move: 없음, 값_compiler_storage_projection: 없음))을 AST적재노드로 반환한다.
+
+함수 닫힌클래스매개은 (이름: 문자열, 타입: 문자열, 소비: 참거짓)를 받아
+    AST적재만들기Parameter(AST적재자료Parameter(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.consuming), AST초안키(AST초안필드.compiler_generated)], 값_name: 이름, 값_type_name: 타입숫자표기정규화(타입), 값_consuming: 소비, 값_compiler_generated: 참, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))을 AST적재노드로 반환한다.
+
+함수 닫힌클래스누락필드은 (클래스: 문자열, 필드: 문자열, 모름: 참거짓)를 받아
+    변수 키들은 [AST초안키(AST초안필드.class_name), AST초안키(AST초안필드.field)]이고, AST초안키표기의 배열이다.
+    변수 모름값은 없음이고, 참거짓?이다.
+    만약 모름이면
+        키들에 AST초안키(AST초안필드.unknown)를 추가한다.
+        모름값은 참이다.
+    AST적재만들기ClassMissingFieldExpr(AST적재자료ClassMissingFieldExpr(키순서: 키들, 값_class_name: 클래스, 값_field: 필드, 값_unknown: 모름값, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+
+함수 닫힌클래스선택없음은
+    AST적재만들기OptionalNoneExpr(AST적재자료OptionalNoneExpr(키순서: [], 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+
+함수 닫힌클래스생성호출은 (이름: 문자열, 인자들: AST적재노드의 배열)를 받아
+    변수 인자값들은 []이고, AST적재식인자의 배열이다.
+    인자들에서 각 인자마다
+        인자값들에 AST적재식인자.위치(값: 인자)를 추가한다.
+    AST적재만들기CallExpr(AST적재자료CallExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.class_construct)], 값_name: "\(이름)__만들기", 값_args: 인자값들, 값_compiler_generated: 참, 값_natural: 없음, 값_subject_value: 없음, 값_deprecated: 없음, 값_module_qualifier: 없음, 값_method_call: 없음, 값_wait_statement: 없음, 값_named_args: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_class_construct: 참, 값_callee: 없음, 값_compiler_discarded_result: 없음))을 AST적재노드로 반환한다.
+
+함수 닫힌클래스타입크기식은 (이름: 문자열)를 받아
+    AST적재만들기TypeSizeExpr(AST적재자료TypeSizeExpr(키순서: [AST초안키(AST초안필드.type_name)], 값_type_name: 타입숫자표기정규화(이름), 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))을 AST적재노드로 반환한다.
+

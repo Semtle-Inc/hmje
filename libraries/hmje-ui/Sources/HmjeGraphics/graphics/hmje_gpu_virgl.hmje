@@ -1,3 +1,4 @@
+기반을 가져온다.
 # HmjeGPU: SemtleOS GPU device ABI v2 위의 userspace virgl 렌더러.
 #
 # 이 파일은 UI display list를 소유하지 않는다. gpu_command_renderer.hmje가 이미
@@ -11,7 +12,7 @@
 
 전역 상수 HMJEGPU_오류_지원안함은 정수(0 - 38)이고, 정수이다.
 전역 상수 HMJEGPU_오류_잘못됨은 정수(0 - 22)이고, 정수이다.
-전역 상수 HMJEGPU_명령용량은 자연수(65504)이고, 자연수이다.
+전역 상수 HMJEGPU_명령용량은 자연수(1048576)이고, 자연수이다.
 전역 상수 HMJEGPU_정점용량은 자연수(1048576)이고, 자연수이다.
 전역 상수 HMJEGPU_정점바이트는 자연수(48)이고, 자연수이다.
 전역 상수 HMJEGPU_최대참조수는 자연수(64)이고, 자연수이다.
@@ -46,6 +47,12 @@
 전역 상수 HMJEGPU_VIRGL_OBJECT_SAMPLER_STATE는 자연수32(7)이고, 자연수32이다.
 전역 상수 HMJEGPU_VIRGL_OBJECT_SURFACE는 자연수32(8)이고, 자연수32이다.
 
+전역 상수 HMJEGPU_FORMAT_BGRA8는 자연수32(1)이고, 자연수32이다.
+전역 상수 HMJEGPU_OBJECT_CURVE_SHADER는 자연수32(25)이고, 자연수32이다.
+전역 상수 HMJEGPU_OBJECT_GAUSSIAN_SHADER는 자연수32(24)이고, 자연수32이다.
+전역 상수 HMJEGPU_OBJECT_MASK_BLEND는 자연수32(23)이고, 자연수32이다.
+전역 상수 HMJEGPU_OBJECT_TRANSFORM_SHADER는 자연수32(22)이고, 자연수32이다.
+전역 상수 HMJEGPU_OBJECT_REPLACE_BLEND는 자연수32(21)이고, 자연수32이다.
 전역 상수 HMJEGPU_FORMAT_BGRX8는 자연수32(2)이고, 자연수32이다.
 전역 상수 HMJEGPU_FORMAT_RGBA32F는 자연수32(31)이고, 자연수32이다.
 전역 상수 HMJEGPU_FORMAT_R8는 자연수32(64)이고, 자연수32이다.
@@ -71,6 +78,7 @@
 전역 상수 HMJEGPU_OBJECT_GRADIENT_SHADER는 자연수32(16)이고, 자연수32이다.
 전역 상수 HMJEGPU_OBJECT_BLUR_DOWN_SHADER는 자연수32(17)이고, 자연수32이다.
 전역 상수 HMJEGPU_OBJECT_BLUR_BOX_SHADER는 자연수32(18)이고, 자연수32이다.
+전역 상수 HMJEGPU_OBJECT_CLIP_SHADER는 자연수32(20)이고, 자연수32이다.
 전역 상수 HMJEGPU_OBJECT_BLUR_COMPOSITE_SHADER는 자연수32(19)이고, 자연수32이다.
 전역 상수 HMJEGPU_OBJECT_SCREEN_SURFACE는 자연수32(100)이고, 자연수32이다.
 전역 상수 HMJEGPU_OBJECT_BACKGROUND_SURFACE는 자연수32(101)이고, 자연수32이다.
@@ -117,7 +125,18 @@
 전역 변수 HmjeGPU참조주소는 주소(0)이고, 주소이다.
 전역 변수 HmjeGPU참조수는 자연수(0)이고, 자연수이다.
 전역 변수 HmjeGPU임시주소는 주소(0)이고, 주소이다.
+전역 변수 HmjeGPU제출묶음수는 0이고, 자연수이다.
+전역 변수 HmjeGPU층자원생성수는 0이고, 자연수이다.
+전역 변수 HmjeGPU층보관주소는 주소(0)이고, 주소이다.
+전역 변수 HmjeGPU층보관수는 0이고, 자연수이다.
+전역 변수 HmjeGPU층보관바이트는 0이고, 자연수이다.
 전역 변수 HmjeGPU임시수는 자연수(0)이고, 자연수이다.
+# 같은 프레임의 닫힌 층만 크기·형식·깊이별로 재사용한다. 임시 자원 수명은 유지한다.
+전역 변수 HmjeGPU층캐시너비들은 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]이고, 자연수 60개의 고정배열이다.
+전역 변수 HmjeGPU층캐시높이들은 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]이고, 자연수 60개의 고정배열이다.
+전역 변수 HmjeGPU층캐시형식들은 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]이고, 자연수 60개의 고정배열이다.
+전역 변수 HmjeGPU층캐시깊이들은 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]이고, 자연수 60개의 고정배열이다.
+
 전역 변수 HmjeGPU다음임시view는 자연수32(1000)이고, 자연수32이다.
 전역 변수 HmjeGPU다음임시surface는 자연수32(2000)이고, 자연수32이다.
 전역 변수 HmjeGPU인코딩실패는 거짓이고, 참거짓이다.
@@ -134,6 +153,10 @@
 전역 변수 HmjeGPU활성surface는 자연수32(0)이고, 자연수32이다.
 전역 변수 HmjeGPU활성view는 자연수32(0)이고, 자연수32이다.
 전역 변수 HmjeGPU레이어깊이는 자연수(0)이고, 자연수이다.
+전역 변수 HmjeGPU투명층시작중은 거짓이고, 참거짓이다.
+전역 변수 HmjeGPU레이어알파마스크들은 [거짓, 거짓, 거짓, 거짓, 거짓, 거짓, 거짓, 거짓]이고, 참거짓 8개의 고정배열이다.
+전역 변수 HmjeGPU레이어변형들은 [거짓, 거짓, 거짓, 거짓, 거짓, 거짓, 거짓, 거짓]이고, 참거짓 8개의 고정배열이다.
+전역 변수 HmjeGPU레이어행렬들은 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]이고, 실수32 48개의 고정배열이다.
 전역 변수 HmjeGPU레이어부모wire들은 [0, 0, 0, 0, 0, 0, 0, 0]이고, 자연수 8개의 고정배열이다.
 전역 변수 HmjeGPU레이어부모surface들은 [0, 0, 0, 0, 0, 0, 0, 0]이고, 자연수32 8개의 고정배열이다.
 전역 변수 HmjeGPU레이어부모view들은 [0, 0, 0, 0, 0, 0, 0, 0]이고, 자연수32 8개의 고정배열이다.
@@ -147,6 +170,8 @@
 전역 변수 HmjeGPU레이어Y들은 [0, 0, 0, 0, 0, 0, 0, 0]이고, 자연수 8개의 고정배열이다.
 전역 변수 HmjeGPU레이어너비들은 [0, 0, 0, 0, 0, 0, 0, 0]이고, 자연수 8개의 고정배열이다.
 전역 변수 HmjeGPU레이어높이들은 [0, 0, 0, 0, 0, 0, 0, 0]이고, 자연수 8개의 고정배열이다.
+전역 변수 HmjeGPU레이어마스크들은 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]이고, 실수32 64개의 고정배열이다.
+전역 변수 HmjeGPU레이어마스크유무들은 [거짓, 거짓, 거짓, 거짓, 거짓, 거짓, 거짓, 거짓]이고, 참거짓 8개의 고정배열이다.
 전역 변수 HmjeGPU레이어알파들은 [0, 0, 0, 0, 0, 0, 0, 0]이고, 자연수 8개의 고정배열이다.
 
 전역 변수 HmjeGPU글리프다음X는 자연수(0)이고, 자연수이다.
@@ -329,6 +354,17 @@
     HmjeGPU명령u32추가를 (값: 0)로 실행한다.
     HmjeGPU명령u32추가를 (값: 0)로 실행한다.
 
+함수 HmjeGPU곡선셰이더문구는
+    변수 문구는 "FRAG\nDCL IN[0], COLOR, LINEAR\nDCL IN[1], GENERIC[0], LINEAR\nDCL OUT[0], COLOR\nDCL CONST[0..49]\nDCL TEMP[0..3]\nIMM[0] FLT32 { 0.0, 0.5, 1.0, 255.0 }\nIMM[1] FLT32 { 0.000001, 0.003921568627451, 1.0e30, 0.0 }\n 0: MOV TEMP[0].x, IMM[1].zzzz\n"이고, 문자열이다.
+    변수 번호는 0이고, 자연수이다.
+    변수 줄은 1이고, 자연수이다.
+    번호 < 48일 동안
+        문구는 문구 + " \(줄 + 0): ADD TEMP[1].xy, CONST[\(번호 + 2)].xyyy, -CONST[\(번호 + 1)].xyyy\n \(줄 + 1): DP2 TEMP[2].x, TEMP[1].xyyy, TEMP[1].xyyy\n \(줄 + 2): SGT TEMP[2].y, TEMP[2].xxxx, IMM[1].xxxx\n \(줄 + 3): MAX TEMP[2].x, TEMP[2].xxxx, IMM[1].xxxx\n \(줄 + 4): RCP TEMP[2].x, TEMP[2].xxxx\n \(줄 + 5): ADD TEMP[3].xy, IN[1].xyyy, -CONST[\(번호 + 1)].xyyy\n \(줄 + 6): DP2 TEMP[3].z, TEMP[3].xyyy, TEMP[1].xyyy\n \(줄 + 7): MUL TEMP[3].z, TEMP[3].zzzz, TEMP[2].xxxx\n \(줄 + 8): MUL TEMP[3].z, TEMP[3].zzzz, TEMP[2].yyyy\n \(줄 + 9): MAX TEMP[3].z, TEMP[3].zzzz, IMM[0].xxxx\n \(줄 + 10): MIN TEMP[3].z, TEMP[3].zzzz, IMM[0].zzzz\n \(줄 + 11): MAD TEMP[3].xy, -TEMP[1].xyyy, TEMP[3].zzzz, TEMP[3].xyyy\n \(줄 + 12): DP2 TEMP[3].w, TEMP[3].xyyy, TEMP[3].xyyy\n \(줄 + 13): MIN TEMP[0].x, TEMP[0].xxxx, TEMP[3].wwww\n"이다.
+        줄은 줄 + 14이다.
+        번호는 번호 + 1이다.
+    문구는 문구 + " \(줄 + 0): SQRT TEMP[0].x, TEMP[0].xxxx\n \(줄 + 1): ADD TEMP[0].y, CONST[0].xxxx, IMM[0].yyyy\n \(줄 + 2): ADD TEMP[0].y, TEMP[0].yyyy, -TEMP[0].xxxx\n \(줄 + 3): MAX TEMP[0].y, TEMP[0].yyyy, IMM[0].xxxx\n \(줄 + 4): MIN TEMP[0].y, TEMP[0].yyyy, IMM[0].zzzz\n \(줄 + 5): MUL TEMP[0].y, TEMP[0].yyyy, IMM[0].wwww\n \(줄 + 6): ADD TEMP[0].y, TEMP[0].yyyy, IMM[0].yyyy\n \(줄 + 7): FLR TEMP[0].y, TEMP[0].yyyy\n \(줄 + 8): MUL TEMP[0].y, TEMP[0].yyyy, CONST[0].yyyy\n \(줄 + 9): MUL TEMP[0].y, TEMP[0].yyyy, IMM[1].yyyy\n \(줄 + 10): FLR TEMP[0].y, TEMP[0].yyyy\n \(줄 + 11): RCP TEMP[0].z, CONST[0].yyyy\n \(줄 + 12): MUL TEMP[0].y, TEMP[0].yyyy, TEMP[0].zzzz\n \(줄 + 13): MUL OUT[0], IN[0], TEMP[0].yyyy\n \(줄 + 14): END\n"이다.
+    문구를 문자열로 반환한다.
+
 함수 HmjeGPU고정상태인코딩은
     # Premultiplied source-over: ONE, INV_SRC_ALPHA, ADD, RGBA mask.
     상수 혼합RT는 자연수32(1 | (1 << 4) | (0x13 << 9) | (1 << 17) | (0x13 << 22) | (15 << 27))이고, 자연수32이다.
@@ -341,6 +377,28 @@
     RT번호 < 자연수(8)일 동안
         HmjeGPU명령u32추가를 (값: 0)로 실행한다.
         RT번호는 RT번호 + 1이다.
+
+    # 투명 층을 GPU로 지울 때만 쓰는 replace 상태다(화소 업로드 없음).
+    HmjeGPU패킷시작를 (명령: HMJEGPU_VIRGL_CREATE_OBJECT, 객체: HMJEGPU_VIRGL_OBJECT_BLEND, 길이: 자연수32(11))로 실행한다.
+    HmjeGPU명령u32추가를 (값: HMJEGPU_OBJECT_REPLACE_BLEND)로 실행한다.
+    HmjeGPU명령u32추가를 (값: 0)로 실행한다.
+    HmjeGPU명령u32추가를 (값: 0)로 실행한다.
+    HmjeGPU명령u32추가를 (값: 자연수32(15 << 27))로 실행한다.
+    변수 대체RT번호는 자연수(1)이고, 자연수이다.
+    대체RT번호 < 8일 동안
+        HmjeGPU명령u32추가를 (값: 0)로 실행한다.
+        대체RT번호는 대체RT번호 + 1이다.
+
+    # 투명 층을 GPU로 지울 때만 쓰는 replace 상태다(화소 업로드 없음).
+    HmjeGPU패킷시작를 (명령: HMJEGPU_VIRGL_CREATE_OBJECT, 객체: HMJEGPU_VIRGL_OBJECT_BLEND, 길이: 자연수32(11))로 실행한다.
+    HmjeGPU명령u32추가를 (값: HMJEGPU_OBJECT_MASK_BLEND)로 실행한다.
+    HmjeGPU명령u32추가를 (값: 0)로 실행한다.
+    HmjeGPU명령u32추가를 (값: 0)로 실행한다.
+    HmjeGPU명령u32추가를 (값: 자연수32(1 | (0x11 << 4) | (3 << 9) | (0x11 << 17) | (3 << 22) | (15 << 27)))로 실행한다.
+    변수 대체RT번호는 자연수(1)이고, 자연수이다.
+    대체RT번호 < 8일 동안
+        HmjeGPU명령u32추가를 (값: 0)로 실행한다.
+        대체RT번호는 대체RT번호 + 1이다.
 
     # depth clip + scissor, fill/no-cull. 나머지 float state는 0 또는 1이다.
     HmjeGPU패킷시작를 (명령: HMJEGPU_VIRGL_CREATE_OBJECT, 객체: HMJEGPU_VIRGL_OBJECT_RASTERIZER, 길이: 자연수32(9))로 실행한다.
@@ -377,8 +435,8 @@
     HmjeGPU명령u32추가를 (값: 0)로 실행한다.
     HmjeGPU명령u32추가를 (값: HMJEGPU_FORMAT_RGBA32F)로 실행한다.
 
-    # clamp-to-edge + nearest + no mipmap. 이미지는 CPU 기준과 같은
-    # nearest를 쓰고, glyph atlas는 texel 가장자를 넘지 않는다.
+    # clamp-to-edge + nearest + no mipmap. 이미지 위젯은 CPU 기준으로 대상 크기에 미리
+    # 그린 텍스처를 1:1로 읽고(HmjeGPU이미지대상크기), glyph atlas는 texel 가장자를 넘지 않는다.
     상수 samplerS0는 자연수32(2 | (2 << 3) | (2 << 6) | (2 << 11))이고, 자연수32이다.
     HmjeGPU패킷시작를 (명령: HMJEGPU_VIRGL_CREATE_OBJECT, 객체: HMJEGPU_VIRGL_OBJECT_SAMPLER_STATE, 길이: 자연수32(9))로 실행한다.
     HmjeGPU명령u32추가를 (값: HMJEGPU_OBJECT_SAMPLER)로 실행한다.
@@ -403,6 +461,10 @@
 
     상수 정점shader는 "VERT\nDCL IN[0]\nDCL IN[1]\nDCL IN[2]\nDCL OUT[0], POSITION\nDCL OUT[1], COLOR\nDCL OUT[2], GENERIC[0]\n  0: MOV OUT[2], IN[2]\n  1: MOV OUT[1], IN[1]\n  2: MOV OUT[0], IN[0]\n  3: END\n"이고, 문자열이다.
     상수 solidShader는 "FRAG\nDCL IN[0], COLOR, LINEAR\nDCL OUT[0], COLOR\n  0: MOV OUT[0], IN[0]\n  1: END\n"이고, 문자열이다.
+    # 둥근 층 합성: 샘플링과 네 모서리 SDF를 한 GPU 패스에서 적용한다.
+    상수 clipShader는 "FRAG\nDCL IN[0], COLOR, LINEAR\nDCL IN[1], GENERIC[0], LINEAR\nDCL OUT[0], COLOR\nDCL SAMP[0]\nDCL SVIEW[0], 2D, FLOAT\nDCL CONST[0..2]\nDCL TEMP[0..5]\nIMM[0] FLT32 { 0.0, 0.5, 1.0, 2.0 }\nIMM[1] FLT32 { 255.0, 0.003921568627451, 0.0, 0.0 }\n 0: TEX TEMP[5], IN[1], SAMP[0], 2D\n 1: MUL TEMP[0].xy, IN[1].xyyy, CONST[2].xyyy\n 2: ADD TEMP[0].xy, TEMP[0].xyyy, -CONST[0].xyyy\n 3: MUL TEMP[1].xy, CONST[0].zwww, IMM[0].yyyy\n 4: SLT TEMP[2].xy, TEMP[0].xyyy, TEMP[1].xyyy\n 5: LRP TEMP[3].x, TEMP[2].xxxx, CONST[1].xxxx, CONST[1].yyyy\n 6: LRP TEMP[3].y, TEMP[2].xxxx, CONST[1].zzzz, CONST[1].wwww\n 7: LRP TEMP[3].z, TEMP[2].yyyy, TEMP[3].xxxx, TEMP[3].yyyy\n 8: ADD TEMP[0].xy, TEMP[0].xyyy, -TEMP[1].xyyy\n 9: ABS TEMP[0].xy, TEMP[0].xyyy\n 10: ADD TEMP[0].xy, TEMP[0].xyyy, -TEMP[1].xyyy\n 11: ADD TEMP[0].xy, TEMP[0].xyyy, TEMP[3].zzzz\n 12: MAX TEMP[1].xy, TEMP[0].xyyy, IMM[0].xxxx\n 13: DP2 TEMP[1].x, TEMP[1].xyyy, TEMP[1].xyyy\n 14: SQRT TEMP[1].x, TEMP[1].xxxx\n 15: MAX TEMP[2].x, TEMP[0].xxxx, TEMP[0].yyyy\n 16: MIN TEMP[2].x, TEMP[2].xxxx, IMM[0].xxxx\n 17: ADD TEMP[1].x, TEMP[1].xxxx, TEMP[2].xxxx\n 18: ADD TEMP[1].x, TEMP[1].xxxx, -TEMP[3].zzzz\n 19: ADD TEMP[1].x, IMM[0].yyyy, -TEMP[1].xxxx\n 20: MAX TEMP[1].x, TEMP[1].xxxx, IMM[0].xxxx\n 21: MIN TEMP[1].x, TEMP[1].xxxx, IMM[0].zzzz\n 22: MUL TEMP[1].x, TEMP[1].xxxx, IMM[1].xxxx\n 23: FLR TEMP[1].x, TEMP[1].xxxx\n 24: MUL TEMP[1].x, TEMP[1].xxxx, IMM[1].yyyy\n 25: MUL TEMP[5].xyz, TEMP[5], IN[0]\n 26: MUL OUT[0].xyz, TEMP[5], TEMP[1].xxxx\n 27: MUL TEMP[5].w, TEMP[5].wwww, IN[0].wwww\n 28: MUL OUT[0].w, TEMP[5].wwww, TEMP[1].xxxx\n 29: END\n"이고, 문자열이다.
+    # 보간 UV의 texel 경계 오차를 피하고 실제 fragment 중심을 역변환한다.
+    상수 transformShader는 "FRAG\nDCL IN[0], COLOR, LINEAR\nDCL IN[2], POSITION\nDCL OUT[0], COLOR\nDCL CONST[0..2]\nDCL SAMP[0]\nDCL SVIEW[0], 2D, FLOAT\nDCL TEMP[0..4]\nIMM[0] FLT32 { 0.0, 0.5, 1.0, 0.0 }\nIMM[1] FLT32 { 0.001953125, 1.0, 0.0, 0.0 }\n 0: ADD TEMP[0].xy, IN[2].xyyy, -CONST[1].xyyy\n 1: MUL TEMP[1].x, CONST[0].wwww, TEMP[0].xxxx\n 2: MUL TEMP[2].x, CONST[0].zzzz, TEMP[0].yyyy\n 3: ADD TEMP[1].x, TEMP[1].xxxx, -TEMP[2].xxxx\n 4: MUL TEMP[1].y, CONST[0].xxxx, TEMP[0].yyyy\n 5: MUL TEMP[2].x, CONST[0].yyyy, TEMP[0].xxxx\n 6: ADD TEMP[1].y, TEMP[1].yyyy, -TEMP[2].xxxx\n 7: MUL TEMP[2].x, CONST[0].xxxx, CONST[0].wwww\n 8: MUL TEMP[2].y, CONST[0].yyyy, CONST[0].zzzz\n 9: ADD TEMP[2].x, TEMP[2].xxxx, -TEMP[2].yyyy\n 10: RCP TEMP[2].x, TEMP[2].xxxx\n 11: MUL TEMP[1].xy, TEMP[1].xyyy, TEMP[2].xxxx\n 12: SGE TEMP[2].xy, TEMP[1].xyyy, IMM[0].xxxx\n 13: SLT TEMP[3].xy, TEMP[1].xyyy, CONST[1].zwww\n 14: MUL TEMP[2].xy, TEMP[2].xyyy, TEMP[3].xyyy\n 15: MUL TEMP[2].x, TEMP[2].xxxx, TEMP[2].yyyy\n 16: ADD TEMP[2].x, TEMP[2].xxxx, -IMM[0].zzzz\n 17: KILL_IF TEMP[2].xxxx\n 18: ADD TEMP[1].xy, TEMP[1].xyyy, IMM[1].xxxx\n 19: FLR TEMP[1].xy, TEMP[1].xyyy\n 20: ADD TEMP[2].xy, CONST[1].zwww, -IMM[1].yyyy\n 21: MIN TEMP[1].xy, TEMP[1].xyyy, TEMP[2].xyyy\n 22: ADD TEMP[1].xy, TEMP[1].xyyy, IMM[0].yyyy\n 23: MUL TEMP[1].xy, TEMP[1].xyyy, CONST[2].xyyy\n 24: MOV TEMP[1].zw, IMM[0].xxxx\n 25: TEX TEMP[4], TEMP[1], SAMP[0], 2D\n 26: MUL OUT[0], TEMP[4], IN[0]\n 27: END\n"이고, 문자열이다.
     상수 imageShader는 "FRAG\nDCL IN[0], COLOR, LINEAR\nDCL IN[1], GENERIC[0], LINEAR\nDCL OUT[0], COLOR\nDCL SAMP[0]\nDCL SVIEW[0], 2D, FLOAT\nDCL TEMP[0]\n  0: TEX TEMP[0], IN[1], SAMP[0], 2D\n  1: MUL OUT[0], TEMP[0], IN[0]\n  2: END\n"이고, 문자열이다.
     상수 glyphShader는 "FRAG\nDCL IN[0], COLOR, LINEAR\nDCL IN[1], GENERIC[0], LINEAR\nDCL OUT[0], COLOR\nDCL SAMP[0]\nDCL SVIEW[0], 2D, FLOAT\nDCL TEMP[0]\n  0: TEX TEMP[0], IN[1], SAMP[0], 2D\n  1: MUL OUT[0], IN[0], TEMP[0].xxxx\n  2: END\n"이고, 문자열이다.
     # DRAW kind 3 round-cap line. CONST[0]은 local a.xy/b.xy,
@@ -426,7 +488,7 @@
     # CONST[0] = width, height, radius, reserved. IN[1].xy는 원본 도형
     # 원점 기준 pixel-local 좌표다. scissor로 자르더라도 모서리가
     # 클립 경계에서 새로 생기지 않는다.
-    상수 roundedShader는 "FRAG\nDCL IN[0], COLOR, LINEAR\nDCL IN[1], GENERIC[0], LINEAR\nDCL OUT[0], COLOR\nDCL CONST[0]\nDCL TEMP[0..4]\nIMM[0] FLT32 { 0.0, 0.5, 1.0, 2.0 }\n  0: MUL TEMP[0].xy, CONST[0].xyyy, IMM[0].yyyy\n  1: ADD TEMP[1].xy, IN[1].xyyy, -TEMP[0].xyyy\n  2: ABS TEMP[1].xy, TEMP[1].xyyy\n  3: ADD TEMP[1].xy, TEMP[1].xyyy, -TEMP[0].xyyy\n  4: ADD TEMP[1].xy, TEMP[1].xyyy, CONST[0].zzzz\n  5: MAX TEMP[2].xy, TEMP[1].xyyy, IMM[0].xxxx\n  6: DP2 TEMP[2].x, TEMP[2].xyyy, TEMP[2].xyyy\n  7: SQRT TEMP[2].x, TEMP[2].xxxx\n  8: MAX TEMP[3].x, TEMP[1].xxxx, TEMP[1].yyyy\n  9: MIN TEMP[3].x, TEMP[3].xxxx, IMM[0].xxxx\n 10: ADD TEMP[2].x, TEMP[2].xxxx, TEMP[3].xxxx\n 11: ADD TEMP[2].x, TEMP[2].xxxx, -CONST[0].zzzz\n 12: ADD TEMP[4].x, IMM[0].yyyy, -TEMP[2].xxxx\n 13: MAX TEMP[4].x, TEMP[4].xxxx, IMM[0].xxxx\n 14: MIN TEMP[4].x, TEMP[4].xxxx, IMM[0].zzzz\n 15: MUL OUT[0], IN[0], TEMP[4].xxxx\n 16: END\n"이고, 문자열이다.
+    상수 roundedShader는 "FRAG\nDCL IN[0], COLOR, LINEAR\nDCL IN[1], GENERIC[0], LINEAR\nDCL OUT[0], COLOR\nDCL CONST[0]\nDCL TEMP[0..4]\nIMM[0] FLT32 { 0.0, 0.5, 1.0, 2.0 }\nIMM[1] FLT32 { 255.0, 0.003921568627451, 0.000001, 0.0 }\n  0: MUL TEMP[0].xy, CONST[0].xyyy, IMM[0].yyyy\n  1: ADD TEMP[1].xy, IN[1].xyyy, -TEMP[0].xyyy\n  2: ABS TEMP[1].xy, TEMP[1].xyyy\n  3: ADD TEMP[1].xy, TEMP[1].xyyy, -TEMP[0].xyyy\n  4: ADD TEMP[1].xy, TEMP[1].xyyy, CONST[0].zzzz\n  5: MAX TEMP[2].xy, TEMP[1].xyyy, IMM[0].xxxx\n  6: DP2 TEMP[2].x, TEMP[2].xyyy, TEMP[2].xyyy\n  7: SQRT TEMP[2].x, TEMP[2].xxxx\n  8: MAX TEMP[3].x, TEMP[1].xxxx, TEMP[1].yyyy\n  9: MIN TEMP[3].x, TEMP[3].xxxx, IMM[0].xxxx\n 10: ADD TEMP[2].x, TEMP[2].xxxx, TEMP[3].xxxx\n 11: ADD TEMP[2].x, TEMP[2].xxxx, -CONST[0].zzzz\n 12: ADD TEMP[4].x, IMM[0].yyyy, -TEMP[2].xxxx\n 13: MAX TEMP[4].x, TEMP[4].xxxx, IMM[0].xxxx\n 14: MIN TEMP[4].x, TEMP[4].xxxx, IMM[0].zzzz\n 15: MUL TEMP[4].x, TEMP[4].xxxx, IMM[1].xxxx\n 16: FLR TEMP[4].x, TEMP[4].xxxx\n 17: MUL TEMP[3].x, IN[0].wwww, IMM[1].xxxx\n 18: ADD TEMP[3].x, TEMP[3].xxxx, IMM[0].yyyy\n 19: FLR TEMP[3].x, TEMP[3].xxxx\n 20: MUL TEMP[4].x, TEMP[4].xxxx, TEMP[3].xxxx\n 21: MUL TEMP[4].x, TEMP[4].xxxx, IMM[1].yyyy\n 22: FLR TEMP[4].x, TEMP[4].xxxx\n 23: MUL TEMP[4].x, TEMP[4].xxxx, IMM[1].yyyy\n 24: MAX TEMP[3].x, IN[0].wwww, IMM[1].zzzz\n 25: RCP TEMP[3].x, TEMP[3].xxxx\n 26: MUL TEMP[4].x, TEMP[4].xxxx, TEMP[3].xxxx\n 27: MUL OUT[0], IN[0], TEMP[4].xxxx\n 28: END\n"이고, 문자열이다.
     # CONST[0] = outer width, height, radius, thickness.
     # CONST[1] = inner width, height, inner radius, reserved.
     상수 borderShader는 "FRAG\nDCL IN[0], COLOR, LINEAR\nDCL IN[1], GENERIC[0], LINEAR\nDCL OUT[0], COLOR\nDCL CONST[0..1]\nDCL TEMP[0..4]\nIMM[0] FLT32 { 0.0, 0.5, 1.0, 2.0 }\n  0: MUL TEMP[0].xy, CONST[0].xyyy, IMM[0].yyyy\n  1: ADD TEMP[1].xy, IN[1].xyyy, -TEMP[0].xyyy\n  2: ABS TEMP[1].xy, TEMP[1].xyyy\n  3: ADD TEMP[1].xy, TEMP[1].xyyy, -TEMP[0].xyyy\n  4: ADD TEMP[1].xy, TEMP[1].xyyy, CONST[0].zzzz\n  5: MAX TEMP[2].xy, TEMP[1].xyyy, IMM[0].xxxx\n  6: DP2 TEMP[2].x, TEMP[2].xyyy, TEMP[2].xyyy\n  7: SQRT TEMP[2].x, TEMP[2].xxxx\n  8: MAX TEMP[3].x, TEMP[1].xxxx, TEMP[1].yyyy\n  9: MIN TEMP[3].x, TEMP[3].xxxx, IMM[0].xxxx\n 10: ADD TEMP[2].x, TEMP[2].xxxx, TEMP[3].xxxx\n 11: ADD TEMP[2].x, TEMP[2].xxxx, -CONST[0].zzzz\n 12: ADD TEMP[4].x, IMM[0].yyyy, -TEMP[2].xxxx\n 13: MAX TEMP[4].x, TEMP[4].xxxx, IMM[0].xxxx\n 14: MIN TEMP[4].x, TEMP[4].xxxx, IMM[0].zzzz\n 15: MUL TEMP[0].xy, CONST[1].xyyy, IMM[0].yyyy\n 16: ADD TEMP[1].xy, IN[1].xyyy, -CONST[0].wwww\n 17: ADD TEMP[1].xy, TEMP[1].xyyy, -TEMP[0].xyyy\n 18: ABS TEMP[1].xy, TEMP[1].xyyy\n 19: ADD TEMP[1].xy, TEMP[1].xyyy, -TEMP[0].xyyy\n 20: ADD TEMP[1].xy, TEMP[1].xyyy, CONST[1].zzzz\n 21: MAX TEMP[2].xy, TEMP[1].xyyy, IMM[0].xxxx\n 22: DP2 TEMP[2].x, TEMP[2].xyyy, TEMP[2].xyyy\n 23: SQRT TEMP[2].x, TEMP[2].xxxx\n 24: MAX TEMP[3].x, TEMP[1].xxxx, TEMP[1].yyyy\n 25: MIN TEMP[3].x, TEMP[3].xxxx, IMM[0].xxxx\n 26: ADD TEMP[2].x, TEMP[2].xxxx, TEMP[3].xxxx\n 27: ADD TEMP[2].x, TEMP[2].xxxx, -CONST[1].zzzz\n 28: ADD TEMP[3].x, IMM[0].yyyy, -TEMP[2].xxxx\n 29: MAX TEMP[3].x, TEMP[3].xxxx, IMM[0].xxxx\n 30: MIN TEMP[3].x, TEMP[3].xxxx, IMM[0].zzzz\n 31: ADD TEMP[4].x, TEMP[4].xxxx, -TEMP[3].xxxx\n 32: MAX TEMP[4].x, TEMP[4].xxxx, IMM[0].xxxx\n 33: MUL OUT[0], IN[0], TEMP[4].xxxx\n 34: END\n"이고, 문자열이다.
@@ -439,27 +501,36 @@
     상수 shadowHardShader는 "FRAG\nDCL IN[0], COLOR, LINEAR\nDCL IN[1], GENERIC[0], LINEAR\nDCL OUT[0], COLOR\nDCL CONST[0..2]\nDCL TEMP[0..5]\nIMM[0] FLT32 { 0.0, 0.5, 1.0, 2.0 }\n  0: MUL TEMP[0].xy, CONST[0].xyyy, IMM[0].yyyy\n  1: ADD TEMP[1].xy, IN[1].xyyy, -TEMP[0].xyyy\n  2: ABS TEMP[1].xy, TEMP[1].xyyy\n  3: ADD TEMP[1].xy, TEMP[1].xyyy, -TEMP[0].xyyy\n  4: ADD TEMP[1].xy, TEMP[1].xyyy, CONST[0].zzzz\n  5: MAX TEMP[2].xy, TEMP[1].xyyy, IMM[0].xxxx\n  6: DP2 TEMP[2].x, TEMP[2].xyyy, TEMP[2].xyyy\n  7: SQRT TEMP[2].x, TEMP[2].xxxx\n  8: MAX TEMP[3].x, TEMP[1].xxxx, TEMP[1].yyyy\n  9: MIN TEMP[3].x, TEMP[3].xxxx, IMM[0].xxxx\n 10: ADD TEMP[2].x, TEMP[2].xxxx, TEMP[3].xxxx\n 11: ADD TEMP[2].x, TEMP[2].xxxx, -CONST[0].zzzz\n 12: ADD TEMP[4].x, IMM[0].yyyy, -TEMP[2].xxxx\n 13: MAX TEMP[4].x, TEMP[4].xxxx, IMM[0].xxxx\n 14: MIN TEMP[4].x, TEMP[4].xxxx, IMM[0].zzzz\n 15: ADD TEMP[5].xy, IN[1].xyyy, -CONST[1].xyyy\n 16: MUL TEMP[0].xy, CONST[1].zwww, IMM[0].yyyy\n 17: ADD TEMP[5].xy, TEMP[5].xyyy, -TEMP[0].xyyy\n 18: ABS TEMP[5].xy, TEMP[5].xyyy\n 19: ADD TEMP[5].xy, TEMP[5].xyyy, -TEMP[0].xyyy\n 20: ADD TEMP[5].xy, TEMP[5].xyyy, CONST[2].xxxx\n 21: MAX TEMP[2].xy, TEMP[5].xyyy, IMM[0].xxxx\n 22: DP2 TEMP[2].x, TEMP[2].xyyy, TEMP[2].xyyy\n 23: SQRT TEMP[2].x, TEMP[2].xxxx\n 24: MAX TEMP[3].x, TEMP[5].xxxx, TEMP[5].yyyy\n 25: MIN TEMP[3].x, TEMP[3].xxxx, IMM[0].xxxx\n 26: ADD TEMP[2].x, TEMP[2].xxxx, TEMP[3].xxxx\n 27: ADD TEMP[2].x, TEMP[2].xxxx, -CONST[2].xxxx\n 28: ADD TEMP[3].x, IMM[0].yyyy, -TEMP[2].xxxx\n 29: MAX TEMP[3].x, TEMP[3].xxxx, IMM[0].xxxx\n 30: MIN TEMP[3].x, TEMP[3].xxxx, IMM[0].zzzz\n 31: ADD TEMP[3].x, IMM[0].zzzz, -TEMP[3].xxxx\n 32: MUL TEMP[4].x, TEMP[4].xxxx, TEMP[3].xxxx\n 33: MUL OUT[0], IN[0], TEMP[4].xxxx\n 34: END\n"이고, 문자열이다.
     HmjeGPUshader생성를 (핸들: HMJEGPU_OBJECT_VERTEX_SHADER, 종류: HMJEGPU_SHADER_VERTEX, 문구: 정점shader)로 실행한다.
     HmjeGPUshader생성를 (핸들: HMJEGPU_OBJECT_SOLID_SHADER, 종류: HMJEGPU_SHADER_FRAGMENT, 문구: solidShader)로 실행한다.
+    HmjeGPUshader생성를 (핸들: HMJEGPU_OBJECT_CLIP_SHADER, 종류: HMJEGPU_SHADER_FRAGMENT, 문구: clipShader)로 실행한다.
     HmjeGPUshader생성를 (핸들: HMJEGPU_OBJECT_IMAGE_SHADER, 종류: HMJEGPU_SHADER_FRAGMENT, 문구: imageShader)로 실행한다.
+    HmjeGPUshader생성를 (핸들: HMJEGPU_OBJECT_TRANSFORM_SHADER, 종류: HMJEGPU_SHADER_FRAGMENT, 문구: transformShader)로 실행한다.
     HmjeGPUshader생성를 (핸들: HMJEGPU_OBJECT_GLYPH_SHADER, 종류: HMJEGPU_SHADER_FRAGMENT, 문구: glyphShader)로 실행한다.
     HmjeGPUshader생성를 (핸들: HMJEGPU_OBJECT_ROUNDED_SHADER, 종류: HMJEGPU_SHADER_FRAGMENT, 문구: roundedShader)로 실행한다.
     HmjeGPUshader생성를 (핸들: HMJEGPU_OBJECT_BORDER_SHADER, 종류: HMJEGPU_SHADER_FRAGMENT, 문구: borderShader)로 실행한다.
     HmjeGPUshader생성를 (핸들: HMJEGPU_OBJECT_SHADOW_SHADER, 종류: HMJEGPU_SHADER_FRAGMENT, 문구: shadowShader)로 실행한다.
     HmjeGPUshader생성를 (핸들: HMJEGPU_OBJECT_SHADOW_HARD_SHADER, 종류: HMJEGPU_SHADER_FRAGMENT, 문구: shadowHardShader)로 실행한다.
+    HmjeGPUshader생성를 (핸들: HMJEGPU_OBJECT_CURVE_SHADER, 종류: HMJEGPU_SHADER_FRAGMENT, 문구: HmjeGPU곡선셰이더문구())로 실행한다.
     HmjeGPUshader생성를 (핸들: HMJEGPU_OBJECT_CAPSULE_SHADER, 종류: HMJEGPU_SHADER_FRAGMENT, 문구: capsuleShader)로 실행한다.
     HmjeGPUshader생성를 (핸들: HMJEGPU_OBJECT_GRADIENT_SHADER, 종류: HMJEGPU_SHADER_FRAGMENT, 문구: gradientShader)로 실행한다.
     HmjeGPUshader생성를 (핸들: HMJEGPU_OBJECT_BLUR_DOWN_SHADER, 종류: HMJEGPU_SHADER_FRAGMENT, 문구: blurDownShader)로 실행한다.
+    상수 gaussianShader는 "FRAG\nDCL IN[0], COLOR, LINEAR\nDCL IN[1], GENERIC[0], LINEAR\nDCL OUT[0], COLOR\nDCL CONST[0..3]\nDCL SAMP[0]\nDCL SVIEW[0], 2D, FLOAT\nDCL TEMP[0..5]\nIMM[0] FLT32 { 0.0, 1.0, 0.0, 0.0 }\nIMM[1] FLT32 { -8.0, 0.0, 0.0, 0.0 }\nIMM[2] FLT32 { -7.0, 0.0, 0.0, 0.0 }\nIMM[3] FLT32 { -6.0, 0.0, 0.0, 0.0 }\nIMM[4] FLT32 { -5.0, 0.0, 0.0, 0.0 }\nIMM[5] FLT32 { -4.0, 0.0, 0.0, 0.0 }\nIMM[6] FLT32 { -3.0, 0.0, 0.0, 0.0 }\nIMM[7] FLT32 { -2.0, 0.0, 0.0, 0.0 }\nIMM[8] FLT32 { -1.0, 0.0, 0.0, 0.0 }\nIMM[9] FLT32 { 0.0, 0.0, 0.0, 0.0 }\nIMM[10] FLT32 { 1.0, 0.0, 0.0, 0.0 }\nIMM[11] FLT32 { 2.0, 0.0, 0.0, 0.0 }\nIMM[12] FLT32 { 3.0, 0.0, 0.0, 0.0 }\nIMM[13] FLT32 { 4.0, 0.0, 0.0, 0.0 }\nIMM[14] FLT32 { 5.0, 0.0, 0.0, 0.0 }\nIMM[15] FLT32 { 6.0, 0.0, 0.0, 0.0 }\nIMM[16] FLT32 { 7.0, 0.0, 0.0, 0.0 }\nIMM[17] FLT32 { 8.0, 0.0, 0.0, 0.0 }\n0: MOV TEMP[3], IMM[0].xxxx\n1: MAD TEMP[0].xy, CONST[0].xyyy, IMM[1].xxxx, IN[1].xyyy\n2: TEX TEMP[1], TEMP[0], SAMP[0], 2D\n3: SGE TEMP[2].xy, TEMP[0].xyyy, IMM[0].xxxx\n4: SLT TEMP[4].xy, TEMP[0].xyyy, IMM[0].yyyy\n5: MUL TEMP[2].xy, TEMP[2].xyyy, TEMP[4].xyyy\n6: MUL TEMP[2].x, TEMP[2].xxxx, TEMP[2].yyyy\n7: MUL TEMP[1], TEMP[1], CONST[3].xxxx\n8: MUL TEMP[1], TEMP[1], TEMP[2].xxxx\n9: ADD TEMP[3], TEMP[3], TEMP[1]\n10: MAD TEMP[0].xy, CONST[0].xyyy, IMM[2].xxxx, IN[1].xyyy\n11: TEX TEMP[1], TEMP[0], SAMP[0], 2D\n12: SGE TEMP[2].xy, TEMP[0].xyyy, IMM[0].xxxx\n13: SLT TEMP[4].xy, TEMP[0].xyyy, IMM[0].yyyy\n14: MUL TEMP[2].xy, TEMP[2].xyyy, TEMP[4].xyyy\n15: MUL TEMP[2].x, TEMP[2].xxxx, TEMP[2].yyyy\n16: MUL TEMP[1], TEMP[1], CONST[2].wwww\n17: MUL TEMP[1], TEMP[1], TEMP[2].xxxx\n18: ADD TEMP[3], TEMP[3], TEMP[1]\n19: MAD TEMP[0].xy, CONST[0].xyyy, IMM[3].xxxx, IN[1].xyyy\n20: TEX TEMP[1], TEMP[0], SAMP[0], 2D\n21: SGE TEMP[2].xy, TEMP[0].xyyy, IMM[0].xxxx\n22: SLT TEMP[4].xy, TEMP[0].xyyy, IMM[0].yyyy\n23: MUL TEMP[2].xy, TEMP[2].xyyy, TEMP[4].xyyy\n24: MUL TEMP[2].x, TEMP[2].xxxx, TEMP[2].yyyy\n25: MUL TEMP[1], TEMP[1], CONST[2].zzzz\n26: MUL TEMP[1], TEMP[1], TEMP[2].xxxx\n27: ADD TEMP[3], TEMP[3], TEMP[1]\n28: MAD TEMP[0].xy, CONST[0].xyyy, IMM[4].xxxx, IN[1].xyyy\n29: TEX TEMP[1], TEMP[0], SAMP[0], 2D\n30: SGE TEMP[2].xy, TEMP[0].xyyy, IMM[0].xxxx\n31: SLT TEMP[4].xy, TEMP[0].xyyy, IMM[0].yyyy\n32: MUL TEMP[2].xy, TEMP[2].xyyy, TEMP[4].xyyy\n33: MUL TEMP[2].x, TEMP[2].xxxx, TEMP[2].yyyy\n34: MUL TEMP[1], TEMP[1], CONST[2].yyyy\n35: MUL TEMP[1], TEMP[1], TEMP[2].xxxx\n36: ADD TEMP[3], TEMP[3], TEMP[1]\n37: MAD TEMP[0].xy, CONST[0].xyyy, IMM[5].xxxx, IN[1].xyyy\n38: TEX TEMP[1], TEMP[0], SAMP[0], 2D\n39: SGE TEMP[2].xy, TEMP[0].xyyy, IMM[0].xxxx\n40: SLT TEMP[4].xy, TEMP[0].xyyy, IMM[0].yyyy\n41: MUL TEMP[2].xy, TEMP[2].xyyy, TEMP[4].xyyy\n42: MUL TEMP[2].x, TEMP[2].xxxx, TEMP[2].yyyy\n43: MUL TEMP[1], TEMP[1], CONST[2].xxxx\n44: MUL TEMP[1], TEMP[1], TEMP[2].xxxx\n45: ADD TEMP[3], TEMP[3], TEMP[1]\n46: MAD TEMP[0].xy, CONST[0].xyyy, IMM[6].xxxx, IN[1].xyyy\n47: TEX TEMP[1], TEMP[0], SAMP[0], 2D\n48: SGE TEMP[2].xy, TEMP[0].xyyy, IMM[0].xxxx\n49: SLT TEMP[4].xy, TEMP[0].xyyy, IMM[0].yyyy\n50: MUL TEMP[2].xy, TEMP[2].xyyy, TEMP[4].xyyy\n51: MUL TEMP[2].x, TEMP[2].xxxx, TEMP[2].yyyy\n52: MUL TEMP[1], TEMP[1], CONST[1].wwww\n53: MUL TEMP[1], TEMP[1], TEMP[2].xxxx\n54: ADD TEMP[3], TEMP[3], TEMP[1]\n55: MAD TEMP[0].xy, CONST[0].xyyy, IMM[7].xxxx, IN[1].xyyy\n56: TEX TEMP[1], TEMP[0], SAMP[0], 2D\n57: SGE TEMP[2].xy, TEMP[0].xyyy, IMM[0].xxxx\n58: SLT TEMP[4].xy, TEMP[0].xyyy, IMM[0].yyyy\n59: MUL TEMP[2].xy, TEMP[2].xyyy, TEMP[4].xyyy\n60: MUL TEMP[2].x, TEMP[2].xxxx, TEMP[2].yyyy\n61: MUL TEMP[1], TEMP[1], CONST[1].zzzz\n62: MUL TEMP[1], TEMP[1], TEMP[2].xxxx\n63: ADD TEMP[3], TEMP[3], TEMP[1]\n64: MAD TEMP[0].xy, CONST[0].xyyy, IMM[8].xxxx, IN[1].xyyy\n65: TEX TEMP[1], TEMP[0], SAMP[0], 2D\n66: SGE TEMP[2].xy, TEMP[0].xyyy, IMM[0].xxxx\n67: SLT TEMP[4].xy, TEMP[0].xyyy, IMM[0].yyyy\n68: MUL TEMP[2].xy, TEMP[2].xyyy, TEMP[4].xyyy\n69: MUL TEMP[2].x, TEMP[2].xxxx, TEMP[2].yyyy\n70: MUL TEMP[1], TEMP[1], CONST[1].yyyy\n71: MUL TEMP[1], TEMP[1], TEMP[2].xxxx\n72: ADD TEMP[3], TEMP[3], TEMP[1]\n73: MAD TEMP[0].xy, CONST[0].xyyy, IMM[9].xxxx, IN[1].xyyy\n74: TEX TEMP[1], TEMP[0], SAMP[0], 2D\n75: SGE TEMP[2].xy, TEMP[0].xyyy, IMM[0].xxxx\n76: SLT TEMP[4].xy, TEMP[0].xyyy, IMM[0].yyyy\n77: MUL TEMP[2].xy, TEMP[2].xyyy, TEMP[4].xyyy\n78: MUL TEMP[2].x, TEMP[2].xxxx, TEMP[2].yyyy\n79: MUL TEMP[1], TEMP[1], CONST[1].xxxx\n80: MUL TEMP[1], TEMP[1], TEMP[2].xxxx\n81: ADD TEMP[3], TEMP[3], TEMP[1]\n82: MAD TEMP[0].xy, CONST[0].xyyy, IMM[10].xxxx, IN[1].xyyy\n83: TEX TEMP[1], TEMP[0], SAMP[0], 2D\n84: SGE TEMP[2].xy, TEMP[0].xyyy, IMM[0].xxxx\n85: SLT TEMP[4].xy, TEMP[0].xyyy, IMM[0].yyyy\n86: MUL TEMP[2].xy, TEMP[2].xyyy, TEMP[4].xyyy\n87: MUL TEMP[2].x, TEMP[2].xxxx, TEMP[2].yyyy\n88: MUL TEMP[1], TEMP[1], CONST[1].yyyy\n89: MUL TEMP[1], TEMP[1], TEMP[2].xxxx\n90: ADD TEMP[3], TEMP[3], TEMP[1]\n91: MAD TEMP[0].xy, CONST[0].xyyy, IMM[11].xxxx, IN[1].xyyy\n92: TEX TEMP[1], TEMP[0], SAMP[0], 2D\n93: SGE TEMP[2].xy, TEMP[0].xyyy, IMM[0].xxxx\n94: SLT TEMP[4].xy, TEMP[0].xyyy, IMM[0].yyyy\n95: MUL TEMP[2].xy, TEMP[2].xyyy, TEMP[4].xyyy\n96: MUL TEMP[2].x, TEMP[2].xxxx, TEMP[2].yyyy\n97: MUL TEMP[1], TEMP[1], CONST[1].zzzz\n98: MUL TEMP[1], TEMP[1], TEMP[2].xxxx\n99: ADD TEMP[3], TEMP[3], TEMP[1]\n100: MAD TEMP[0].xy, CONST[0].xyyy, IMM[12].xxxx, IN[1].xyyy\n101: TEX TEMP[1], TEMP[0], SAMP[0], 2D\n102: SGE TEMP[2].xy, TEMP[0].xyyy, IMM[0].xxxx\n103: SLT TEMP[4].xy, TEMP[0].xyyy, IMM[0].yyyy\n104: MUL TEMP[2].xy, TEMP[2].xyyy, TEMP[4].xyyy\n105: MUL TEMP[2].x, TEMP[2].xxxx, TEMP[2].yyyy\n106: MUL TEMP[1], TEMP[1], CONST[1].wwww\n107: MUL TEMP[1], TEMP[1], TEMP[2].xxxx\n108: ADD TEMP[3], TEMP[3], TEMP[1]\n109: MAD TEMP[0].xy, CONST[0].xyyy, IMM[13].xxxx, IN[1].xyyy\n110: TEX TEMP[1], TEMP[0], SAMP[0], 2D\n111: SGE TEMP[2].xy, TEMP[0].xyyy, IMM[0].xxxx\n112: SLT TEMP[4].xy, TEMP[0].xyyy, IMM[0].yyyy\n113: MUL TEMP[2].xy, TEMP[2].xyyy, TEMP[4].xyyy\n114: MUL TEMP[2].x, TEMP[2].xxxx, TEMP[2].yyyy\n115: MUL TEMP[1], TEMP[1], CONST[2].xxxx\n116: MUL TEMP[1], TEMP[1], TEMP[2].xxxx\n117: ADD TEMP[3], TEMP[3], TEMP[1]\n118: MAD TEMP[0].xy, CONST[0].xyyy, IMM[14].xxxx, IN[1].xyyy\n119: TEX TEMP[1], TEMP[0], SAMP[0], 2D\n120: SGE TEMP[2].xy, TEMP[0].xyyy, IMM[0].xxxx\n121: SLT TEMP[4].xy, TEMP[0].xyyy, IMM[0].yyyy\n122: MUL TEMP[2].xy, TEMP[2].xyyy, TEMP[4].xyyy\n123: MUL TEMP[2].x, TEMP[2].xxxx, TEMP[2].yyyy\n124: MUL TEMP[1], TEMP[1], CONST[2].yyyy\n125: MUL TEMP[1], TEMP[1], TEMP[2].xxxx\n126: ADD TEMP[3], TEMP[3], TEMP[1]\n127: MAD TEMP[0].xy, CONST[0].xyyy, IMM[15].xxxx, IN[1].xyyy\n128: TEX TEMP[1], TEMP[0], SAMP[0], 2D\n129: SGE TEMP[2].xy, TEMP[0].xyyy, IMM[0].xxxx\n130: SLT TEMP[4].xy, TEMP[0].xyyy, IMM[0].yyyy\n131: MUL TEMP[2].xy, TEMP[2].xyyy, TEMP[4].xyyy\n132: MUL TEMP[2].x, TEMP[2].xxxx, TEMP[2].yyyy\n133: MUL TEMP[1], TEMP[1], CONST[2].zzzz\n134: MUL TEMP[1], TEMP[1], TEMP[2].xxxx\n135: ADD TEMP[3], TEMP[3], TEMP[1]\n136: MAD TEMP[0].xy, CONST[0].xyyy, IMM[16].xxxx, IN[1].xyyy\n137: TEX TEMP[1], TEMP[0], SAMP[0], 2D\n138: SGE TEMP[2].xy, TEMP[0].xyyy, IMM[0].xxxx\n139: SLT TEMP[4].xy, TEMP[0].xyyy, IMM[0].yyyy\n140: MUL TEMP[2].xy, TEMP[2].xyyy, TEMP[4].xyyy\n141: MUL TEMP[2].x, TEMP[2].xxxx, TEMP[2].yyyy\n142: MUL TEMP[1], TEMP[1], CONST[2].wwww\n143: MUL TEMP[1], TEMP[1], TEMP[2].xxxx\n144: ADD TEMP[3], TEMP[3], TEMP[1]\n145: MAD TEMP[0].xy, CONST[0].xyyy, IMM[17].xxxx, IN[1].xyyy\n146: TEX TEMP[1], TEMP[0], SAMP[0], 2D\n147: SGE TEMP[2].xy, TEMP[0].xyyy, IMM[0].xxxx\n148: SLT TEMP[4].xy, TEMP[0].xyyy, IMM[0].yyyy\n149: MUL TEMP[2].xy, TEMP[2].xyyy, TEMP[4].xyyy\n150: MUL TEMP[2].x, TEMP[2].xxxx, TEMP[2].yyyy\n151: MUL TEMP[1], TEMP[1], CONST[3].xxxx\n152: MUL TEMP[1], TEMP[1], TEMP[2].xxxx\n153: ADD TEMP[3], TEMP[3], TEMP[1]\n154: MOV OUT[0], TEMP[3]\n155: END\n"이고, 문자열이다.
+    HmjeGPUshader생성를 (핸들: HMJEGPU_OBJECT_GAUSSIAN_SHADER, 종류: HMJEGPU_SHADER_FRAGMENT, 문구: gaussianShader)로 실행한다.
     HmjeGPUshader생성를 (핸들: HMJEGPU_OBJECT_BLUR_BOX_SHADER, 종류: HMJEGPU_SHADER_FRAGMENT, 문구: blurBoxShader)로 실행한다.
     HmjeGPUshader생성를 (핸들: HMJEGPU_OBJECT_BLUR_COMPOSITE_SHADER, 종류: HMJEGPU_SHADER_FRAGMENT, 문구: blurCompositeShader)로 실행한다.
     HmjeGPUshader연결를 (픽셀핸들: HMJEGPU_OBJECT_SOLID_SHADER)로 실행한다.
+    HmjeGPUshader연결를 (픽셀핸들: HMJEGPU_OBJECT_CLIP_SHADER)로 실행한다.
     HmjeGPUshader연결를 (픽셀핸들: HMJEGPU_OBJECT_IMAGE_SHADER)로 실행한다.
+    HmjeGPUshader연결를 (픽셀핸들: HMJEGPU_OBJECT_TRANSFORM_SHADER)로 실행한다.
     HmjeGPUshader연결를 (픽셀핸들: HMJEGPU_OBJECT_GLYPH_SHADER)로 실행한다.
     HmjeGPUshader연결를 (픽셀핸들: HMJEGPU_OBJECT_ROUNDED_SHADER)로 실행한다.
     HmjeGPUshader연결를 (픽셀핸들: HMJEGPU_OBJECT_BORDER_SHADER)로 실행한다.
     HmjeGPUshader연결를 (픽셀핸들: HMJEGPU_OBJECT_SHADOW_SHADER)로 실행한다.
     HmjeGPUshader연결를 (픽셀핸들: HMJEGPU_OBJECT_SHADOW_HARD_SHADER)로 실행한다.
+    HmjeGPUshader연결를 (픽셀핸들: HMJEGPU_OBJECT_CURVE_SHADER)로 실행한다.
     HmjeGPUshader연결를 (픽셀핸들: HMJEGPU_OBJECT_CAPSULE_SHADER)로 실행한다.
     HmjeGPUshader연결를 (픽셀핸들: HMJEGPU_OBJECT_GRADIENT_SHADER)로 실행한다.
     HmjeGPUshader연결를 (픽셀핸들: HMJEGPU_OBJECT_BLUR_DOWN_SHADER)로 실행한다.
+    HmjeGPUshader연결를 (픽셀핸들: HMJEGPU_OBJECT_GAUSSIAN_SHADER)로 실행한다.
     HmjeGPUshader연결를 (픽셀핸들: HMJEGPU_OBJECT_BLUR_BOX_SHADER)로 실행한다.
     HmjeGPUshader연결를 (픽셀핸들: HMJEGPU_OBJECT_BLUR_COMPOSITE_SHADER)로 실행한다.
 
@@ -511,13 +582,48 @@
     HmjeGPU참조수는 HmjeGPU참조수 + 1이다.
     참을 참거짓로 반환한다.
 
+# 장치의 한 제출 크기는 프레임 크기가 아니다. 패킷을 자르지 않고 나누되
+# 전체 스트림을 먼저 검사한다. scanout 복사와 PRESENT는 마지막 묶음 뒤다.
+함수 HmjeGPU다음묶음끝은 (시작: 자연수)를 받아
+    변수 끝은 시작이고, 자연수이다.
+    끝 < HmjeGPU명령길이일 동안
+        만약 HmjeGPU명령길이 - 끝 < 4이면
+            자연수(0)을 자연수로 반환한다.
+        위험 작업은
+            상수 헤더는 HmjeGPU명령주소 + 끝에서 자연수32 값이고, 자연수32이다.
+        상수 말수는 자연수(헤더 >> 자연수32(16))이고, 자연수이다.
+        상수 길이는 (말수 + 1) * 4이고, 자연수이다.
+        만약 말수 == 0 또는 길이 > HmjeGPU명령길이 - 끝 또는 길이 > HmjeGPU최대명령바이트이면
+            자연수(0)을 자연수로 반환한다.
+        만약 길이 > HmjeGPU최대명령바이트 - (끝 - 시작)이면
+            끝을 자연수로 반환한다.
+        끝은 끝 + 길이이다.
+    끝을 자연수로 반환한다.
+
 함수 HmjeGPU제출은
-    만약 HmjeGPU인코딩실패 또는 HmjeGPU명령길이 == 0 또는 HmjeGPU명령길이 > HmjeGPU최대명령바이트이면
+    만약 HmjeGPU인코딩실패 또는 HmjeGPU명령주소 == 주소(0) 또는 HmjeGPU명령길이 == 0 또는 HmjeGPU명령길이 > HMJEGPU_명령용량 또는 HmjeGPU최대명령바이트 < 8이면
         HMJEGPU_오류_잘못됨을 정수로 반환한다.
-    상수 제출은 GPU장치명령제출(HmjeGPU문맥핸들, HmjeGPU명령주소, HmjeGPU명령길이, HmjeGPU참조주소, HmjeGPU참조수, 0)이고, GPU장치제출결과이다.
-    만약 제출.결과 != 0이면
-        제출.결과를 정수로 반환한다.
-    정수(제출.신호값)을 정수로 반환한다.
+    변수 위치는 0이고, 자연수이다.
+    위치 < HmjeGPU명령길이일 동안
+        상수 끝은 HmjeGPU다음묶음끝(위치)이고, 자연수이다.
+        만약 끝 <= 위치이면
+            HMJEGPU_오류_잘못됨을 정수로 반환한다.
+        위치는 끝이다.
+    위치는 0이다.
+    변수 마지막신호는 정수(0)이고, 정수이다.
+    위치 < HmjeGPU명령길이일 동안
+        상수 끝은 HmjeGPU다음묶음끝(위치)이고, 자연수이다.
+        만약 끝 <= 위치이면
+            HMJEGPU_오류_잘못됨을 정수로 반환한다.
+        위험 작업은
+            상수 제출주소는 HmjeGPU명령주소 + 위치이고, 주소이다.
+        상수 제출은 GPU장치명령제출(HmjeGPU문맥핸들, 제출주소, 끝 - 위치, HmjeGPU참조주소, HmjeGPU참조수, 0)이고, GPU장치제출결과이다.
+        만약 제출.결과 != 0이면
+            제출.결과를 정수로 반환한다.
+        HmjeGPU제출묶음수는 HmjeGPU제출묶음수 + 1이다.
+        마지막신호는 정수(제출.신호값)이다.
+        위치는 끝이다.
+    마지막신호를 정수로 반환한다.
 
 함수 HmjeGPU임시view파기인코딩은
     만약 HmjeGPU임시수 > 0이면
@@ -547,7 +653,7 @@
         변수 핸들은 자연수(0)이고, 자연수이다.
         위험 작업은
             핸들은 HmjeGPU임시주소 + (번호 * HMJEGPU_임시레코드바이트)에서 자연수 값이다.
-        만약 핸들 != 0이면
+        만약 핸들 != 0 그리고 HmjeGPU층캐시깊이들[번호] == 0이면
             상수 닫기결과는 GPU장치리소스닫기(HmjeGPU문맥핸들, 핸들)이고, 정수이다.
         번호는 번호 + 1이다.
     HmjeGPU임시수는 0이다.
@@ -587,6 +693,10 @@
     HmjeGPU글리프wire는 글리프이미지.wireID이다.
     HmjeGPU명령초기화를 실행한다.
     HmjeGPU참조초기화를 실행한다.
+    # texture만 프레임 사이에 보관한다. view/surface는 매 제출 끝에서 파기하므로
+    # 취소된 미제출 프레임의 객체 이름이 다음 프레임에 남지 않는다.
+    만약 HmjeGPU층보관수 >= HMJEGPU_최대임시수 또는 HmjeGPU층보관바이트 > 67108864이면
+        HmjeGPU층보관비우기를 실행한다.
     HmjeGPU참조추가를 (핸들: HmjeGPU정점핸들)로 실행한다.
     HmjeGPU참조추가를 (핸들: HmjeGPU글리프핸들)로 실행한다.
     HmjeGPU고정상태인코딩을 실행한다.
@@ -968,6 +1078,7 @@
         레코드 + 8에서 자연수 값은 이미지값.wireID이다.
         레코드 + 16에서 자연수 값은 자연수(view)이다.
         레코드 + 24에서 자연수 값은 자연수(0)이다.
+    HmjeGPU층캐시깊이들[HmjeGPU임시수]은 0이다.
     HmjeGPU임시수는 HmjeGPU임시수 + 1이다.
     HmjeGPU참조추가를 (핸들: 이미지값.핸들)로 실행한다.
 
@@ -1000,6 +1111,7 @@
         레코드 + 8에서 자연수 값은 wire이다.
         레코드 + 16에서 자연수 값은 자연수(view)이다.
         레코드 + 24에서 자연수 값은 0이다.
+    HmjeGPU층캐시깊이들[HmjeGPU임시수]은 0이다.
     HmjeGPU임시수는 HmjeGPU임시수 + 1이다.
     상수 정체swizzle은 자연수32(0 | (1 << 3) | (2 << 6) | (3 << 9))이고, 자연수32이다.
     HmjeGPU패킷시작를 (명령: HMJEGPU_VIRGL_CREATE_OBJECT, 객체: HMJEGPU_VIRGL_OBJECT_SAMPLER_VIEW, 길이: 자연수32(6))로 실행한다.
@@ -1144,32 +1256,69 @@
         너비는 요청주소 + 16에서 자연수 값이다.
         높이는 요청주소 + 24에서 자연수 값이다.
         알파는 요청주소 + 32에서 자연수 값이다.
-    만약 x >= HmjeGPU현재너비 또는 y >= HmjeGPU현재높이이면
+    만약 HmjeGPU투명층시작중 == 거짓 그리고 (x >= HmjeGPU현재너비 또는 y >= HmjeGPU현재높이)이면
         HMJEGPU_오류_지원안함을 정수로 반환한다.
-    만약 너비 > HmjeGPU현재너비 - x이면
+    만약 HmjeGPU투명층시작중 == 거짓 그리고 너비 > HmjeGPU현재너비 - x이면
         너비는 HmjeGPU현재너비 - x이다.
-    만약 높이 > HmjeGPU현재높이 - y이면
+    만약 HmjeGPU투명층시작중 == 거짓 그리고 높이 > HmjeGPU현재높이 - y이면
         높이는 HmjeGPU현재높이 - y이다.
     만약 너비 == 0 또는 높이 == 0이면
         HMJEGPU_오류_지원안함을 정수로 반환한다.
     만약 알파 > 255이면
         알파는 255이다.
-    상수 레이어는 HmjeGPU임시텍스처만들기(너비, 높이)이고, HmjeGPU임시텍스처이다.
-    만약 레이어.결과 != 0이면
-        레이어.결과를 정수로 반환한다.
-    상수 surface는 HmjeGPU다음임시surface이고, 자연수32이다.
-    HmjeGPU다음임시surface는 HmjeGPU다음임시surface + 1이다.
-    위험 작업은
-        상수 레코드는 HmjeGPU임시주소 + ((HmjeGPU임시수 - 1) * HMJEGPU_임시레코드바이트)이고, 주소이다.
-    위험 작업은
-        레코드 + 24에서 자연수 값은 자연수(surface)이다.
-    HmjeGPU패킷시작를 (명령: HMJEGPU_VIRGL_CREATE_OBJECT, 객체: HMJEGPU_VIRGL_OBJECT_SURFACE, 길이: 자연수32(5))로 실행한다.
-    HmjeGPU명령u32추가를 (값: surface)로 실행한다.
-    HmjeGPU명령u32추가를 (값: 자연수32(레이어.wire))로 실행한다.
-    HmjeGPU명령u32추가를 (값: HMJEGPU_FORMAT_BGRX8)로 실행한다.
-    HmjeGPU명령u32추가를 (값: 0)로 실행한다.
-    HmjeGPU명령u32추가를 (값: 0)로 실행한다.
-    HmjeGPU복사영역인코딩을 (대상wire: 레이어.wire, 대상X: 0, 대상Y: 0, 원본wire: HmjeGPU활성wire, 원본X: x, 원본Y: y, 너비: 너비, 높이: 높이)로 실행한다.
+    변수 알파층은 HmjeGPU투명층시작중이고, 참거짓이다.
+    변수 안쪽번호는 자연수(0)이고, 자연수이다.
+    안쪽번호 < HmjeGPU레이어깊이일 동안
+        만약 HmjeGPU레이어변형들[안쪽번호]이면
+            알파층은 참이다.
+        안쪽번호는 안쪽번호 + 1이다.
+    변수 형식은 HMJEGPU_FORMAT_BGRX8이고, 자연수32이다.
+    변수 장치형식은 GPU_DEVICE_FORMAT_BGRX8_UNORM이고, 자연수이다.
+    만약 알파층이면
+        형식은 HMJEGPU_FORMAT_BGRA8이다.
+        장치형식은 GPU_DEVICE_FORMAT_BGRA8_UNORM이다.
+    변수 레이어는 HmjeGPU닫힌층찾기(너비, 높이, 형식, HmjeGPU레이어깊이)이고, HmjeGPU임시텍스처이다.
+    변수 surface는 레이어.surface이고, 자연수32이다.
+    변수 보관여부는 참이고, 참거짓이다.
+    만약 레이어.핸들 == 0이면
+        레이어는 HmjeGPU보관층찾기(너비, 높이, 형식, HmjeGPU레이어깊이)이다.
+        만약 레이어.핸들 != 0이면
+            상수 보관값은 레이어이고, HmjeGPU임시텍스처이다.
+            레이어는 HmjeGPU임시view만들기(보관값.wire, 형식)이다.
+            만약 레이어.결과 != 0이면
+                레이어.결과를 정수로 반환한다.
+            레이어.핸들은 보관값.핸들이다.
+            위험 작업은
+                상수 레코드는 HmjeGPU임시주소 + ((HmjeGPU임시수 - 1) * HMJEGPU_임시레코드바이트)이고, 주소이다.
+                레코드에서 자연수 값은 보관값.핸들이다.
+            HmjeGPU참조추가를 (핸들: 보관값.핸들)로 실행한다.
+        아니면
+            레이어는 HmjeGPU임시텍스처형식만들기(너비, 높이, 장치형식, 형식, 4)이다.
+            만약 레이어.결과 == 0이면
+                HmjeGPU층자원생성수는 HmjeGPU층자원생성수 + 1이다.
+                보관여부는 HmjeGPU층보관추가(너비, 높이, 형식, HmjeGPU레이어깊이, 레이어)이다.
+        만약 레이어.결과 != 0이면
+            레이어.결과를 정수로 반환한다.
+        surface는 HmjeGPU다음임시surface이다.
+        HmjeGPU다음임시surface는 HmjeGPU다음임시surface + 1이다.
+        위험 작업은
+            상수 레코드는 HmjeGPU임시주소 + ((HmjeGPU임시수 - 1) * HMJEGPU_임시레코드바이트)이고, 주소이다.
+        위험 작업은
+            레코드 + 24에서 자연수 값은 자연수(surface)이다.
+        HmjeGPU패킷시작를 (명령: HMJEGPU_VIRGL_CREATE_OBJECT, 객체: HMJEGPU_VIRGL_OBJECT_SURFACE, 길이: 자연수32(5))로 실행한다.
+        HmjeGPU명령u32추가를 (값: surface)로 실행한다.
+        HmjeGPU명령u32추가를 (값: 자연수32(레이어.wire))로 실행한다.
+        HmjeGPU명령u32추가를 (값: 형식)로 실행한다.
+        HmjeGPU명령u32추가를 (값: 0)로 실행한다.
+        HmjeGPU명령u32추가를 (값: 0)로 실행한다.
+        상수 캐시번은 HmjeGPU임시수 - 1이고, 자연수이다.
+        HmjeGPU층캐시너비들[캐시번]은 너비이다.
+        HmjeGPU층캐시높이들[캐시번]은 높이이다.
+        HmjeGPU층캐시형식들[캐시번]은 자연수(형식)이다.
+        만약 보관여부이면
+            HmjeGPU층캐시깊이들[캐시번]은 HmjeGPU레이어깊이 + 1이다.
+    만약 알파층 == 거짓이면
+        HmjeGPU복사영역인코딩을 (대상wire: 레이어.wire, 대상X: 0, 대상Y: 0, 원본wire: HmjeGPU활성wire, 원본X: x, 원본Y: y, 너비: 너비, 높이: 높이)로 실행한다.
 
     상수 번호는 HmjeGPU레이어깊이이고, 자연수이다.
     HmjeGPU레이어부모wire들[번호]은 HmjeGPU활성wire이다.
@@ -1186,6 +1335,9 @@
     HmjeGPU레이어너비들[번호]은 너비이다.
     HmjeGPU레이어높이들[번호]은 높이이다.
     HmjeGPU레이어알파들[번호]은 알파이다.
+    HmjeGPU레이어마스크유무들[번호]은 거짓이다.
+    HmjeGPU레이어변형들[번호]은 HmjeGPU투명층시작중이다.
+    HmjeGPU레이어알파마스크들[번호]은 거짓이다.
     HmjeGPU레이어깊이는 번호 + 1이다.
     HmjeGPU활성wire는 레이어.wire이다.
     HmjeGPU활성surface는 surface이다.
@@ -1202,6 +1354,15 @@
     HmjeGPU명령u32추가를 (값: surface)로 실행한다.
     HmjeGPUviewport인코딩를 (너비: 너비, 높이: 높이)로 실행한다.
     HmjeGPU클립인코딩를 (왼쪽: 0, 위: 0, 오른쪽: 너비, 아래: 높이)로 실행한다.
+    만약 알파층이면
+        HmjeGPU패킷시작를 (명령: HMJEGPU_VIRGL_BIND_OBJECT, 객체: HMJEGPU_VIRGL_OBJECT_BLEND, 길이: 자연수32(1))로 실행한다.
+        HmjeGPU명령u32추가를 (값: HMJEGPU_OBJECT_REPLACE_BLEND)로 실행한다.
+        상수 시작은 HmjeGPU정점길이 / HMJEGPU_정점바이트이고, 자연수이다.
+        HmjeGPU사각형정점를 (왼쪽: 0, 위: 0, 오른쪽: 너비, 아래: 높이, 색워드: 자연수32(0))로 실행한다.
+        HmjeGPUshader선택를 (핸들: HMJEGPU_OBJECT_SOLID_SHADER)로 실행한다.
+        HmjeGPUdraw인코딩를 (시작정점: 시작)로 실행한다.
+        HmjeGPU패킷시작를 (명령: HMJEGPU_VIRGL_BIND_OBJECT, 객체: HMJEGPU_VIRGL_OBJECT_BLEND, 길이: 자연수32(1))로 실행한다.
+        HmjeGPU명령u32추가를 (값: HMJEGPU_OBJECT_BLEND)로 실행한다.
     만약 HmjeGPU인코딩실패이면
         HMJEGPU_오류_잘못됨을 정수로 반환한다.
     정수(1)을 정수로 반환한다.
@@ -1236,15 +1397,37 @@
     상수 알파는 HmjeGPU레이어알파들[번호]이고, 자연수이다.
     상수 시작정점은 HmjeGPU정점길이 / HMJEGPU_정점바이트이고, 자연수이다.
     상수 색워드는 자연수32((알파 << 24) | 자연수(0x00ffffff))이고, 자연수32이다.
-    HmjeGPU텍스처사각형정점를 (왼쪽: 실수32(x), 위: 실수32(y), 오른쪽: 실수32(x + 너비), 아래: 실수32(y + 높이), u0: 실수32(0.0), v0: 실수32(0.0), u1: 실수32(1.0), v1: 실수32(1.0), 색워드: 색워드)로 실행한다.
-    HmjeGPUshader선택를 (핸들: HMJEGPU_OBJECT_IMAGE_SHADER)로 실행한다.
+    만약 HmjeGPU레이어변형들[번호]이면
+        HmjeGPU변형정점들을 (번호, 너비, 높이)로 실행한다.
+    아니면
+        HmjeGPU텍스처사각형정점를 (왼쪽: 실수32(x), 위: 실수32(y), 오른쪽: 실수32(x + 너비), 아래: 실수32(y + 높이), u0: 실수32(0.0), v0: 실수32(0.0), u1: 실수32(1.0), v1: 실수32(1.0), 색워드: 색워드)로 실행한다.
+    만약 HmjeGPU레이어변형들[번호]이면
+        상수 m은 번호 * 6이고, 자연수이다.
+        HmjeGPU상수12인코딩을 (a: HmjeGPU레이어행렬들[m], b: HmjeGPU레이어행렬들[m + 1], c: HmjeGPU레이어행렬들[m + 2], d: HmjeGPU레이어행렬들[m + 3], e: HmjeGPU레이어행렬들[m + 4], f: HmjeGPU레이어행렬들[m + 5], g: 실수32(너비), h: 실수32(높이), i: 실수32(1.0) / 실수32(너비), j: 실수32(1.0) / 실수32(높이), k: 실수32(0.0), l: 실수32(0.0))로 실행한다.
+        HmjeGPUshader선택를 (핸들: HMJEGPU_OBJECT_TRANSFORM_SHADER)로 실행한다.
+    그렇지 않고 HmjeGPU레이어마스크유무들[번호]이면
+        상수 m은 번호 * 8이고, 자연수이다.
+        HmjeGPU상수12인코딩을 (a: HmjeGPU레이어마스크들[m] - 실수32(x), b: HmjeGPU레이어마스크들[m + 1] - 실수32(y), c: HmjeGPU레이어마스크들[m + 2], d: HmjeGPU레이어마스크들[m + 3], e: HmjeGPU레이어마스크들[m + 4], f: HmjeGPU레이어마스크들[m + 5], g: HmjeGPU레이어마스크들[m + 6], h: HmjeGPU레이어마스크들[m + 7], i: 실수32(너비), j: 실수32(높이), k: 실수32(0.0), l: 실수32(0.0))로 실행한다.
+        HmjeGPUshader선택를 (핸들: HMJEGPU_OBJECT_CLIP_SHADER)로 실행한다.
+    아니면
+        HmjeGPUshader선택를 (핸들: HMJEGPU_OBJECT_IMAGE_SHADER)로 실행한다.
+    만약 HmjeGPU레이어알파마스크들[번호]이면
+        HmjeGPU패킷시작를 (명령: HMJEGPU_VIRGL_BIND_OBJECT, 객체: HMJEGPU_VIRGL_OBJECT_BLEND, 길이: 자연수32(1))로 실행한다.
+        HmjeGPU명령u32추가를 (값: HMJEGPU_OBJECT_MASK_BLEND)로 실행한다.
     HmjeGPUview선택를 (view: 레이어view)로 실행한다.
     HmjeGPUdraw인코딩를 (시작정점: 시작정점)로 실행한다.
+    만약 HmjeGPU레이어알파마스크들[번호]이면
+        HmjeGPU패킷시작를 (명령: HMJEGPU_VIRGL_BIND_OBJECT, 객체: HMJEGPU_VIRGL_OBJECT_BLEND, 길이: 자연수32(1))로 실행한다.
+        HmjeGPU명령u32추가를 (값: HMJEGPU_OBJECT_BLEND)로 실행한다.
     만약 HmjeGPU인코딩실패이면
         HMJEGPU_오류_잘못됨을 정수로 반환한다.
     정수(1)을 정수로 반환한다.
 
 함수 HmjeGPU이미지는 (요청주소: 주소, 길이: 자연수, 스케일: 참거짓)를 받아
+    # 이미지 위젯 스케일 요청(104 XRGB, 112 [13]=1 straight 알파, 120 [13] 알파·[14] 보간)은
+    # 이미지 보간·알파·모서리 반경까지 CPU 기준과 같아야 하므로 아래 대상크기 경로로 보낸다.
+    만약 스케일 그리고 (길이 == 104 또는 길이 == 112 또는 길이 == 120)이면
+        HmjeGPU이미지대상크기(요청주소, 길이)를 정수로 반환한다.
     변수 기대길이는 자연수(80)이고, 자연수이다.
     만약 스케일이면
         기대길이는 96이다.
@@ -1309,6 +1492,92 @@
 
     만약 대상X >= 정수(HmjeGPU현재너비) 또는 대상Y >= 정수(HmjeGPU현재높이) 또는 대상X + 정수(대상너비) <= 0 또는 대상Y + 정수(대상높이) <= 0이면
         정수(1)을 정수로 반환한다.
+    상수 시작정점은 HmjeGPU정점길이 / HMJEGPU_정점바이트이고, 자연수이다.
+    HmjeGPU텍스처사각형정점을 (왼쪽: 실수32(대상X), 위: 실수32(대상Y), 오른쪽: 실수32(대상X + 정수(대상너비)), 아래: 실수32(대상Y + 정수(대상높이)), u0: 실수32(0.0), v0: 실수32(0.0), u1: 실수32(1.0), v1: 실수32(1.0), 색워드: 자연수32(0xffffffff))로 실행한다.
+    HmjeGPUshader선택를 (핸들: HMJEGPU_OBJECT_IMAGE_SHADER)로 실행한다.
+    HmjeGPUview선택를 (view: 텍스처.view)로 실행한다.
+    HmjeGPUdraw인코딩를 (시작정점: 시작정점)로 실행한다.
+    만약 HmjeGPU인코딩실패이면
+        HMJEGPU_오류_잘못됨을 정수로 반환한다.
+    정수(1)을 정수로 반환한다.
+
+# 이미지 보간(`보간은 부드럽게/선명하게이다`)을 VirGL에서 CPU 기준과 같게 그린다.
+# TGSI 셰이더로 상자 평균 루프를 따로 두지 않고, CPU 기준 구현
+# (core.hmje 그래픽이미지형식스케일그리기: 부드럽게는 줄이는 축 상자 평균·늘리는 축 최근접,
+# 선명하게는 언제나 최근접, straight 알파 가중, 모서리 반경 커버리지)을 대상 크기의 투명
+# premultiplied 표면에 한 번 돌려 BGRA8로 올리고 1:1로 premultiplied source-over 한다.
+# 그래서 거름 결과는 CPU와 같은 정수 계산이고, 합성만 GPU 혼합이다.
+함수 HmjeGPU이미지대상크기는 (요청주소: 주소, 길이: 자연수)를 받아
+    만약 HmjeGPU프레임활성 == 거짓 또는 요청주소 == 주소(0)이면
+        HMJEGPU_오류_잘못됨을 정수로 반환한다.
+    변수 이미지주소는 주소(0)이고, 주소이다.
+    변수 이미지너비는 자연수(0)이고, 자연수이다.
+    변수 이미지높이는 자연수(0)이고, 자연수이다.
+    변수 피치는 자연수(0)이고, 자연수이다.
+    변수 원본X는 자연수(0)이고, 자연수이다.
+    변수 원본Y는 자연수(0)이고, 자연수이다.
+    변수 복사너비는 자연수(0)이고, 자연수이다.
+    변수 복사높이는 자연수(0)이고, 자연수이다.
+    변수 대상X는 정수(0)이고, 정수이다.
+    변수 대상Y는 정수(0)이고, 정수이다.
+    변수 대상너비는 자연수(0)이고, 자연수이다.
+    변수 대상높이는 자연수(0)이고, 자연수이다.
+    변수 반경은 자연수(0)이고, 자연수이다.
+    변수 알파값은 자연수(0)이고, 자연수이다.
+    변수 보간값은 자연수(0)이고, 자연수이다.
+    위험 작업은
+        이미지주소는 주소(요청주소에서 자연수 값)이다.
+        이미지너비는 요청주소 + 8에서 자연수 값이다.
+        이미지높이는 요청주소 + 16에서 자연수 값이다.
+        피치는 요청주소 + 24에서 자연수 값이다.
+        원본X는 요청주소 + 32에서 자연수 값이다.
+        원본Y는 요청주소 + 40에서 자연수 값이다.
+        복사너비는 요청주소 + 48에서 자연수 값이다.
+        복사높이는 요청주소 + 56에서 자연수 값이다.
+        대상X는 요청주소 + 64에서 정수 값이다.
+        대상Y는 요청주소 + 72에서 정수 값이다.
+        대상너비는 요청주소 + 80에서 자연수 값이다.
+        대상높이는 요청주소 + 88에서 자연수 값이다.
+        반경은 요청주소 + 96에서 자연수 값이다.
+        만약 길이 >= 112이면
+            알파값은 요청주소 + 104에서 자연수 값이다.
+        만약 길이 == 120이면
+            보간값은 요청주소 + 112에서 자연수 값이다.
+    만약 (길이 == 112 그리고 알파값 != 1) 또는 알파값 > 1 또는 보간값 > 1이면
+        HMJEGPU_오류_잘못됨을 정수로 반환한다.
+    # 피치 0은 영상 프레임 요청이다. VirGL은 영상 경로가 없으므로 CPU 폴백에 맡긴다.
+    만약 이미지주소 == 주소(0) 또는 이미지너비 == 0 또는 이미지높이 == 0 또는 이미지너비 > 1073741824 또는 피치 < 이미지너비 * 4이면
+        HMJEGPU_오류_지원안함을 정수로 반환한다.
+    만약 복사너비 == 0 또는 복사높이 == 0 또는 대상너비 == 0 또는 대상높이 == 0 또는 원본X >= 이미지너비 또는 원본Y >= 이미지높이이면
+        정수(1)을 정수로 반환한다.
+    만약 대상X >= 정수(HmjeGPU현재너비) 또는 대상Y >= 정수(HmjeGPU현재높이) 또는 대상X + 정수(대상너비) <= 0 또는 대상Y + 정수(대상높이) <= 0이면
+        정수(1)을 정수로 반환한다.
+    상수 행바이트는 대상너비 * 4이고, 자연수이다.
+    만약 행바이트 > HMJEGPU_업로드한계이면
+        HMJEGPU_오류_지원안함을 정수로 반환한다.
+    변수 면은 투명그래픽만들기(대상너비, 대상높이)이고, 그래픽이다.
+    만약 그래픽유효한가(면) == 거짓이면
+        HMJEGPU_오류_지원안함을 정수로 반환한다.
+    면은 그래픽이미지형식보간스케일그리기(면, 이미지주소, 이미지너비, 이미지높이, 피치, 원본X, 원본Y, 복사너비, 복사높이, 0, 0, 대상너비, 대상높이, 반경, 알파값 == 1, 보간값 == 1)이다.
+    상수 텍스처는 HmjeGPU임시텍스처형식만들기(대상너비, 대상높이, GPU_DEVICE_FORMAT_BGRA8_UNORM, HMJEGPU_FORMAT_BGRA8, 자연수(4))이고, HmjeGPU임시텍스처이다.
+    만약 텍스처.결과 != 0이면
+        그래픽해제를 (대상: 면)로 실행한다.
+        텍스처.결과를 정수로 반환한다.
+    변수 한번행수는 1 + ((HMJEGPU_업로드한계 - 행바이트) / 행바이트)이고, 자연수이다.
+    변수 행은 자연수(0)이고, 자연수이다.
+    행 < 대상높이일 동안
+        변수 행수는 한번행수이고, 자연수이다.
+        만약 행수 > 대상높이 - 행이면
+            행수는 대상높이 - 행이다.
+        변수 밴드는 주소(0)이고, 주소이다.
+        위험 작업은
+            밴드는 면.주소값 + (행 * 면.피치)이다.
+        상수 쓰기결과는 GPU장치이미지쓰기(HmjeGPU문맥핸들, 텍스처.핸들, 밴드, 행수 * 면.피치, 면.피치, 0, 행, 대상너비, 행수)이고, 정수이다.
+        만약 쓰기결과 != 0이면
+            그래픽해제를 (대상: 면)로 실행한다.
+            쓰기결과를 정수로 반환한다.
+        행은 행 + 행수이다.
+    그래픽해제를 (대상: 면)로 실행한다.
     상수 시작정점은 HmjeGPU정점길이 / HMJEGPU_정점바이트이고, 자연수이다.
     HmjeGPU텍스처사각형정점을 (왼쪽: 실수32(대상X), 위: 실수32(대상Y), 오른쪽: 실수32(대상X + 정수(대상너비)), 아래: 실수32(대상Y + 정수(대상높이)), u0: 실수32(0.0), v0: 실수32(0.0), u1: 실수32(1.0), v1: 실수32(1.0), 색워드: 자연수32(0xffffffff))로 실행한다.
     HmjeGPUshader선택를 (핸들: HMJEGPU_OBJECT_IMAGE_SHADER)로 실행한다.
@@ -1943,6 +2212,7 @@
 
     변수 위치는 자연수(0)이고, 자연수이다.
     변수 패킷수는 자연수(0)이고, 자연수이다.
+    변수 마스크혼합수는 자연수(0)이고, 자연수이다.
     변수 shader수는 자연수(0)이고, 자연수이다.
     변수 link수는 자연수(0)이고, 자연수이다.
     변수 sampler수는 자연수(0)이고, 자연수이다.
@@ -1969,11 +2239,20 @@
                     sampler수는 sampler수 + 1이다.
                 만약 명령값 == HMJEGPU_VIRGL_CREATE_OBJECT 그리고 객체값 == HMJEGPU_VIRGL_OBJECT_SAMPLER_VIEW이면
                     view수는 view수 + 1이다.
+                만약 명령값 == HMJEGPU_VIRGL_CREATE_OBJECT 그리고 객체값 == HMJEGPU_VIRGL_OBJECT_BLEND이면
+                    위험 작업은
+                        상수 핸들은 임시주소 + 위치 + 4에서 자연수32 값이고, 자연수32이다.
+                    만약 핸들 == HMJEGPU_OBJECT_MASK_BLEND이면
+                        위험 작업은
+                            상수 혼합은 임시주소 + 위치 + 16에서 자연수32 값이고, 자연수32이다.
+                        만약 payload수 != 11 또는 혼합 != 자연수32(1 | (0x11 << 4) | (3 << 9) | (0x11 << 17) | (3 << 22) | (15 << 27))이면
+                            정상은 거짓이다.
+                        마스크혼합수는 마스크혼합수 + 1이다.
                 만약 명령값 == HMJEGPU_VIRGL_LINK_SHADER이면
                     link수는 link수 + 1이다.
                 패킷수는 패킷수 + 1이다.
                 위치는 위치 + 패킷바이트이다.
-    만약 위치 != HmjeGPU명령길이 또는 패킷수 != 39 또는 shader수 != 13 또는 link수 != 12 또는 sampler수 != 1 또는 view수 != 1이면
+    만약 위치 != HmjeGPU명령길이 또는 패킷수 != 49 또는 마스크혼합수 != 1 또는 shader수 != 17 또는 link수 != 16 또는 sampler수 != 1 또는 view수 != 1이면
         정상은 거짓이다.
 
     # COMPOSITE_TARGET이 destination clip으로 잘린 만큼 source 원점도
@@ -2068,7 +2347,7 @@
         위험 작업은
             요청주소에서 자연수 값은 자연수(2)이다.
             요청주소 + 8에서 자연수 값은 자연수(5)이다.
-            요청주소 + 16에서 자연수 값은 자연수((1 << GPU_COMMAND_BEGIN) | (1 << GPU_COMMAND_CLIP) | (1 << GPU_COMMAND_UPLOAD_GLYPH) | (1 << GPU_COMMAND_DRAW) | (1 << GPU_COMMAND_IMAGE_BLIT) | (1 << GPU_COMMAND_END_PRESENT) | (1 << GPU_COMMAND_ABORT) | (1 << GPU_COMMAND_SCROLL_SHIFT) | (1 << GPU_COMMAND_IMAGE_SCALE_BLIT) | (1 << GPU_COMMAND_COMPOSITE_TARGET) | (1 << GPU_COMMAND_BACKDROP_BLUR) | (1 << GPU_COMMAND_GRADIENT_FILL) | (1 << GPU_COMMAND_LAYER_BEGIN) | (1 << GPU_COMMAND_LAYER_END) | (1 << GPU_COMMAND_PLANAR_SHIFT))이다.
+            요청주소 + 16에서 자연수 값은 자연수((1 << GPU_COMMAND_BEGIN) | (1 << GPU_COMMAND_CLIP) | (1 << GPU_COMMAND_UPLOAD_GLYPH) | (1 << GPU_COMMAND_DRAW) | (1 << GPU_COMMAND_IMAGE_BLIT) | (1 << GPU_COMMAND_END_PRESENT) | (1 << GPU_COMMAND_ABORT) | (1 << GPU_COMMAND_SCROLL_SHIFT) | (1 << GPU_COMMAND_IMAGE_SCALE_BLIT) | (1 << GPU_COMMAND_COMPOSITE_TARGET) | (1 << GPU_COMMAND_BACKDROP_BLUR) | (1 << GPU_COMMAND_GRADIENT_FILL) | (1 << GPU_COMMAND_LAYER_BEGIN) | (1 << GPU_COMMAND_LAYER_END) | (1 << GPU_COMMAND_PLANAR_SHIFT) | (1 << GPU명령_둥근클립시작) | (1 << GPU명령_변형층시작) | (1 << GPU명령_마스크층시작) | (1 << 19) | (1 << 20))이다.
             요청주소 + 24에서 자연수 값은 GPU_BACKEND_POLICY_CPU_RASTER_ALLOWED이다.
         정수(1)을 정수로 반환한다.
     만약 종류 == GPU_COMMAND_BEGIN이면
@@ -2085,6 +2364,8 @@
         HmjeGPU이미지(요청주소, 길이, 참)를 정수로 반환한다.
     만약 종류 == GPU_COMMAND_COMPOSITE_TARGET이면
         HmjeGPU대상합성(요청주소, 길이)를 정수로 반환한다.
+    만약 종류 == 19이면
+        HmjeGPU자기블러(요청주소, 길이)를 정수로 반환한다.
     만약 종류 == GPU_COMMAND_BACKDROP_BLUR이면
         HmjeGPU배경블러(요청주소, 길이)를 정수로 반환한다.
     만약 종류 == GPU_COMMAND_GRADIENT_FILL이면
@@ -2093,6 +2374,14 @@
         HmjeGPU시프트복사(요청주소, 길이, 거짓)를 정수로 반환한다.
     만약 종류 == GPU_COMMAND_PLANAR_SHIFT이면
         HmjeGPU시프트복사(요청주소, 길이, 참)를 정수로 반환한다.
+    만약 종류 == 20이면
+        HmjeGPU곡선그리기(요청주소, 길이)를 정수로 반환한다.
+    만약 종류 == GPU명령_마스크층시작이면
+        HmjeGPU마스크층시작(요청주소, 길이)를 정수로 반환한다.
+    만약 종류 == GPU명령_변형층시작이면
+        HmjeGPU변형층시작(요청주소, 길이)를 정수로 반환한다.
+    만약 종류 == GPU명령_둥근클립시작이면
+        HmjeGPU둥근클립시작(요청주소, 길이)를 정수로 반환한다.
     만약 종류 == GPU_COMMAND_LAYER_BEGIN이면
         HmjeGPU레이어시작(요청주소, 길이)를 정수로 반환한다.
     만약 종류 == GPU_COMMAND_LAYER_END이면
@@ -2102,3 +2391,289 @@
     만약 종류 == GPU_COMMAND_ABORT 그리고 길이 == 0이면
         HmjeGPU취소()를 정수로 반환한다.
     HMJEGPU_오류_지원안함을 정수로 반환한다.
+
+함수 HmjeGPU둥근클립시작은 (요청주소: 주소, 길이: 자연수)를 받아
+    만약 요청주소 == 주소(0) 또는 길이 != 104이면
+        HMJEGPU_오류_잘못됨을 정수로 반환한다.
+    상수 번호는 HmjeGPU레이어깊이이고, 자연수이다.
+    상수 결과는 HmjeGPU레이어시작(요청주소, 자연수(40))이고, 정수이다.
+    만약 결과 <= 0이면
+        결과를 정수로 반환한다.
+    위험 작업은
+        상수 x는 요청주소 + 40에서 정수 값이고, 정수이다.
+        상수 y는 요청주소 + 48에서 정수 값이고, 정수이다.
+        상수 너비는 요청주소 + 56에서 자연수 값이고, 자연수이다.
+        상수 높이는 요청주소 + 64에서 자연수 값이고, 자연수이다.
+    상수 m은 번호 * 8이고, 자연수이다.
+    HmjeGPU레이어마스크들[m]은 실수32(x)이다.
+    HmjeGPU레이어마스크들[m + 1]은 실수32(y)이다.
+    HmjeGPU레이어마스크들[m + 2]은 실수32(너비)이다.
+    HmjeGPU레이어마스크들[m + 3]은 실수32(높이)이다.
+    변수 i는 자연수(0)이고, 자연수이다.
+    i < 4일 동안
+        위험 작업은
+            상수 반경은 요청주소 + 72 + i * 8에서 자연수 값이고, 자연수이다.
+        변수 제한반경은 반경이고, 자연수이다.
+        만약 제한반경 > 너비 / 2이면
+            제한반경은 너비 / 2이다.
+        만약 제한반경 > 높이 / 2이면
+            제한반경은 높이 / 2이다.
+        HmjeGPU레이어마스크들[m + 4 + i]은 실수32(제한반경)이다.
+        i는 i + 1이다.
+    HmjeGPU레이어마스크유무들[번호]은 참이다.
+    결과를 정수로 반환한다.
+
+함수 HmjeGPU변형층시작은 (요청주소: 주소, 길이: 자연수)를 받아
+    만약 요청주소 == 주소(0) 또는 길이 != 64 또는 HmjeGPU레이어깊이 >= 8이면
+        HMJEGPU_오류_잘못됨을 정수로 반환한다.
+    상수 번호는 HmjeGPU레이어깊이이고, 자연수이다.
+    변수 요청은 [0, 0, 0, 0, 255]이고, 자연수 5개의 고정배열이다.
+    위험 작업은
+        요청[2]은 요청주소에서 자연수 값이다.
+        요청[3]은 요청주소 + 8에서 자연수 값이다.
+        변수 i는 자연수(0)이고, 자연수이다.
+        i < 6일 동안
+            상수 값은 요청주소 + 16 + i * 8에서 실수 값이고, 실수이다.
+            HmjeGPU레이어행렬들[번호 * 6 + i]은 실수32(값)이다.
+            i는 i + 1이다.
+    HmjeGPU투명층시작중은 참이다.
+    위험 작업은
+        상수 결과는 HmjeGPU레이어시작(요청의 주소, 40)이고, 정수이다.
+    HmjeGPU투명층시작중은 거짓이다.
+    결과를 정수로 반환한다.
+
+함수 HmjeGPU변형정점들은 (번호: 자연수, 너비: 자연수, 높이: 자연수)를 받아
+    상수 m은 번호 * 6이고, 자연수이다.
+    변수 i는 자연수(0)이고, 자연수이다.
+    i < 6일 동안
+        변수 u는 실수32(0.0)이고, 실수32이다.
+        변수 v는 실수32(0.0)이고, 실수32이다.
+        만약 i == 1 또는 i == 2 또는 i == 4이면
+            u는 실수32(1.0)이다.
+        만약 i == 2 또는 i == 4 또는 i == 5이면
+            v는 실수32(1.0)이다.
+        상수 x는 u * 실수32(너비)이고, 실수32이다.
+        상수 y는 v * 실수32(높이)이고, 실수32이다.
+        상수 px는 HmjeGPU레이어행렬들[m] * x + HmjeGPU레이어행렬들[m + 2] * y + HmjeGPU레이어행렬들[m + 4]이고, 실수32이다.
+        상수 py는 HmjeGPU레이어행렬들[m + 1] * x + HmjeGPU레이어행렬들[m + 3] * y + HmjeGPU레이어행렬들[m + 5]이고, 실수32이다.
+        HmjeGPU정점를 (x: px, y: py, r: 실수32(1.0), g: 실수32(1.0), b: 실수32(1.0), a: 실수32(1.0), u: u, v: v)로 실행한다.
+        i는 i + 1이다.
+
+함수 HmjeGPU마스크층시작은 (요청주소: 주소, 길이: 자연수)를 받아
+    만약 HmjeGPU레이어깊이 == 0이면
+        HMJEGPU_오류_잘못됨을 정수로 반환한다.
+    만약 HmjeGPU레이어변형들[HmjeGPU레이어깊이 - 1] == 거짓이면
+        HMJEGPU_오류_잘못됨을 정수로 반환한다.
+    상수 번호는 HmjeGPU레이어깊이이고, 자연수이다.
+    상수 결과는 HmjeGPU변형층시작(요청주소, 길이)이고, 정수이다.
+    만약 결과 > 0이면
+        HmjeGPU레이어알파마스크들[번호]은 참이다.
+    결과를 정수로 반환한다.
+
+함수 HmjeGPU층보관추가는 (너비: 자연수, 높이: 자연수, 형식: 자연수32, 깊이: 자연수, 텍스처: HmjeGPU임시텍스처)를 받아
+    만약 HmjeGPU층보관수 >= HMJEGPU_최대임시수이면
+        거짓을 참거짓으로 반환한다.
+    만약 HmjeGPU층보관주소 == 주소(0)이면
+        HmjeGPU층보관주소는 메모리할당(HMJEGPU_최대임시수 * 48)이다.
+    만약 HmjeGPU층보관주소 == 주소(0)이면
+        거짓을 참거짓으로 반환한다.
+    위험 작업은
+        상수 레코드는 HmjeGPU층보관주소 + HmjeGPU층보관수 * 48이고, 주소이다.
+        레코드에서 자연수 값은 너비이다.
+        레코드 + 8에서 자연수 값은 높이이다.
+        레코드 + 16에서 자연수 값은 자연수(형식)이다.
+        레코드 + 24에서 자연수 값은 깊이이다.
+        레코드 + 32에서 자연수 값은 텍스처.핸들이다.
+        레코드 + 40에서 자연수 값은 텍스처.wire이다.
+    HmjeGPU층보관수는 HmjeGPU층보관수 + 1이다.
+    HmjeGPU층보관바이트는 HmjeGPU층보관바이트 + 너비 * 높이 * 4이다.
+    참을 참거짓으로 반환한다.
+
+함수 HmjeGPU보관층찾기는 (너비: 자연수, 높이: 자연수, 형식: 자연수32, 깊이: 자연수)를 받아
+    변수 번은 0이고, 자연수이다.
+    번 < HmjeGPU층보관수일 동안
+        위험 작업은
+            상수 레코드는 HmjeGPU층보관주소 + 번 * 48이고, 주소이다.
+            상수 w는 레코드에서 자연수 값이고, 자연수이다.
+            상수 h는 레코드 + 8에서 자연수 값이고, 자연수이다.
+            상수 f는 레코드 + 16에서 자연수 값이고, 자연수이다.
+            상수 d는 레코드 + 24에서 자연수 값이고, 자연수이다.
+            상수 핸들은 레코드 + 32에서 자연수 값이고, 자연수이다.
+            상수 wire는 레코드 + 40에서 자연수 값이고, 자연수이다.
+        만약 w == 너비 그리고 h == 높이 그리고 f == 자연수(형식) 그리고 d == 깊이이면
+            HmjeGPU임시텍스처(결과: 0, 핸들: 핸들, wire: wire, view: 0, surface: 0)를 HmjeGPU임시텍스처로 반환한다.
+        번은 번 + 1이다.
+    HmjeGPU임시텍스처(결과: 0, 핸들: 0, wire: 0, view: 0, surface: 0)를 HmjeGPU임시텍스처로 반환한다.
+
+함수 HmjeGPU층보관비우기는
+    변수 번은 0이고, 자연수이다.
+    번 < HmjeGPU층보관수일 동안
+        위험 작업은
+            상수 핸들은 HmjeGPU층보관주소 + 번 * 48 + 32에서 자연수 값이고, 자연수이다.
+        상수 닫기결과는 GPU장치리소스닫기(HmjeGPU문맥핸들, 핸들)이고, 정수이다.
+        번은 번 + 1이다.
+    HmjeGPU층보관수는 0이다.
+    HmjeGPU층보관바이트는 0이다.
+
+# Gaussian은 작은 커널을 직접 실행하고 더 큰 지지는 CPU로 넘긴다.
+# float 중간 texture도 크기·깊이별로 보관하므로 안정 프레임에서 재할당하지 않는다.
+함수 HmjeGPU필터표면은 (너비: 자연수, 높이: 자연수)를 받아
+    상수 깊이는 HmjeGPU레이어깊이이고, 자연수이다.
+    변수 값은 HmjeGPU닫힌층찾기(너비, 높이, HMJEGPU_FORMAT_RGBA32F, 깊이)이고, HmjeGPU임시텍스처이다.
+    만약 값.핸들 != 0이면
+        값을 HmjeGPU임시텍스처로 반환한다.
+    값은 HmjeGPU보관층찾기(너비, 높이, HMJEGPU_FORMAT_RGBA32F, 깊이)이다.
+    변수 보관은 참이고, 참거짓이다.
+    만약 값.핸들 != 0이면
+        상수 원본은 값이고, HmjeGPU임시텍스처이다.
+        값은 HmjeGPU임시view만들기(원본.wire, HMJEGPU_FORMAT_RGBA32F)이다.
+        만약 값.결과 != 0이면
+            값을 HmjeGPU임시텍스처로 반환한다.
+        값.핸들은 원본.핸들이다.
+        위험 작업은
+            HmjeGPU임시주소 + (HmjeGPU임시수 - 1) * HMJEGPU_임시레코드바이트에서 자연수 값은 원본.핸들이다.
+        HmjeGPU참조추가를 (핸들: 원본.핸들)로 실행한다.
+    아니면
+        값은 HmjeGPU임시텍스처형식만들기(너비, 높이, GPU_DEVICE_FORMAT_RGBA32_FLOAT, HMJEGPU_FORMAT_RGBA32F, 16)이다.
+        만약 값.결과 != 0이면
+            값을 HmjeGPU임시텍스처로 반환한다.
+        HmjeGPU층자원생성수는 HmjeGPU층자원생성수 + 1이다.
+        보관은 HmjeGPU층보관추가(너비, 높이, HMJEGPU_FORMAT_RGBA32F, 깊이, 값)이다.
+    값.surface는 HmjeGPU임시표면만들기(값, HMJEGPU_FORMAT_RGBA32F)이다.
+    상수 번은 HmjeGPU임시수 - 1이고, 자연수이다.
+    HmjeGPU층캐시너비들[번]은 너비이다.
+    HmjeGPU층캐시높이들[번]은 높이이다.
+    HmjeGPU층캐시형식들[번]은 자연수(HMJEGPU_FORMAT_RGBA32F)이다.
+    만약 보관이면
+        HmjeGPU층캐시깊이들[번]은 깊이 + 1이다.
+    값을 HmjeGPU임시텍스처로 반환한다.
+
+함수 HmjeGPU자기블러는 (요청주소: 주소, 길이: 자연수)를 받아
+    만약 길이 != 24 또는 요청주소 == 주소(0) 또는 HmjeGPU프레임활성 == 거짓 또는 HmjeGPU레이어깊이 == 0이면
+        HMJEGPU_오류_지원안함을 정수로 반환한다.
+    위험 작업은
+        상수 반경은 요청주소에서 자연수 값이고, 자연수이다.
+        상수 수는 요청주소 + 8에서 자연수 값이고, 자연수이다.
+        상수 데이터는 주소(요청주소 + 16에서 자연수 값)이고, 주소이다.
+    만약 반경 > 8 또는 수 != 반경 + 1 또는 데이터 == 주소(0)이면
+        HMJEGPU_오류_지원안함을 정수로 반환한다.
+    변수 커널은 [실수32(0), 실수32(0), 실수32(0), 실수32(0), 실수32(0), 실수32(0), 실수32(0), 실수32(0), 실수32(0), 실수32(0), 실수32(0), 실수32(0)]이고, 실수32 12개의 고정배열이다.
+    변수 번은 0이고, 자연수이다.
+    번 < 수일 동안
+        위험 작업은
+            상수 값은 데이터 + 번 * 4에서 실수32 값이고, 실수32이다.
+        만약 (값 >= 실수32(0) 그리고 값 <= 실수32(1)) == 거짓이면
+            HMJEGPU_오류_지원안함을 정수로 반환한다.
+        커널[번]은 값이다.
+        번은 번 + 1이다.
+    상수 w는 HmjeGPU현재너비이고, 자연수이다.
+    상수 h는 HmjeGPU현재높이이고, 자연수이다.
+    상수 보조는 HmjeGPU필터표면(w, h)이고, HmjeGPU임시텍스처이다.
+    만약 보조.결과 != 0 또는 보조.surface == 0이면
+        HMJEGPU_오류_지원안함을 정수로 반환한다.
+    상수 정점은 HmjeGPU정점길이 / HMJEGPU_정점바이트이고, 자연수이다.
+    HmjeGPU텍스처사각형정점를 (왼쪽: 실수32(0), 위: 실수32(0), 오른쪽: 실수32(w), 아래: 실수32(h), u0: 실수32(0), v0: 실수32(0), u1: 실수32(1), v1: 실수32(1), 색워드: 자연수32(0xffffffff))로 실행한다.
+    HmjeGPU패킷시작를 (명령: HMJEGPU_VIRGL_BIND_OBJECT, 객체: HMJEGPU_VIRGL_OBJECT_BLEND, 길이: 자연수32(1))로 실행한다.
+    HmjeGPU명령u32추가를 (값: HMJEGPU_OBJECT_REPLACE_BLEND)로 실행한다.
+    변수 축은 0이고, 자연수이다.
+    축 < 2일 동안
+        변수 surface는 보조.surface이고, 자연수32이다.
+        변수 view는 HmjeGPU활성view이고, 자연수32이다.
+        변수 dx는 실수32(1) / 실수32(w)이고, 실수32이다.
+        변수 dy는 실수32(0)이고, 실수32이다.
+        만약 축 == 1이면
+            surface는 HmjeGPU활성surface이다.
+            view는 보조.view이다.
+            dx는 실수32(0)이다.
+            dy는 실수32(1) / 실수32(h)이다.
+        HmjeGPUframebuffer선택을 (surface: surface, 너비: w, 높이: h, 왼쪽: 0, 위: 0, 오른쪽: w, 아래: h)로 실행한다.
+        HmjeGPU상수16인코딩을 (a: dx, b: dy, c: 실수32(0), d: 실수32(0), e: 커널[0], f: 커널[1], g: 커널[2], h: 커널[3], i: 커널[4], j: 커널[5], k: 커널[6], l: 커널[7], m: 커널[8], n: 커널[9], o: 커널[10], p: 커널[11])로 실행한다.
+        HmjeGPUshader선택를 (핸들: HMJEGPU_OBJECT_GAUSSIAN_SHADER)로 실행한다.
+        HmjeGPUview선택를 (view: view)로 실행한다.
+        HmjeGPUdraw인코딩를 (시작정점: 정점)로 실행한다.
+        축은 축 + 1이다.
+    HmjeGPU패킷시작를 (명령: HMJEGPU_VIRGL_BIND_OBJECT, 객체: HMJEGPU_VIRGL_OBJECT_BLEND, 길이: 자연수32(1))로 실행한다.
+    HmjeGPU명령u32추가를 (값: HMJEGPU_OBJECT_BLEND)로 실행한다.
+    HmjeGPUframebuffer선택을 (surface: HmjeGPU활성surface, 너비: w, 높이: h, 왼쪽: HmjeGPU클립왼쪽, 위: HmjeGPU클립위, 오른쪽: HmjeGPU클립오른쪽, 아래: HmjeGPU클립아래)로 실행한다.
+    정수(1)을 정수로 반환한다.
+
+함수 HmjeGPU닫힌층찾기는 (너비: 자연수, 높이: 자연수, 형식: 자연수32, 깊이: 자연수)를 받아
+    변수 번은 0이고, 자연수이다.
+    번 < HmjeGPU임시수일 동안
+        만약 HmjeGPU층캐시깊이들[번] == 깊이 + 1 그리고 HmjeGPU층캐시너비들[번] == 너비 그리고 HmjeGPU층캐시높이들[번] == 높이 그리고 HmjeGPU층캐시형식들[번] == 자연수(형식)이면
+            위험 작업은
+                상수 레코드는 HmjeGPU임시주소 + 번 * HMJEGPU_임시레코드바이트이고, 주소이다.
+                상수 핸들은 레코드에서 자연수 값이고, 자연수이다.
+                상수 wire는 레코드 + 8에서 자연수 값이고, 자연수이다.
+                상수 view는 레코드 + 16에서 자연수 값이고, 자연수이다.
+                상수 surface는 레코드 + 24에서 자연수 값이고, 자연수이다.
+            HmjeGPU임시텍스처(결과: 0, 핸들: 핸들, wire: wire, view: 자연수32(view), surface: 자연수32(surface))를 HmjeGPU임시텍스처로 반환한다.
+        번은 번 + 1이다.
+    HmjeGPU임시텍스처(결과: 0, 핸들: 0, wire: 0, view: 0, surface: 0)를 HmjeGPU임시텍스처로 반환한다.
+
+
+# CONST[0]=half width/alpha byte; CONST[1..49]=fractional local points.
+함수 HmjeGPU곡선그리기는 (요청주소: 주소, 길이: 자연수)를 받아
+    만약 HmjeGPU프레임활성 == 거짓 또는 길이 != 864 또는 요청주소 == 주소(0)이면
+        HMJEGPU_오류_잘못됨을 정수로 반환한다.
+    위험 작업은
+        변수 검사번호는 0이고, 자연수이다.
+        검사번호 < 216일 동안
+            상수 값은 실수(요청주소 + 검사번호 * 4에서 실수32 값)이고, 실수이다.
+            만약 값 != 값 또는 값 > 3.4028234663852886e38 또는 값 < -3.4028234663852886e38이면
+                HMJEGPU_오류_잘못됨을 정수로 반환한다.
+            검사번호는 검사번호 + 1이다.
+        검사번호는 0이다.
+        검사번호 < 49일 동안
+            상수 px는 실수(요청주소 + 80 + 검사번호 * 16에서 실수32 값)이고, 실수이다.
+            상수 py는 실수(요청주소 + 84 + 검사번호 * 16에서 실수32 값)이고, 실수이다.
+            만약 px > 65536.0 또는 px < -65536.0 또는 py > 65536.0 또는 py < -65536.0이면
+                HMJEGPU_오류_잘못됨을 정수로 반환한다.
+            검사번호는 검사번호 + 1이다.
+        상수 x는 실수(요청주소에서 실수32 값)이고, 실수이다.
+        상수 y는 실수(요청주소 + 4에서 실수32 값)이고, 실수이다.
+        상수 w는 실수(요청주소 + 8에서 실수32 값)이고, 실수이다.
+        상수 h는 실수(요청주소 + 12에서 실수32 값)이고, 실수이다.
+        상수 반두께는 요청주소 + 52에서 실수32 값이고, 실수32이다.
+        만약 w <= 0.0 또는 h <= 0.0 또는 w > 65536.0 또는 h > 65536.0 또는 반두께 <= 실수32(0.0) 또는 반두께 > 실수32(32768.0)이면
+            HMJEGPU_오류_잘못됨을 정수로 반환한다.
+        변수 색워드는 자연수32(0)이고, 자연수32이다.
+        검사번호는 0이다.
+        검사번호 < 4일 동안
+            상수 값은 실수(요청주소 + 16 + 검사번호 * 4에서 실수32 값)이고, 실수이다.
+            만약 값 < 0.0 또는 값 > 1.0이면
+                HMJEGPU_오류_잘못됨을 정수로 반환한다.
+            상수 바이트는 자연수32(반올림(값 * 255.0))이고, 자연수32이다.
+            변수 이동은 24이고, 자연수이다.
+            만약 검사번호 < 3이면
+                이동은 (2 - 검사번호) * 8이다.
+            색워드는 색워드 | (바이트 << 자연수32(이동))이다.
+            검사번호는 검사번호 + 1이다.
+    상수 알파는 (색워드 >> 자연수32(24)) & 자연수32(255)이고, 자연수32이다.
+    만약 알파 == 자연수32(0)이면
+        1을 정수로 반환한다.
+    상수 l는 실수최대(x, 실수(HmjeGPU클립왼쪽))이고, 실수이다.
+    상수 t는 실수최대(y, 실수(HmjeGPU클립위))이고, 실수이다.
+    상수 r는 실수최소(x + w, 실수(HmjeGPU클립오른쪽))이고, 실수이다.
+    상수 b는 실수최소(y + h, 실수(HmjeGPU클립아래))이고, 실수이다.
+    만약 l >= r 또는 t >= b이면
+        1을 정수로 반환한다.
+    상수 시작정점은 HmjeGPU정점길이 / HMJEGPU_정점바이트이고, 자연수이다.
+    HmjeGPU텍스처사각형정점를 (실수32(l), 실수32(t), 실수32(r), 실수32(b), 실수32(l - x), 실수32(t - y), 실수32(r - x), 실수32(b - y), 색워드)로 실행한다.
+    HmjeGPU패킷시작를 (명령: HMJEGPU_VIRGL_SET_CONSTANT_BUFFER, 객체: 0, 길이: 자연수32(202))로 실행한다.
+    HmjeGPU명령u32추가를 (값: HMJEGPU_SHADER_FRAGMENT)로 실행한다.
+    HmjeGPU명령u32추가를 (값: 0)로 실행한다.
+    HmjeGPU명령실수32추가를 (반두께)로 실행한다.
+    HmjeGPU명령실수32추가를 (실수32(알파))로 실행한다.
+    HmjeGPU명령실수32추가를 (실수32(0.0))로 실행한다.
+    HmjeGPU명령실수32추가를 (실수32(0.0))로 실행한다.
+    위험 작업은
+        검사번호는 0이다.
+        검사번호 < 196일 동안
+            HmjeGPU명령실수32추가를 (요청주소 + 80 + 검사번호 * 4에서 실수32 값)로 실행한다.
+            검사번호는 검사번호 + 1이다.
+    HmjeGPUshader선택를 (핸들: HMJEGPU_OBJECT_CURVE_SHADER)로 실행한다.
+    HmjeGPUdraw인코딩를 (시작정점: 시작정점)로 실행한다.
+    만약 HmjeGPU인코딩실패이면
+        HMJEGPU_오류_잘못됨을 정수로 반환한다.
+    1을 정수로 반환한다.

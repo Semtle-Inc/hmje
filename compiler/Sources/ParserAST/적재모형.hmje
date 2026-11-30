@@ -1,0 +1,3488 @@
+# 생성물: tools/loaded-ast/generate_model.py. 손으로 고치지 않는다.
+기반을 가져온다.
+
+# 적재·준비 앞 바꾸기의 닫힌 payload 모형. JSON 값이나 문자열 필드 접근을 보관하지 않는다.
+# 생성 원천: ParserAST/파서모형.hmje 및 다 묶음의 명시적 추가 필드.
+
+AST적재종류의 프로젝트 내부 종류는
+    AddressOfExpr과,
+    ArrayBufferViewExpr과,
+    ArrayLiteral과,
+    Assign과,
+    AsyncRootRun과,
+    AwaitExpr과,
+    BinaryExpr과,
+    BlockInheritedDecl과,
+    BlockModifierDef과,
+    BlockModifierParam과,
+    BoolExprCondition과,
+    BoolLiteral과,
+    BorrowDefine과,
+    Break과,
+    CallExpr과,
+    CastExpr과,
+    ChannelAsyncReceiveExpr과,
+    ChannelAsyncSendExpr과,
+    ChannelClose과,
+    ChannelCreate과,
+    ChannelReceiveExpr과,
+    ChannelSend과,
+    ChannelTrySendExpr과,
+    ClassDef과,
+    ClassField과,
+    CompareCondition과,
+    ConcurrentBlock과,
+    Continue과,
+    DeadlineBlock과,
+    DeferredDefaultExpr과,
+    Define과,
+    DynamicArrayAppend과,
+    DynamicArrayClear과,
+    DynamicArrayInsert과,
+    DynamicArrayPopExpr과,
+    DynamicArrayRemove과,
+    DynamicArrayReserve과,
+    EnumDef과,
+    Execute과,
+    ExprStmt과,
+    ExtensionDef과,
+    ExternalGlobal과,
+    FieldAccessExpr과,
+    FieldTarget과,
+    FileDataExpr과,
+    FilterDefine과,
+    FixedArrayFillExpr과,
+    FloatLiteral과,
+    ForEach과,
+    Forget과,
+    FunctionAddressExpr과,
+    FunctionDef과,
+    FunctionModifierDef과,
+    FunctionValueDefine과,
+    GlobalDefine과,
+    IdentityCompareExpr과,
+    If과,
+    Import과,
+    IndexAccessExpr과,
+    IndexTarget과,
+    IntLiteral과,
+    LogicalCondition과,
+    LoopModifierDef과,
+    ManualRelease과,
+    MapDefine과,
+    MemoryReadExpr과,
+    MemoryTarget과,
+    ModifierDef과,
+    ModuleImport과,
+    ModuleReexport과,
+    MoveDefine과,
+    NameExpr과,
+    NameTarget과,
+    NotCondition과,
+    OffsetMemoryReadExpr과,
+    OffsetMemoryTarget과,
+    OptionalBindCondition과,
+    OptionalHasValueCondition과,
+    OptionalNoneExpr과,
+    OptionalUnwrapExpr과,
+    OverlayBindExpr과,
+    Parameter과,
+    PinAddress과,
+    PreemptDisableBlock과,
+    ReferenceDefine과,
+    Return과,
+    SortDefine과,
+    SourceLine과,
+    StorageModifierDef과,
+    StoredBody과,
+    StoredField과,
+    StringLiteral과,
+    StructDef과,
+    StructFieldMetadata과,
+    StructInitExpr과,
+    StructInitializerAssignment과,
+    StructInitializerDef과,
+    SurfaceDatabaseBlock과,
+    SurfaceDatabaseStatement과,
+    SurfaceDisplayFunctionDef과,
+    SurfaceInheritDef과,
+    SurfacePreviewDef과,
+    SurfaceRouteBlock과,
+    SurfaceRouteMount과,
+    SurfaceScreenDef과,
+    SurfaceWindowFunctionDef과,
+    Switch과,
+    TakeDefine과,
+    Throw과,
+    TraitDef과,
+    TraitRequirement과,
+    TransferOwnership과,
+    TryBlock과,
+    TryExpr과,
+    TypeSizeExpr과,
+    UnaryExpr과,
+    UnsafeBlock과,
+    UnstructuredTaskStart과,
+    While과,
+    DBFailure과,
+    EnumInitExpr과,
+    StoredClass과,
+    ClassMissingFieldExpr과,
+    ClosureValueExpr과,
+    UIAsyncTaskStart과,
+    StoredClassColumn과,
+    EnumUnreachable과,
+    EnumZeroExpr과,
+    알수없음이다.
+
+AST적재내용의 프로젝트 내부 종류는
+    그룹0(값: AST적재묶음0)과,
+    그룹1(값: AST적재묶음1)과,
+    그룹2(값: AST적재묶음2)과,
+    그룹3(값: AST적재묶음3)과,
+    그룹4(값: AST적재묶음4)과,
+    그룹5(값: AST적재묶음5)과,
+    그룹6(값: AST적재묶음6)과,
+    그룹7(값: AST적재묶음7)과,
+    그룹8(값: AST적재묶음8)과,
+    그룹9(값: AST적재묶음9)과,
+    그룹10(값: AST적재묶음10)이다.
+
+프로젝트 내부 클래스 AST적재노드의
+    프로젝트 내부 상수 내용은 AST적재내용이다.
+
+AST적재묶음종류0의 프로젝트 내부 종류는
+    AddressOfExpr(자료: AST적재보관AddressOfExpr)과,
+    ArrayBufferViewExpr(자료: AST적재보관ArrayBufferViewExpr)과,
+    ArrayLiteral(자료: AST적재보관ArrayLiteral)과,
+    Assign(자료: AST적재보관Assign)과,
+    AsyncRootRun(자료: AST적재보관AsyncRootRun)과,
+    AwaitExpr(자료: AST적재보관AwaitExpr)과,
+    BinaryExpr(자료: AST적재보관BinaryExpr)과,
+    BlockInheritedDecl(자료: AST적재보관BlockInheritedDecl)과,
+    BlockModifierDef(자료: AST적재보관BlockModifierDef)과,
+    BlockModifierParam(자료: AST적재보관BlockModifierParam)과,
+    BoolExprCondition(자료: AST적재보관BoolExprCondition)과,
+    BoolLiteral(자료: AST적재보관BoolLiteral)이다.
+
+프로젝트 내부 구조체 AST적재묶음0의
+    프로젝트 내부 내용은 AST적재묶음종류0이다.
+
+프로젝트 내부 구조체 AST적재자료AddressOfExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료ArrayBufferViewExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_array은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료ArrayLiteral의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_elements은 AST적재노드의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료Assign의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_target은 AST적재노드이고,
+    프로젝트 내부 값_expr은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_assignment_error은 문자열?이고,
+    프로젝트 내부 값_compiler_storage_raw은 참거짓?이고,
+    프로젝트 내부 값_compiler_storage_move은 참거짓?이고,
+    프로젝트 내부 값_compiler_self_update은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료AsyncRootRun의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_call은 AST적재노드이고,
+    프로젝트 내부 값_compiler_generated은 참거짓이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료AwaitExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_call은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료BinaryExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_left은 AST적재노드이고,
+    프로젝트 내부 값_op은 문자열이고,
+    프로젝트 내부 값_right은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_표현식위치은 AST적재표현식위치?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료BlockInheritedDecl의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_type_name은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료BlockModifierDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_phrase은 문자열이고,
+    프로젝트 내부 값_params은 AST적재노드의 배열이고,
+    프로젝트 내부 값_body은 AST적재문장줄의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료BlockModifierParam의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_type_name은 문자열이고,
+    프로젝트 내부 값_default은 AST적재노드?이고,
+    프로젝트 내부 값_renamed_from은 문자열?이고,
+    프로젝트 내부 값_event_value_parameter은 문자열?이고,
+    프로젝트 내부 값_event_connector은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료BoolExprCondition의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_expr은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료BoolLiteral의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_value은 참거짓이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+AST적재묶음종류1의 프로젝트 내부 종류는
+    BorrowDefine(자료: AST적재보관BorrowDefine)과,
+    Break(자료: AST적재보관Break)과,
+    CallExpr(자료: AST적재보관CallExpr)과,
+    CastExpr(자료: AST적재보관CastExpr)과,
+    ChannelAsyncReceiveExpr(자료: AST적재보관ChannelAsyncReceiveExpr)과,
+    ChannelAsyncSendExpr(자료: AST적재보관ChannelAsyncSendExpr)과,
+    ChannelClose(자료: AST적재보관ChannelClose)과,
+    ChannelCreate(자료: AST적재보관ChannelCreate)과,
+    ChannelReceiveExpr(자료: AST적재보관ChannelReceiveExpr)과,
+    ChannelSend(자료: AST적재보관ChannelSend)과,
+    ChannelTrySendExpr(자료: AST적재보관ChannelTrySendExpr)과,
+    ClassDef(자료: AST적재보관ClassDef)이다.
+
+프로젝트 내부 구조체 AST적재묶음1의
+    프로젝트 내부 내용은 AST적재묶음종류1이다.
+
+프로젝트 내부 구조체 AST적재자료BorrowDefine의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_address은 AST적재노드이고,
+    프로젝트 내부 값_type_name은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료Break의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료CallExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_args은 AST적재식인자의 배열이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_natural은 참거짓?이고,
+    프로젝트 내부 값_subject_value은 참거짓?이고,
+    프로젝트 내부 값_deprecated은 문자열?이고,
+    프로젝트 내부 값_module_qualifier은 문자열?이고,
+    프로젝트 내부 값_method_call은 참거짓?이고,
+    프로젝트 내부 값_wait_statement은 참거짓?이고,
+    프로젝트 내부 값_named_args은 참거짓?이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_표현식위치은 AST적재표현식위치?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_class_construct은 참거짓?이고,
+    프로젝트 내부 값_callee은 AST적재노드?이고,
+    프로젝트 내부 값_compiler_discarded_result은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료CastExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_type_name은 문자열이고,
+    프로젝트 내부 값_expr은 AST적재노드이고,
+    프로젝트 내부 값_compiler_generated은 참거짓이고,
+    프로젝트 내부 값_source_cast_line은 문자열?이고,
+    프로젝트 내부 값_source_cast_column은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_표현식위치은 AST적재표현식위치?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료ChannelAsyncReceiveExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_receiver은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료ChannelAsyncSendExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_value은 AST적재노드이고,
+    프로젝트 내부 값_sender은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료ChannelClose의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_sender은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료ChannelCreate의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_sender_name은 문자열이고,
+    프로젝트 내부 값_receiver_name은 문자열이고,
+    프로젝트 내부 값_capacity은 AST적재노드이고,
+    프로젝트 내부 값_type_name은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료ChannelReceiveExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_receiver은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료ChannelSend의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_value은 AST적재노드이고,
+    프로젝트 내부 값_sender은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료ChannelTrySendExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_value은 AST적재노드이고,
+    프로젝트 내부 값_sender은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료ClassDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_visibility은 AST적재열거원문이고,
+    프로젝트 내부 값_modifiers은 문자열의 배열이고,
+    프로젝트 내부 값_type_params은 문자열의 배열이고,
+    프로젝트 내부 값_type_constraints은 AST적재타입제약의 배열이고,
+    프로젝트 내부 값_fields은 AST적재노드의 배열이고,
+    프로젝트 내부 값_methods은 AST적재문장줄의 배열이고,
+    프로젝트 내부 값_init_body은 AST적재문장줄의 배열?이고,
+    프로젝트 내부 값_deinit_body은 AST적재문장줄의 배열?이고,
+    프로젝트 내부 값_db_body은 AST적재노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_specialization_parameters은 문자열의 배열?이고,
+    프로젝트 내부 값_specialization_arguments은 문자열의 배열?이고,
+    프로젝트 내부 값_specialization_constraints은 AST적재타입제약의 배열?이다.
+
+AST적재묶음종류2의 프로젝트 내부 종류는
+    ClassField(자료: AST적재보관ClassField)과,
+    CompareCondition(자료: AST적재보관CompareCondition)과,
+    ConcurrentBlock(자료: AST적재보관ConcurrentBlock)과,
+    Continue(자료: AST적재보관Continue)과,
+    DeadlineBlock(자료: AST적재보관DeadlineBlock)과,
+    DeferredDefaultExpr(자료: AST적재보관DeferredDefaultExpr)과,
+    Define(자료: AST적재보관Define)과,
+    DynamicArrayAppend(자료: AST적재보관DynamicArrayAppend)과,
+    DynamicArrayClear(자료: AST적재보관DynamicArrayClear)과,
+    DynamicArrayInsert(자료: AST적재보관DynamicArrayInsert)과,
+    DynamicArrayPopExpr(자료: AST적재보관DynamicArrayPopExpr)과,
+    DynamicArrayRemove(자료: AST적재보관DynamicArrayRemove)이다.
+
+프로젝트 내부 구조체 AST적재묶음2의
+    프로젝트 내부 내용은 AST적재묶음종류2이다.
+
+프로젝트 내부 구조체 AST적재자료ClassField의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_type_name은 문자열이고,
+    프로젝트 내부 값_default은 AST적재노드?이고,
+    프로젝트 내부 값_mutability은 문자열이고,
+    프로젝트 내부 값_weak은 참거짓이고,
+    프로젝트 내부 값_modifier_words은 문자열이고,
+    프로젝트 내부 값_visibility은 AST적재열거원문이고,
+    프로젝트 내부 값_line은 AST적재정수원문이고,
+    프로젝트 내부 값_db_field은 AST적재노드?이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료CompareCondition의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_left은 AST적재노드이고,
+    프로젝트 내부 값_op은 문자열이고,
+    프로젝트 내부 값_right은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료ConcurrentBlock의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_body은 AST적재문장줄의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료Continue의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료DeadlineBlock의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_milliseconds은 AST적재노드이고,
+    프로젝트 내부 값_body은 AST적재문장줄의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료DeferredDefaultExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료Define의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_mutable은 참거짓이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_type_name은 문자열?이고,
+    프로젝트 내부 값_expr은 AST적재노드이고,
+    프로젝트 내부 값_retain_borrowed_owner은 참거짓이고,
+    프로젝트 내부 값_compiler_generated은 참거짓이고,
+    프로젝트 내부 값_storage_phrase은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_storage_move은 참거짓?이고,
+    프로젝트 내부 값_compiler_storage_projection은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료DynamicArrayAppend의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_expr은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료DynamicArrayClear의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료DynamicArrayInsert의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_target은 AST적재노드이고,
+    프로젝트 내부 값_expr은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료DynamicArrayPopExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료DynamicArrayRemove의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_target은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+AST적재묶음종류3의 프로젝트 내부 종류는
+    DynamicArrayReserve(자료: AST적재보관DynamicArrayReserve)과,
+    EnumDef(자료: AST적재보관EnumDef)과,
+    Execute(자료: AST적재보관Execute)과,
+    ExprStmt(자료: AST적재보관ExprStmt)과,
+    ExtensionDef(자료: AST적재보관ExtensionDef)과,
+    ExternalGlobal(자료: AST적재보관ExternalGlobal)과,
+    FieldAccessExpr(자료: AST적재보관FieldAccessExpr)과,
+    FieldTarget(자료: AST적재보관FieldTarget)과,
+    FileDataExpr(자료: AST적재보관FileDataExpr)과,
+    FilterDefine(자료: AST적재보관FilterDefine)과,
+    FixedArrayFillExpr(자료: AST적재보관FixedArrayFillExpr)과,
+    FloatLiteral(자료: AST적재보관FloatLiteral)이다.
+
+프로젝트 내부 구조체 AST적재묶음3의
+    프로젝트 내부 내용은 AST적재묶음종류3이다.
+
+프로젝트 내부 구조체 AST적재자료DynamicArrayReserve의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_capacity은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료EnumDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_base_type은 문자열?이고,
+    프로젝트 내부 값_cases은 AST적재열거사례의 배열이고,
+    프로젝트 내부 값_visibility은 AST적재열거원문이고,
+    프로젝트 내부 값_deprecated_block은 참거짓이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료Execute의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_args은 AST적재호출인자의 배열이고,
+    프로젝트 내부 값_is_try은 참거짓이고,
+    프로젝트 내부 값_module_qualifier은 문자열?이고,
+    프로젝트 내부 값_method_call은 참거짓?이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_callee은 AST적재노드?이다.
+
+프로젝트 내부 구조체 AST적재자료ExprStmt의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_expr은 AST적재노드이고,
+    프로젝트 내부 값_deprecated_bare_call은 참거짓?이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료ExtensionDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_methods은 AST적재문장줄의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료ExternalGlobal의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_type_name은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료FieldAccessExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_base은 AST적재노드이고,
+    프로젝트 내부 값_field은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_표현식위치은 AST적재표현식위치?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_compiler_storage_raw은 참거짓?이고,
+    프로젝트 내부 값_compiler_move_projection은 참거짓?이고,
+    프로젝트 내부 값_enum_name은 문자열?이다.
+
+프로젝트 내부 구조체 AST적재자료FieldTarget의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_base은 AST적재노드?이고,
+    프로젝트 내부 값_field은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료FileDataExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_path은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료FilterDefine의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_mutable은 참거짓이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_array은 AST적재노드이고,
+    프로젝트 내부 값_item_name은 문자열이고,
+    프로젝트 내부 값_position_name은 문자열?이고,
+    프로젝트 내부 값_condition은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료FixedArrayFillExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_value은 AST적재노드이고,
+    프로젝트 내부 값_type_name은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료FloatLiteral의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_value은 AST적재실수원문이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_표현식위치은 AST적재표현식위치?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+AST적재묶음종류4의 프로젝트 내부 종류는
+    ForEach(자료: AST적재보관ForEach)과,
+    Forget(자료: AST적재보관Forget)과,
+    FunctionAddressExpr(자료: AST적재보관FunctionAddressExpr)과,
+    FunctionDef(자료: AST적재보관FunctionDef)과,
+    FunctionModifierDef(자료: AST적재보관FunctionModifierDef)과,
+    FunctionValueDefine(자료: AST적재보관FunctionValueDefine)과,
+    GlobalDefine(자료: AST적재보관GlobalDefine)과,
+    IdentityCompareExpr(자료: AST적재보관IdentityCompareExpr)과,
+    If(자료: AST적재보관If)과,
+    Import(자료: AST적재보관Import)과,
+    IndexAccessExpr(자료: AST적재보관IndexAccessExpr)과,
+    IndexTarget(자료: AST적재보관IndexTarget)이다.
+
+프로젝트 내부 구조체 AST적재묶음4의
+    프로젝트 내부 내용은 AST적재묶음종류4이다.
+
+프로젝트 내부 구조체 AST적재자료ForEach의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_array은 AST적재노드이고,
+    프로젝트 내부 값_item_name은 문자열이고,
+    프로젝트 내부 값_position_name은 문자열?이고,
+    프로젝트 내부 값_body은 AST적재문장줄의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료Forget의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료FunctionAddressExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_entry_param_types은 문자열의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료FunctionDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_params은 AST적재노드의 배열이고,
+    프로젝트 내부 값_body은 AST적재문장줄의 배열이고,
+    프로젝트 내부 값_return_type은 문자열?이고,
+    프로젝트 내부 값_external_name은 문자열?이고,
+    프로젝트 내부 값_unsafe은 참거짓이고,
+    프로젝트 내부 값_can_fail은 참거짓이고,
+    프로젝트 내부 값_type_params은 문자열의 배열이고,
+    프로젝트 내부 값_type_constraints은 AST적재타입제약의 배열이고,
+    프로젝트 내부 값_visibility은 AST적재열거원문이고,
+    프로젝트 내부 값_compiler_generated은 참거짓이고,
+    프로젝트 내부 값_is_async은 참거짓이고,
+    프로젝트 내부 값_opaque_trait_name은 문자열?이고,
+    프로젝트 내부 값_error_type은 문자열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_exported_name은 문자열?이고,
+    프로젝트 내부 값_exported_thread은 문자열?이고,
+    프로젝트 내부 값_function_modifiers은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_class_owner은 문자열?이고,
+    프로젝트 내부 값_method_of은 문자열?이고,
+    프로젝트 내부 값_source_declaration_line은 문자열?이고,
+    프로젝트 내부 값_mutating_receiver은 참거짓?이고,
+    프로젝트 내부 값_extension_method은 참거짓?이고,
+    프로젝트 내부 값_emit_name은 문자열?이고,
+    프로젝트 내부 값_untyped_failure_output은 참거짓?이고,
+    프로젝트 내부 값_body_inspection은 AST적재본문사실?이고,
+    프로젝트 내부 값_body_warnings은 문자열의 배열?이고,
+    프로젝트 내부 값_optimization_body은 AST적재문장줄의 배열?이고,
+    프로젝트 내부 값_compiler_closure_hoisted은 참거짓?이고,
+    프로젝트 내부 값_compiler_generic_specialization은 참거짓?이고,
+    프로젝트 내부 값_specialization_parameters은 문자열의 배열?이고,
+    프로젝트 내부 값_specialization_arguments은 문자열의 배열?이고,
+    프로젝트 내부 값_specialization_constraints은 AST적재타입제약의 배열?이다.
+
+프로젝트 내부 구조체 AST적재자료FunctionModifierDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_phrase은 문자열이고,
+    프로젝트 내부 값_params은 AST적재노드의 배열이고,
+    프로젝트 내부 값_setup은 AST적재문장줄의 배열이고,
+    프로젝트 내부 값_finish은 AST적재문장줄의 배열이고,
+    프로젝트 내부 값_type_params은 문자열의 배열이고,
+    프로젝트 내부 값_type_constraints은 AST적재타입제약의 배열이고,
+    프로젝트 내부 값_conjugation은 문자열?이고,
+    프로젝트 내부 값_fail은 AST적재문장줄의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료FunctionValueDefine의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_mutable은 참거짓이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_function_name은 문자열이고,
+    프로젝트 내부 값_params은 AST적재노드의 배열이고,
+    프로젝트 내부 값_return_type은 문자열?이고,
+    프로젝트 내부 값_body은 AST적재문장줄의 배열이고,
+    프로젝트 내부 값_compiler_generated은 참거짓이고,
+    프로젝트 내부 값_is_async은 참거짓이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_ui_event_parameter은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료GlobalDefine의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_mutable은 참거짓이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_type_name은 문자열이고,
+    프로젝트 내부 값_expr은 AST적재노드?이고,
+    프로젝트 내부 값_section은 문자열?이고,
+    프로젝트 내부 값_alignment은 AST적재정수원문?이고,
+    프로젝트 내부 값_visibility은 AST적재열거원문이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_dependency_runtime_initializer은 참거짓?이고,
+    프로젝트 내부 값_global_emit_name은 문자열?이다.
+
+프로젝트 내부 구조체 AST적재자료IdentityCompareExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_left은 AST적재노드이고,
+    프로젝트 내부 값_right은 AST적재노드이고,
+    프로젝트 내부 값_negate은 참거짓이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료If의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_branches은 AST적재분기의 배열이고,
+    프로젝트 내부 값_else_body은 AST적재문장줄의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료Import의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_path은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료IndexAccessExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_base은 AST적재노드이고,
+    프로젝트 내부 값_index은 AST적재노드이고,
+    프로젝트 내부 값_natural은 참거짓이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_표현식위치은 AST적재표현식위치?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료IndexTarget의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_base은 AST적재노드?이고,
+    프로젝트 내부 값_index은 AST적재노드이고,
+    프로젝트 내부 값_natural은 참거짓이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+AST적재묶음종류5의 프로젝트 내부 종류는
+    IntLiteral(자료: AST적재보관IntLiteral)과,
+    LogicalCondition(자료: AST적재보관LogicalCondition)과,
+    LoopModifierDef(자료: AST적재보관LoopModifierDef)과,
+    ManualRelease(자료: AST적재보관ManualRelease)과,
+    MapDefine(자료: AST적재보관MapDefine)과,
+    MemoryReadExpr(자료: AST적재보관MemoryReadExpr)과,
+    MemoryTarget(자료: AST적재보관MemoryTarget)과,
+    ModifierDef(자료: AST적재보관ModifierDef)과,
+    ModuleImport(자료: AST적재보관ModuleImport)과,
+    ModuleReexport(자료: AST적재보관ModuleReexport)과,
+    MoveDefine(자료: AST적재보관MoveDefine)과,
+    NameExpr(자료: AST적재보관NameExpr)이다.
+
+프로젝트 내부 구조체 AST적재묶음5의
+    프로젝트 내부 내용은 AST적재묶음종류5이다.
+
+프로젝트 내부 구조체 AST적재자료IntLiteral의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_value은 AST적재정수원문이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료LogicalCondition의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_left은 AST적재노드이고,
+    프로젝트 내부 값_op은 문자열이고,
+    프로젝트 내부 값_right은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료LoopModifierDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_phrase은 문자열이고,
+    프로젝트 내부 값_params은 AST적재노드의 배열이고,
+    프로젝트 내부 값_setup은 AST적재문장줄의 배열이고,
+    프로젝트 내부 값_step은 AST적재문장줄의 배열이고,
+    프로젝트 내부 값_finish은 AST적재문장줄의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료ManualRelease의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료MapDefine의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_mutable은 참거짓이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_array은 AST적재노드이고,
+    프로젝트 내부 값_item_name은 문자열이고,
+    프로젝트 내부 값_expr은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료MemoryReadExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_base은 AST적재노드이고,
+    프로젝트 내부 값_index은 AST적재노드이고,
+    프로젝트 내부 값_value_type은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료MemoryTarget의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_base은 AST적재노드이고,
+    프로젝트 내부 값_index은 AST적재노드이고,
+    프로젝트 내부 값_value_type은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료ModifierDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_kind은 문자열이고,
+    프로젝트 내부 값_phrase은 문자열이고,
+    프로젝트 내부 값_conjugation은 문자열이고,
+    프로젝트 내부 값_targets은 문자열이고,
+    프로젝트 내부 값_field_type은 문자열이고,
+    프로젝트 내부 값_count은 문자열이고,
+    프로젝트 내부 값_thread은 문자열이고,
+    프로젝트 내부 값_role은 문자열이고,
+    프로젝트 내부 값_hooks은 AST적재훅의 배열이고,
+    프로젝트 내부 값_visibility은 AST적재열거원문이고,
+    프로젝트 내부 값_quoted_properties은 AST적재문자경고의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료ModuleImport의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_module_name은 문자열이고,
+    프로젝트 내부 값_reexport은 참거짓?이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료ModuleReexport의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_module_name은 문자열이고,
+    프로젝트 내부 값_names은 문자열의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료MoveDefine의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_source은 문자열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료NameExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_module_qualifier은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_표현식위치은 AST적재표현식위치?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_move_global은 참거짓?이다.
+
+AST적재묶음종류6의 프로젝트 내부 종류는
+    NameTarget(자료: AST적재보관NameTarget)과,
+    NotCondition(자료: AST적재보관NotCondition)과,
+    OffsetMemoryReadExpr(자료: AST적재보관OffsetMemoryReadExpr)과,
+    OffsetMemoryTarget(자료: AST적재보관OffsetMemoryTarget)과,
+    OptionalBindCondition(자료: AST적재보관OptionalBindCondition)과,
+    OptionalHasValueCondition(자료: AST적재보관OptionalHasValueCondition)과,
+    OptionalNoneExpr(자료: AST적재보관OptionalNoneExpr)과,
+    OptionalUnwrapExpr(자료: AST적재보관OptionalUnwrapExpr)과,
+    OverlayBindExpr(자료: AST적재보관OverlayBindExpr)과,
+    Parameter(자료: AST적재보관Parameter)과,
+    PinAddress(자료: AST적재보관PinAddress)과,
+    PreemptDisableBlock(자료: AST적재보관PreemptDisableBlock)이다.
+
+프로젝트 내부 구조체 AST적재묶음6의
+    프로젝트 내부 내용은 AST적재묶음종류6이다.
+
+프로젝트 내부 구조체 AST적재자료NameTarget의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_module_qualifier은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료NotCondition의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_condition은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료OffsetMemoryReadExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_address은 AST적재노드이고,
+    프로젝트 내부 값_value_type은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료OffsetMemoryTarget의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_address은 AST적재노드이고,
+    프로젝트 내부 값_value_type은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료OptionalBindCondition의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_expr은 AST적재노드이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_narrowed은 참거짓?이고,
+    프로젝트 내부 값_deprecated은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료OptionalHasValueCondition의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_expr은 AST적재노드이고,
+    프로젝트 내부 값_has_value은 참거짓이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료OptionalNoneExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료OptionalUnwrapExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_expr은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_표현식위치은 AST적재표현식위치?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료OverlayBindExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_buffer은 AST적재노드이고,
+    프로젝트 내부 값_struct_name은 문자열이고,
+    프로젝트 내부 값_is_array은 참거짓이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료Parameter의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_type_name은 문자열이고,
+    프로젝트 내부 값_consuming은 참거짓이고,
+    프로젝트 내부 값_compiler_generated은 참거짓이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료PinAddress의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료PreemptDisableBlock의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_body은 AST적재문장줄의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+AST적재묶음종류7의 프로젝트 내부 종류는
+    ReferenceDefine(자료: AST적재보관ReferenceDefine)과,
+    Return(자료: AST적재보관Return)과,
+    SortDefine(자료: AST적재보관SortDefine)과,
+    SourceLine(자료: AST적재보관SourceLine)과,
+    StorageModifierDef(자료: AST적재보관StorageModifierDef)과,
+    StoredBody(자료: AST적재보관StoredBody)과,
+    StoredField(자료: AST적재보관StoredField)과,
+    StringLiteral(자료: AST적재보관StringLiteral)과,
+    StructDef(자료: AST적재보관StructDef)과,
+    StructFieldMetadata(자료: AST적재보관StructFieldMetadata)과,
+    StructInitExpr(자료: AST적재보관StructInitExpr)과,
+    StructInitializerAssignment(자료: AST적재보관StructInitializerAssignment)이다.
+
+프로젝트 내부 구조체 AST적재묶음7의
+    프로젝트 내부 내용은 AST적재묶음종류7이다.
+
+프로젝트 내부 구조체 AST적재자료ReferenceDefine의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_expr은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료Return의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_expr은 AST적재노드?이고,
+    프로젝트 내부 값_type_name은 문자열?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_opaque_trait_name은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료SortDefine의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_mutable은 참거짓이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_array은 AST적재노드이고,
+    프로젝트 내부 값_left_name은 문자열?이고,
+    프로젝트 내부 값_right_name은 문자열?이고,
+    프로젝트 내부 값_condition은 AST적재노드?이고,
+    프로젝트 내부 값_item_name은 문자열?이고,
+    프로젝트 내부 값_key_expr은 AST적재노드?이고,
+    프로젝트 내부 값_descending은 참거짓이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료SourceLine의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_line_no은 AST적재정수원문이고,
+    프로젝트 내부 값_indent은 AST적재정수원문이고,
+    프로젝트 내부 값_text은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료StorageModifierDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_phrase은 문자열이고,
+    프로젝트 내부 값_params은 AST적재노드의 배열이고,
+    프로젝트 내부 값_setup은 AST적재문장줄의 배열이고,
+    프로젝트 내부 값_read은 AST적재문장줄의 배열이고,
+    프로젝트 내부 값_write은 AST적재문장줄의 배열이고,
+    프로젝트 내부 값_write_params은 AST적재노드의 배열이고,
+    프로젝트 내부 값_finish은 AST적재문장줄의 배열이고,
+    프로젝트 내부 값_type_params은 문자열의 배열이고,
+    프로젝트 내부 값_type_constraints은 AST적재타입제약의 배열이고,
+    프로젝트 내부 값_animate은 AST적재문장줄의 배열?이고,
+    프로젝트 내부 값_animate_params은 AST적재노드의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_registry_phrase은 문자열?이고,
+    프로젝트 내부 값_bound_phrase은 문자열?이다.
+
+프로젝트 내부 구조체 AST적재자료StoredBody의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_table은 AST적재노드?이고,
+    프로젝트 내부 값_line은 AST적재정수원문이고,
+    프로젝트 내부 값_unique_sets은 AST적재고유조합의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료StoredField의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_column은 문자열?이고,
+    프로젝트 내부 값_primary_key은 참거짓이고,
+    프로젝트 내부 값_unique은 참거짓이고,
+    프로젝트 내부 값_auto은 참거짓이고,
+    프로젝트 내부 값_db_default은 AST적재노드?이고,
+    프로젝트 내부 값_default_case은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료StringLiteral의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_value은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료StructDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_fields은 AST적재문자지도이고,
+    프로젝트 내부 값_packed은 참거짓이고,
+    프로젝트 내부 값_endian은 문자열?이고,
+    프로젝트 내부 값_type_params은 문자열의 배열이고,
+    프로젝트 내부 값_type_constraints은 AST적재타입제약의 배열이고,
+    프로젝트 내부 값_visibility은 AST적재열거원문이고,
+    프로젝트 내부 값_field_metadata은 AST적재노드의 배열이고,
+    프로젝트 내부 값_initializers은 AST적재노드의 배열이고,
+    프로젝트 내부 값_member_functions은 AST적재문장줄의 배열이고,
+    프로젝트 내부 값_compiler_generated은 참거짓이고,
+    프로젝트 내부 값_compiler_generated_fields은 문자열의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_modifier_words은 문자열의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_class_owner은 문자열?이고,
+    프로젝트 내부 값_class_handle은 참거짓?이고,
+    프로젝트 내부 값_class_shareable은 참거짓?이고,
+    프로젝트 내부 값_class_observed은 참거짓?이고,
+    프로젝트 내부 값_class_ui_only은 참거짓?이고,
+    프로젝트 내부 값_class_synchronized은 참거짓?이고,
+    프로젝트 내부 값_c_layout은 참거짓?이고,
+    프로젝트 내부 값_class_field_names은 문자열의 배열?이고,
+    프로젝트 내부 값_class_field_defaults은 AST적재노드?의 배열?이고,
+    프로젝트 내부 값_class_field_weak은 참거짓의 배열?이고,
+    프로젝트 내부 값_payload_enum은 AST적재노드?이고,
+    프로젝트 내부 값_db_stored_class은 AST적재노드?이고,
+    프로젝트 내부 값_field_modifiers은 AST적재필드수식어의 배열?이고,
+    프로젝트 내부 값_type_modifiers은 문자열의 배열?이고,
+    프로젝트 내부 값_class_storage_fields은 AST적재클래스저장필드의 배열?이고,
+    프로젝트 내부 값_generic_base은 문자열?이고,
+    프로젝트 내부 값_generic_arguments은 문자열의 배열?이고,
+    프로젝트 내부 값_specialization_parameters은 문자열의 배열?이고,
+    프로젝트 내부 값_specialization_arguments은 문자열의 배열?이고,
+    프로젝트 내부 값_specialization_constraints은 AST적재타입제약의 배열?이고,
+    프로젝트 내부 값_compiler_ui_requires_body_replay은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료StructFieldMetadata의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_type_name은 문자열이고,
+    프로젝트 내부 값_visibility은 AST적재열거원문이고,
+    프로젝트 내부 값_mutability은 문자열?이고,
+    프로젝트 내부 값_line은 AST적재정수원문?이고,
+    프로젝트 내부 값_modifier_words은 문자열의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_storage_phrase은 문자열?이고,
+    프로젝트 내부 값_storage_type은 문자열?이고,
+    프로젝트 내부 값_storage_read은 문자열?이고,
+    프로젝트 내부 값_storage_write은 문자열?이고,
+    프로젝트 내부 값_storage_init은 문자열?이고,
+    프로젝트 내부 값_storage_registry_key은 문자열?이고,
+    프로젝트 내부 값_storage_modify은 AST적재저장제자리증명?이다.
+
+프로젝트 내부 구조체 AST적재자료StructInitExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_fields은 AST적재노드지도이고,
+    프로젝트 내부 값_unsafe은 참거짓이고,
+    프로젝트 내부 값_base은 AST적재노드?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓이고,
+    프로젝트 내부 값_module_qualifier은 문자열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료StructInitializerAssignment의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_field_name은 문자열이고,
+    프로젝트 내부 값_expr은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+AST적재묶음종류8의 프로젝트 내부 종류는
+    StructInitializerDef(자료: AST적재보관StructInitializerDef)과,
+    SurfaceDatabaseBlock(자료: AST적재보관SurfaceDatabaseBlock)과,
+    SurfaceDatabaseStatement(자료: AST적재보관SurfaceDatabaseStatement)과,
+    SurfaceDisplayFunctionDef(자료: AST적재보관SurfaceDisplayFunctionDef)과,
+    SurfaceInheritDef(자료: AST적재보관SurfaceInheritDef)과,
+    SurfacePreviewDef(자료: AST적재보관SurfacePreviewDef)과,
+    SurfaceRouteBlock(자료: AST적재보관SurfaceRouteBlock)과,
+    SurfaceRouteMount(자료: AST적재보관SurfaceRouteMount)과,
+    SurfaceScreenDef(자료: AST적재보관SurfaceScreenDef)과,
+    SurfaceWindowFunctionDef(자료: AST적재보관SurfaceWindowFunctionDef)과,
+    Switch(자료: AST적재보관Switch)과,
+    TakeDefine(자료: AST적재보관TakeDefine)이다.
+
+프로젝트 내부 구조체 AST적재묶음8의
+    프로젝트 내부 내용은 AST적재묶음종류8이다.
+
+프로젝트 내부 구조체 AST적재자료StructInitializerDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_params은 AST적재노드의 배열이고,
+    프로젝트 내부 값_assignments은 AST적재노드의 배열이고,
+    프로젝트 내부 값_visibility은 AST적재열거원문이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료SurfaceDatabaseBlock의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_header은 문자열이고,
+    프로젝트 내부 값_lines은 AST적재노드의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료SurfaceDatabaseStatement의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_header은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료SurfaceDisplayFunctionDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_header은 문자열이고,
+    프로젝트 내부 값_lines은 AST적재노드의 배열이고,
+    프로젝트 내부 값_visibility은 AST적재열거원문이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_declaring_module은 문자열?이다.
+
+프로젝트 내부 구조체 AST적재자료SurfaceInheritDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_init은 문자열이고,
+    프로젝트 내부 값_type_name은 문자열이고,
+    프로젝트 내부 값_visibility은 AST적재열거원문이고,
+    프로젝트 내부 값_legacy은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_declaring_module은 문자열?이다.
+
+프로젝트 내부 구조체 AST적재자료SurfacePreviewDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_lines은 AST적재노드의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료SurfaceRouteBlock의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_header은 문자열이고,
+    프로젝트 내부 값_lines은 AST적재노드의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료SurfaceRouteMount의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_header은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료SurfaceScreenDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_lines은 AST적재노드의 배열이고,
+    프로젝트 내부 값_visibility은 AST적재열거원문이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_compiler_ui_timer은 참거짓?이고,
+    프로젝트 내부 값_compiler_ui_requires_body_replay은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료SurfaceWindowFunctionDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_header은 문자열이고,
+    프로젝트 내부 값_params은 AST적재노드의 배열이고,
+    프로젝트 내부 값_lines은 AST적재노드의 배열이고,
+    프로젝트 내부 값_visibility은 AST적재열거원문이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료Switch의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_branches은 AST적재분기의 배열이고,
+    프로젝트 내부 값_else_body은 AST적재문장줄의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료TakeDefine의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_address은 AST적재노드이고,
+    프로젝트 내부 값_type_name은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+AST적재묶음종류9의 프로젝트 내부 종류는
+    Throw(자료: AST적재보관Throw)과,
+    TraitDef(자료: AST적재보관TraitDef)과,
+    TraitRequirement(자료: AST적재보관TraitRequirement)과,
+    TransferOwnership(자료: AST적재보관TransferOwnership)과,
+    TryBlock(자료: AST적재보관TryBlock)과,
+    TryExpr(자료: AST적재보관TryExpr)과,
+    TypeSizeExpr(자료: AST적재보관TypeSizeExpr)과,
+    UnaryExpr(자료: AST적재보관UnaryExpr)과,
+    UnsafeBlock(자료: AST적재보관UnsafeBlock)과,
+    UnstructuredTaskStart(자료: AST적재보관UnstructuredTaskStart)과,
+    While(자료: AST적재보관While)이다.
+
+프로젝트 내부 구조체 AST적재묶음9의
+    프로젝트 내부 내용은 AST적재묶음종류9이다.
+
+프로젝트 내부 구조체 AST적재자료Throw의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_expr은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료TraitDef의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_self_type은 문자열이고,
+    프로젝트 내부 값_supertraits은 문자열의 배열이고,
+    프로젝트 내부 값_associated_types은 문자열의 배열이고,
+    프로젝트 내부 값_associated_type_bounds은 AST적재타입제약의 배열이고,
+    프로젝트 내부 값_requirements은 AST적재노드의 배열이고,
+    프로젝트 내부 값_visibility은 AST적재열거원문이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료TraitRequirement의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_params은 AST적재노드의 배열이고,
+    프로젝트 내부 값_return_type은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료TransferOwnership의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_target은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료TryBlock의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_body은 AST적재문장줄의 배열이고,
+    프로젝트 내부 값_failure_body은 AST적재문장줄의 배열?이고,
+    프로젝트 내부 값_finally_body은 AST적재문장줄의 배열?이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_function_modifier_hook은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료TryExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_expr은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료TypeSizeExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_type_name은 문자열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료UnaryExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_op은 문자열이고,
+    프로젝트 내부 값_operand은 AST적재노드이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_표현식위치은 AST적재표현식위치?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료UnsafeBlock의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_body은 AST적재문장줄의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료UnstructuredTaskStart의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_call은 AST적재노드이고,
+    프로젝트 내부 값_compiler_generated은 참거짓이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료While의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_condition은 AST적재노드이고,
+    프로젝트 내부 값_body은 AST적재문장줄의 배열이고,
+    프로젝트 내부 값_sentence_warnings은 AST적재문장경고의 배열?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+AST적재묶음종류10의 프로젝트 내부 종류는
+    DBFailure(자료: AST적재보관DBFailure)과,
+    EnumInitExpr(자료: AST적재보관EnumInitExpr)과,
+    StoredClass(자료: AST적재보관StoredClass)과,
+    ClassMissingFieldExpr(자료: AST적재보관ClassMissingFieldExpr)과,
+    ClosureValueExpr(자료: AST적재보관ClosureValueExpr)과,
+    UIAsyncTaskStart(자료: AST적재보관UIAsyncTaskStart)과,
+    StoredClassColumn(자료: AST적재보관StoredClassColumn)과,
+    EnumUnreachable(자료: AST적재보관EnumUnreachable)과,
+    EnumZeroExpr(자료: AST적재보관EnumZeroExpr)이다.
+
+프로젝트 내부 구조체 AST적재묶음10의
+    프로젝트 내부 내용은 AST적재묶음종류10이다.
+
+프로젝트 내부 구조체 AST적재자료DBFailure의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_code은 AST적재노드이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료EnumInitExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_enum_name은 문자열이고,
+    프로젝트 내부 값_초기화은 AST적재열거초기화내용이다.
+
+프로젝트 내부 구조체 AST적재자료StoredClass의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_class은 문자열이고,
+    프로젝트 내부 값_table은 문자열이고,
+    프로젝트 내부 값_columns은 AST적재노드의 배열이고,
+    프로젝트 내부 값_one_to_many은 AST적재역관계의 배열이고,
+    프로젝트 내부 값_unique_sets은 AST적재고유집합의 배열이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료ClassMissingFieldExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_class_name은 문자열이고,
+    프로젝트 내부 값_field은 문자열이고,
+    프로젝트 내부 값_unknown은 참거짓?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료ClosureValueExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_function_name은 문자열이고,
+    프로젝트 내부 값_captures은 AST적재클로저캡처의 배열이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료UIAsyncTaskStart의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_token은 AST적재노드이고,
+    프로젝트 내부 값_call은 AST적재노드이고,
+    프로젝트 내부 값_compiler_generated은 참거짓이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료StoredClassColumn의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_field은 문자열이고,
+    프로젝트 내부 값_column은 문자열이고,
+    프로젝트 내부 값_type_name은 문자열이고,
+    프로젝트 내부 값_nullable은 참거짓이고,
+    프로젝트 내부 값_primary_key은 참거짓이고,
+    프로젝트 내부 값_unique은 참거짓이고,
+    프로젝트 내부 값_auto은 참거짓이고,
+    프로젝트 내부 값_default은 AST적재노드?이고,
+    프로젝트 내부 값_relation은 문자열이고,
+    프로젝트 내부 값_ref_table은 문자열이고,
+    프로젝트 내부 값_ref_column은 문자열이고,
+    프로젝트 내부 값_enum은 문자열이고,
+    프로젝트 내부 값_enum_cases은 문자열의 배열이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료EnumUnreachable의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이다.
+
+프로젝트 내부 구조체 AST적재자료EnumZeroExpr의
+    프로젝트 내부 키순서은 AST초안키표기의 배열이고,
+    프로젝트 내부 값_type_name은 문자열이고,
+    프로젝트 내부 값_compiler_generated은 참거짓?이고,
+    프로젝트 내부 값_공통은 AST적재공통?이고,
+    프로젝트 내부 값_prepare_shared은 참거짓?이고,
+    프로젝트 내부 값_compiler_internal_dependency은 참거짓?이고,
+    프로젝트 내부 값_compiler_module_dependency은 참거짓?이고,
+    프로젝트 내부 값_module_renamed은 참거짓?이고,
+    프로젝트 내부 값_compiler_inferred_context은 참거짓?이다.
+
+
+AST적재식인자의 프로젝트 내부 종류는
+    위치(값: AST적재노드)과,
+    이름(값: AST적재호출인자)이다.
+
+프로젝트 내부 구조체 AST적재정수원문의
+    프로젝트 내부 값_raw는 문자열이다.
+
+프로젝트 내부 구조체 AST적재실수원문의
+    프로젝트 내부 값_raw는 문자열이다.
+
+프로젝트 내부 구조체 AST적재열거원문의
+    프로젝트 내부 값_enum는 문자열이고,
+    프로젝트 내부 값_value는 문자열이다.
+
+프로젝트 내부 구조체 AST적재문장줄의
+    프로젝트 내부 값_line은 AST적재줄표기이고,
+    프로젝트 내부 값_node는 AST적재노드이다.
+
+프로젝트 내부 구조체 AST적재분기의
+    프로젝트 내부 값_condition는 AST적재노드이고,
+    프로젝트 내부 값_body는 AST적재문장줄의 배열이다.
+
+프로젝트 내부 구조체 AST적재타입제약의
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_traits는 문자열의 배열이다.
+
+프로젝트 내부 구조체 AST적재호출인자의
+    프로젝트 내부 값_label는 문자열이고,
+    프로젝트 내부 값_value는 AST적재노드이다.
+
+프로젝트 내부 구조체 AST적재열거사례의
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_value는 AST적재노드?이고,
+    프로젝트 내부 값_params는 AST적재노드의 배열이다.
+
+프로젝트 내부 구조체 AST적재훅의
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_body는 AST적재문장줄의 배열이다.
+
+프로젝트 내부 구조체 AST적재문장경고의
+    프로젝트 내부 값_line은 AST적재정수원문이고,
+    프로젝트 내부 값_message는 문자열이다.
+
+프로젝트 내부 구조체 AST적재문자경고의
+    프로젝트 내부 값_line은 문자열이고,
+    프로젝트 내부 값_message는 문자열이다.
+
+프로젝트 내부 구조체 AST적재고유조합의
+    프로젝트 내부 값_line은 AST적재정수원문이고,
+    프로젝트 내부 값_names는 문자열의 배열이다.
+
+프로젝트 내부 구조체 AST적재문자지도의
+    프로젝트 내부 순서는 문자열의 배열이고,
+    프로젝트 내부 값들은 문자열의 배열이다.
+
+프로젝트 내부 구조체 AST적재노드지도의
+    프로젝트 내부 순서는 문자열의 배열이고,
+    프로젝트 내부 값들은 AST적재노드?의 배열이다.
+
+# 여러 식 사례가 공유하는 원문 위치. 종류의 반복 슬롯에는 참조만 둔다.
+프로젝트 내부 클래스 AST적재표현식위치의
+    프로젝트 내부 상수 값_source_expr_line는 문자열?이다.
+    프로젝트 내부 상수 값_source_expr_column는 문자열?이다.
+    프로젝트 내부 상수 값_source_expr_end_line는 문자열?이다.
+    프로젝트 내부 상수 값_source_expr_end_column는 문자열?이다.
+    프로젝트 내부 상수 값_source_expr_tokens는 문자열?이다.
+
+
+
+AST적재줄표기의 프로젝트 내부 종류는
+    원문정수(값: AST적재정수원문)과,
+    합성숫자(값: 실수, 원문: 문자열)이다.
+
+
+AST적재열거초기화내용의 프로젝트 내부 종류는
+    구조체(자료: AST적재자료StructInitExpr)과,
+    호출(자료: AST적재자료CallExpr)이다.
+
+프로젝트 내부 구조체 AST적재선언재생의
+    프로젝트 내부 값_generic은 문자열의 배열이고,
+    프로젝트 내부 값_closures은 문자열의 배열이고,
+    프로젝트 내부 값_display_arrays은 문자열의 배열이고,
+    프로젝트 내부 키순서은 AST초안키표기의 배열이다.
+
+프로젝트 내부 구조체 AST적재본문사실의
+    프로젝트 내부 값_identity은 문자열이고,
+    프로젝트 내부 값_has_definition은 참거짓이고,
+    프로젝트 내부 값_first_call은 참거짓이고,
+    프로젝트 내부 값_arguments_safe은 참거짓이고,
+    프로젝트 내부 값_target은 AST적재호출대상?이다.
+
+프로젝트 내부 구조체 AST적재호출대상의
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_identity은 문자열이고,
+    프로젝트 내부 값_declaration_id은 문자열?이다.
+
+프로젝트 내부 구조체 AST적재필드수식어의
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_modifiers은 문자열의 배열이다.
+
+프로젝트 내부 구조체 AST적재클래스저장필드의
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_logical은 문자열이고,
+    프로젝트 내부 값_type은 문자열이고,
+    프로젝트 내부 값_read은 문자열이고,
+    프로젝트 내부 값_write은 문자열이고,
+    프로젝트 내부 값_proof은 AST적재저장제자리증명?이고,
+    프로젝트 내부 값_registry_key은 문자열이고,
+    프로젝트 내부 값_phrase은 문자열이다.
+
+프로젝트 내부 구조체 AST적재저장제자리증명의
+    프로젝트 내부 값_leaf은 문자열이고,
+    프로젝트 내부 값_scalar_names은 문자열의 배열이고,
+    프로젝트 내부 값_write_prefix은 AST적재문장줄의 배열이다.
+
+프로젝트 내부 구조체 AST적재역관계의
+    프로젝트 내부 값_field은 문자열이고,
+    프로젝트 내부 값_class은 문자열이고,
+    프로젝트 내부 값_column은 문자열이다.
+
+프로젝트 내부 구조체 AST적재고유집합의
+    프로젝트 내부 값_names은 문자열의 배열이다.
+
+프로젝트 내부 구조체 AST적재클로저캡처의
+    프로젝트 내부 값_name은 문자열이고,
+    프로젝트 내부 값_type_name은 문자열이다.
+
+프로젝트 내부 함수 AST적재만들기AddressOfExpr은 (자료: AST적재자료AddressOfExpr)를 받아
+    상수 묶음은 AST적재묶음0(내용: AST적재묶음종류0.AddressOfExpr(자료: AST적재보관AddressOfExpr(자료: 자료)))이고, AST적재묶음0이다.
+    AST적재노드(내용: AST적재내용.그룹0(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기ArrayBufferViewExpr은 (자료: AST적재자료ArrayBufferViewExpr)를 받아
+    상수 묶음은 AST적재묶음0(내용: AST적재묶음종류0.ArrayBufferViewExpr(자료: AST적재보관ArrayBufferViewExpr(자료: 자료)))이고, AST적재묶음0이다.
+    AST적재노드(내용: AST적재내용.그룹0(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기ArrayLiteral은 (자료: AST적재자료ArrayLiteral)를 받아
+    상수 묶음은 AST적재묶음0(내용: AST적재묶음종류0.ArrayLiteral(자료: AST적재보관ArrayLiteral(자료: 자료)))이고, AST적재묶음0이다.
+    AST적재노드(내용: AST적재내용.그룹0(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기Assign은 (자료: AST적재자료Assign)를 받아
+    상수 묶음은 AST적재묶음0(내용: AST적재묶음종류0.Assign(자료: AST적재보관Assign(자료: 자료)))이고, AST적재묶음0이다.
+    AST적재노드(내용: AST적재내용.그룹0(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기AsyncRootRun은 (자료: AST적재자료AsyncRootRun)를 받아
+    상수 묶음은 AST적재묶음0(내용: AST적재묶음종류0.AsyncRootRun(자료: AST적재보관AsyncRootRun(자료: 자료)))이고, AST적재묶음0이다.
+    AST적재노드(내용: AST적재내용.그룹0(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기AwaitExpr은 (자료: AST적재자료AwaitExpr)를 받아
+    상수 묶음은 AST적재묶음0(내용: AST적재묶음종류0.AwaitExpr(자료: AST적재보관AwaitExpr(자료: 자료)))이고, AST적재묶음0이다.
+    AST적재노드(내용: AST적재내용.그룹0(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기BinaryExpr은 (자료: AST적재자료BinaryExpr)를 받아
+    상수 묶음은 AST적재묶음0(내용: AST적재묶음종류0.BinaryExpr(자료: AST적재보관BinaryExpr(자료: 자료)))이고, AST적재묶음0이다.
+    AST적재노드(내용: AST적재내용.그룹0(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기BlockInheritedDecl은 (자료: AST적재자료BlockInheritedDecl)를 받아
+    상수 묶음은 AST적재묶음0(내용: AST적재묶음종류0.BlockInheritedDecl(자료: AST적재보관BlockInheritedDecl(자료: 자료)))이고, AST적재묶음0이다.
+    AST적재노드(내용: AST적재내용.그룹0(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기BlockModifierDef은 (자료: AST적재자료BlockModifierDef)를 받아
+    상수 묶음은 AST적재묶음0(내용: AST적재묶음종류0.BlockModifierDef(자료: AST적재보관BlockModifierDef(자료: 자료)))이고, AST적재묶음0이다.
+    AST적재노드(내용: AST적재내용.그룹0(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기BlockModifierParam은 (자료: AST적재자료BlockModifierParam)를 받아
+    상수 묶음은 AST적재묶음0(내용: AST적재묶음종류0.BlockModifierParam(자료: AST적재보관BlockModifierParam(자료: 자료)))이고, AST적재묶음0이다.
+    AST적재노드(내용: AST적재내용.그룹0(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기BoolExprCondition은 (자료: AST적재자료BoolExprCondition)를 받아
+    상수 묶음은 AST적재묶음0(내용: AST적재묶음종류0.BoolExprCondition(자료: AST적재보관BoolExprCondition(자료: 자료)))이고, AST적재묶음0이다.
+    AST적재노드(내용: AST적재내용.그룹0(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기BoolLiteral은 (자료: AST적재자료BoolLiteral)를 받아
+    상수 묶음은 AST적재묶음0(내용: AST적재묶음종류0.BoolLiteral(자료: AST적재보관BoolLiteral(자료: 자료)))이고, AST적재묶음0이다.
+    AST적재노드(내용: AST적재내용.그룹0(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기BorrowDefine은 (자료: AST적재자료BorrowDefine)를 받아
+    상수 묶음은 AST적재묶음1(내용: AST적재묶음종류1.BorrowDefine(자료: AST적재보관BorrowDefine(자료: 자료)))이고, AST적재묶음1이다.
+    AST적재노드(내용: AST적재내용.그룹1(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기Break은 (자료: AST적재자료Break)를 받아
+    상수 묶음은 AST적재묶음1(내용: AST적재묶음종류1.Break(자료: AST적재보관Break(자료: 자료)))이고, AST적재묶음1이다.
+    AST적재노드(내용: AST적재내용.그룹1(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기CallExpr은 (자료: AST적재자료CallExpr)를 받아
+    상수 묶음은 AST적재묶음1(내용: AST적재묶음종류1.CallExpr(자료: AST적재보관CallExpr(자료: 자료)))이고, AST적재묶음1이다.
+    AST적재노드(내용: AST적재내용.그룹1(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기CastExpr은 (자료: AST적재자료CastExpr)를 받아
+    상수 묶음은 AST적재묶음1(내용: AST적재묶음종류1.CastExpr(자료: AST적재보관CastExpr(자료: 자료)))이고, AST적재묶음1이다.
+    AST적재노드(내용: AST적재내용.그룹1(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기ChannelAsyncReceiveExpr은 (자료: AST적재자료ChannelAsyncReceiveExpr)를 받아
+    상수 묶음은 AST적재묶음1(내용: AST적재묶음종류1.ChannelAsyncReceiveExpr(자료: AST적재보관ChannelAsyncReceiveExpr(자료: 자료)))이고, AST적재묶음1이다.
+    AST적재노드(내용: AST적재내용.그룹1(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기ChannelAsyncSendExpr은 (자료: AST적재자료ChannelAsyncSendExpr)를 받아
+    상수 묶음은 AST적재묶음1(내용: AST적재묶음종류1.ChannelAsyncSendExpr(자료: AST적재보관ChannelAsyncSendExpr(자료: 자료)))이고, AST적재묶음1이다.
+    AST적재노드(내용: AST적재내용.그룹1(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기ChannelClose은 (자료: AST적재자료ChannelClose)를 받아
+    상수 묶음은 AST적재묶음1(내용: AST적재묶음종류1.ChannelClose(자료: AST적재보관ChannelClose(자료: 자료)))이고, AST적재묶음1이다.
+    AST적재노드(내용: AST적재내용.그룹1(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기ChannelCreate은 (자료: AST적재자료ChannelCreate)를 받아
+    상수 묶음은 AST적재묶음1(내용: AST적재묶음종류1.ChannelCreate(자료: AST적재보관ChannelCreate(자료: 자료)))이고, AST적재묶음1이다.
+    AST적재노드(내용: AST적재내용.그룹1(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기ChannelReceiveExpr은 (자료: AST적재자료ChannelReceiveExpr)를 받아
+    상수 묶음은 AST적재묶음1(내용: AST적재묶음종류1.ChannelReceiveExpr(자료: AST적재보관ChannelReceiveExpr(자료: 자료)))이고, AST적재묶음1이다.
+    AST적재노드(내용: AST적재내용.그룹1(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기ChannelSend은 (자료: AST적재자료ChannelSend)를 받아
+    상수 묶음은 AST적재묶음1(내용: AST적재묶음종류1.ChannelSend(자료: AST적재보관ChannelSend(자료: 자료)))이고, AST적재묶음1이다.
+    AST적재노드(내용: AST적재내용.그룹1(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기ChannelTrySendExpr은 (자료: AST적재자료ChannelTrySendExpr)를 받아
+    상수 묶음은 AST적재묶음1(내용: AST적재묶음종류1.ChannelTrySendExpr(자료: AST적재보관ChannelTrySendExpr(자료: 자료)))이고, AST적재묶음1이다.
+    AST적재노드(내용: AST적재내용.그룹1(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기ClassDef은 (자료: AST적재자료ClassDef)를 받아
+    상수 묶음은 AST적재묶음1(내용: AST적재묶음종류1.ClassDef(자료: AST적재보관ClassDef(자료: 자료)))이고, AST적재묶음1이다.
+    AST적재노드(내용: AST적재내용.그룹1(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기ClassField은 (자료: AST적재자료ClassField)를 받아
+    상수 묶음은 AST적재묶음2(내용: AST적재묶음종류2.ClassField(자료: AST적재보관ClassField(자료: 자료)))이고, AST적재묶음2이다.
+    AST적재노드(내용: AST적재내용.그룹2(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기CompareCondition은 (자료: AST적재자료CompareCondition)를 받아
+    상수 묶음은 AST적재묶음2(내용: AST적재묶음종류2.CompareCondition(자료: AST적재보관CompareCondition(자료: 자료)))이고, AST적재묶음2이다.
+    AST적재노드(내용: AST적재내용.그룹2(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기ConcurrentBlock은 (자료: AST적재자료ConcurrentBlock)를 받아
+    상수 묶음은 AST적재묶음2(내용: AST적재묶음종류2.ConcurrentBlock(자료: AST적재보관ConcurrentBlock(자료: 자료)))이고, AST적재묶음2이다.
+    AST적재노드(내용: AST적재내용.그룹2(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기Continue은 (자료: AST적재자료Continue)를 받아
+    상수 묶음은 AST적재묶음2(내용: AST적재묶음종류2.Continue(자료: AST적재보관Continue(자료: 자료)))이고, AST적재묶음2이다.
+    AST적재노드(내용: AST적재내용.그룹2(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기DeadlineBlock은 (자료: AST적재자료DeadlineBlock)를 받아
+    상수 묶음은 AST적재묶음2(내용: AST적재묶음종류2.DeadlineBlock(자료: AST적재보관DeadlineBlock(자료: 자료)))이고, AST적재묶음2이다.
+    AST적재노드(내용: AST적재내용.그룹2(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기DeferredDefaultExpr은 (자료: AST적재자료DeferredDefaultExpr)를 받아
+    상수 묶음은 AST적재묶음2(내용: AST적재묶음종류2.DeferredDefaultExpr(자료: AST적재보관DeferredDefaultExpr(자료: 자료)))이고, AST적재묶음2이다.
+    AST적재노드(내용: AST적재내용.그룹2(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기Define은 (자료: AST적재자료Define)를 받아
+    상수 묶음은 AST적재묶음2(내용: AST적재묶음종류2.Define(자료: AST적재보관Define(자료: 자료)))이고, AST적재묶음2이다.
+    AST적재노드(내용: AST적재내용.그룹2(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기DynamicArrayAppend은 (자료: AST적재자료DynamicArrayAppend)를 받아
+    상수 묶음은 AST적재묶음2(내용: AST적재묶음종류2.DynamicArrayAppend(자료: AST적재보관DynamicArrayAppend(자료: 자료)))이고, AST적재묶음2이다.
+    AST적재노드(내용: AST적재내용.그룹2(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기DynamicArrayClear은 (자료: AST적재자료DynamicArrayClear)를 받아
+    상수 묶음은 AST적재묶음2(내용: AST적재묶음종류2.DynamicArrayClear(자료: AST적재보관DynamicArrayClear(자료: 자료)))이고, AST적재묶음2이다.
+    AST적재노드(내용: AST적재내용.그룹2(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기DynamicArrayInsert은 (자료: AST적재자료DynamicArrayInsert)를 받아
+    상수 묶음은 AST적재묶음2(내용: AST적재묶음종류2.DynamicArrayInsert(자료: AST적재보관DynamicArrayInsert(자료: 자료)))이고, AST적재묶음2이다.
+    AST적재노드(내용: AST적재내용.그룹2(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기DynamicArrayPopExpr은 (자료: AST적재자료DynamicArrayPopExpr)를 받아
+    상수 묶음은 AST적재묶음2(내용: AST적재묶음종류2.DynamicArrayPopExpr(자료: AST적재보관DynamicArrayPopExpr(자료: 자료)))이고, AST적재묶음2이다.
+    AST적재노드(내용: AST적재내용.그룹2(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기DynamicArrayRemove은 (자료: AST적재자료DynamicArrayRemove)를 받아
+    상수 묶음은 AST적재묶음2(내용: AST적재묶음종류2.DynamicArrayRemove(자료: AST적재보관DynamicArrayRemove(자료: 자료)))이고, AST적재묶음2이다.
+    AST적재노드(내용: AST적재내용.그룹2(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기DynamicArrayReserve은 (자료: AST적재자료DynamicArrayReserve)를 받아
+    상수 묶음은 AST적재묶음3(내용: AST적재묶음종류3.DynamicArrayReserve(자료: AST적재보관DynamicArrayReserve(자료: 자료)))이고, AST적재묶음3이다.
+    AST적재노드(내용: AST적재내용.그룹3(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기EnumDef은 (자료: AST적재자료EnumDef)를 받아
+    상수 묶음은 AST적재묶음3(내용: AST적재묶음종류3.EnumDef(자료: AST적재보관EnumDef(자료: 자료)))이고, AST적재묶음3이다.
+    AST적재노드(내용: AST적재내용.그룹3(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기Execute은 (자료: AST적재자료Execute)를 받아
+    상수 묶음은 AST적재묶음3(내용: AST적재묶음종류3.Execute(자료: AST적재보관Execute(자료: 자료)))이고, AST적재묶음3이다.
+    AST적재노드(내용: AST적재내용.그룹3(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기ExprStmt은 (자료: AST적재자료ExprStmt)를 받아
+    상수 묶음은 AST적재묶음3(내용: AST적재묶음종류3.ExprStmt(자료: AST적재보관ExprStmt(자료: 자료)))이고, AST적재묶음3이다.
+    AST적재노드(내용: AST적재내용.그룹3(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기ExtensionDef은 (자료: AST적재자료ExtensionDef)를 받아
+    상수 묶음은 AST적재묶음3(내용: AST적재묶음종류3.ExtensionDef(자료: AST적재보관ExtensionDef(자료: 자료)))이고, AST적재묶음3이다.
+    AST적재노드(내용: AST적재내용.그룹3(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기ExternalGlobal은 (자료: AST적재자료ExternalGlobal)를 받아
+    상수 묶음은 AST적재묶음3(내용: AST적재묶음종류3.ExternalGlobal(자료: AST적재보관ExternalGlobal(자료: 자료)))이고, AST적재묶음3이다.
+    AST적재노드(내용: AST적재내용.그룹3(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기FieldAccessExpr은 (자료: AST적재자료FieldAccessExpr)를 받아
+    상수 묶음은 AST적재묶음3(내용: AST적재묶음종류3.FieldAccessExpr(자료: AST적재보관FieldAccessExpr(자료: 자료)))이고, AST적재묶음3이다.
+    AST적재노드(내용: AST적재내용.그룹3(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기FieldTarget은 (자료: AST적재자료FieldTarget)를 받아
+    상수 묶음은 AST적재묶음3(내용: AST적재묶음종류3.FieldTarget(자료: AST적재보관FieldTarget(자료: 자료)))이고, AST적재묶음3이다.
+    AST적재노드(내용: AST적재내용.그룹3(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기FileDataExpr은 (자료: AST적재자료FileDataExpr)를 받아
+    상수 묶음은 AST적재묶음3(내용: AST적재묶음종류3.FileDataExpr(자료: AST적재보관FileDataExpr(자료: 자료)))이고, AST적재묶음3이다.
+    AST적재노드(내용: AST적재내용.그룹3(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기FilterDefine은 (자료: AST적재자료FilterDefine)를 받아
+    상수 묶음은 AST적재묶음3(내용: AST적재묶음종류3.FilterDefine(자료: AST적재보관FilterDefine(자료: 자료)))이고, AST적재묶음3이다.
+    AST적재노드(내용: AST적재내용.그룹3(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기FixedArrayFillExpr은 (자료: AST적재자료FixedArrayFillExpr)를 받아
+    상수 묶음은 AST적재묶음3(내용: AST적재묶음종류3.FixedArrayFillExpr(자료: AST적재보관FixedArrayFillExpr(자료: 자료)))이고, AST적재묶음3이다.
+    AST적재노드(내용: AST적재내용.그룹3(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기FloatLiteral은 (자료: AST적재자료FloatLiteral)를 받아
+    상수 묶음은 AST적재묶음3(내용: AST적재묶음종류3.FloatLiteral(자료: AST적재보관FloatLiteral(자료: 자료)))이고, AST적재묶음3이다.
+    AST적재노드(내용: AST적재내용.그룹3(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기ForEach은 (자료: AST적재자료ForEach)를 받아
+    상수 묶음은 AST적재묶음4(내용: AST적재묶음종류4.ForEach(자료: AST적재보관ForEach(자료: 자료)))이고, AST적재묶음4이다.
+    AST적재노드(내용: AST적재내용.그룹4(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기Forget은 (자료: AST적재자료Forget)를 받아
+    상수 묶음은 AST적재묶음4(내용: AST적재묶음종류4.Forget(자료: AST적재보관Forget(자료: 자료)))이고, AST적재묶음4이다.
+    AST적재노드(내용: AST적재내용.그룹4(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기FunctionAddressExpr은 (자료: AST적재자료FunctionAddressExpr)를 받아
+    상수 묶음은 AST적재묶음4(내용: AST적재묶음종류4.FunctionAddressExpr(자료: AST적재보관FunctionAddressExpr(자료: 자료)))이고, AST적재묶음4이다.
+    AST적재노드(내용: AST적재내용.그룹4(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기FunctionDef은 (자료: AST적재자료FunctionDef)를 받아
+    상수 묶음은 AST적재묶음4(내용: AST적재묶음종류4.FunctionDef(자료: AST적재보관FunctionDef(자료: 자료)))이고, AST적재묶음4이다.
+    AST적재노드(내용: AST적재내용.그룹4(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기FunctionModifierDef은 (자료: AST적재자료FunctionModifierDef)를 받아
+    상수 묶음은 AST적재묶음4(내용: AST적재묶음종류4.FunctionModifierDef(자료: AST적재보관FunctionModifierDef(자료: 자료)))이고, AST적재묶음4이다.
+    AST적재노드(내용: AST적재내용.그룹4(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기FunctionValueDefine은 (자료: AST적재자료FunctionValueDefine)를 받아
+    상수 묶음은 AST적재묶음4(내용: AST적재묶음종류4.FunctionValueDefine(자료: AST적재보관FunctionValueDefine(자료: 자료)))이고, AST적재묶음4이다.
+    AST적재노드(내용: AST적재내용.그룹4(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기GlobalDefine은 (자료: AST적재자료GlobalDefine)를 받아
+    상수 묶음은 AST적재묶음4(내용: AST적재묶음종류4.GlobalDefine(자료: AST적재보관GlobalDefine(자료: 자료)))이고, AST적재묶음4이다.
+    AST적재노드(내용: AST적재내용.그룹4(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기IdentityCompareExpr은 (자료: AST적재자료IdentityCompareExpr)를 받아
+    상수 묶음은 AST적재묶음4(내용: AST적재묶음종류4.IdentityCompareExpr(자료: AST적재보관IdentityCompareExpr(자료: 자료)))이고, AST적재묶음4이다.
+    AST적재노드(내용: AST적재내용.그룹4(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기If은 (자료: AST적재자료If)를 받아
+    상수 묶음은 AST적재묶음4(내용: AST적재묶음종류4.If(자료: AST적재보관If(자료: 자료)))이고, AST적재묶음4이다.
+    AST적재노드(내용: AST적재내용.그룹4(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기Import은 (자료: AST적재자료Import)를 받아
+    상수 묶음은 AST적재묶음4(내용: AST적재묶음종류4.Import(자료: AST적재보관Import(자료: 자료)))이고, AST적재묶음4이다.
+    AST적재노드(내용: AST적재내용.그룹4(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기IndexAccessExpr은 (자료: AST적재자료IndexAccessExpr)를 받아
+    상수 묶음은 AST적재묶음4(내용: AST적재묶음종류4.IndexAccessExpr(자료: AST적재보관IndexAccessExpr(자료: 자료)))이고, AST적재묶음4이다.
+    AST적재노드(내용: AST적재내용.그룹4(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기IndexTarget은 (자료: AST적재자료IndexTarget)를 받아
+    상수 묶음은 AST적재묶음4(내용: AST적재묶음종류4.IndexTarget(자료: AST적재보관IndexTarget(자료: 자료)))이고, AST적재묶음4이다.
+    AST적재노드(내용: AST적재내용.그룹4(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기IntLiteral은 (자료: AST적재자료IntLiteral)를 받아
+    상수 묶음은 AST적재묶음5(내용: AST적재묶음종류5.IntLiteral(자료: AST적재보관IntLiteral(자료: 자료)))이고, AST적재묶음5이다.
+    AST적재노드(내용: AST적재내용.그룹5(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기LogicalCondition은 (자료: AST적재자료LogicalCondition)를 받아
+    상수 묶음은 AST적재묶음5(내용: AST적재묶음종류5.LogicalCondition(자료: AST적재보관LogicalCondition(자료: 자료)))이고, AST적재묶음5이다.
+    AST적재노드(내용: AST적재내용.그룹5(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기LoopModifierDef은 (자료: AST적재자료LoopModifierDef)를 받아
+    상수 묶음은 AST적재묶음5(내용: AST적재묶음종류5.LoopModifierDef(자료: AST적재보관LoopModifierDef(자료: 자료)))이고, AST적재묶음5이다.
+    AST적재노드(내용: AST적재내용.그룹5(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기ManualRelease은 (자료: AST적재자료ManualRelease)를 받아
+    상수 묶음은 AST적재묶음5(내용: AST적재묶음종류5.ManualRelease(자료: AST적재보관ManualRelease(자료: 자료)))이고, AST적재묶음5이다.
+    AST적재노드(내용: AST적재내용.그룹5(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기MapDefine은 (자료: AST적재자료MapDefine)를 받아
+    상수 묶음은 AST적재묶음5(내용: AST적재묶음종류5.MapDefine(자료: AST적재보관MapDefine(자료: 자료)))이고, AST적재묶음5이다.
+    AST적재노드(내용: AST적재내용.그룹5(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기MemoryReadExpr은 (자료: AST적재자료MemoryReadExpr)를 받아
+    상수 묶음은 AST적재묶음5(내용: AST적재묶음종류5.MemoryReadExpr(자료: AST적재보관MemoryReadExpr(자료: 자료)))이고, AST적재묶음5이다.
+    AST적재노드(내용: AST적재내용.그룹5(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기MemoryTarget은 (자료: AST적재자료MemoryTarget)를 받아
+    상수 묶음은 AST적재묶음5(내용: AST적재묶음종류5.MemoryTarget(자료: AST적재보관MemoryTarget(자료: 자료)))이고, AST적재묶음5이다.
+    AST적재노드(내용: AST적재내용.그룹5(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기ModifierDef은 (자료: AST적재자료ModifierDef)를 받아
+    상수 묶음은 AST적재묶음5(내용: AST적재묶음종류5.ModifierDef(자료: AST적재보관ModifierDef(자료: 자료)))이고, AST적재묶음5이다.
+    AST적재노드(내용: AST적재내용.그룹5(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기ModuleImport은 (자료: AST적재자료ModuleImport)를 받아
+    상수 묶음은 AST적재묶음5(내용: AST적재묶음종류5.ModuleImport(자료: AST적재보관ModuleImport(자료: 자료)))이고, AST적재묶음5이다.
+    AST적재노드(내용: AST적재내용.그룹5(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기ModuleReexport은 (자료: AST적재자료ModuleReexport)를 받아
+    상수 묶음은 AST적재묶음5(내용: AST적재묶음종류5.ModuleReexport(자료: AST적재보관ModuleReexport(자료: 자료)))이고, AST적재묶음5이다.
+    AST적재노드(내용: AST적재내용.그룹5(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기MoveDefine은 (자료: AST적재자료MoveDefine)를 받아
+    상수 묶음은 AST적재묶음5(내용: AST적재묶음종류5.MoveDefine(자료: AST적재보관MoveDefine(자료: 자료)))이고, AST적재묶음5이다.
+    AST적재노드(내용: AST적재내용.그룹5(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기NameExpr은 (자료: AST적재자료NameExpr)를 받아
+    상수 묶음은 AST적재묶음5(내용: AST적재묶음종류5.NameExpr(자료: AST적재보관NameExpr(자료: 자료)))이고, AST적재묶음5이다.
+    AST적재노드(내용: AST적재내용.그룹5(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기NameTarget은 (자료: AST적재자료NameTarget)를 받아
+    상수 묶음은 AST적재묶음6(내용: AST적재묶음종류6.NameTarget(자료: AST적재보관NameTarget(자료: 자료)))이고, AST적재묶음6이다.
+    AST적재노드(내용: AST적재내용.그룹6(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기NotCondition은 (자료: AST적재자료NotCondition)를 받아
+    상수 묶음은 AST적재묶음6(내용: AST적재묶음종류6.NotCondition(자료: AST적재보관NotCondition(자료: 자료)))이고, AST적재묶음6이다.
+    AST적재노드(내용: AST적재내용.그룹6(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기OffsetMemoryReadExpr은 (자료: AST적재자료OffsetMemoryReadExpr)를 받아
+    상수 묶음은 AST적재묶음6(내용: AST적재묶음종류6.OffsetMemoryReadExpr(자료: AST적재보관OffsetMemoryReadExpr(자료: 자료)))이고, AST적재묶음6이다.
+    AST적재노드(내용: AST적재내용.그룹6(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기OffsetMemoryTarget은 (자료: AST적재자료OffsetMemoryTarget)를 받아
+    상수 묶음은 AST적재묶음6(내용: AST적재묶음종류6.OffsetMemoryTarget(자료: AST적재보관OffsetMemoryTarget(자료: 자료)))이고, AST적재묶음6이다.
+    AST적재노드(내용: AST적재내용.그룹6(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기OptionalBindCondition은 (자료: AST적재자료OptionalBindCondition)를 받아
+    상수 묶음은 AST적재묶음6(내용: AST적재묶음종류6.OptionalBindCondition(자료: AST적재보관OptionalBindCondition(자료: 자료)))이고, AST적재묶음6이다.
+    AST적재노드(내용: AST적재내용.그룹6(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기OptionalHasValueCondition은 (자료: AST적재자료OptionalHasValueCondition)를 받아
+    상수 묶음은 AST적재묶음6(내용: AST적재묶음종류6.OptionalHasValueCondition(자료: AST적재보관OptionalHasValueCondition(자료: 자료)))이고, AST적재묶음6이다.
+    AST적재노드(내용: AST적재내용.그룹6(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기OptionalNoneExpr은 (자료: AST적재자료OptionalNoneExpr)를 받아
+    상수 묶음은 AST적재묶음6(내용: AST적재묶음종류6.OptionalNoneExpr(자료: AST적재보관OptionalNoneExpr(자료: 자료)))이고, AST적재묶음6이다.
+    AST적재노드(내용: AST적재내용.그룹6(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기OptionalUnwrapExpr은 (자료: AST적재자료OptionalUnwrapExpr)를 받아
+    상수 묶음은 AST적재묶음6(내용: AST적재묶음종류6.OptionalUnwrapExpr(자료: AST적재보관OptionalUnwrapExpr(자료: 자료)))이고, AST적재묶음6이다.
+    AST적재노드(내용: AST적재내용.그룹6(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기OverlayBindExpr은 (자료: AST적재자료OverlayBindExpr)를 받아
+    상수 묶음은 AST적재묶음6(내용: AST적재묶음종류6.OverlayBindExpr(자료: AST적재보관OverlayBindExpr(자료: 자료)))이고, AST적재묶음6이다.
+    AST적재노드(내용: AST적재내용.그룹6(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기Parameter은 (자료: AST적재자료Parameter)를 받아
+    상수 묶음은 AST적재묶음6(내용: AST적재묶음종류6.Parameter(자료: AST적재보관Parameter(자료: 자료)))이고, AST적재묶음6이다.
+    AST적재노드(내용: AST적재내용.그룹6(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기PinAddress은 (자료: AST적재자료PinAddress)를 받아
+    상수 묶음은 AST적재묶음6(내용: AST적재묶음종류6.PinAddress(자료: AST적재보관PinAddress(자료: 자료)))이고, AST적재묶음6이다.
+    AST적재노드(내용: AST적재내용.그룹6(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기PreemptDisableBlock은 (자료: AST적재자료PreemptDisableBlock)를 받아
+    상수 묶음은 AST적재묶음6(내용: AST적재묶음종류6.PreemptDisableBlock(자료: AST적재보관PreemptDisableBlock(자료: 자료)))이고, AST적재묶음6이다.
+    AST적재노드(내용: AST적재내용.그룹6(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기ReferenceDefine은 (자료: AST적재자료ReferenceDefine)를 받아
+    상수 묶음은 AST적재묶음7(내용: AST적재묶음종류7.ReferenceDefine(자료: AST적재보관ReferenceDefine(자료: 자료)))이고, AST적재묶음7이다.
+    AST적재노드(내용: AST적재내용.그룹7(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기Return은 (자료: AST적재자료Return)를 받아
+    상수 묶음은 AST적재묶음7(내용: AST적재묶음종류7.Return(자료: AST적재보관Return(자료: 자료)))이고, AST적재묶음7이다.
+    AST적재노드(내용: AST적재내용.그룹7(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기SortDefine은 (자료: AST적재자료SortDefine)를 받아
+    상수 묶음은 AST적재묶음7(내용: AST적재묶음종류7.SortDefine(자료: AST적재보관SortDefine(자료: 자료)))이고, AST적재묶음7이다.
+    AST적재노드(내용: AST적재내용.그룹7(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기SourceLine은 (자료: AST적재자료SourceLine)를 받아
+    상수 묶음은 AST적재묶음7(내용: AST적재묶음종류7.SourceLine(자료: AST적재보관SourceLine(자료: 자료)))이고, AST적재묶음7이다.
+    AST적재노드(내용: AST적재내용.그룹7(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기StorageModifierDef은 (자료: AST적재자료StorageModifierDef)를 받아
+    상수 묶음은 AST적재묶음7(내용: AST적재묶음종류7.StorageModifierDef(자료: AST적재보관StorageModifierDef(자료: 자료)))이고, AST적재묶음7이다.
+    AST적재노드(내용: AST적재내용.그룹7(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기StoredBody은 (자료: AST적재자료StoredBody)를 받아
+    상수 묶음은 AST적재묶음7(내용: AST적재묶음종류7.StoredBody(자료: AST적재보관StoredBody(자료: 자료)))이고, AST적재묶음7이다.
+    AST적재노드(내용: AST적재내용.그룹7(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기StoredField은 (자료: AST적재자료StoredField)를 받아
+    상수 묶음은 AST적재묶음7(내용: AST적재묶음종류7.StoredField(자료: AST적재보관StoredField(자료: 자료)))이고, AST적재묶음7이다.
+    AST적재노드(내용: AST적재내용.그룹7(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기StringLiteral은 (자료: AST적재자료StringLiteral)를 받아
+    상수 묶음은 AST적재묶음7(내용: AST적재묶음종류7.StringLiteral(자료: AST적재보관StringLiteral(자료: 자료)))이고, AST적재묶음7이다.
+    AST적재노드(내용: AST적재내용.그룹7(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기StructDef은 (자료: AST적재자료StructDef)를 받아
+    상수 묶음은 AST적재묶음7(내용: AST적재묶음종류7.StructDef(자료: AST적재보관StructDef(자료: 자료)))이고, AST적재묶음7이다.
+    AST적재노드(내용: AST적재내용.그룹7(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기StructFieldMetadata은 (자료: AST적재자료StructFieldMetadata)를 받아
+    상수 묶음은 AST적재묶음7(내용: AST적재묶음종류7.StructFieldMetadata(자료: AST적재보관StructFieldMetadata(자료: 자료)))이고, AST적재묶음7이다.
+    AST적재노드(내용: AST적재내용.그룹7(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기StructInitExpr은 (자료: AST적재자료StructInitExpr)를 받아
+    상수 묶음은 AST적재묶음7(내용: AST적재묶음종류7.StructInitExpr(자료: AST적재보관StructInitExpr(자료: 자료)))이고, AST적재묶음7이다.
+    AST적재노드(내용: AST적재내용.그룹7(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기StructInitializerAssignment은 (자료: AST적재자료StructInitializerAssignment)를 받아
+    상수 묶음은 AST적재묶음7(내용: AST적재묶음종류7.StructInitializerAssignment(자료: AST적재보관StructInitializerAssignment(자료: 자료)))이고, AST적재묶음7이다.
+    AST적재노드(내용: AST적재내용.그룹7(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기StructInitializerDef은 (자료: AST적재자료StructInitializerDef)를 받아
+    상수 묶음은 AST적재묶음8(내용: AST적재묶음종류8.StructInitializerDef(자료: AST적재보관StructInitializerDef(자료: 자료)))이고, AST적재묶음8이다.
+    AST적재노드(내용: AST적재내용.그룹8(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기SurfaceDatabaseBlock은 (자료: AST적재자료SurfaceDatabaseBlock)를 받아
+    상수 묶음은 AST적재묶음8(내용: AST적재묶음종류8.SurfaceDatabaseBlock(자료: AST적재보관SurfaceDatabaseBlock(자료: 자료)))이고, AST적재묶음8이다.
+    AST적재노드(내용: AST적재내용.그룹8(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기SurfaceDatabaseStatement은 (자료: AST적재자료SurfaceDatabaseStatement)를 받아
+    상수 묶음은 AST적재묶음8(내용: AST적재묶음종류8.SurfaceDatabaseStatement(자료: AST적재보관SurfaceDatabaseStatement(자료: 자료)))이고, AST적재묶음8이다.
+    AST적재노드(내용: AST적재내용.그룹8(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기SurfaceDisplayFunctionDef은 (자료: AST적재자료SurfaceDisplayFunctionDef)를 받아
+    상수 묶음은 AST적재묶음8(내용: AST적재묶음종류8.SurfaceDisplayFunctionDef(자료: AST적재보관SurfaceDisplayFunctionDef(자료: 자료)))이고, AST적재묶음8이다.
+    AST적재노드(내용: AST적재내용.그룹8(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기SurfaceInheritDef은 (자료: AST적재자료SurfaceInheritDef)를 받아
+    상수 묶음은 AST적재묶음8(내용: AST적재묶음종류8.SurfaceInheritDef(자료: AST적재보관SurfaceInheritDef(자료: 자료)))이고, AST적재묶음8이다.
+    AST적재노드(내용: AST적재내용.그룹8(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기SurfacePreviewDef은 (자료: AST적재자료SurfacePreviewDef)를 받아
+    상수 묶음은 AST적재묶음8(내용: AST적재묶음종류8.SurfacePreviewDef(자료: AST적재보관SurfacePreviewDef(자료: 자료)))이고, AST적재묶음8이다.
+    AST적재노드(내용: AST적재내용.그룹8(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기SurfaceRouteBlock은 (자료: AST적재자료SurfaceRouteBlock)를 받아
+    상수 묶음은 AST적재묶음8(내용: AST적재묶음종류8.SurfaceRouteBlock(자료: AST적재보관SurfaceRouteBlock(자료: 자료)))이고, AST적재묶음8이다.
+    AST적재노드(내용: AST적재내용.그룹8(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기SurfaceRouteMount은 (자료: AST적재자료SurfaceRouteMount)를 받아
+    상수 묶음은 AST적재묶음8(내용: AST적재묶음종류8.SurfaceRouteMount(자료: AST적재보관SurfaceRouteMount(자료: 자료)))이고, AST적재묶음8이다.
+    AST적재노드(내용: AST적재내용.그룹8(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기SurfaceScreenDef은 (자료: AST적재자료SurfaceScreenDef)를 받아
+    상수 묶음은 AST적재묶음8(내용: AST적재묶음종류8.SurfaceScreenDef(자료: AST적재보관SurfaceScreenDef(자료: 자료)))이고, AST적재묶음8이다.
+    AST적재노드(내용: AST적재내용.그룹8(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기SurfaceWindowFunctionDef은 (자료: AST적재자료SurfaceWindowFunctionDef)를 받아
+    상수 묶음은 AST적재묶음8(내용: AST적재묶음종류8.SurfaceWindowFunctionDef(자료: AST적재보관SurfaceWindowFunctionDef(자료: 자료)))이고, AST적재묶음8이다.
+    AST적재노드(내용: AST적재내용.그룹8(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기Switch은 (자료: AST적재자료Switch)를 받아
+    상수 묶음은 AST적재묶음8(내용: AST적재묶음종류8.Switch(자료: AST적재보관Switch(자료: 자료)))이고, AST적재묶음8이다.
+    AST적재노드(내용: AST적재내용.그룹8(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기TakeDefine은 (자료: AST적재자료TakeDefine)를 받아
+    상수 묶음은 AST적재묶음8(내용: AST적재묶음종류8.TakeDefine(자료: AST적재보관TakeDefine(자료: 자료)))이고, AST적재묶음8이다.
+    AST적재노드(내용: AST적재내용.그룹8(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기Throw은 (자료: AST적재자료Throw)를 받아
+    상수 묶음은 AST적재묶음9(내용: AST적재묶음종류9.Throw(자료: AST적재보관Throw(자료: 자료)))이고, AST적재묶음9이다.
+    AST적재노드(내용: AST적재내용.그룹9(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기TraitDef은 (자료: AST적재자료TraitDef)를 받아
+    상수 묶음은 AST적재묶음9(내용: AST적재묶음종류9.TraitDef(자료: AST적재보관TraitDef(자료: 자료)))이고, AST적재묶음9이다.
+    AST적재노드(내용: AST적재내용.그룹9(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기TraitRequirement은 (자료: AST적재자료TraitRequirement)를 받아
+    상수 묶음은 AST적재묶음9(내용: AST적재묶음종류9.TraitRequirement(자료: AST적재보관TraitRequirement(자료: 자료)))이고, AST적재묶음9이다.
+    AST적재노드(내용: AST적재내용.그룹9(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기TransferOwnership은 (자료: AST적재자료TransferOwnership)를 받아
+    상수 묶음은 AST적재묶음9(내용: AST적재묶음종류9.TransferOwnership(자료: AST적재보관TransferOwnership(자료: 자료)))이고, AST적재묶음9이다.
+    AST적재노드(내용: AST적재내용.그룹9(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기TryBlock은 (자료: AST적재자료TryBlock)를 받아
+    상수 묶음은 AST적재묶음9(내용: AST적재묶음종류9.TryBlock(자료: AST적재보관TryBlock(자료: 자료)))이고, AST적재묶음9이다.
+    AST적재노드(내용: AST적재내용.그룹9(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기TryExpr은 (자료: AST적재자료TryExpr)를 받아
+    상수 묶음은 AST적재묶음9(내용: AST적재묶음종류9.TryExpr(자료: AST적재보관TryExpr(자료: 자료)))이고, AST적재묶음9이다.
+    AST적재노드(내용: AST적재내용.그룹9(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기TypeSizeExpr은 (자료: AST적재자료TypeSizeExpr)를 받아
+    상수 묶음은 AST적재묶음9(내용: AST적재묶음종류9.TypeSizeExpr(자료: AST적재보관TypeSizeExpr(자료: 자료)))이고, AST적재묶음9이다.
+    AST적재노드(내용: AST적재내용.그룹9(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기UnaryExpr은 (자료: AST적재자료UnaryExpr)를 받아
+    상수 묶음은 AST적재묶음9(내용: AST적재묶음종류9.UnaryExpr(자료: AST적재보관UnaryExpr(자료: 자료)))이고, AST적재묶음9이다.
+    AST적재노드(내용: AST적재내용.그룹9(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기UnsafeBlock은 (자료: AST적재자료UnsafeBlock)를 받아
+    상수 묶음은 AST적재묶음9(내용: AST적재묶음종류9.UnsafeBlock(자료: AST적재보관UnsafeBlock(자료: 자료)))이고, AST적재묶음9이다.
+    AST적재노드(내용: AST적재내용.그룹9(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기UnstructuredTaskStart은 (자료: AST적재자료UnstructuredTaskStart)를 받아
+    상수 묶음은 AST적재묶음9(내용: AST적재묶음종류9.UnstructuredTaskStart(자료: AST적재보관UnstructuredTaskStart(자료: 자료)))이고, AST적재묶음9이다.
+    AST적재노드(내용: AST적재내용.그룹9(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기While은 (자료: AST적재자료While)를 받아
+    상수 묶음은 AST적재묶음9(내용: AST적재묶음종류9.While(자료: AST적재보관While(자료: 자료)))이고, AST적재묶음9이다.
+    AST적재노드(내용: AST적재내용.그룹9(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기DBFailure은 (자료: AST적재자료DBFailure)를 받아
+    상수 묶음은 AST적재묶음10(내용: AST적재묶음종류10.DBFailure(자료: AST적재보관DBFailure(자료: 자료)))이고, AST적재묶음10이다.
+    AST적재노드(내용: AST적재내용.그룹10(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기EnumInitExpr은 (자료: AST적재자료EnumInitExpr)를 받아
+    상수 묶음은 AST적재묶음10(내용: AST적재묶음종류10.EnumInitExpr(자료: AST적재보관EnumInitExpr(자료: 자료)))이고, AST적재묶음10이다.
+    AST적재노드(내용: AST적재내용.그룹10(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기StoredClass은 (자료: AST적재자료StoredClass)를 받아
+    상수 묶음은 AST적재묶음10(내용: AST적재묶음종류10.StoredClass(자료: AST적재보관StoredClass(자료: 자료)))이고, AST적재묶음10이다.
+    AST적재노드(내용: AST적재내용.그룹10(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기ClassMissingFieldExpr은 (자료: AST적재자료ClassMissingFieldExpr)를 받아
+    상수 묶음은 AST적재묶음10(내용: AST적재묶음종류10.ClassMissingFieldExpr(자료: AST적재보관ClassMissingFieldExpr(자료: 자료)))이고, AST적재묶음10이다.
+    AST적재노드(내용: AST적재내용.그룹10(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기ClosureValueExpr은 (자료: AST적재자료ClosureValueExpr)를 받아
+    상수 묶음은 AST적재묶음10(내용: AST적재묶음종류10.ClosureValueExpr(자료: AST적재보관ClosureValueExpr(자료: 자료)))이고, AST적재묶음10이다.
+    AST적재노드(내용: AST적재내용.그룹10(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기UIAsyncTaskStart은 (자료: AST적재자료UIAsyncTaskStart)를 받아
+    상수 묶음은 AST적재묶음10(내용: AST적재묶음종류10.UIAsyncTaskStart(자료: AST적재보관UIAsyncTaskStart(자료: 자료)))이고, AST적재묶음10이다.
+    AST적재노드(내용: AST적재내용.그룹10(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기StoredClassColumn은 (자료: AST적재자료StoredClassColumn)를 받아
+    상수 묶음은 AST적재묶음10(내용: AST적재묶음종류10.StoredClassColumn(자료: AST적재보관StoredClassColumn(자료: 자료)))이고, AST적재묶음10이다.
+    AST적재노드(내용: AST적재내용.그룹10(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기EnumUnreachable은 (자료: AST적재자료EnumUnreachable)를 받아
+    상수 묶음은 AST적재묶음10(내용: AST적재묶음종류10.EnumUnreachable(자료: AST적재보관EnumUnreachable(자료: 자료)))이고, AST적재묶음10이다.
+    AST적재노드(내용: AST적재내용.그룹10(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재만들기EnumZeroExpr은 (자료: AST적재자료EnumZeroExpr)를 받아
+    상수 묶음은 AST적재묶음10(내용: AST적재묶음종류10.EnumZeroExpr(자료: AST적재보관EnumZeroExpr(자료: 자료)))이고, AST적재묶음10이다.
+    AST적재노드(내용: AST적재내용.그룹10(값: 묶음))을 AST적재노드로 반환한다.
+
+프로젝트 내부 함수 AST적재줄원문은 (줄: AST적재줄표기)를 받아
+    줄이 원문정수(값)인 경우
+        값.값_raw를 문자열로 반환한다.
+    합성숫자(값, 원문)인 경우
+        ""를 문자열로 반환한다.
+    ""를 문자열로 반환한다.
+
+프로젝트 내부 함수 적재합성문장줄모형은 (노드: AST적재노드)를 받아
+    AST적재문장줄(값_line: AST적재줄표기.합성숫자(값: 실수(0), 원문: ""), 값_node: 노드)를 AST적재문장줄로 반환한다.
+
+프로젝트 내부 클래스 AST적재보관AddressOfExpr의
+    프로젝트 내부 상수 자료는 AST적재자료AddressOfExpr이다.
+
+프로젝트 내부 클래스 AST적재보관ArrayBufferViewExpr의
+    프로젝트 내부 상수 자료는 AST적재자료ArrayBufferViewExpr이다.
+
+프로젝트 내부 클래스 AST적재보관ArrayLiteral의
+    프로젝트 내부 상수 자료는 AST적재자료ArrayLiteral이다.
+
+프로젝트 내부 클래스 AST적재보관Assign의
+    프로젝트 내부 상수 자료는 AST적재자료Assign이다.
+
+프로젝트 내부 클래스 AST적재보관AsyncRootRun의
+    프로젝트 내부 상수 자료는 AST적재자료AsyncRootRun이다.
+
+프로젝트 내부 클래스 AST적재보관AwaitExpr의
+    프로젝트 내부 상수 자료는 AST적재자료AwaitExpr이다.
+
+프로젝트 내부 클래스 AST적재보관BinaryExpr의
+    프로젝트 내부 상수 자료는 AST적재자료BinaryExpr이다.
+
+프로젝트 내부 클래스 AST적재보관BlockInheritedDecl의
+    프로젝트 내부 상수 자료는 AST적재자료BlockInheritedDecl이다.
+
+프로젝트 내부 클래스 AST적재보관BlockModifierDef의
+    프로젝트 내부 상수 자료는 AST적재자료BlockModifierDef이다.
+
+프로젝트 내부 클래스 AST적재보관BlockModifierParam의
+    프로젝트 내부 상수 자료는 AST적재자료BlockModifierParam이다.
+
+프로젝트 내부 클래스 AST적재보관BoolExprCondition의
+    프로젝트 내부 상수 자료는 AST적재자료BoolExprCondition이다.
+
+프로젝트 내부 클래스 AST적재보관BoolLiteral의
+    프로젝트 내부 상수 자료는 AST적재자료BoolLiteral이다.
+
+프로젝트 내부 클래스 AST적재보관BorrowDefine의
+    프로젝트 내부 상수 자료는 AST적재자료BorrowDefine이다.
+
+프로젝트 내부 클래스 AST적재보관Break의
+    프로젝트 내부 상수 자료는 AST적재자료Break이다.
+
+프로젝트 내부 클래스 AST적재보관CallExpr의
+    프로젝트 내부 상수 자료는 AST적재자료CallExpr이다.
+
+프로젝트 내부 클래스 AST적재보관CastExpr의
+    프로젝트 내부 상수 자료는 AST적재자료CastExpr이다.
+
+프로젝트 내부 클래스 AST적재보관ChannelAsyncReceiveExpr의
+    프로젝트 내부 상수 자료는 AST적재자료ChannelAsyncReceiveExpr이다.
+
+프로젝트 내부 클래스 AST적재보관ChannelAsyncSendExpr의
+    프로젝트 내부 상수 자료는 AST적재자료ChannelAsyncSendExpr이다.
+
+프로젝트 내부 클래스 AST적재보관ChannelClose의
+    프로젝트 내부 상수 자료는 AST적재자료ChannelClose이다.
+
+프로젝트 내부 클래스 AST적재보관ChannelCreate의
+    프로젝트 내부 상수 자료는 AST적재자료ChannelCreate이다.
+
+프로젝트 내부 클래스 AST적재보관ChannelReceiveExpr의
+    프로젝트 내부 상수 자료는 AST적재자료ChannelReceiveExpr이다.
+
+프로젝트 내부 클래스 AST적재보관ChannelSend의
+    프로젝트 내부 상수 자료는 AST적재자료ChannelSend이다.
+
+프로젝트 내부 클래스 AST적재보관ChannelTrySendExpr의
+    프로젝트 내부 상수 자료는 AST적재자료ChannelTrySendExpr이다.
+
+프로젝트 내부 클래스 AST적재보관ClassDef의
+    프로젝트 내부 상수 자료는 AST적재자료ClassDef이다.
+
+프로젝트 내부 클래스 AST적재보관ClassField의
+    프로젝트 내부 상수 자료는 AST적재자료ClassField이다.
+
+프로젝트 내부 클래스 AST적재보관CompareCondition의
+    프로젝트 내부 상수 자료는 AST적재자료CompareCondition이다.
+
+프로젝트 내부 클래스 AST적재보관ConcurrentBlock의
+    프로젝트 내부 상수 자료는 AST적재자료ConcurrentBlock이다.
+
+프로젝트 내부 클래스 AST적재보관Continue의
+    프로젝트 내부 상수 자료는 AST적재자료Continue이다.
+
+프로젝트 내부 클래스 AST적재보관DeadlineBlock의
+    프로젝트 내부 상수 자료는 AST적재자료DeadlineBlock이다.
+
+프로젝트 내부 클래스 AST적재보관DeferredDefaultExpr의
+    프로젝트 내부 상수 자료는 AST적재자료DeferredDefaultExpr이다.
+
+프로젝트 내부 클래스 AST적재보관Define의
+    프로젝트 내부 상수 자료는 AST적재자료Define이다.
+
+프로젝트 내부 클래스 AST적재보관DynamicArrayAppend의
+    프로젝트 내부 상수 자료는 AST적재자료DynamicArrayAppend이다.
+
+프로젝트 내부 클래스 AST적재보관DynamicArrayClear의
+    프로젝트 내부 상수 자료는 AST적재자료DynamicArrayClear이다.
+
+프로젝트 내부 클래스 AST적재보관DynamicArrayInsert의
+    프로젝트 내부 상수 자료는 AST적재자료DynamicArrayInsert이다.
+
+프로젝트 내부 클래스 AST적재보관DynamicArrayPopExpr의
+    프로젝트 내부 상수 자료는 AST적재자료DynamicArrayPopExpr이다.
+
+프로젝트 내부 클래스 AST적재보관DynamicArrayRemove의
+    프로젝트 내부 상수 자료는 AST적재자료DynamicArrayRemove이다.
+
+프로젝트 내부 클래스 AST적재보관DynamicArrayReserve의
+    프로젝트 내부 상수 자료는 AST적재자료DynamicArrayReserve이다.
+
+프로젝트 내부 클래스 AST적재보관EnumDef의
+    프로젝트 내부 상수 자료는 AST적재자료EnumDef이다.
+
+프로젝트 내부 클래스 AST적재보관Execute의
+    프로젝트 내부 상수 자료는 AST적재자료Execute이다.
+
+프로젝트 내부 클래스 AST적재보관ExprStmt의
+    프로젝트 내부 상수 자료는 AST적재자료ExprStmt이다.
+
+프로젝트 내부 클래스 AST적재보관ExtensionDef의
+    프로젝트 내부 상수 자료는 AST적재자료ExtensionDef이다.
+
+프로젝트 내부 클래스 AST적재보관ExternalGlobal의
+    프로젝트 내부 상수 자료는 AST적재자료ExternalGlobal이다.
+
+프로젝트 내부 클래스 AST적재보관FieldAccessExpr의
+    프로젝트 내부 상수 자료는 AST적재자료FieldAccessExpr이다.
+
+프로젝트 내부 클래스 AST적재보관FieldTarget의
+    프로젝트 내부 상수 자료는 AST적재자료FieldTarget이다.
+
+프로젝트 내부 클래스 AST적재보관FileDataExpr의
+    프로젝트 내부 상수 자료는 AST적재자료FileDataExpr이다.
+
+프로젝트 내부 클래스 AST적재보관FilterDefine의
+    프로젝트 내부 상수 자료는 AST적재자료FilterDefine이다.
+
+프로젝트 내부 클래스 AST적재보관FixedArrayFillExpr의
+    프로젝트 내부 상수 자료는 AST적재자료FixedArrayFillExpr이다.
+
+프로젝트 내부 클래스 AST적재보관FloatLiteral의
+    프로젝트 내부 상수 자료는 AST적재자료FloatLiteral이다.
+
+프로젝트 내부 클래스 AST적재보관ForEach의
+    프로젝트 내부 상수 자료는 AST적재자료ForEach이다.
+
+프로젝트 내부 클래스 AST적재보관Forget의
+    프로젝트 내부 상수 자료는 AST적재자료Forget이다.
+
+프로젝트 내부 클래스 AST적재보관FunctionAddressExpr의
+    프로젝트 내부 상수 자료는 AST적재자료FunctionAddressExpr이다.
+
+프로젝트 내부 클래스 AST적재보관FunctionDef의
+    프로젝트 내부 상수 자료는 AST적재자료FunctionDef이다.
+
+프로젝트 내부 클래스 AST적재보관FunctionModifierDef의
+    프로젝트 내부 상수 자료는 AST적재자료FunctionModifierDef이다.
+
+프로젝트 내부 클래스 AST적재보관FunctionValueDefine의
+    프로젝트 내부 상수 자료는 AST적재자료FunctionValueDefine이다.
+
+프로젝트 내부 클래스 AST적재보관GlobalDefine의
+    프로젝트 내부 상수 자료는 AST적재자료GlobalDefine이다.
+
+프로젝트 내부 클래스 AST적재보관IdentityCompareExpr의
+    프로젝트 내부 상수 자료는 AST적재자료IdentityCompareExpr이다.
+
+프로젝트 내부 클래스 AST적재보관If의
+    프로젝트 내부 상수 자료는 AST적재자료If이다.
+
+프로젝트 내부 클래스 AST적재보관Import의
+    프로젝트 내부 상수 자료는 AST적재자료Import이다.
+
+프로젝트 내부 클래스 AST적재보관IndexAccessExpr의
+    프로젝트 내부 상수 자료는 AST적재자료IndexAccessExpr이다.
+
+프로젝트 내부 클래스 AST적재보관IndexTarget의
+    프로젝트 내부 상수 자료는 AST적재자료IndexTarget이다.
+
+프로젝트 내부 클래스 AST적재보관IntLiteral의
+    프로젝트 내부 상수 자료는 AST적재자료IntLiteral이다.
+
+프로젝트 내부 클래스 AST적재보관LogicalCondition의
+    프로젝트 내부 상수 자료는 AST적재자료LogicalCondition이다.
+
+프로젝트 내부 클래스 AST적재보관LoopModifierDef의
+    프로젝트 내부 상수 자료는 AST적재자료LoopModifierDef이다.
+
+프로젝트 내부 클래스 AST적재보관ManualRelease의
+    프로젝트 내부 상수 자료는 AST적재자료ManualRelease이다.
+
+프로젝트 내부 클래스 AST적재보관MapDefine의
+    프로젝트 내부 상수 자료는 AST적재자료MapDefine이다.
+
+프로젝트 내부 클래스 AST적재보관MemoryReadExpr의
+    프로젝트 내부 상수 자료는 AST적재자료MemoryReadExpr이다.
+
+프로젝트 내부 클래스 AST적재보관MemoryTarget의
+    프로젝트 내부 상수 자료는 AST적재자료MemoryTarget이다.
+
+프로젝트 내부 클래스 AST적재보관ModifierDef의
+    프로젝트 내부 상수 자료는 AST적재자료ModifierDef이다.
+
+프로젝트 내부 클래스 AST적재보관ModuleImport의
+    프로젝트 내부 상수 자료는 AST적재자료ModuleImport이다.
+
+프로젝트 내부 클래스 AST적재보관ModuleReexport의
+    프로젝트 내부 상수 자료는 AST적재자료ModuleReexport이다.
+
+프로젝트 내부 클래스 AST적재보관MoveDefine의
+    프로젝트 내부 상수 자료는 AST적재자료MoveDefine이다.
+
+프로젝트 내부 클래스 AST적재보관NameExpr의
+    프로젝트 내부 상수 자료는 AST적재자료NameExpr이다.
+
+프로젝트 내부 클래스 AST적재보관NameTarget의
+    프로젝트 내부 상수 자료는 AST적재자료NameTarget이다.
+
+프로젝트 내부 클래스 AST적재보관NotCondition의
+    프로젝트 내부 상수 자료는 AST적재자료NotCondition이다.
+
+프로젝트 내부 클래스 AST적재보관OffsetMemoryReadExpr의
+    프로젝트 내부 상수 자료는 AST적재자료OffsetMemoryReadExpr이다.
+
+프로젝트 내부 클래스 AST적재보관OffsetMemoryTarget의
+    프로젝트 내부 상수 자료는 AST적재자료OffsetMemoryTarget이다.
+
+프로젝트 내부 클래스 AST적재보관OptionalBindCondition의
+    프로젝트 내부 상수 자료는 AST적재자료OptionalBindCondition이다.
+
+프로젝트 내부 클래스 AST적재보관OptionalHasValueCondition의
+    프로젝트 내부 상수 자료는 AST적재자료OptionalHasValueCondition이다.
+
+프로젝트 내부 클래스 AST적재보관OptionalNoneExpr의
+    프로젝트 내부 상수 자료는 AST적재자료OptionalNoneExpr이다.
+
+프로젝트 내부 클래스 AST적재보관OptionalUnwrapExpr의
+    프로젝트 내부 상수 자료는 AST적재자료OptionalUnwrapExpr이다.
+
+프로젝트 내부 클래스 AST적재보관OverlayBindExpr의
+    프로젝트 내부 상수 자료는 AST적재자료OverlayBindExpr이다.
+
+프로젝트 내부 클래스 AST적재보관Parameter의
+    프로젝트 내부 상수 자료는 AST적재자료Parameter이다.
+
+프로젝트 내부 클래스 AST적재보관PinAddress의
+    프로젝트 내부 상수 자료는 AST적재자료PinAddress이다.
+
+프로젝트 내부 클래스 AST적재보관PreemptDisableBlock의
+    프로젝트 내부 상수 자료는 AST적재자료PreemptDisableBlock이다.
+
+프로젝트 내부 클래스 AST적재보관ReferenceDefine의
+    프로젝트 내부 상수 자료는 AST적재자료ReferenceDefine이다.
+
+프로젝트 내부 클래스 AST적재보관Return의
+    프로젝트 내부 상수 자료는 AST적재자료Return이다.
+
+프로젝트 내부 클래스 AST적재보관SortDefine의
+    프로젝트 내부 상수 자료는 AST적재자료SortDefine이다.
+
+프로젝트 내부 클래스 AST적재보관SourceLine의
+    프로젝트 내부 상수 자료는 AST적재자료SourceLine이다.
+
+프로젝트 내부 클래스 AST적재보관StorageModifierDef의
+    프로젝트 내부 상수 자료는 AST적재자료StorageModifierDef이다.
+
+프로젝트 내부 클래스 AST적재보관StoredBody의
+    프로젝트 내부 상수 자료는 AST적재자료StoredBody이다.
+
+프로젝트 내부 클래스 AST적재보관StoredField의
+    프로젝트 내부 상수 자료는 AST적재자료StoredField이다.
+
+프로젝트 내부 클래스 AST적재보관StringLiteral의
+    프로젝트 내부 상수 자료는 AST적재자료StringLiteral이다.
+
+프로젝트 내부 클래스 AST적재보관StructDef의
+    프로젝트 내부 상수 자료는 AST적재자료StructDef이다.
+
+프로젝트 내부 클래스 AST적재보관StructFieldMetadata의
+    프로젝트 내부 상수 자료는 AST적재자료StructFieldMetadata이다.
+
+프로젝트 내부 클래스 AST적재보관StructInitExpr의
+    프로젝트 내부 상수 자료는 AST적재자료StructInitExpr이다.
+
+프로젝트 내부 클래스 AST적재보관StructInitializerAssignment의
+    프로젝트 내부 상수 자료는 AST적재자료StructInitializerAssignment이다.
+
+프로젝트 내부 클래스 AST적재보관StructInitializerDef의
+    프로젝트 내부 상수 자료는 AST적재자료StructInitializerDef이다.
+
+프로젝트 내부 클래스 AST적재보관SurfaceDatabaseBlock의
+    프로젝트 내부 상수 자료는 AST적재자료SurfaceDatabaseBlock이다.
+
+프로젝트 내부 클래스 AST적재보관SurfaceDatabaseStatement의
+    프로젝트 내부 상수 자료는 AST적재자료SurfaceDatabaseStatement이다.
+
+프로젝트 내부 클래스 AST적재보관SurfaceDisplayFunctionDef의
+    프로젝트 내부 상수 자료는 AST적재자료SurfaceDisplayFunctionDef이다.
+
+프로젝트 내부 클래스 AST적재보관SurfaceInheritDef의
+    프로젝트 내부 상수 자료는 AST적재자료SurfaceInheritDef이다.
+
+프로젝트 내부 클래스 AST적재보관SurfacePreviewDef의
+    프로젝트 내부 상수 자료는 AST적재자료SurfacePreviewDef이다.
+
+프로젝트 내부 클래스 AST적재보관SurfaceRouteBlock의
+    프로젝트 내부 상수 자료는 AST적재자료SurfaceRouteBlock이다.
+
+프로젝트 내부 클래스 AST적재보관SurfaceRouteMount의
+    프로젝트 내부 상수 자료는 AST적재자료SurfaceRouteMount이다.
+
+프로젝트 내부 클래스 AST적재보관SurfaceScreenDef의
+    프로젝트 내부 상수 자료는 AST적재자료SurfaceScreenDef이다.
+
+프로젝트 내부 클래스 AST적재보관SurfaceWindowFunctionDef의
+    프로젝트 내부 상수 자료는 AST적재자료SurfaceWindowFunctionDef이다.
+
+프로젝트 내부 클래스 AST적재보관Switch의
+    프로젝트 내부 상수 자료는 AST적재자료Switch이다.
+
+프로젝트 내부 클래스 AST적재보관TakeDefine의
+    프로젝트 내부 상수 자료는 AST적재자료TakeDefine이다.
+
+프로젝트 내부 클래스 AST적재보관Throw의
+    프로젝트 내부 상수 자료는 AST적재자료Throw이다.
+
+프로젝트 내부 클래스 AST적재보관TraitDef의
+    프로젝트 내부 상수 자료는 AST적재자료TraitDef이다.
+
+프로젝트 내부 클래스 AST적재보관TraitRequirement의
+    프로젝트 내부 상수 자료는 AST적재자료TraitRequirement이다.
+
+프로젝트 내부 클래스 AST적재보관TransferOwnership의
+    프로젝트 내부 상수 자료는 AST적재자료TransferOwnership이다.
+
+프로젝트 내부 클래스 AST적재보관TryBlock의
+    프로젝트 내부 상수 자료는 AST적재자료TryBlock이다.
+
+프로젝트 내부 클래스 AST적재보관TryExpr의
+    프로젝트 내부 상수 자료는 AST적재자료TryExpr이다.
+
+프로젝트 내부 클래스 AST적재보관TypeSizeExpr의
+    프로젝트 내부 상수 자료는 AST적재자료TypeSizeExpr이다.
+
+프로젝트 내부 클래스 AST적재보관UnaryExpr의
+    프로젝트 내부 상수 자료는 AST적재자료UnaryExpr이다.
+
+프로젝트 내부 클래스 AST적재보관UnsafeBlock의
+    프로젝트 내부 상수 자료는 AST적재자료UnsafeBlock이다.
+
+프로젝트 내부 클래스 AST적재보관UnstructuredTaskStart의
+    프로젝트 내부 상수 자료는 AST적재자료UnstructuredTaskStart이다.
+
+프로젝트 내부 클래스 AST적재보관While의
+    프로젝트 내부 상수 자료는 AST적재자료While이다.
+
+프로젝트 내부 클래스 AST적재보관DBFailure의
+    프로젝트 내부 상수 자료는 AST적재자료DBFailure이다.
+
+프로젝트 내부 클래스 AST적재보관EnumInitExpr의
+    프로젝트 내부 상수 자료는 AST적재자료EnumInitExpr이다.
+
+프로젝트 내부 클래스 AST적재보관StoredClass의
+    프로젝트 내부 상수 자료는 AST적재자료StoredClass이다.
+
+프로젝트 내부 클래스 AST적재보관ClassMissingFieldExpr의
+    프로젝트 내부 상수 자료는 AST적재자료ClassMissingFieldExpr이다.
+
+프로젝트 내부 클래스 AST적재보관ClosureValueExpr의
+    프로젝트 내부 상수 자료는 AST적재자료ClosureValueExpr이다.
+
+프로젝트 내부 클래스 AST적재보관UIAsyncTaskStart의
+    프로젝트 내부 상수 자료는 AST적재자료UIAsyncTaskStart이다.
+
+프로젝트 내부 클래스 AST적재보관StoredClassColumn의
+    프로젝트 내부 상수 자료는 AST적재자료StoredClassColumn이다.
+
+프로젝트 내부 클래스 AST적재보관EnumUnreachable의
+    프로젝트 내부 상수 자료는 AST적재자료EnumUnreachable이다.
+
+프로젝트 내부 클래스 AST적재보관EnumZeroExpr의
+    프로젝트 내부 상수 자료는 AST적재자료EnumZeroExpr이다.
+
+# 곁 객체: 선언·출처에만 차는 공통 칸. 자료는 `값_공통` 하나(없으면 `없음`)만 든다.
+# 생성: tools/loaded-ast/ast_layout.py. 값은 바꾸지 않는다(바꾸기는 새 곁 객체를 만든다).
+프로젝트 내부 클래스 AST적재공통의
+    프로젝트 내부 상수 칸_source_path는 문자열?이고,
+    프로젝트 내부 상수 칸_source_line_base는 문자열?이고,
+    프로젝트 내부 상수 칸_source_hash는 문자열?이고,
+    프로젝트 내부 상수 칸_prepare_owner는 문자열?이고,
+    프로젝트 내부 상수 칸_prepare_source_path는 문자열?이고,
+    프로젝트 내부 상수 칸_declaration_id는 문자열?이고,
+    프로젝트 내부 상수 칸_access_owner는 문자열?이고,
+    프로젝트 내부 상수 칸_access_imports는 문자열?이고,
+    프로젝트 내부 상수 칸_storage_use_owner는 문자열?이고,
+    프로젝트 내부 상수 칸_storage_use_imports는 문자열?이고,
+    프로젝트 내부 상수 칸_nominal_owner는 문자열?이고,
+    프로젝트 내부 상수 칸_nominal_key는 문자열?이고,
+    프로젝트 내부 상수 칸_compiler_generation_phase는 문자열?이고,
+    프로젝트 내부 상수 칸_diagnostic_source_path는 문자열?이고,
+    프로젝트 내부 상수 칸_diagnostic_source_line는 문자열?이고,
+    프로젝트 내부 상수 칸_dependency_module_id는 문자열?이고,
+    프로젝트 내부 상수 칸_dependency_global_storage는 문자열?이고,
+    프로젝트 내부 상수 칸_reexport_name는 문자열?이고,
+    프로젝트 내부 상수 칸_compiler_replay는 AST적재선언재생?이다.
+
+프로젝트 내부 함수 AST적재공통값은 (값_source_path: 문자열?, 값_source_line_base: 문자열?, 값_source_hash: 문자열?, 값_prepare_owner: 문자열?, 값_prepare_source_path: 문자열?, 값_declaration_id: 문자열?, 값_access_owner: 문자열?, 값_access_imports: 문자열?, 값_storage_use_owner: 문자열?, 값_storage_use_imports: 문자열?, 값_nominal_owner: 문자열?, 값_nominal_key: 문자열?, 값_compiler_generation_phase: 문자열?, 값_diagnostic_source_path: 문자열?, 값_diagnostic_source_line: 문자열?, 값_dependency_module_id: 문자열?, 값_dependency_global_storage: 문자열?, 값_reexport_name: 문자열?, 값_compiler_replay: AST적재선언재생?)를 받아
+    만약 값_source_path.있음 == 거짓 그리고 값_source_line_base.있음 == 거짓 그리고 값_source_hash.있음 == 거짓 그리고 값_prepare_owner.있음 == 거짓 그리고 값_prepare_source_path.있음 == 거짓 그리고 값_declaration_id.있음 == 거짓 그리고 값_access_owner.있음 == 거짓 그리고 값_access_imports.있음 == 거짓 그리고 값_storage_use_owner.있음 == 거짓 그리고 값_storage_use_imports.있음 == 거짓 그리고 값_nominal_owner.있음 == 거짓 그리고 값_nominal_key.있음 == 거짓 그리고 값_compiler_generation_phase.있음 == 거짓 그리고 값_diagnostic_source_path.있음 == 거짓 그리고 값_diagnostic_source_line.있음 == 거짓 그리고 값_dependency_module_id.있음 == 거짓 그리고 값_dependency_global_storage.있음 == 거짓 그리고 값_reexport_name.있음 == 거짓 그리고 값_compiler_replay.있음 == 거짓이면
+        상수 빈값은 없음이고, AST적재공통?이다.
+        빈값을 AST적재공통?로 반환한다.
+    상수 결과는 AST적재공통(칸_source_path: 값_source_path, 칸_source_line_base: 값_source_line_base, 칸_source_hash: 값_source_hash, 칸_prepare_owner: 값_prepare_owner, 칸_prepare_source_path: 값_prepare_source_path, 칸_declaration_id: 값_declaration_id, 칸_access_owner: 값_access_owner, 칸_access_imports: 값_access_imports, 칸_storage_use_owner: 값_storage_use_owner, 칸_storage_use_imports: 값_storage_use_imports, 칸_nominal_owner: 값_nominal_owner, 칸_nominal_key: 값_nominal_key, 칸_compiler_generation_phase: 값_compiler_generation_phase, 칸_diagnostic_source_path: 값_diagnostic_source_path, 칸_diagnostic_source_line: 값_diagnostic_source_line, 칸_dependency_module_id: 값_dependency_module_id, 칸_dependency_global_storage: 값_dependency_global_storage, 칸_reexport_name: 값_reexport_name, 칸_compiler_replay: 값_compiler_replay)이고, AST적재공통이다.
+    결과를 AST적재공통?로 반환한다.
+
+프로젝트 내부 함수 공통값_source_path은 (공통: AST적재공통?)를 받아
+    만약 공통이 있으면
+        공통!.칸_source_path을 문자열?로 반환한다.
+    상수 빈값은 없음이고, 문자열?이다.
+    빈값을 문자열?로 반환한다.
+
+프로젝트 내부 함수 공통값_source_line_base은 (공통: AST적재공통?)를 받아
+    만약 공통이 있으면
+        공통!.칸_source_line_base을 문자열?로 반환한다.
+    상수 빈값은 없음이고, 문자열?이다.
+    빈값을 문자열?로 반환한다.
+
+프로젝트 내부 함수 공통값_source_hash은 (공통: AST적재공통?)를 받아
+    만약 공통이 있으면
+        공통!.칸_source_hash을 문자열?로 반환한다.
+    상수 빈값은 없음이고, 문자열?이다.
+    빈값을 문자열?로 반환한다.
+
+프로젝트 내부 함수 공통값_prepare_owner은 (공통: AST적재공통?)를 받아
+    만약 공통이 있으면
+        공통!.칸_prepare_owner을 문자열?로 반환한다.
+    상수 빈값은 없음이고, 문자열?이다.
+    빈값을 문자열?로 반환한다.
+
+프로젝트 내부 함수 공통값_prepare_source_path은 (공통: AST적재공통?)를 받아
+    만약 공통이 있으면
+        공통!.칸_prepare_source_path을 문자열?로 반환한다.
+    상수 빈값은 없음이고, 문자열?이다.
+    빈값을 문자열?로 반환한다.
+
+프로젝트 내부 함수 공통값_declaration_id은 (공통: AST적재공통?)를 받아
+    만약 공통이 있으면
+        공통!.칸_declaration_id을 문자열?로 반환한다.
+    상수 빈값은 없음이고, 문자열?이다.
+    빈값을 문자열?로 반환한다.
+
+프로젝트 내부 함수 공통값_access_owner은 (공통: AST적재공통?)를 받아
+    만약 공통이 있으면
+        공통!.칸_access_owner을 문자열?로 반환한다.
+    상수 빈값은 없음이고, 문자열?이다.
+    빈값을 문자열?로 반환한다.
+
+프로젝트 내부 함수 공통값_access_imports은 (공통: AST적재공통?)를 받아
+    만약 공통이 있으면
+        공통!.칸_access_imports을 문자열?로 반환한다.
+    상수 빈값은 없음이고, 문자열?이다.
+    빈값을 문자열?로 반환한다.
+
+프로젝트 내부 함수 공통값_storage_use_owner은 (공통: AST적재공통?)를 받아
+    만약 공통이 있으면
+        공통!.칸_storage_use_owner을 문자열?로 반환한다.
+    상수 빈값은 없음이고, 문자열?이다.
+    빈값을 문자열?로 반환한다.
+
+프로젝트 내부 함수 공통값_storage_use_imports은 (공통: AST적재공통?)를 받아
+    만약 공통이 있으면
+        공통!.칸_storage_use_imports을 문자열?로 반환한다.
+    상수 빈값은 없음이고, 문자열?이다.
+    빈값을 문자열?로 반환한다.
+
+프로젝트 내부 함수 공통값_nominal_owner은 (공통: AST적재공통?)를 받아
+    만약 공통이 있으면
+        공통!.칸_nominal_owner을 문자열?로 반환한다.
+    상수 빈값은 없음이고, 문자열?이다.
+    빈값을 문자열?로 반환한다.
+
+프로젝트 내부 함수 공통값_nominal_key은 (공통: AST적재공통?)를 받아
+    만약 공통이 있으면
+        공통!.칸_nominal_key을 문자열?로 반환한다.
+    상수 빈값은 없음이고, 문자열?이다.
+    빈값을 문자열?로 반환한다.
+
+프로젝트 내부 함수 공통값_compiler_generation_phase은 (공통: AST적재공통?)를 받아
+    만약 공통이 있으면
+        공통!.칸_compiler_generation_phase을 문자열?로 반환한다.
+    상수 빈값은 없음이고, 문자열?이다.
+    빈값을 문자열?로 반환한다.
+
+프로젝트 내부 함수 공통값_diagnostic_source_path은 (공통: AST적재공통?)를 받아
+    만약 공통이 있으면
+        공통!.칸_diagnostic_source_path을 문자열?로 반환한다.
+    상수 빈값은 없음이고, 문자열?이다.
+    빈값을 문자열?로 반환한다.
+
+프로젝트 내부 함수 공통값_diagnostic_source_line은 (공통: AST적재공통?)를 받아
+    만약 공통이 있으면
+        공통!.칸_diagnostic_source_line을 문자열?로 반환한다.
+    상수 빈값은 없음이고, 문자열?이다.
+    빈값을 문자열?로 반환한다.
+
+프로젝트 내부 함수 공통값_dependency_module_id은 (공통: AST적재공통?)를 받아
+    만약 공통이 있으면
+        공통!.칸_dependency_module_id을 문자열?로 반환한다.
+    상수 빈값은 없음이고, 문자열?이다.
+    빈값을 문자열?로 반환한다.
+
+프로젝트 내부 함수 공통값_dependency_global_storage은 (공통: AST적재공통?)를 받아
+    만약 공통이 있으면
+        공통!.칸_dependency_global_storage을 문자열?로 반환한다.
+    상수 빈값은 없음이고, 문자열?이다.
+    빈값을 문자열?로 반환한다.
+
+프로젝트 내부 함수 공통값_reexport_name은 (공통: AST적재공통?)를 받아
+    만약 공통이 있으면
+        공통!.칸_reexport_name을 문자열?로 반환한다.
+    상수 빈값은 없음이고, 문자열?이다.
+    빈값을 문자열?로 반환한다.
+
+프로젝트 내부 함수 공통값_compiler_replay은 (공통: AST적재공통?)를 받아
+    만약 공통이 있으면
+        공통!.칸_compiler_replay을 AST적재선언재생?로 반환한다.
+    상수 빈값은 없음이고, AST적재선언재생?이다.
+    빈값을 AST적재선언재생?로 반환한다.
+
+프로젝트 내부 함수 공통바꾼_source_path은 (공통: AST적재공통?, 값: 문자열?)를 받아
+    만약 공통이 있으면
+        상수 바탕은 공통이고, AST적재공통?이다.
+        AST적재공통값(값_source_path: 값, 값_source_line_base: 바탕!.칸_source_line_base, 값_source_hash: 바탕!.칸_source_hash, 값_prepare_owner: 바탕!.칸_prepare_owner, 값_prepare_source_path: 바탕!.칸_prepare_source_path, 값_declaration_id: 바탕!.칸_declaration_id, 값_access_owner: 바탕!.칸_access_owner, 값_access_imports: 바탕!.칸_access_imports, 값_storage_use_owner: 바탕!.칸_storage_use_owner, 값_storage_use_imports: 바탕!.칸_storage_use_imports, 값_nominal_owner: 바탕!.칸_nominal_owner, 값_nominal_key: 바탕!.칸_nominal_key, 값_compiler_generation_phase: 바탕!.칸_compiler_generation_phase, 값_diagnostic_source_path: 바탕!.칸_diagnostic_source_path, 값_diagnostic_source_line: 바탕!.칸_diagnostic_source_line, 값_dependency_module_id: 바탕!.칸_dependency_module_id, 값_dependency_global_storage: 바탕!.칸_dependency_global_storage, 값_reexport_name: 바탕!.칸_reexport_name, 값_compiler_replay: 바탕!.칸_compiler_replay)를 AST적재공통?로 반환한다.
+    AST적재공통값(값_source_path: 값, 값_source_line_base: 없음, 값_source_hash: 없음, 값_prepare_owner: 없음, 값_prepare_source_path: 없음, 값_declaration_id: 없음, 값_access_owner: 없음, 값_access_imports: 없음, 값_storage_use_owner: 없음, 값_storage_use_imports: 없음, 값_nominal_owner: 없음, 값_nominal_key: 없음, 값_compiler_generation_phase: 없음, 값_diagnostic_source_path: 없음, 값_diagnostic_source_line: 없음, 값_dependency_module_id: 없음, 값_dependency_global_storage: 없음, 값_reexport_name: 없음, 값_compiler_replay: 없음)를 AST적재공통?로 반환한다.
+
+프로젝트 내부 함수 공통바꾼_source_line_base은 (공통: AST적재공통?, 값: 문자열?)를 받아
+    만약 공통이 있으면
+        상수 바탕은 공통이고, AST적재공통?이다.
+        AST적재공통값(값_source_path: 바탕!.칸_source_path, 값_source_line_base: 값, 값_source_hash: 바탕!.칸_source_hash, 값_prepare_owner: 바탕!.칸_prepare_owner, 값_prepare_source_path: 바탕!.칸_prepare_source_path, 값_declaration_id: 바탕!.칸_declaration_id, 값_access_owner: 바탕!.칸_access_owner, 값_access_imports: 바탕!.칸_access_imports, 값_storage_use_owner: 바탕!.칸_storage_use_owner, 값_storage_use_imports: 바탕!.칸_storage_use_imports, 값_nominal_owner: 바탕!.칸_nominal_owner, 값_nominal_key: 바탕!.칸_nominal_key, 값_compiler_generation_phase: 바탕!.칸_compiler_generation_phase, 값_diagnostic_source_path: 바탕!.칸_diagnostic_source_path, 값_diagnostic_source_line: 바탕!.칸_diagnostic_source_line, 값_dependency_module_id: 바탕!.칸_dependency_module_id, 값_dependency_global_storage: 바탕!.칸_dependency_global_storage, 값_reexport_name: 바탕!.칸_reexport_name, 값_compiler_replay: 바탕!.칸_compiler_replay)를 AST적재공통?로 반환한다.
+    AST적재공통값(값_source_path: 없음, 값_source_line_base: 값, 값_source_hash: 없음, 값_prepare_owner: 없음, 값_prepare_source_path: 없음, 값_declaration_id: 없음, 값_access_owner: 없음, 값_access_imports: 없음, 값_storage_use_owner: 없음, 값_storage_use_imports: 없음, 값_nominal_owner: 없음, 값_nominal_key: 없음, 값_compiler_generation_phase: 없음, 값_diagnostic_source_path: 없음, 값_diagnostic_source_line: 없음, 값_dependency_module_id: 없음, 값_dependency_global_storage: 없음, 값_reexport_name: 없음, 값_compiler_replay: 없음)를 AST적재공통?로 반환한다.
+
+프로젝트 내부 함수 공통바꾼_source_hash은 (공통: AST적재공통?, 값: 문자열?)를 받아
+    만약 공통이 있으면
+        상수 바탕은 공통이고, AST적재공통?이다.
+        AST적재공통값(값_source_path: 바탕!.칸_source_path, 값_source_line_base: 바탕!.칸_source_line_base, 값_source_hash: 값, 값_prepare_owner: 바탕!.칸_prepare_owner, 값_prepare_source_path: 바탕!.칸_prepare_source_path, 값_declaration_id: 바탕!.칸_declaration_id, 값_access_owner: 바탕!.칸_access_owner, 값_access_imports: 바탕!.칸_access_imports, 값_storage_use_owner: 바탕!.칸_storage_use_owner, 값_storage_use_imports: 바탕!.칸_storage_use_imports, 값_nominal_owner: 바탕!.칸_nominal_owner, 값_nominal_key: 바탕!.칸_nominal_key, 값_compiler_generation_phase: 바탕!.칸_compiler_generation_phase, 값_diagnostic_source_path: 바탕!.칸_diagnostic_source_path, 값_diagnostic_source_line: 바탕!.칸_diagnostic_source_line, 값_dependency_module_id: 바탕!.칸_dependency_module_id, 값_dependency_global_storage: 바탕!.칸_dependency_global_storage, 값_reexport_name: 바탕!.칸_reexport_name, 값_compiler_replay: 바탕!.칸_compiler_replay)를 AST적재공통?로 반환한다.
+    AST적재공통값(값_source_path: 없음, 값_source_line_base: 없음, 값_source_hash: 값, 값_prepare_owner: 없음, 값_prepare_source_path: 없음, 값_declaration_id: 없음, 값_access_owner: 없음, 값_access_imports: 없음, 값_storage_use_owner: 없음, 값_storage_use_imports: 없음, 값_nominal_owner: 없음, 값_nominal_key: 없음, 값_compiler_generation_phase: 없음, 값_diagnostic_source_path: 없음, 값_diagnostic_source_line: 없음, 값_dependency_module_id: 없음, 값_dependency_global_storage: 없음, 값_reexport_name: 없음, 값_compiler_replay: 없음)를 AST적재공통?로 반환한다.
+
+프로젝트 내부 함수 공통바꾼_prepare_owner은 (공통: AST적재공통?, 값: 문자열?)를 받아
+    만약 공통이 있으면
+        상수 바탕은 공통이고, AST적재공통?이다.
+        AST적재공통값(값_source_path: 바탕!.칸_source_path, 값_source_line_base: 바탕!.칸_source_line_base, 값_source_hash: 바탕!.칸_source_hash, 값_prepare_owner: 값, 값_prepare_source_path: 바탕!.칸_prepare_source_path, 값_declaration_id: 바탕!.칸_declaration_id, 값_access_owner: 바탕!.칸_access_owner, 값_access_imports: 바탕!.칸_access_imports, 값_storage_use_owner: 바탕!.칸_storage_use_owner, 값_storage_use_imports: 바탕!.칸_storage_use_imports, 값_nominal_owner: 바탕!.칸_nominal_owner, 값_nominal_key: 바탕!.칸_nominal_key, 값_compiler_generation_phase: 바탕!.칸_compiler_generation_phase, 값_diagnostic_source_path: 바탕!.칸_diagnostic_source_path, 값_diagnostic_source_line: 바탕!.칸_diagnostic_source_line, 값_dependency_module_id: 바탕!.칸_dependency_module_id, 값_dependency_global_storage: 바탕!.칸_dependency_global_storage, 값_reexport_name: 바탕!.칸_reexport_name, 값_compiler_replay: 바탕!.칸_compiler_replay)를 AST적재공통?로 반환한다.
+    AST적재공통값(값_source_path: 없음, 값_source_line_base: 없음, 값_source_hash: 없음, 값_prepare_owner: 값, 값_prepare_source_path: 없음, 값_declaration_id: 없음, 값_access_owner: 없음, 값_access_imports: 없음, 값_storage_use_owner: 없음, 값_storage_use_imports: 없음, 값_nominal_owner: 없음, 값_nominal_key: 없음, 값_compiler_generation_phase: 없음, 값_diagnostic_source_path: 없음, 값_diagnostic_source_line: 없음, 값_dependency_module_id: 없음, 값_dependency_global_storage: 없음, 값_reexport_name: 없음, 값_compiler_replay: 없음)를 AST적재공통?로 반환한다.
+
+프로젝트 내부 함수 공통바꾼_prepare_source_path은 (공통: AST적재공통?, 값: 문자열?)를 받아
+    만약 공통이 있으면
+        상수 바탕은 공통이고, AST적재공통?이다.
+        AST적재공통값(값_source_path: 바탕!.칸_source_path, 값_source_line_base: 바탕!.칸_source_line_base, 값_source_hash: 바탕!.칸_source_hash, 값_prepare_owner: 바탕!.칸_prepare_owner, 값_prepare_source_path: 값, 값_declaration_id: 바탕!.칸_declaration_id, 값_access_owner: 바탕!.칸_access_owner, 값_access_imports: 바탕!.칸_access_imports, 값_storage_use_owner: 바탕!.칸_storage_use_owner, 값_storage_use_imports: 바탕!.칸_storage_use_imports, 값_nominal_owner: 바탕!.칸_nominal_owner, 값_nominal_key: 바탕!.칸_nominal_key, 값_compiler_generation_phase: 바탕!.칸_compiler_generation_phase, 값_diagnostic_source_path: 바탕!.칸_diagnostic_source_path, 값_diagnostic_source_line: 바탕!.칸_diagnostic_source_line, 값_dependency_module_id: 바탕!.칸_dependency_module_id, 값_dependency_global_storage: 바탕!.칸_dependency_global_storage, 값_reexport_name: 바탕!.칸_reexport_name, 값_compiler_replay: 바탕!.칸_compiler_replay)를 AST적재공통?로 반환한다.
+    AST적재공통값(값_source_path: 없음, 값_source_line_base: 없음, 값_source_hash: 없음, 값_prepare_owner: 없음, 값_prepare_source_path: 값, 값_declaration_id: 없음, 값_access_owner: 없음, 값_access_imports: 없음, 값_storage_use_owner: 없음, 값_storage_use_imports: 없음, 값_nominal_owner: 없음, 값_nominal_key: 없음, 값_compiler_generation_phase: 없음, 값_diagnostic_source_path: 없음, 값_diagnostic_source_line: 없음, 값_dependency_module_id: 없음, 값_dependency_global_storage: 없음, 값_reexport_name: 없음, 값_compiler_replay: 없음)를 AST적재공통?로 반환한다.
+
+프로젝트 내부 함수 공통바꾼_declaration_id은 (공통: AST적재공통?, 값: 문자열?)를 받아
+    만약 공통이 있으면
+        상수 바탕은 공통이고, AST적재공통?이다.
+        AST적재공통값(값_source_path: 바탕!.칸_source_path, 값_source_line_base: 바탕!.칸_source_line_base, 값_source_hash: 바탕!.칸_source_hash, 값_prepare_owner: 바탕!.칸_prepare_owner, 값_prepare_source_path: 바탕!.칸_prepare_source_path, 값_declaration_id: 값, 값_access_owner: 바탕!.칸_access_owner, 값_access_imports: 바탕!.칸_access_imports, 값_storage_use_owner: 바탕!.칸_storage_use_owner, 값_storage_use_imports: 바탕!.칸_storage_use_imports, 값_nominal_owner: 바탕!.칸_nominal_owner, 값_nominal_key: 바탕!.칸_nominal_key, 값_compiler_generation_phase: 바탕!.칸_compiler_generation_phase, 값_diagnostic_source_path: 바탕!.칸_diagnostic_source_path, 값_diagnostic_source_line: 바탕!.칸_diagnostic_source_line, 값_dependency_module_id: 바탕!.칸_dependency_module_id, 값_dependency_global_storage: 바탕!.칸_dependency_global_storage, 값_reexport_name: 바탕!.칸_reexport_name, 값_compiler_replay: 바탕!.칸_compiler_replay)를 AST적재공통?로 반환한다.
+    AST적재공통값(값_source_path: 없음, 값_source_line_base: 없음, 값_source_hash: 없음, 값_prepare_owner: 없음, 값_prepare_source_path: 없음, 값_declaration_id: 값, 값_access_owner: 없음, 값_access_imports: 없음, 값_storage_use_owner: 없음, 값_storage_use_imports: 없음, 값_nominal_owner: 없음, 값_nominal_key: 없음, 값_compiler_generation_phase: 없음, 값_diagnostic_source_path: 없음, 값_diagnostic_source_line: 없음, 값_dependency_module_id: 없음, 값_dependency_global_storage: 없음, 값_reexport_name: 없음, 값_compiler_replay: 없음)를 AST적재공통?로 반환한다.
+
+프로젝트 내부 함수 공통바꾼_access_owner은 (공통: AST적재공통?, 값: 문자열?)를 받아
+    만약 공통이 있으면
+        상수 바탕은 공통이고, AST적재공통?이다.
+        AST적재공통값(값_source_path: 바탕!.칸_source_path, 값_source_line_base: 바탕!.칸_source_line_base, 값_source_hash: 바탕!.칸_source_hash, 값_prepare_owner: 바탕!.칸_prepare_owner, 값_prepare_source_path: 바탕!.칸_prepare_source_path, 값_declaration_id: 바탕!.칸_declaration_id, 값_access_owner: 값, 값_access_imports: 바탕!.칸_access_imports, 값_storage_use_owner: 바탕!.칸_storage_use_owner, 값_storage_use_imports: 바탕!.칸_storage_use_imports, 값_nominal_owner: 바탕!.칸_nominal_owner, 값_nominal_key: 바탕!.칸_nominal_key, 값_compiler_generation_phase: 바탕!.칸_compiler_generation_phase, 값_diagnostic_source_path: 바탕!.칸_diagnostic_source_path, 값_diagnostic_source_line: 바탕!.칸_diagnostic_source_line, 값_dependency_module_id: 바탕!.칸_dependency_module_id, 값_dependency_global_storage: 바탕!.칸_dependency_global_storage, 값_reexport_name: 바탕!.칸_reexport_name, 값_compiler_replay: 바탕!.칸_compiler_replay)를 AST적재공통?로 반환한다.
+    AST적재공통값(값_source_path: 없음, 값_source_line_base: 없음, 값_source_hash: 없음, 값_prepare_owner: 없음, 값_prepare_source_path: 없음, 값_declaration_id: 없음, 값_access_owner: 값, 값_access_imports: 없음, 값_storage_use_owner: 없음, 값_storage_use_imports: 없음, 값_nominal_owner: 없음, 값_nominal_key: 없음, 값_compiler_generation_phase: 없음, 값_diagnostic_source_path: 없음, 값_diagnostic_source_line: 없음, 값_dependency_module_id: 없음, 값_dependency_global_storage: 없음, 값_reexport_name: 없음, 값_compiler_replay: 없음)를 AST적재공통?로 반환한다.
+
+프로젝트 내부 함수 공통바꾼_access_imports은 (공통: AST적재공통?, 값: 문자열?)를 받아
+    만약 공통이 있으면
+        상수 바탕은 공통이고, AST적재공통?이다.
+        AST적재공통값(값_source_path: 바탕!.칸_source_path, 값_source_line_base: 바탕!.칸_source_line_base, 값_source_hash: 바탕!.칸_source_hash, 값_prepare_owner: 바탕!.칸_prepare_owner, 값_prepare_source_path: 바탕!.칸_prepare_source_path, 값_declaration_id: 바탕!.칸_declaration_id, 값_access_owner: 바탕!.칸_access_owner, 값_access_imports: 값, 값_storage_use_owner: 바탕!.칸_storage_use_owner, 값_storage_use_imports: 바탕!.칸_storage_use_imports, 값_nominal_owner: 바탕!.칸_nominal_owner, 값_nominal_key: 바탕!.칸_nominal_key, 값_compiler_generation_phase: 바탕!.칸_compiler_generation_phase, 값_diagnostic_source_path: 바탕!.칸_diagnostic_source_path, 값_diagnostic_source_line: 바탕!.칸_diagnostic_source_line, 값_dependency_module_id: 바탕!.칸_dependency_module_id, 값_dependency_global_storage: 바탕!.칸_dependency_global_storage, 값_reexport_name: 바탕!.칸_reexport_name, 값_compiler_replay: 바탕!.칸_compiler_replay)를 AST적재공통?로 반환한다.
+    AST적재공통값(값_source_path: 없음, 값_source_line_base: 없음, 값_source_hash: 없음, 값_prepare_owner: 없음, 값_prepare_source_path: 없음, 값_declaration_id: 없음, 값_access_owner: 없음, 값_access_imports: 값, 값_storage_use_owner: 없음, 값_storage_use_imports: 없음, 값_nominal_owner: 없음, 값_nominal_key: 없음, 값_compiler_generation_phase: 없음, 값_diagnostic_source_path: 없음, 값_diagnostic_source_line: 없음, 값_dependency_module_id: 없음, 값_dependency_global_storage: 없음, 값_reexport_name: 없음, 값_compiler_replay: 없음)를 AST적재공통?로 반환한다.
+
+프로젝트 내부 함수 공통바꾼_storage_use_owner은 (공통: AST적재공통?, 값: 문자열?)를 받아
+    만약 공통이 있으면
+        상수 바탕은 공통이고, AST적재공통?이다.
+        AST적재공통값(값_source_path: 바탕!.칸_source_path, 값_source_line_base: 바탕!.칸_source_line_base, 값_source_hash: 바탕!.칸_source_hash, 값_prepare_owner: 바탕!.칸_prepare_owner, 값_prepare_source_path: 바탕!.칸_prepare_source_path, 값_declaration_id: 바탕!.칸_declaration_id, 값_access_owner: 바탕!.칸_access_owner, 값_access_imports: 바탕!.칸_access_imports, 값_storage_use_owner: 값, 값_storage_use_imports: 바탕!.칸_storage_use_imports, 값_nominal_owner: 바탕!.칸_nominal_owner, 값_nominal_key: 바탕!.칸_nominal_key, 값_compiler_generation_phase: 바탕!.칸_compiler_generation_phase, 값_diagnostic_source_path: 바탕!.칸_diagnostic_source_path, 값_diagnostic_source_line: 바탕!.칸_diagnostic_source_line, 값_dependency_module_id: 바탕!.칸_dependency_module_id, 값_dependency_global_storage: 바탕!.칸_dependency_global_storage, 값_reexport_name: 바탕!.칸_reexport_name, 값_compiler_replay: 바탕!.칸_compiler_replay)를 AST적재공통?로 반환한다.
+    AST적재공통값(값_source_path: 없음, 값_source_line_base: 없음, 값_source_hash: 없음, 값_prepare_owner: 없음, 값_prepare_source_path: 없음, 값_declaration_id: 없음, 값_access_owner: 없음, 값_access_imports: 없음, 값_storage_use_owner: 값, 값_storage_use_imports: 없음, 값_nominal_owner: 없음, 값_nominal_key: 없음, 값_compiler_generation_phase: 없음, 값_diagnostic_source_path: 없음, 값_diagnostic_source_line: 없음, 값_dependency_module_id: 없음, 값_dependency_global_storage: 없음, 값_reexport_name: 없음, 값_compiler_replay: 없음)를 AST적재공통?로 반환한다.
+
+프로젝트 내부 함수 공통바꾼_storage_use_imports은 (공통: AST적재공통?, 값: 문자열?)를 받아
+    만약 공통이 있으면
+        상수 바탕은 공통이고, AST적재공통?이다.
+        AST적재공통값(값_source_path: 바탕!.칸_source_path, 값_source_line_base: 바탕!.칸_source_line_base, 값_source_hash: 바탕!.칸_source_hash, 값_prepare_owner: 바탕!.칸_prepare_owner, 값_prepare_source_path: 바탕!.칸_prepare_source_path, 값_declaration_id: 바탕!.칸_declaration_id, 값_access_owner: 바탕!.칸_access_owner, 값_access_imports: 바탕!.칸_access_imports, 값_storage_use_owner: 바탕!.칸_storage_use_owner, 값_storage_use_imports: 값, 값_nominal_owner: 바탕!.칸_nominal_owner, 값_nominal_key: 바탕!.칸_nominal_key, 값_compiler_generation_phase: 바탕!.칸_compiler_generation_phase, 값_diagnostic_source_path: 바탕!.칸_diagnostic_source_path, 값_diagnostic_source_line: 바탕!.칸_diagnostic_source_line, 값_dependency_module_id: 바탕!.칸_dependency_module_id, 값_dependency_global_storage: 바탕!.칸_dependency_global_storage, 값_reexport_name: 바탕!.칸_reexport_name, 값_compiler_replay: 바탕!.칸_compiler_replay)를 AST적재공통?로 반환한다.
+    AST적재공통값(값_source_path: 없음, 값_source_line_base: 없음, 값_source_hash: 없음, 값_prepare_owner: 없음, 값_prepare_source_path: 없음, 값_declaration_id: 없음, 값_access_owner: 없음, 값_access_imports: 없음, 값_storage_use_owner: 없음, 값_storage_use_imports: 값, 값_nominal_owner: 없음, 값_nominal_key: 없음, 값_compiler_generation_phase: 없음, 값_diagnostic_source_path: 없음, 값_diagnostic_source_line: 없음, 값_dependency_module_id: 없음, 값_dependency_global_storage: 없음, 값_reexport_name: 없음, 값_compiler_replay: 없음)를 AST적재공통?로 반환한다.
+
+프로젝트 내부 함수 공통바꾼_nominal_owner은 (공통: AST적재공통?, 값: 문자열?)를 받아
+    만약 공통이 있으면
+        상수 바탕은 공통이고, AST적재공통?이다.
+        AST적재공통값(값_source_path: 바탕!.칸_source_path, 값_source_line_base: 바탕!.칸_source_line_base, 값_source_hash: 바탕!.칸_source_hash, 값_prepare_owner: 바탕!.칸_prepare_owner, 값_prepare_source_path: 바탕!.칸_prepare_source_path, 값_declaration_id: 바탕!.칸_declaration_id, 값_access_owner: 바탕!.칸_access_owner, 값_access_imports: 바탕!.칸_access_imports, 값_storage_use_owner: 바탕!.칸_storage_use_owner, 값_storage_use_imports: 바탕!.칸_storage_use_imports, 값_nominal_owner: 값, 값_nominal_key: 바탕!.칸_nominal_key, 값_compiler_generation_phase: 바탕!.칸_compiler_generation_phase, 값_diagnostic_source_path: 바탕!.칸_diagnostic_source_path, 값_diagnostic_source_line: 바탕!.칸_diagnostic_source_line, 값_dependency_module_id: 바탕!.칸_dependency_module_id, 값_dependency_global_storage: 바탕!.칸_dependency_global_storage, 값_reexport_name: 바탕!.칸_reexport_name, 값_compiler_replay: 바탕!.칸_compiler_replay)를 AST적재공통?로 반환한다.
+    AST적재공통값(값_source_path: 없음, 값_source_line_base: 없음, 값_source_hash: 없음, 값_prepare_owner: 없음, 값_prepare_source_path: 없음, 값_declaration_id: 없음, 값_access_owner: 없음, 값_access_imports: 없음, 값_storage_use_owner: 없음, 값_storage_use_imports: 없음, 값_nominal_owner: 값, 값_nominal_key: 없음, 값_compiler_generation_phase: 없음, 값_diagnostic_source_path: 없음, 값_diagnostic_source_line: 없음, 값_dependency_module_id: 없음, 값_dependency_global_storage: 없음, 값_reexport_name: 없음, 값_compiler_replay: 없음)를 AST적재공통?로 반환한다.
+
+프로젝트 내부 함수 공통바꾼_nominal_key은 (공통: AST적재공통?, 값: 문자열?)를 받아
+    만약 공통이 있으면
+        상수 바탕은 공통이고, AST적재공통?이다.
+        AST적재공통값(값_source_path: 바탕!.칸_source_path, 값_source_line_base: 바탕!.칸_source_line_base, 값_source_hash: 바탕!.칸_source_hash, 값_prepare_owner: 바탕!.칸_prepare_owner, 값_prepare_source_path: 바탕!.칸_prepare_source_path, 값_declaration_id: 바탕!.칸_declaration_id, 값_access_owner: 바탕!.칸_access_owner, 값_access_imports: 바탕!.칸_access_imports, 값_storage_use_owner: 바탕!.칸_storage_use_owner, 값_storage_use_imports: 바탕!.칸_storage_use_imports, 값_nominal_owner: 바탕!.칸_nominal_owner, 값_nominal_key: 값, 값_compiler_generation_phase: 바탕!.칸_compiler_generation_phase, 값_diagnostic_source_path: 바탕!.칸_diagnostic_source_path, 값_diagnostic_source_line: 바탕!.칸_diagnostic_source_line, 값_dependency_module_id: 바탕!.칸_dependency_module_id, 값_dependency_global_storage: 바탕!.칸_dependency_global_storage, 값_reexport_name: 바탕!.칸_reexport_name, 값_compiler_replay: 바탕!.칸_compiler_replay)를 AST적재공통?로 반환한다.
+    AST적재공통값(값_source_path: 없음, 값_source_line_base: 없음, 값_source_hash: 없음, 값_prepare_owner: 없음, 값_prepare_source_path: 없음, 값_declaration_id: 없음, 값_access_owner: 없음, 값_access_imports: 없음, 값_storage_use_owner: 없음, 값_storage_use_imports: 없음, 값_nominal_owner: 없음, 값_nominal_key: 값, 값_compiler_generation_phase: 없음, 값_diagnostic_source_path: 없음, 값_diagnostic_source_line: 없음, 값_dependency_module_id: 없음, 값_dependency_global_storage: 없음, 값_reexport_name: 없음, 값_compiler_replay: 없음)를 AST적재공통?로 반환한다.
+
+프로젝트 내부 함수 공통바꾼_compiler_generation_phase은 (공통: AST적재공통?, 값: 문자열?)를 받아
+    만약 공통이 있으면
+        상수 바탕은 공통이고, AST적재공통?이다.
+        AST적재공통값(값_source_path: 바탕!.칸_source_path, 값_source_line_base: 바탕!.칸_source_line_base, 값_source_hash: 바탕!.칸_source_hash, 값_prepare_owner: 바탕!.칸_prepare_owner, 값_prepare_source_path: 바탕!.칸_prepare_source_path, 값_declaration_id: 바탕!.칸_declaration_id, 값_access_owner: 바탕!.칸_access_owner, 값_access_imports: 바탕!.칸_access_imports, 값_storage_use_owner: 바탕!.칸_storage_use_owner, 값_storage_use_imports: 바탕!.칸_storage_use_imports, 값_nominal_owner: 바탕!.칸_nominal_owner, 값_nominal_key: 바탕!.칸_nominal_key, 값_compiler_generation_phase: 값, 값_diagnostic_source_path: 바탕!.칸_diagnostic_source_path, 값_diagnostic_source_line: 바탕!.칸_diagnostic_source_line, 값_dependency_module_id: 바탕!.칸_dependency_module_id, 값_dependency_global_storage: 바탕!.칸_dependency_global_storage, 값_reexport_name: 바탕!.칸_reexport_name, 값_compiler_replay: 바탕!.칸_compiler_replay)를 AST적재공통?로 반환한다.
+    AST적재공통값(값_source_path: 없음, 값_source_line_base: 없음, 값_source_hash: 없음, 값_prepare_owner: 없음, 값_prepare_source_path: 없음, 값_declaration_id: 없음, 값_access_owner: 없음, 값_access_imports: 없음, 값_storage_use_owner: 없음, 값_storage_use_imports: 없음, 값_nominal_owner: 없음, 값_nominal_key: 없음, 값_compiler_generation_phase: 값, 값_diagnostic_source_path: 없음, 값_diagnostic_source_line: 없음, 값_dependency_module_id: 없음, 값_dependency_global_storage: 없음, 값_reexport_name: 없음, 값_compiler_replay: 없음)를 AST적재공통?로 반환한다.
+
+프로젝트 내부 함수 공통바꾼_diagnostic_source_path은 (공통: AST적재공통?, 값: 문자열?)를 받아
+    만약 공통이 있으면
+        상수 바탕은 공통이고, AST적재공통?이다.
+        AST적재공통값(값_source_path: 바탕!.칸_source_path, 값_source_line_base: 바탕!.칸_source_line_base, 값_source_hash: 바탕!.칸_source_hash, 값_prepare_owner: 바탕!.칸_prepare_owner, 값_prepare_source_path: 바탕!.칸_prepare_source_path, 값_declaration_id: 바탕!.칸_declaration_id, 값_access_owner: 바탕!.칸_access_owner, 값_access_imports: 바탕!.칸_access_imports, 값_storage_use_owner: 바탕!.칸_storage_use_owner, 값_storage_use_imports: 바탕!.칸_storage_use_imports, 값_nominal_owner: 바탕!.칸_nominal_owner, 값_nominal_key: 바탕!.칸_nominal_key, 값_compiler_generation_phase: 바탕!.칸_compiler_generation_phase, 값_diagnostic_source_path: 값, 값_diagnostic_source_line: 바탕!.칸_diagnostic_source_line, 값_dependency_module_id: 바탕!.칸_dependency_module_id, 값_dependency_global_storage: 바탕!.칸_dependency_global_storage, 값_reexport_name: 바탕!.칸_reexport_name, 값_compiler_replay: 바탕!.칸_compiler_replay)를 AST적재공통?로 반환한다.
+    AST적재공통값(값_source_path: 없음, 값_source_line_base: 없음, 값_source_hash: 없음, 값_prepare_owner: 없음, 값_prepare_source_path: 없음, 값_declaration_id: 없음, 값_access_owner: 없음, 값_access_imports: 없음, 값_storage_use_owner: 없음, 값_storage_use_imports: 없음, 값_nominal_owner: 없음, 값_nominal_key: 없음, 값_compiler_generation_phase: 없음, 값_diagnostic_source_path: 값, 값_diagnostic_source_line: 없음, 값_dependency_module_id: 없음, 값_dependency_global_storage: 없음, 값_reexport_name: 없음, 값_compiler_replay: 없음)를 AST적재공통?로 반환한다.
+
+프로젝트 내부 함수 공통바꾼_diagnostic_source_line은 (공통: AST적재공통?, 값: 문자열?)를 받아
+    만약 공통이 있으면
+        상수 바탕은 공통이고, AST적재공통?이다.
+        AST적재공통값(값_source_path: 바탕!.칸_source_path, 값_source_line_base: 바탕!.칸_source_line_base, 값_source_hash: 바탕!.칸_source_hash, 값_prepare_owner: 바탕!.칸_prepare_owner, 값_prepare_source_path: 바탕!.칸_prepare_source_path, 값_declaration_id: 바탕!.칸_declaration_id, 값_access_owner: 바탕!.칸_access_owner, 값_access_imports: 바탕!.칸_access_imports, 값_storage_use_owner: 바탕!.칸_storage_use_owner, 값_storage_use_imports: 바탕!.칸_storage_use_imports, 값_nominal_owner: 바탕!.칸_nominal_owner, 값_nominal_key: 바탕!.칸_nominal_key, 값_compiler_generation_phase: 바탕!.칸_compiler_generation_phase, 값_diagnostic_source_path: 바탕!.칸_diagnostic_source_path, 값_diagnostic_source_line: 값, 값_dependency_module_id: 바탕!.칸_dependency_module_id, 값_dependency_global_storage: 바탕!.칸_dependency_global_storage, 값_reexport_name: 바탕!.칸_reexport_name, 값_compiler_replay: 바탕!.칸_compiler_replay)를 AST적재공통?로 반환한다.
+    AST적재공통값(값_source_path: 없음, 값_source_line_base: 없음, 값_source_hash: 없음, 값_prepare_owner: 없음, 값_prepare_source_path: 없음, 값_declaration_id: 없음, 값_access_owner: 없음, 값_access_imports: 없음, 값_storage_use_owner: 없음, 값_storage_use_imports: 없음, 값_nominal_owner: 없음, 값_nominal_key: 없음, 값_compiler_generation_phase: 없음, 값_diagnostic_source_path: 없음, 값_diagnostic_source_line: 값, 값_dependency_module_id: 없음, 값_dependency_global_storage: 없음, 값_reexport_name: 없음, 값_compiler_replay: 없음)를 AST적재공통?로 반환한다.
+
+프로젝트 내부 함수 공통바꾼_dependency_module_id은 (공통: AST적재공통?, 값: 문자열?)를 받아
+    만약 공통이 있으면
+        상수 바탕은 공통이고, AST적재공통?이다.
+        AST적재공통값(값_source_path: 바탕!.칸_source_path, 값_source_line_base: 바탕!.칸_source_line_base, 값_source_hash: 바탕!.칸_source_hash, 값_prepare_owner: 바탕!.칸_prepare_owner, 값_prepare_source_path: 바탕!.칸_prepare_source_path, 값_declaration_id: 바탕!.칸_declaration_id, 값_access_owner: 바탕!.칸_access_owner, 값_access_imports: 바탕!.칸_access_imports, 값_storage_use_owner: 바탕!.칸_storage_use_owner, 값_storage_use_imports: 바탕!.칸_storage_use_imports, 값_nominal_owner: 바탕!.칸_nominal_owner, 값_nominal_key: 바탕!.칸_nominal_key, 값_compiler_generation_phase: 바탕!.칸_compiler_generation_phase, 값_diagnostic_source_path: 바탕!.칸_diagnostic_source_path, 값_diagnostic_source_line: 바탕!.칸_diagnostic_source_line, 값_dependency_module_id: 값, 값_dependency_global_storage: 바탕!.칸_dependency_global_storage, 값_reexport_name: 바탕!.칸_reexport_name, 값_compiler_replay: 바탕!.칸_compiler_replay)를 AST적재공통?로 반환한다.
+    AST적재공통값(값_source_path: 없음, 값_source_line_base: 없음, 값_source_hash: 없음, 값_prepare_owner: 없음, 값_prepare_source_path: 없음, 값_declaration_id: 없음, 값_access_owner: 없음, 값_access_imports: 없음, 값_storage_use_owner: 없음, 값_storage_use_imports: 없음, 값_nominal_owner: 없음, 값_nominal_key: 없음, 값_compiler_generation_phase: 없음, 값_diagnostic_source_path: 없음, 값_diagnostic_source_line: 없음, 값_dependency_module_id: 값, 값_dependency_global_storage: 없음, 값_reexport_name: 없음, 값_compiler_replay: 없음)를 AST적재공통?로 반환한다.
+
+프로젝트 내부 함수 공통바꾼_dependency_global_storage은 (공통: AST적재공통?, 값: 문자열?)를 받아
+    만약 공통이 있으면
+        상수 바탕은 공통이고, AST적재공통?이다.
+        AST적재공통값(값_source_path: 바탕!.칸_source_path, 값_source_line_base: 바탕!.칸_source_line_base, 값_source_hash: 바탕!.칸_source_hash, 값_prepare_owner: 바탕!.칸_prepare_owner, 값_prepare_source_path: 바탕!.칸_prepare_source_path, 값_declaration_id: 바탕!.칸_declaration_id, 값_access_owner: 바탕!.칸_access_owner, 값_access_imports: 바탕!.칸_access_imports, 값_storage_use_owner: 바탕!.칸_storage_use_owner, 값_storage_use_imports: 바탕!.칸_storage_use_imports, 값_nominal_owner: 바탕!.칸_nominal_owner, 값_nominal_key: 바탕!.칸_nominal_key, 값_compiler_generation_phase: 바탕!.칸_compiler_generation_phase, 값_diagnostic_source_path: 바탕!.칸_diagnostic_source_path, 값_diagnostic_source_line: 바탕!.칸_diagnostic_source_line, 값_dependency_module_id: 바탕!.칸_dependency_module_id, 값_dependency_global_storage: 값, 값_reexport_name: 바탕!.칸_reexport_name, 값_compiler_replay: 바탕!.칸_compiler_replay)를 AST적재공통?로 반환한다.
+    AST적재공통값(값_source_path: 없음, 값_source_line_base: 없음, 값_source_hash: 없음, 값_prepare_owner: 없음, 값_prepare_source_path: 없음, 값_declaration_id: 없음, 값_access_owner: 없음, 값_access_imports: 없음, 값_storage_use_owner: 없음, 값_storage_use_imports: 없음, 값_nominal_owner: 없음, 값_nominal_key: 없음, 값_compiler_generation_phase: 없음, 값_diagnostic_source_path: 없음, 값_diagnostic_source_line: 없음, 값_dependency_module_id: 없음, 값_dependency_global_storage: 값, 값_reexport_name: 없음, 값_compiler_replay: 없음)를 AST적재공통?로 반환한다.
+
+프로젝트 내부 함수 공통바꾼_reexport_name은 (공통: AST적재공통?, 값: 문자열?)를 받아
+    만약 공통이 있으면
+        상수 바탕은 공통이고, AST적재공통?이다.
+        AST적재공통값(값_source_path: 바탕!.칸_source_path, 값_source_line_base: 바탕!.칸_source_line_base, 값_source_hash: 바탕!.칸_source_hash, 값_prepare_owner: 바탕!.칸_prepare_owner, 값_prepare_source_path: 바탕!.칸_prepare_source_path, 값_declaration_id: 바탕!.칸_declaration_id, 값_access_owner: 바탕!.칸_access_owner, 값_access_imports: 바탕!.칸_access_imports, 값_storage_use_owner: 바탕!.칸_storage_use_owner, 값_storage_use_imports: 바탕!.칸_storage_use_imports, 값_nominal_owner: 바탕!.칸_nominal_owner, 값_nominal_key: 바탕!.칸_nominal_key, 값_compiler_generation_phase: 바탕!.칸_compiler_generation_phase, 값_diagnostic_source_path: 바탕!.칸_diagnostic_source_path, 값_diagnostic_source_line: 바탕!.칸_diagnostic_source_line, 값_dependency_module_id: 바탕!.칸_dependency_module_id, 값_dependency_global_storage: 바탕!.칸_dependency_global_storage, 값_reexport_name: 값, 값_compiler_replay: 바탕!.칸_compiler_replay)를 AST적재공통?로 반환한다.
+    AST적재공통값(값_source_path: 없음, 값_source_line_base: 없음, 값_source_hash: 없음, 값_prepare_owner: 없음, 값_prepare_source_path: 없음, 값_declaration_id: 없음, 값_access_owner: 없음, 값_access_imports: 없음, 값_storage_use_owner: 없음, 값_storage_use_imports: 없음, 값_nominal_owner: 없음, 값_nominal_key: 없음, 값_compiler_generation_phase: 없음, 값_diagnostic_source_path: 없음, 값_diagnostic_source_line: 없음, 값_dependency_module_id: 없음, 값_dependency_global_storage: 없음, 값_reexport_name: 값, 값_compiler_replay: 없음)를 AST적재공통?로 반환한다.
+
+프로젝트 내부 함수 공통바꾼_compiler_replay은 (공통: AST적재공통?, 값: AST적재선언재생?)를 받아
+    만약 공통이 있으면
+        상수 바탕은 공통이고, AST적재공통?이다.
+        AST적재공통값(값_source_path: 바탕!.칸_source_path, 값_source_line_base: 바탕!.칸_source_line_base, 값_source_hash: 바탕!.칸_source_hash, 값_prepare_owner: 바탕!.칸_prepare_owner, 값_prepare_source_path: 바탕!.칸_prepare_source_path, 값_declaration_id: 바탕!.칸_declaration_id, 값_access_owner: 바탕!.칸_access_owner, 값_access_imports: 바탕!.칸_access_imports, 값_storage_use_owner: 바탕!.칸_storage_use_owner, 값_storage_use_imports: 바탕!.칸_storage_use_imports, 값_nominal_owner: 바탕!.칸_nominal_owner, 값_nominal_key: 바탕!.칸_nominal_key, 값_compiler_generation_phase: 바탕!.칸_compiler_generation_phase, 값_diagnostic_source_path: 바탕!.칸_diagnostic_source_path, 값_diagnostic_source_line: 바탕!.칸_diagnostic_source_line, 값_dependency_module_id: 바탕!.칸_dependency_module_id, 값_dependency_global_storage: 바탕!.칸_dependency_global_storage, 값_reexport_name: 바탕!.칸_reexport_name, 값_compiler_replay: 값)를 AST적재공통?로 반환한다.
+    AST적재공통값(값_source_path: 없음, 값_source_line_base: 없음, 값_source_hash: 없음, 값_prepare_owner: 없음, 값_prepare_source_path: 없음, 값_declaration_id: 없음, 값_access_owner: 없음, 값_access_imports: 없음, 값_storage_use_owner: 없음, 값_storage_use_imports: 없음, 값_nominal_owner: 없음, 값_nominal_key: 없음, 값_compiler_generation_phase: 없음, 값_diagnostic_source_path: 없음, 값_diagnostic_source_line: 없음, 값_dependency_module_id: 없음, 값_dependency_global_storage: 없음, 값_reexport_name: 없음, 값_compiler_replay: 값)를 AST적재공통?로 반환한다.

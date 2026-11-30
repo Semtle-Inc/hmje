@@ -1,11 +1,12 @@
 #include "file_dialog.h"
+#include "file_dialog_pending.c"
 
 int64_t hmje_ui_file_dialog_supported(void) { return 0; }
 
 int64_t hmje_ui_choose_file(int64_t action, uint8_t *output,
                             uint64_t capacity, uint64_t *written) {
     if (written) *written = 0;
-    if (!written || !output || !capacity || (action != 1 && action != 2)) return -1;
+    if (!written || !output || !capacity || (action != 1 && action != 2 && action != 3)) return -1;
     return -2;
 }
 

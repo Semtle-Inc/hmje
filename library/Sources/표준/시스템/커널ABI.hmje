@@ -120,8 +120,10 @@
 
 # ===== 범용 소켓 API (runtime/user/socket.hmje) =====
 # hosted 백엔드는 POSIX socket()/connect()/send()/recv()로 구현됐다. semtleOS도 양쪽
-# virtio-net과 ARP/IPv4/ICMP/UDP/DNS/TCP를 거쳐 이 번호를 실제 단일 TCP 클라이언트
-# connect/send/recv 경로에 연결한다. 현재 주소·연결 수 제한은 runtime/user/socket.hmje 참고.
+# virtio-net과 ARP/IPv4/ICMP/UDP/DNS/TCP를 거쳐 이 번호를 실제 TCP 클라이언트
+# connect/send/recv 경로에 연결한다. 동시 연결은 최대 8개다(semtleOS
+# kernel/net/tcp.hmje의 HMJE_NETWORK_TCP_MAX_SOCKETS). 라이브러리 쪽 주소·핸들 처리는
+# Sources/표준호스트/common/socket.hmje와 Sources/표준/platform_socket_embedded.hmje 참고.
 #
 # TCP 클라이언트 전용(연결/송수신/닫기) — 리스닝 소켓·UDP는 스코프 밖(추후 과제).
 # 연결 이후의 닫기는 새 번호를 만들지 않고 기존 SYS_CLOSE(21)를 그대로 재사용한다 —

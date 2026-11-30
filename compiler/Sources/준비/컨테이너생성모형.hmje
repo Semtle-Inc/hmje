@@ -1,0 +1,38 @@
+# 생성물: tools/loaded-ast/container/generate_slots.py. 손으로 고치지 않는다.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러파서모형을 가져온다.
+컴파일러타입표기를 가져온다.
+
+함수 그릇선택필드생성은 (이름: 문자열, 타입: 문자열)를 받아
+    AST적재만들기StructFieldMetadata(AST적재자료StructFieldMetadata(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.visibility)], 값_name: 이름, 값_type_name: 타입숫자표기정규화(타입), 값_visibility: AST적재열거원문(값_enum: "Visibility", 값_value: "module"), 값_mutability: 없음, 값_line: 없음, 값_modifier_words: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_storage_phrase: 없음, 값_storage_type: 없음, 값_storage_read: 없음, 값_storage_write: 없음, 값_storage_init: 없음, 값_storage_registry_key: 없음, 값_storage_modify: 없음))를 AST적재노드로 반환한다.
+
+함수 그릇선택구조생성은 (이름: 문자열, 타입: 문자열)를 받아
+    AST적재만들기StructDef(AST적재자료StructDef(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.fields), AST초안키(AST초안필드.packed), AST초안키(AST초안필드.endian), AST초안키(AST초안필드.type_params), AST초안키(AST초안필드.type_constraints), AST초안키(AST초안필드.visibility), AST초안키(AST초안필드.field_metadata), AST초안키(AST초안필드.initializers), AST초안키(AST초안필드.member_functions), AST초안키(AST초안필드.compiler_generated), AST초안키(AST초안필드.compiler_generated_fields)], 값_name: 이름, 값_fields: AST적재문자지도(순서: ["있음", "값"], 값들: ["참거짓", 타입숫자표기정규화(타입)]), 값_packed: 거짓, 값_endian: 없음, 값_type_params: [], 값_type_constraints: [], 값_visibility: AST적재열거원문(값_enum: "Visibility", 값_value: "module"), 값_field_metadata: [그릇선택필드생성("있음", "참거짓"), 그릇선택필드생성("값", 타입)], 값_initializers: [], 값_member_functions: [], 값_compiler_generated: 거짓, 값_compiler_generated_fields: [], 값_sentence_warnings: 없음, 값_modifier_words: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_class_owner: 없음, 값_class_handle: 없음, 값_class_shareable: 없음, 값_class_observed: 없음, 값_class_ui_only: 없음, 값_class_synchronized: 없음, 값_c_layout: 없음, 값_class_field_names: 없음, 값_class_field_defaults: 없음, 값_class_field_weak: 없음, 값_payload_enum: 없음, 값_db_stored_class: 없음, 값_field_modifiers: 없음, 값_type_modifiers: 없음, 값_class_storage_fields: 없음, 값_generic_base: 없음, 값_generic_arguments: 없음, 값_specialization_parameters: 없음, 값_specialization_arguments: 없음, 값_specialization_constraints: 없음, 값_compiler_ui_requires_body_replay: 없음))를 AST적재노드로 반환한다.
+
+함수 그릇빈구조초기화은 (이름: 문자열)를 받아
+    AST적재만들기StructInitExpr(AST적재자료StructInitExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.fields), AST초안키(AST초안필드.unsafe), AST초안키(AST초안필드.base), AST초안키(AST초안필드.compiler_generated)], 값_name: 이름, 값_fields: AST적재노드지도(순서: [], 값들: []), 값_unsafe: 거짓, 값_base: 없음, 값_compiler_generated: 거짓, 값_module_qualifier: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))를 AST적재노드로 반환한다.
+
+함수 그릇기본없음은 ()를 받아
+    AST적재만들기OptionalNoneExpr(AST적재자료OptionalNoneExpr(키순서: [], 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 그릇기본이름은 (이름: 문자열)를 받아
+    AST적재만들기NameExpr(AST적재자료NameExpr(키순서: [AST초안키(AST초안필드.name)], 값_name: 이름, 값_compiler_generated: 없음, 값_module_qualifier: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_move_global: 없음))를 AST적재노드로 반환한다.
+
+함수 그릇기본호출은 (이름: 문자열)를 받아
+    AST적재만들기CallExpr(AST적재자료CallExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.args), AST초안키(AST초안필드.compiler_generated)], 값_name: 이름, 값_args: [], 값_compiler_generated: 참, 값_natural: 없음, 값_subject_value: 없음, 값_deprecated: 없음, 값_module_qualifier: 없음, 값_method_call: 없음, 값_wait_statement: 없음, 값_named_args: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_class_construct: 없음, 값_callee: 없음, 값_compiler_discarded_result: 없음))를 AST적재노드로 반환한다.
+
+함수 그릇기본문자은 ()를 받아
+    AST적재만들기StringLiteral(AST적재자료StringLiteral(키순서: [AST초안키(AST초안필드.value)], 값_value: "", 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 그릇기본논리은 ()를 받아
+    AST적재만들기BoolLiteral(AST적재자료BoolLiteral(키순서: [AST초안키(AST초안필드.value)], 값_value: 거짓, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 그릇기본초기화은 (이름: 문자열, 키들: 문자열의 배열, 값들: AST적재노드?의 배열)를 받아
+    AST적재만들기StructInitExpr(AST적재자료StructInitExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.fields), AST초안키(AST초안필드.unsafe), AST초안키(AST초안필드.base), AST초안키(AST초안필드.compiler_generated)], 값_name: 이름, 값_fields: AST적재노드지도(순서: 키들, 값들: 값들), 값_unsafe: 거짓, 값_base: 없음, 값_compiler_generated: 거짓, 값_module_qualifier: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))를 AST적재노드로 반환한다.
+
+함수 그릇기본정수은 ()를 받아
+    AST적재만들기IntLiteral(AST적재자료IntLiteral(키순서: [AST초안키(AST초안필드.value)], 값_value: AST적재정수원문(값_raw: "0"), 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 그릇기본형변환은 (타입: 문자열)를 받아
+    AST적재만들기CastExpr(AST적재자료CastExpr(키순서: [AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.compiler_generated)], 값_type_name: 타입숫자표기정규화(타입), 값_expr: 그릇기본정수(), 값_compiler_generated: 거짓, 값_source_cast_line: 없음, 값_source_cast_column: 없음, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))를 AST적재노드로 반환한다.

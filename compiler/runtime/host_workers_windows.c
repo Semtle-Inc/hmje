@@ -1,7 +1,9 @@
 #if defined(_WIN32)
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
+#define PSAPI_VERSION 2
 #include <windows.h>
+#include <psapi.h>
 #include <errno.h>
 #include <process.h>
 #include <stdint.h>
@@ -43,7 +45,10 @@ static int64_t hmje_compiler_tasks(uint64_t jobs, uint64_t count, uint64_t resul
                                     uint64_t workers, int hash_files,
                                     uint64_t callback) {
     if (!count) return 0;
-    if (!jobs || !results || count > 4096 || !workers || workers > 64) return -EINVAL;
+    /* Any number of jobs: descriptors and results are caller-owned spans and the
+     * pool hands out indices, so a job count needs no bound (a cap made callers
+     * with more jobs silently fall back to serial work). */
+    if (!jobs || !results || !workers || workers > 64) return -EINVAL;
     if (workers > count) workers = count;
     struct hmje_compile_pool pool = {
         .jobs = (const uint64_t *)(uintptr_t)jobs,
@@ -126,14 +131,18 @@ uint64_t hmje_compiler_physical_cpu_count(void) {
     return count ? count : 1;
 }
 
-uint64_t hmje_compiler_available_memory(void) {
-    MEMORYSTATUSEX status;
-    status.dwLength = sizeof(status);
-    return GlobalMemoryStatusEx(&status) ? (uint64_t)status.ullAvailPhys : 0;
+/* Peak working set of this process so far in bytes; 0 when unknown. */
+uint64_t hmje_compiler_peak_resident_memory(void) {
+    PROCESS_MEMORY_COUNTERS counters;
+    if (!GetProcessMemoryInfo(GetCurrentProcess(), &counters, sizeof(counters))) return 0;
+    return (uint64_t)counters.PeakWorkingSetSize;
 }
 
-uint64_t hmje_compiler_default_jobs(void) {
-    uint64_t cpus = hmje_compiler_cpu_count();
-    return cpus > 4 ? 4 : cpus;
+/* Installed physical RAM in bytes; 0 when unknown. The worker budget policy
+ * (compiler/Sources/호스트/작업예산.hmje) is shared with POSIX hosts. */
+uint64_t hmje_compiler_total_memory(void) {
+    MEMORYSTATUSEX status;
+    status.dwLength = sizeof(status);
+    return GlobalMemoryStatusEx(&status) ? (uint64_t)status.ullTotalPhys : 0;
 }
 #endif

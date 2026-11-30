@@ -183,6 +183,8 @@ static void hmje_child_group_untrack(pid_t child) {
 #include <sys/sysctl.h>
 #endif
 
+#include "host_stdout.inc"
+
 /* UTF-8 NFC: query with output=NULL, then write into a caller-owned buffer. */
 int64_t hmje_string_nfc_utf8(const uint8_t *input, uint64_t length,
                              uint8_t *output, uint64_t capacity) {
@@ -264,6 +266,7 @@ int64_t hmje_posix_process_start(uint64_t argument_pairs, uint64_t argc) {
         extern char **environ;
         char **environment = environ;
 #endif
+        hmje_host_stdout_flush();
         error = posix_spawnp(&child, argv[0], NULL, NULL, argv, environment);
     }
 
@@ -487,6 +490,7 @@ int64_t hmje_posix_process_pipe_start_config(
     }
 #undef HMJE_SPAWN_ACTION
     if (error == 0) {
+        hmje_host_stdout_flush();
         error = posix_spawnp(&child, argv[0], &actions, &attributes, argv, child_environment);
     }
     if (actions_ready) posix_spawn_file_actions_destroy(&actions);
@@ -562,6 +566,7 @@ int64_t hmje_posix_process_pipe_close(int64_t descriptor) {
 
 int64_t hmje_posix_process_terminate(int64_t child) {
     if (child <= 0 || child > INT32_MAX) return -hmje_platform_errno(EINVAL);
+    hmje_host_stdout_flush();
     return kill((pid_t)child, SIGTERM) == 0 ? 0 : -(int64_t)hmje_platform_errno(errno);
 }
 
@@ -628,6 +633,7 @@ int64_t hmje_host_process_group_signal(int64_t child, int64_t signal_number) {
         if (hmje_child_groups[i] == (pid_t)child) { found = 1; break; }
     pthread_mutex_unlock(&hmje_child_groups_lock);
     if (!found) return -hmje_platform_errno(ESRCH);
+    hmje_host_stdout_flush();
     return kill(-(pid_t)child, (int)signal_number) == 0 ? 0 : -(int64_t)hmje_platform_errno(errno);
 #endif
 }
@@ -644,6 +650,7 @@ int64_t hmje_host_process_signal(int64_t child, int64_t signal_number) {
         if (hmje_child_groups[i] == (pid_t)child) { found = 1; break; }
     pthread_mutex_unlock(&hmje_child_groups_lock);
     if (!found) return -hmje_platform_errno(ESRCH);
+    hmje_host_stdout_flush();
     return kill((pid_t)child, (int)signal_number) == 0 ? 0 : -(int64_t)hmje_platform_errno(errno);
 #endif
 }
@@ -652,49 +659,95 @@ int64_t hmje_host_process_signal(int64_t child, int64_t signal_number) {
 
 void hmje_async_complete_u64(uint64_t token, int32_t status, uint64_t value);
 typedef struct { pid_t child; int fd; uint64_t token; } HmjeProcessReadyRequest;
+
+/*
+ * 종료 대기의 규칙: 결과 2는 자식이 종료 상태를 남긴 뒤에만 돌려준다. 그래서 2 뒤의
+ * hmje_host_process_status는 언제나 종료를 답한다. 어느 경로든 자식을 거두지 않는다
+ * (거두는 것은 hmje_posix_process_wait뿐이다).
+ *
+ * hmje_process_exit_peek: 지금 상태만 본다. 1 종료 상태 있음, 0 아직 없음, 음수 -errno
+ * (우리 자식이 아니거나 이미 거뒀으면 -ECHILD).
+ * hmje_process_exit_settle: 종료 상태가 생길 때까지 기다린다. 0 또는 errno.
+ */
+static int hmje_process_exit_peek(pid_t child) {
+    siginfo_t info;
+    int waited;
+    do {
+        memset(&info, 0, sizeof(info));
+        waited = waitid(P_PID, (id_t)child, &info, WEXITED | WNOHANG | WNOWAIT);
+    } while (waited < 0 && errno == EINTR);
+    if (waited < 0) return -errno;
+    return info.si_pid != 0;
+}
+static int hmje_process_exit_settle(pid_t child) {
+    siginfo_t info;
+    int waited;
+    do {
+        memset(&info, 0, sizeof(info));
+        waited = waitid(P_PID, (id_t)child, &info, WEXITED | WNOWAIT);
+    } while (waited < 0 && errno == EINTR);
+    return waited < 0 ? errno : 0;
+}
+
 static void *hmje_process_ready_worker(void *pointer) {
     HmjeProcessReadyRequest *request = pointer;
     int error = 0;
     uint64_t result = 0;
+    /* 자식이 끝났거나 끝나는 중임을 운영체제가 알렸다: 종료 상태를 확인한 뒤 2. */
+    int exiting = 0;
+    /* 이미 끝난 자식은 곧바로 2, 우리 자식이 아니면 기다릴 것이 없으므로 오류다. */
+    int peeked = hmje_process_exit_peek(request->child);
+    if (peeked < 0) error = -peeked;
+    else if (peeked > 0) result = 2;
+    else {
 #if defined(__APPLE__)
-    int queue = kqueue();
-    if (queue < 0) error = errno;
-    if (!error) {
-        struct kevent changes[2];
-        int count = 0;
-        if (request->fd >= 0) EV_SET(&changes[count++], request->fd, EVFILT_READ, EV_ADD | EV_ONESHOT, 0, 0, NULL);
-        EV_SET(&changes[count++], request->child, EVFILT_PROC, EV_ADD | EV_ONESHOT, NOTE_EXIT, 0, NULL);
-        struct kevent event;
-        if (kevent(queue, changes, count, &event, 1, NULL) < 0) error = errno;
-        else if (event.flags & EV_ERROR) error = (int)event.data;
-        else result = event.filter == EVFILT_PROC ? 2 : 1;
-        close(queue);
-    }
+        int queue = kqueue();
+        if (queue < 0) error = errno;
+        if (!error) {
+            struct kevent changes[2];
+            int count = 0;
+            if (request->fd >= 0) EV_SET(&changes[count++], request->fd, EVFILT_READ, EV_ADD | EV_ONESHOT, 0, 0, NULL);
+            EV_SET(&changes[count++], request->child, EVFILT_PROC, EV_ADD | EV_ONESHOT, NOTE_EXIT, 0, NULL);
+            struct kevent event;
+            if (kevent(queue, changes, count, &event, 1, NULL) < 0) error = errno;
+            else if (event.flags & EV_ERROR) {
+                /* 끝나는 중이거나 종료 상태만 남은 자식에는 프로세스 필터가 붙지 않는다
+                 * (ESRCH). 자식은 끝났거나 곧 끝난다 — 등록 실패가 아니라 종료 통지다. */
+                if (event.filter == EVFILT_PROC && event.data == ESRCH) exiting = 1;
+                else error = (int)event.data;
+            }
+            else if (event.filter == EVFILT_PROC) exiting = 1;
+            else result = 1;
+            close(queue);
+        }
 #else
-    int process_fd = -1;
-#if defined(SYS_pidfd_open)
-    process_fd = (int)syscall(SYS_pidfd_open, request->child, 0);
+        int process_fd = -1;
+#if defined(SYS_pidfd_open) && !defined(HMJE_PROCESS_WAIT_WITHOUT_PIDFD)
+        process_fd = (int)syscall(SYS_pidfd_open, request->child, 0);
 #endif
-    if (process_fd < 0 && request->fd >= 0) {
-        error = ENOSYS;
-    } else if (process_fd < 0) {
-        /* A dedicated worker may block in waitpid when pidfd is unavailable.
-         * This only applies to a wait with no pipe/PTY descriptor. */
-        int status = 0;
-        if (waitpid(request->child, &status, 0) < 0) error = errno;
-        else { hmje_child_group_untrack(request->child); result = 2; }
-    } else {
-        struct pollfd watched[2];
-        int count = 0;
-        if (request->fd >= 0) watched[count++] = (struct pollfd){request->fd, POLLIN | POLLHUP, 0};
-        if (process_fd >= 0) watched[count++] = (struct pollfd){process_fd, POLLIN, 0};
-        int ready;
-        do { ready = poll(watched, count, -1); } while (ready < 0 && errno == EINTR);
-        if (ready < 0) error = errno;
-        else result = process_fd >= 0 && (watched[count - 1].revents & POLLIN) ? 2 : 1;
+        if (process_fd < 0 && request->fd >= 0) {
+            error = ENOSYS;
+        } else if (process_fd < 0) {
+            /* pidfd가 없는 커널: 서술자 없이 종료만 기다릴 때는 전용 작업자가 막혀도 된다. */
+            exiting = 1;
+        } else {
+            struct pollfd watched[2];
+            int count = 0;
+            if (request->fd >= 0) watched[count++] = (struct pollfd){request->fd, POLLIN | POLLHUP, 0};
+            watched[count++] = (struct pollfd){process_fd, POLLIN, 0};
+            int ready;
+            do { ready = poll(watched, count, -1); } while (ready < 0 && errno == EINTR);
+            if (ready < 0) error = errno;
+            else if (watched[count - 1].revents & POLLIN) exiting = 1;
+            else result = 1;
+            close(process_fd);
+        }
+#endif
     }
-    if (process_fd >= 0) close(process_fd);
-#endif
+    if (exiting) {
+        error = hmje_process_exit_settle(request->child);
+        if (!error) result = 2;
+    }
     hmje_async_complete_u64(request->token, error, result);
     free(request);
     return NULL;
@@ -997,9 +1050,26 @@ static void *hmje_worker_cache_pop(hmje_worker_cache_state *cache, unsigned bin)
     return block;
 }
 
+/* 평범한 프로세스(작업자 캐시를 한 번도 안 쓰고, 추적·실패 주입이 꺼짐)의 할당은
+ * 스레드 지역 상태(Darwin에서 TLV 호출)와 pthread_once 두 번을 건너뛰고 malloc/free로
+ * 바로 간다. 정책은 처음 한 번 읽는다. 실패 주입 켜기는 원자 값이라 매번 본다. */
+static int hmje_allocation_policy_ready;
+static int hmje_worker_cache_ever_used;
+static int hmje_allocation_plain(void) {
+    if (__builtin_expect(!__atomic_load_n(&hmje_allocation_policy_ready, __ATOMIC_ACQUIRE), 0)) {
+        pthread_once(&hmje_fail_alloc_once, hmje_fail_alloc_read_environment);
+        pthread_once(&hmje_track_allocations_once, hmje_track_allocations_read_environment);
+        __atomic_store_n(&hmje_allocation_policy_ready, 1, __ATOMIC_RELEASE);
+    }
+    return !__atomic_load_n(&hmje_worker_cache_ever_used, __ATOMIC_ACQUIRE) &&
+           !hmje_track_allocations &&
+           !__atomic_load_n(&hmje_fail_alloc_enabled, __ATOMIC_ACQUIRE);
+}
+
 void hmje_posix_allocator_worker_enter(void) {
     pthread_once(&hmje_fail_alloc_once, hmje_fail_alloc_read_environment);
     pthread_once(&hmje_track_allocations_once, hmje_track_allocations_read_environment);
+    __atomic_store_n(&hmje_worker_cache_ever_used, 1, __ATOMIC_RELEASE);
     hmje_worker_alloc_cache.active = 1;
 }
 
@@ -1020,6 +1090,7 @@ void hmje_posix_allocator_worker_leave(void) {
 }
 
 static void *hmje_host_allocate(size_t size) {
+    if (hmje_allocation_plain()) return malloc(size);
     hmje_worker_cache_state *cache = &hmje_worker_alloc_cache;
     int worker = cache->active;
     if (hmje_should_fail_allocation(worker)) {
@@ -1075,6 +1146,10 @@ static void *hmje_host_allocate(size_t size) {
 }
 
 static void hmje_host_release(void *pointer) {
+    if (hmje_allocation_plain()) {
+        free(pointer);
+        return;
+    }
     hmje_worker_cache_state *cache = &hmje_worker_alloc_cache;
     int worker = cache->active;
     if (!hmje_allocation_tracking_enabled_for(worker)) {
@@ -1359,13 +1434,23 @@ static int hmje_posix_plain_sleep_enabled(void) {
 }
 
 static i64 sleep_ns(i64 ns) {
+    /* 음수는 nanosleep이 EINVAL을 돌려줘 아래 반복이 끝나지 않는다. */
+    if (ns <= 0) return 0;
     struct timespec req;
     req.tv_sec = (time_t)(ns / 1000000000LL);
     req.tv_nsec = (long)(ns % 1000000000LL);
     while (nanosleep(&req, &req) != 0) {
-        /* 시그널로 깨면 남은 시간만큼 다시 잔다. */
+        /* 시그널로 깨면 남은 시간만큼 다시 잔다. 그 밖의 실패는 다시 해도 같다. */
+        if (errno != EINTR) break;
     }
     return 0;
+}
+
+/* 단위 변환 곱셈의 부호 있는 넘침(UB)을 막고 i64 최댓값으로 포화한다. */
+static i64 sleep_scaled_ns(i64 value, i64 unit_ns) {
+    if (value <= 0) return 0;
+    if (value > INT64_MAX / unit_ns) return INT64_MAX;
+    return value * unit_ns;
 }
 
 /* ---- SYS_VM_RESERVE/RELEASE: munmap에 길이가 필요해서 주소→길이를 기록 ---- */
@@ -1377,6 +1462,9 @@ struct vm_reservation {
 };
 
 static struct vm_reservation *vm_reservations = NULL;
+/* 예약·해제는 여러 스레드에서 올 수 있다(Windows 판의 SRWLOCK과 같은 계약).
+ * 잠금은 목록만 지키고 mmap/munmap은 잠금 밖에서 한다. */
+static pthread_mutex_t vm_reservations_lock = PTHREAD_MUTEX_INITIALIZER;
 
 static i64 vm_reserve(u64 size) {
     if (size == 0) {
@@ -1399,24 +1487,33 @@ static i64 vm_reserve(u64 size) {
     }
     node->addr = addr;
     node->size = (size_t)size;
+    pthread_mutex_lock(&vm_reservations_lock);
     node->next = vm_reservations;
     vm_reservations = node;
+    pthread_mutex_unlock(&vm_reservations_lock);
     return (i64)(u64)(uintptr_t)addr;
 }
 
 static i64 vm_release(u64 addr) {
+    struct vm_reservation *found = NULL;
+    pthread_mutex_lock(&vm_reservations_lock);
     struct vm_reservation **link = &vm_reservations;
     while (*link != NULL) {
         struct vm_reservation *node = *link;
         if ((u64)(uintptr_t)node->addr == addr) {
             *link = node->next;
-            munmap(node->addr, node->size);
-            free(node);
-            return 0;
+            found = node;
+            break;
         }
         link = &node->next;
     }
-    return HMJE_POSIX_ENOSYS;
+    pthread_mutex_unlock(&vm_reservations_lock);
+    if (found == NULL) {
+        return HMJE_POSIX_ENOSYS;
+    }
+    munmap(found->addr, found->size);
+    free(found);
+    return 0;
 }
 
 /* ---- 제품 자원: 논리 이름 → 빌드가 놓은 자원 파일 ---------------------------------------
@@ -1886,21 +1983,28 @@ char **hmje_host_argv(void) { return hmje_saved_argv; }
 static i64 hmje_posix_dispatch(i64 number, i64 a1, i64 a2, i64 a3, i64 a4, i64 a5, i64 a6) {
     switch (number) {
     case SYS_EXIT:
+        hmje_host_stdout_flush();
         exit((int)a1);
     case SYS_WRITE:
+        if (a1 == STDOUT_FILENO && a3 >= 0)
+            return hmje_stdout_write((const unsigned char *)(uintptr_t)(u64)a2, (size_t)a3);
+        if (a1 == STDERR_FILENO) hmje_host_stdout_flush();
         return (i64)write((int)a1, (const void *)(uintptr_t)(u64)a2, (size_t)a3);
     case SYS_READ:
+        if (a1 == STDIN_FILENO) hmje_host_stdout_flush();
         return (i64)read((int)a1, (void *)(uintptr_t)(u64)a2, (size_t)a3);
     case SYS_SLEEP_MS:
+        hmje_host_stdout_flush();
         /* 앱 루프가 프레임 사이에 자는 동안 native async 완료가 오면 즉시 깨운다.
          * 완료가 없으면 요청한 시간을 그대로 잔다(비동기 작업이 없는 프로그램은 변화 없음).
          * HMJE_POSIX_DEBUG_PLAIN_SLEEP=1은 진단용으로 고정 nanosleep을 사용한다. */
         if (a1 <= 0) return 0;
-        if (hmje_posix_plain_sleep_enabled()) return sleep_ns(a1 * 1000000LL);
+        if (hmje_posix_plain_sleep_enabled()) return sleep_ns(sleep_scaled_ns(a1, 1000000LL));
         /* 반환값: 0 시간 만료, bit0 native 완료로 조기 깨움, bit1 화면 주사(vsync) 도착. */
         return (i64)hmje_async_sleep_until_wake_ms((uint64_t)a1);
     case SYS_SLEEP_US:
-        return sleep_ns(a1 * 1000LL);
+        hmje_host_stdout_flush();
+        return sleep_ns(sleep_scaled_ns(a1, 1000LL));
     case SYS_ALLOC: {
         void *block = hmje_host_allocate((size_t)(u64)a1);
         return block == NULL ? 0 : (i64)(u64)(uintptr_t)block;

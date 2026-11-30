@@ -4,9 +4,10 @@
  * 자원 backing 오버라이드, 실제 프로세스 main()을 제공한다.
  *
  * UIApplicationMain은 메인 스레드에서 호출되고 UIKit의 run loop를 소유한다.
- * HMJE 진입점은 별도 pthread에서 실행한다. SYS_FRAMEBUFFER_* / SYS_INPUT_POLL은
- * dispatch_sync(dispatch_get_main_queue(), ...)로 메인 스레드에 전달한다.
- * UIKit 객체는 메인 스레드에서만 접근한다.
+ * HMJE 진입점은 별도 pthread(렌더 스레드)에서 실행한다. UIKit·CALayer 객체는
+ * 메인 스레드에서만 만지므로 present의 drawable 획득·커밋과 문자 입력 같은 UIKit
+ * 일은 dispatch_sync(dispatch_get_main_queue(), ...)로 넘긴다. CPU 백버퍼 blit과
+ * 표면 재구성은 렌더 스레드가 직접 한다(소유권은 ios_surface_state.h).
  */
 
 
@@ -55,6 +56,7 @@
 #include <os/lock.h>
 
 #include "pointer_input.h"
+#include "ios_surface_state.h"
 #include "legacy_input.h"
 #include "legacy_primary_input.h"
 
@@ -71,19 +73,11 @@ static u64 g_safe_right = 0;
 static u64 g_safe_bottom = 0;
 static u64 g_safe_left = 0;
 
-static u64 g_width = 0;
-static u64 g_height = 0;
-static u64 g_pitch = 0;
-static u64 g_scale = 1;
 static CGFloat g_keyboard_overlap = 0.0;
 static BOOL g_keyboard_safe_area_ignored = NO;
 static id<MTLDevice> g_device = nil;
 static id<MTLCommandQueue> g_queue = nil;
 static CAMetalLayer *g_metal_layer = nil;
-/* canonical 0x00RRGGBB, LE u32 per pixel. CPU가 계속 갱신하는 완전한 현재
- * 프레임이다. Metal 업로드 메모리와 분리해야 present가 반환된 직후 다음
- * dirty blit이 들어와도 이미 커밋된 GPU 읽기와 경합하지 않는다. */
-static unsigned char *g_backbuffer = NULL;
 
 static dispatch_semaphore_t g_launch_sem;
 /* vsync pacing: one CADisplayLink on the UIKit main run loop tells the HMJE
@@ -755,6 +749,7 @@ static void legacy_primary_emit(void *context, uint32_t event, uint64_t x, uint6
 /* hmje가 방출한 진입점. ios_sim.py가 LLVM IR 텍스트에서 @main → @hmje_app_main 으로
  * 미리 바꿔놓는다(lower_llvm.py는 안 건드림) — 그래서 이 프로세스의 진짜 main()과
  * 심볼이 충돌하지 않는다. */
+#include "host_stdout.h"
 extern int hmje_app_main(void);
 /* G6 UI identity is optional compiler-generated HMJE runtime policy. */
 void (*__hmje_external_ui_start)(void);
@@ -772,36 +767,19 @@ static u64 g_acked_safe_right = 0;
 static u64 g_acked_safe_bottom = 0;
 static u64 g_acked_safe_left = 0;
 
-static void reconfigure_surface_for_size(CGSize boundsSize, CGFloat screenScale) {
+/* 메인 스레드: 뷰 기하를 게시하고 CAMetalLayer(메인 소유)만 맞춘다. 백버퍼
+ * 교체는 렌더 스레드가 다음 poll에서 한다(hmje_ios_surface_apply_pending). 그
+ * 사이 present는 옛 프레임을 MIN(프레임, drawable) 범위로 복사한다. */
+static void publish_surface_layout(CGSize boundsSize, CGFloat screenScale) {
     if (screenScale < 1.0) {
         screenScale = 1.0;
     }
     u64 new_scale = (u64)screenScale;
-    if (new_scale < 1) {
-        new_scale = 1;
-    }
     u64 new_width = (u64)(boundsSize.width * screenScale);
     u64 new_height = (u64)(boundsSize.height * screenScale);
-    if (new_width == 0 || new_height == 0) {
+    if (!hmje_ios_surface_publish_layout(new_width, new_height, new_scale)) {
         return;
     }
-    if (new_width == g_width && new_height == g_height && new_scale == g_scale) {
-        return;
-    }
-    u64 new_pitch = new_width * 4;
-    /* The canonical CPU canvas must never alias an in-flight Metal upload.
-     * SoftwarePresentPool owns per-frame staging buffers, so resize replaces
-     * only this CPU allocation regardless of whether Metal is available. */
-    unsigned char *new_pixels = calloc(1, (size_t)(new_pitch * new_height));
-    if (new_pixels == NULL) {
-        return; /* 할당 실패 — 이전 표면 유지 */
-    }
-    free(g_backbuffer);
-    g_backbuffer = new_pixels;
-    g_width = new_width;
-    g_height = new_height;
-    g_pitch = new_pitch;
-    g_scale = new_scale;
     if (g_metal_layer != nil) {
         g_metal_layer.contentsScale = screenScale;
         g_metal_layer.drawableSize = CGSizeMake((CGFloat)new_width, (CGFloat)new_height);
@@ -846,7 +824,7 @@ static i64 surface_resize_event_if_needed(void) {
 
 - (void)updateSafeAreaCache {
     UIEdgeInsets insets = self.safeAreaInsets;
-    CGFloat scale = (CGFloat)(g_scale > 0 ? g_scale : 1);
+    CGFloat scale = (CGFloat)(g_layout_scale > 0 ? g_layout_scale : 1);
     g_safe_top = (u64)llround(insets.top * scale);
     g_safe_right = (u64)llround(insets.right * scale);
     g_safe_bottom = (u64)llround(insets.bottom * scale);
@@ -854,7 +832,8 @@ static i64 surface_resize_event_if_needed(void) {
 }
 
 /* 회전·초기 레이아웃·창 크기 변화를 전부 여기서 받는다(메인 스레드).
- * blit/present도 메인 스레드로 마셜링되므로 재구성과 직렬화된다. */
+ * 여기서는 새 기하를 게시만 한다. blit/present는 렌더 스레드에서 잠금 없이
+ * 백버퍼를 쓰므로, 백버퍼를 풀고 바꾸는 일은 렌더 스레드가 다음 poll에서 한다. */
 - (void)layoutSubviews {
     [super layoutSubviews];
     CGFloat scale = self.contentScaleFactor;
@@ -862,7 +841,7 @@ static i64 surface_resize_event_if_needed(void) {
         scale = self.window.windowScene.screen.scale;
         self.contentScaleFactor = scale;
     }
-    reconfigure_surface_for_size(self.bounds.size, scale);
+    publish_surface_layout(self.bounds.size, scale);
     [self updateSafeAreaCache];
 }
 
@@ -882,8 +861,8 @@ static i64 surface_resize_event_if_needed(void) {
             phase:(uint64_t)phase
             flags:(uint64_t)sampleFlags {
     CGPoint point = [touch locationInView:self];
-    int64_t x = (int64_t)llround(point.x * (CGFloat)g_scale);
-    int64_t y = (int64_t)llround(point.y * (CGFloat)g_scale);
+    int64_t x = (int64_t)llround(point.x * (CGFloat)g_layout_scale);
+    int64_t y = (int64_t)llround(point.y * (CGFloat)g_layout_scale);
     hmje_pointer_record record;
     memset(&record, 0, sizeof(record));
     record.phase = phase;
@@ -1016,7 +995,10 @@ static i64 surface_resize_event_if_needed(void) {
     if (g_device != nil) {
         return; /* Metal 경로는 present가 drawable에 직접 blit한다. */
     }
+    /* 렌더 스레드가 백버퍼를 바꾸고 푸는 일과 겹치지 않게 그리는 동안 잠근다. */
+    os_unfair_lock_lock(&g_surface_lock);
     if (g_backbuffer == NULL || g_width == 0 || g_height == 0) {
+        os_unfair_lock_unlock(&g_surface_lock);
         return;
     }
     CGColorSpaceRef colorSpace = CGColorSpaceCreateDeviceRGB();
@@ -1033,6 +1015,7 @@ static i64 surface_resize_event_if_needed(void) {
     CGImageRelease(image);
     CGDataProviderRelease(provider);
     CGColorSpaceRelease(colorSpace);
+    os_unfair_lock_unlock(&g_surface_lock);
 }
 
 @end
@@ -1138,17 +1121,11 @@ static void hmje_ios_frame_observer(CFRunLoopObserverRef observer,
             g_device = nil;
         }
     }
-    g_scale = (u64)screenScale;
-    if (g_scale < 1) {
-        g_scale = 1;
-    }
-    /* UIKit bounds는 point 단위지만 HMJE framebuffer 계약은 물리 픽셀 단위다. */
-    g_width = (u64)(screenBounds.size.width * screenScale);
-    g_height = (u64)(screenBounds.size.height * screenScale);
-    g_pitch = g_width * 4;
-    size_t frame_bytes = (size_t)(g_pitch * g_height);
-    g_backbuffer = calloc(1, frame_bytes);
-    if (g_backbuffer == NULL) {
+    /* UIKit bounds는 point 단위지만 HMJE framebuffer 계약은 물리 픽셀 단위다.
+     * 렌더 스레드는 g_launch_sem을 기다리는 중이라 여기서 첫 표면을 만든다. */
+    if (!hmje_ios_surface_init((u64)(screenBounds.size.width * screenScale),
+                               (u64)(screenBounds.size.height * screenScale),
+                               (u64)screenScale)) {
         g_device = nil;
         g_queue = nil;
     }
@@ -1391,8 +1368,8 @@ i64 hmje_posix_framebuffer_present(i64 rects_address, i64 count) {
         hmje_ios_present_set_pending_for_epoch(software_epoch, NO);
     } else {
         /* Keep one immutable surface-generation snapshot through upload and
-         * encoding.  A future UIKit resize callback may swap the globals on
-         * the main queue, but it must not mix a new pitch with this old slot. */
+         * encoding.  Only this (render) thread swaps the surface, at the next
+         * input poll, so the snapshot stays valid until this call returns. */
         u64 frame_width_u64 = g_width;
         u64 frame_height_u64 = g_height;
         u64 frame_pitch_u64 = g_pitch;
@@ -1504,6 +1481,9 @@ i64 hmje_posix_framebuffer_present(i64 rects_address, i64 count) {
 
 i64 hmje_posix_input_poll(void) {
     ensure_window();
+    /* 렌더 스레드가 표면 교체를 맡는다: 주 스레드가 게시한 기하를 여기서 받고,
+     * 같은 poll에서 RESIZE를 합성해 앱이 새 기하로 다시 그리게 한다. */
+    hmje_ios_surface_apply_pending();
     i64 resize_event = surface_resize_event_if_needed();
     if (resize_event != 0) {
         return resize_event;
@@ -1657,6 +1637,7 @@ static void *hmje_thread_entry(void *arg) {
     (void)arg;
     if (__hmje_external_ui_start) __hmje_external_ui_start();
     hmje_app_main();
+    hmje_host_stdout_flush();
     return NULL;
 }
 

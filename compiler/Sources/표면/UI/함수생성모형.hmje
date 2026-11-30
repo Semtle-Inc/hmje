@@ -1,0 +1,60 @@
+# 생성물: tools/loaded-ast/ui-functions/generate_builders.py. 손으로 고치지 않는다.
+기반을 가져온다.
+컴파일러AST를 가져온다.
+컴파일러파서모형을 가져온다.
+
+함수 UI함수선택타입정규화모형은 (타입: 문자열?)를 받아
+    만약 타입이 없으면
+        없음을 문자열?로 반환한다.
+    타입숫자표기정규화(타입!)를 문자열?로 반환한다.
+
+함수 UI함수논리모형은 (값: 참거짓)를 받아
+    AST적재만들기BoolLiteral(AST적재자료BoolLiteral(키순서: [AST초안키(AST초안필드.value)], 값_value: 값, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 UI함수문자모형은 (값: 문자열)를 받아
+    AST적재만들기StringLiteral(AST적재자료StringLiteral(키순서: [AST초안키(AST초안필드.value)], 값_value: 값, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 UI함수이항모형은 (왼쪽: AST적재노드, 연산: 문자열, 오른쪽: AST적재노드)를 받아
+    AST적재만들기BinaryExpr(AST적재자료BinaryExpr(키순서: [AST초안키(AST초안필드.left), AST초안키(AST초안필드.op), AST초안키(AST초안필드.right)], 값_left: 왼쪽, 값_op: 연산, 값_right: 오른쪽, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 UI함수비교모형은 (왼쪽: AST적재노드, 연산: 문자열, 오른쪽: AST적재노드)를 받아
+    AST적재만들기CompareCondition(AST적재자료CompareCondition(키순서: [AST초안키(AST초안필드.left), AST초안키(AST초안필드.op), AST초안키(AST초안필드.right)], 값_left: 왼쪽, 값_op: 연산, 값_right: 오른쪽, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 UI함수참거짓조건모형은 (식: AST적재노드)를 받아
+    AST적재만들기BoolExprCondition(AST적재자료BoolExprCondition(키순서: [AST초안키(AST초안필드.expr)], 값_expr: 식, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 UI함수갈림모형은 (조건: AST적재노드, 본문: AST적재문장줄의 배열, 아니면: AST적재문장줄의 배열?)를 받아
+    AST적재만들기If(AST적재자료If(키순서: [AST초안키(AST초안필드.branches), AST초안키(AST초안필드.else_body)], 값_branches: [AST적재분기(값_condition: UI함수조건식모형(조건), 값_body: 본문)], 값_else_body: 아니면, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 UI함수던짐모형은 (식: AST적재노드)를 받아
+    AST적재만들기Throw(AST적재자료Throw(키순서: [AST초안키(AST초안필드.expr)], 값_expr: 식, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 UI함수코드실패모형은 (식: AST적재노드)를 받아
+    AST적재만들기DBFailure(AST적재자료DBFailure(키순서: [AST초안키(AST초안필드.code)], 값_code: 식, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 UI함수추적임시모형은 (이름: 문자열, 식: AST적재노드)를 받아
+    AST적재만들기Define(AST적재자료Define(키순서: [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.retain_borrowed_owner), AST초안키(AST초안필드.compiler_generated)], 값_mutable: 참, 값_name: 이름, 값_type_name: 없음, 값_expr: 식, 값_retain_borrowed_owner: 거짓, 값_compiler_generated: 참, 값_storage_phrase: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_storage_move: 없음, 값_compiler_storage_projection: 없음))를 AST적재노드로 반환한다.
+
+함수 UI이벤트필드모형은 (바탕: AST적재노드, 이름: 문자열)를 받아
+    AST적재만들기FieldAccessExpr(AST적재자료FieldAccessExpr(키순서: [AST초안키(AST초안필드.base), AST초안키(AST초안필드.field)], 값_base: 바탕, 값_field: 이름, 값_sentence_warnings: 없음, 값_표현식위치: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음, 값_compiler_storage_raw: 없음, 값_compiler_move_projection: 없음, 값_enum_name: 없음))를 AST적재노드로 반환한다.
+
+함수 UI이벤트필드대상모형은 (바탕: AST적재노드, 이름: 문자열)를 받아
+    AST적재만들기FieldTarget(AST적재자료FieldTarget(키순서: [AST초안키(AST초안필드.base), AST초안키(AST초안필드.field)], 값_base: 바탕, 값_field: 이름, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 UI이벤트배열모형은 (원소들: AST적재노드의 배열)를 받아
+    AST적재만들기ArrayLiteral(AST적재자료ArrayLiteral(키순서: [AST초안키(AST초안필드.elements)], 값_elements: 원소들, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_generated: 없음))를 AST적재노드로 반환한다.
+
+함수 UI이벤트구조갱신모형은 (이름: 문자열, 바탕: AST적재노드, 키들: 문자열의 배열, 값들: AST적재노드?의 배열)를 받아
+    AST적재만들기StructInitExpr(AST적재자료StructInitExpr(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.fields), AST초안키(AST초안필드.unsafe), AST초안키(AST초안필드.base), AST초안키(AST초안필드.compiler_generated)], 값_name: 이름, 값_fields: AST적재노드지도(순서: 키들, 값들: 값들), 값_unsafe: 거짓, 값_base: 바탕, 값_compiler_generated: 참, 값_module_qualifier: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))를 AST적재노드로 반환한다.
+
+함수 UI이벤트드롭정의모형은 (이름: 문자열, 타입: 문자열)를 받아
+    AST적재만들기Define(AST적재자료Define(키순서: [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.retain_borrowed_owner), AST초안키(AST초안필드.compiler_generated)], 값_mutable: 참, 값_name: 이름, 값_type_name: 타입숫자표기정규화(타입), 값_expr: 표면모형OptionalNone(), 값_retain_borrowed_owner: 거짓, 값_compiler_generated: 참, 값_storage_phrase: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_storage_move: 없음, 값_compiler_storage_projection: 없음))를 AST적재노드로 반환한다.
+
+함수 UI함수정의원문모형은 (이름: 문자열, 타입: 문자열?, 식: AST적재노드)를 받아
+    AST적재만들기Define(AST적재자료Define(키순서: [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.retain_borrowed_owner), AST초안키(AST초안필드.compiler_generated)], 값_mutable: 거짓, 값_name: 이름, 값_type_name: UI함수선택타입정규화모형(타입), 값_expr: 식, 값_retain_borrowed_owner: 거짓, 값_compiler_generated: 참, 값_storage_phrase: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_storage_move: 없음, 값_compiler_storage_projection: 없음))를 AST적재노드로 반환한다.
+
+함수 UI함수가변원문모형은 (이름: 문자열, 타입: 문자열, 식: AST적재노드)를 받아
+    AST적재만들기Define(AST적재자료Define(키순서: [AST초안키(AST초안필드.mutable), AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.expr), AST초안키(AST초안필드.retain_borrowed_owner), AST초안키(AST초안필드.compiler_generated)], 값_mutable: 참, 값_name: 이름, 값_type_name: 타입숫자표기정규화(타입), 값_expr: 식, 값_retain_borrowed_owner: 거짓, 값_compiler_generated: 참, 값_storage_phrase: 없음, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음, 값_compiler_storage_move: 없음, 값_compiler_storage_projection: 없음))를 AST적재노드로 반환한다.
+
+함수 UI함수매개원문모형은 (이름: 문자열, 타입: 문자열)를 받아
+    AST적재만들기Parameter(AST적재자료Parameter(키순서: [AST초안키(AST초안필드.name), AST초안키(AST초안필드.type_name), AST초안키(AST초안필드.consuming), AST초안키(AST초안필드.compiler_generated)], 값_name: 이름, 값_type_name: 타입숫자표기정규화(타입), 값_consuming: 거짓, 값_compiler_generated: 참, 값_sentence_warnings: 없음, 값_공통: 없음, 값_prepare_shared: 없음, 값_compiler_internal_dependency: 없음, 값_compiler_module_dependency: 없음, 값_module_renamed: 없음, 값_compiler_inferred_context: 없음))를 AST적재노드로 반환한다.

@@ -8,10 +8,12 @@ cbuffer Uniforms : register(b0) {
 };
 cbuffer Kernel : register(b1) { float4 weights[256]; };
 Texture2D<float4> source : register(t0);
-struct VertexOut { float4 position : SV_POSITION; };
+struct VertexOut { float4 position : SV_POSITION; float2 local : TEXCOORD0; };
 VertexOut vs_main(uint id : SV_VertexID) {
     float2 pixel=origin+float2(id&1,(id>>1)&1)*size;
-    VertexOut o; o.position=float4(pixel.x/viewport.x*2-1,1-pixel.y/viewport.y*2,0,1); return o;
+    VertexOut o; o.local=float2(id&1,(id>>1)&1)*size;
+    if(padding.y>0)pixel=mask.xy+float2(shadow.x*o.local.x+shadow.z*o.local.y,shadow.y*o.local.x+shadow.w*o.local.y);
+    o.position=float4(pixel.x/viewport.x*2-1,1-pixel.y/viewport.y*2,0,1); return o;
 }
 float sdf(float2 p,float2 extent,float radius) {
     float2 halfSize=extent*.5, q=abs(p-halfSize)-halfSize+radius;
@@ -46,13 +48,44 @@ float4 ps_shape(VertexOut i) : SV_TARGET {
 }
 float4 ps_image(VertexOut i) : SV_TARGET {
     float2 local=i.position.xy-origin;
+    if(padding.y>0) {
+        float2 d=i.position.xy-mask.xy;float det=shadow.x*shadow.w-shadow.y*shadow.z;
+        local=float2(shadow.w*d.x-shadow.z*d.y,shadow.x*d.y-shadow.y*d.x)/det;
+        if(any(local<0)||any(local>=size))discard;
+    }
     // Match the CPU nearest path: select with integer destination offsets.
-    int2 cell=(int2)((uint2)sourceRect.xy+(uint2)floor(local)*(uint2)sourceRect.zw/max((uint2)size,uint2(1,1)));
+    float2 sampleCell=floor(local);
+    if(padding.y>0)sampleCell=min(floor(local+0.001953125),size-1);
+    int2 cell=(int2)((uint2)sourceRect.xy+(uint2)sampleCell*(uint2)sourceRect.zw/max((uint2)size,uint2(1,1)));
     cell=clamp(cell,int2(0,0),(int2)sourceInfo.xy-1);
     float4 sampled=source.Load(int3(cell,0));
+    // sourceInfo.z=1: image interpolation smooth (default) on an image request. Axes where
+    // the source crop is larger than the destination average the covered source
+    // cells (alpha weighted for straight-alpha sources, at most 16 reads per axis),
+    // matching the hmje-ui CPU box average. Interpolation sharp and every other
+    // texture draw keep the nearest cell above.
+    if(sourceInfo.z>0.5&&padding.y<=0) {
+        uint2 n=max((uint2)sourceRect.zw,uint2(1,1)),dz=max((uint2)size,uint2(1,1)),p=(uint2)sampleCell;
+        uint2 c0=min(p*n/dz,n-1),c1=max(min(((p+1)*n+dz-1)/dz,n),c0+1);
+        c1=c0+1+uint2(n.x>dz.x?1:0,n.y>dz.y?1:0)*(c1-c0-1);
+        uint2 step=1+(c1-c0-1)/16;
+        bool weighted=params.z>0.5;float4 sum=float4(0,0,0,0);float count=0;
+        [loop] for(uint y=c0.y;y<c1.y;y+=step.y) {
+            [loop] for(uint x=c0.x;x<c1.x;x+=step.x) {
+                int2 q=clamp((int2)sourceRect.xy+int2(x,y),int2(0,0),(int2)sourceInfo.xy-1);
+                float4 t=source.Load(int3(q,0));
+                sum+=weighted?float4(t.rgb*t.a,t.a):t;count+=1;
+            }
+        }
+        sampled=sum/max(count,1);
+        if(weighted)sampled=float4(sampled.a>0?sampled.rgb/sampled.a:float3(0,0,0),sampled.a);
+    }
     // The 112-byte image request explicitly uses straight source alpha.
     // XRGB framebuffers, layers and legacy 104-byte images ignore this byte.
-    return float4(sampled.rgb,alpha(coverage(local,size,params.y),params.z>0.5?sampled.a:color.a));
+    uint cov=padding.y>0?255u:coverage(local,size,params.y);
+    if(params.w>0.5){float2 p=i.position.xy-mask.xy;float r=p.y<mask.w*.5?(p.x<mask.z*.5?grid.x:grid.y):(p.x<mask.z*.5?grid.z:grid.w);r=min(r,min(floor(mask.z*.5),floor(mask.w*.5)));cov=coverage(p,mask.zw,r);}
+    if(padding.x>0)return float4(sampled.a>0?sampled.rgb/sampled.a:float3(0,0,0),sampled.a*alpha(cov,color.a));
+    return float4(sampled.rgb,alpha(cov,params.z>0.5?sampled.a:color.a));
 }
 float4 ps_gradient(VertexOut i) : SV_TARGET {
     float2 local=i.position.xy-origin,p=floor(local);
@@ -103,4 +136,26 @@ float4 ps_blur_composite(VertexOut i) : SV_TARGET {
     float3 result=lerp(lerp(a,b,f.x),lerp(c,d,f.x),f.y);
     result=lerp(result,color.rgb,color.a);
     return float4(result,(float)coverage(i.position.xy-mask.xy,mask.zw,params.x)/255);
+}
+
+float4 ps_gaussian(VertexOut i) : SV_TARGET {
+    int2 p=(int2)i.position.xy, extent=(int2)grid.xy;
+    int r=(int)params.x; float4 sum=0;
+    for(int k=-r;k<=r;++k){
+        int2 q=p+(params.y<.5?int2(k,0):int2(0,k));int n=abs(k);
+        if(all(q>=0)&&all(q<extent))sum+=source.Load(int3(q,0))*weights[n/4][n%4];
+    }
+    return sum;
+}
+
+// Fractional polyline union, quantized once like the HMJE CPU curve renderer.
+float4 ps_curve(VertexOut i) : SV_TARGET {
+    float2 p=i.position.xy-origin;float nearest=1e30;
+    [loop] for(int n=0;n<48;++n){
+        float2 v=weights[n+1].xy-weights[n].xy;float vv=dot(v,v);
+        float t=vv>1e-6?saturate(dot(p-weights[n].xy,v)/vv):0;
+        float2 d=p-(weights[n].xy+t*v);nearest=min(nearest,dot(d,d));
+    }
+    uint cov=(uint)floor(saturate(params.y+.5-sqrt(nearest))*255+.5);
+    return float4(color.rgb,alpha(cov,color.a));
 }
